@@ -59,6 +59,16 @@ preview/
 
 `preview/` 只写 `preview/out/`，**绝不重写**仓库根目录的 `Topology_by_Munkres.pdf` / `Cover.pdf`。整书 PDF 只在**最终收工/发布**时用 `make` 重建，核对页数、目录、索引、PageLabels 后由用户提交。阶段计划见 [ROADMAP.md](ROADMAP.md)。
 
+## CI
+
+`.github/workflows/preview.yml` 在 PR/push 触及 `preview/`、`chapters/`、`TopologyBook.sty`、TOC、`Bibliography.bib` 或 `images/` 时运行：
+
+```bash
+python preview/preview.py verify --all
+```
+
+CI 只做 14 章页数门，不装 PyMuPDF；`--diff9` 的文本比对留本地跑。它不替代原来的 `Book` workflow；两边都绿才算通过。
+
 ## 用法
 
 ```bash

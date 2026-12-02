@@ -1,0 +1,45 @@
+name: Preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "preview/**"
+      - "chapters/**"
+      - "TopologyBook.sty"
+      - "Topology_by_Munkres.tex"
+      - "Topology_by_Munkres.toc"
+      - "Bibliography.bib"
+      - "images/**"
+      - ".github/workflows/preview.yml"
+  pull_request:
+    paths:
+      - "preview/**"
+      - "chapters/**"
+      - "TopologyBook.sty"
+      - "Topology_by_Munkres.tex"
+      - "Topology_by_Munkres.toc"
+      - "Bibliography.bib"
+      - "images/**"
+      - ".github/workflows/preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Chapter preview parity
+        run: |
+          docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest \
+            sh -c "apt-get update -qq && apt-get install -y -qq python3 && \
+                   python3 preview/preview.py verify --all"

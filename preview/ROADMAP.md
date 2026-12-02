@@ -6,6 +6,7 @@
 - [ ] **P0 提交 `preview/` + 根 README**：提交 12 个 preview 源文件 + `README.md`；不要提交 `generated/`、`out/`、两个 junction、样式/参考文献副本、`preview-rtex-ch*` 入口
 - [ ] **P1 最终收工 PDF**：当前跟踪的 `Topology_by_Munkres.pdf` 是 595 页，源码构建是 596 页；最终收工时 `make` 重建、核对后提交
 - [ ] **P1 文档**：根 README 文件结构已补 `preview/`、`figures_src/`
+- [ ] **P1 推送脱敏修复 + preview CI**：两个 L2 探针已去掉个人绝对路径；新增 `.github/workflows/preview.yml`；提交并 push 后看 Actions
 - [ ] **P2 L3**：CI 预览 job、跨章引用、图在章内定位
 - [ ] **P2 清理**：历史桌面 `Munkres_preview_test/` 已迁移，可删除
 
@@ -69,10 +70,10 @@
 
 **工作包**：
 
-1. **CI 预览检查**
-   - 仅在 `preview/**`、`chapters/**`、`TopologyBook.sty`、`preface.tex`、TOC 变化时触发
-   - 需要 TeX Live + Python + PyMuPDF；建议单独 job，缓存 TeX Live
-   - 先非阻塞，稳定后再设为必需检查
+1. **CI 预览检查（已加 workflow，待 push 验证）**
+   - `.github/workflows/preview.yml` 在 `preview/**`、`chapters/**`、`TopologyBook.sty`、TOC、`Bibliography.bib`、`images/**` 变化时触发
+   - Docker TeX Live + python3，运行 `preview.py verify --all`（页数门；`--diff9` 留本地）
+   - 先观察；稳定后再设为必需检查
 2. **跨章引用**
    - 默认快速模式可能 `[?]`；完善 `--full` 的 xr-hyper 路径
    - 处理重名标签警告，明确“哪些引用必须用 full”

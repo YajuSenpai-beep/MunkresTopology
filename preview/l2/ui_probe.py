@@ -27,18 +27,25 @@ BUILD = Path(tempfile.gettempdir()) / "munkres-rtex-ui"
 
 
 def rtex_path() -> Path:
-    base = Path(os.environ.get("APPDATA", "")) / "Code/User/globalStorage/henryxiaoyang.realtime-tex/rtex-release"
+    override = os.environ.get("RTEX")
+    if override:
+        return Path(override)
+    appdata = os.environ.get("APPDATA")
+    user_dir = (
+        Path(appdata) / "Code" / "User"
+        if appdata
+        else Path.home() / ".config" / "Code" / "User"
+    )
+    base = user_dir / "globalStorage" / "henryxiaoyang.realtime-tex" / "rtex-release"
+    exe_name = "rtex.exe" if os.name == "nt" else "rtex"
     try:
         version = (base / "current").read_text(encoding="utf-8").strip()
-        exe = base / version / "bin" / "rtex.exe"
+        exe = base / version / "bin" / exe_name
         if exe.exists():
             return exe
     except Exception:
         pass
-    return Path(
-        r"C:/Users/lappland/AppData/Roaming/Code/User/globalStorage/"
-        r"henryxiaoyang.realtime-tex/rtex-release/0.0.8/bin/rtex.exe"
-    )
+    return base / "missing" / "bin" / exe_name
 
 
 class Session:
