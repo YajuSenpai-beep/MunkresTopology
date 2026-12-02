@@ -204,12 +204,23 @@ python preview.py watch 9
 
 这些警告在整书 `make` 里也会出现，不是 preview 引入的。
 
+## 度量
+
+`preview.py` 会把本地命令写入 `preview/usage.jsonl`（gitignored；CI 环境自动不写）。汇总：
+
+```bash
+python preview/usage.py --days 7
+```
+
+输出命令次数、build 模式、章节分布、成功率、总耗时。整书 `make` 次数不在 preview 内，需要人工或 CI 统计。
+
 ## 文件
 
 | 文件 | 用途 |
 |---|---|
 | `preview.py` | 单一入口：generate / build / watch / verify / rtex / figure |
 | `figure.py` | 按图号定位所在章、预览页、书页；必要时构建该章预览 |
+| `usage.py` | 汇总 `usage.jsonl` 的本地使用度量 |
 | `generate_previews.py` | 从 TOC、主文件、章节源生成预览主文件 |
 | `verify_previews.py` | 编译并对比页数；`--diff9` 做逐页文本比对 |
 | `baseline.json` | 已验收的页数基线；`verify` 默认对比它 |
@@ -218,6 +229,7 @@ python preview.py watch 9
 | `preview-context.tex` | 共享导言区模板，生成时内联 |
 | `generated/` | 生成物：`preview-chNN.tex` / `-refs.tex` / `-full.tex`（gitignored） |
 | `out/` | 编译产物（gitignored） |
+| `usage.jsonl` | 本地使用日志（gitignored；CI 不写） |
 
 ## 版面前提
 

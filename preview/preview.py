@@ -13,11 +13,13 @@ This never changes the release build (make) or CI, and never launches a viewer.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 PREVIEW_DIR = Path(__file__).resolve().parent
@@ -175,38 +177,34 @@ def run_watch(ch: int) -> int:
     return subprocess.run(cmd, cwd=REPO).returncode
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    sub = parser.add_subparsers(dest="command", required=True)
+def log_usage(args, rc: int, duration: float) -> None:
+    if os.environ.get("CI"):
+        return
+    try:
+        entry = {
+            "ts": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "command": args.command,
+            "status": rc,
+            "duration_s": round(duration, 2),
+        }
+        if getattr(args, "chapter", None) is not None:
+            entry["chapter"] = args.chapter
+        if args.command == "build":
+            entry["mode"] = "full" if args.full else "refs" if args.refs else "fast"
+            if args.all:
+                entry["all"] = True
+        if args.command == "verify":
+            entry["all"] = args.all
+            entry["chapters"] = args.chapters
+        if args.command == "figure":
+            entry["figure"] = args.number
+        with (PREVIEW_DIR / "usage.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
 
-    sub.add_parser("generate", help="generate preview-chNN.tex files")
 
-    build = sub.add_parser("build", help="compile one chapter preview, or --all")
-    build.add_argument("chapter", type=int, nargs="?")
-    build.add_argument("--all", action="store_true", help="compile chapters 1-14")
-    build.add_argument("--full", action="store_true", help="xr-hyper + bibliography via latexmk")
-    build.add_argument("--refs", action="store_true", help="xr-hyper only (cross-chapter links, no bibliography)")
-
-    watch = sub.add_parser("watch", help="watch one chapter (latexmk -pvc -view=none)")
-    watch.add_argument("chapter", type=int)
-
-    rtex = sub.add_parser("rtex", help="generate all 14 rtex entries, optionally select one")
-    rtex.add_argument("chapter", type=int, nargs="?")
-
-    figure = sub.add_parser("figure", help="locate a figure's chapter/page and build its preview")
-    figure.add_argument("number", help="figure number, e.g. 51.1")
-    figure.add_argument("--no-build", action="store_true")
-
-    verify = sub.add_parser("verify", help="compile and compare page counts")
-    verify.add_argument("chapters", nargs="*", type=int)
-    verify.add_argument("--all", action="store_true")
-    verify.add_argument("--diff9", action="store_true")
-    verify.add_argument("--update-baseline", action="store_true")
-    verify.add_argument("--no-regenerate", action="store_true")
-    verify.add_argument("--no-baseline", action="store_true")
-
-    args = parser.parse_args()
-
+def _dispatch(args) -> int:
     if args.command == "generate":
         return run_generate()
     if args.command == "build":
@@ -246,6 +244,43 @@ def main() -> int:
         cmd.extend(str(c) for c in args.chapters)
         return subprocess.run(cmd, cwd=REPO).returncode
     return 2
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("generate", help="generate preview-chNN.tex files")
+
+    build = sub.add_parser("build", help="compile one chapter preview, or --all")
+    build.add_argument("chapter", type=int, nargs="?")
+    build.add_argument("--all", action="store_true", help="compile chapters 1-14")
+    build.add_argument("--full", action="store_true", help="xr-hyper + bibliography via latexmk")
+    build.add_argument("--refs", action="store_true", help="xr-hyper only (cross-chapter links, no bibliography)")
+
+    watch = sub.add_parser("watch", help="watch one chapter (latexmk -pvc -view=none)")
+    watch.add_argument("chapter", type=int)
+
+    rtex = sub.add_parser("rtex", help="generate all 14 rtex entries, optionally select one")
+    rtex.add_argument("chapter", type=int, nargs="?")
+
+    figure = sub.add_parser("figure", help="locate a figure's chapter/page and build its preview")
+    figure.add_argument("number", help="figure number, e.g. 51.1")
+    figure.add_argument("--no-build", action="store_true")
+
+    verify = sub.add_parser("verify", help="compile and compare page counts")
+    verify.add_argument("chapters", nargs="*", type=int)
+    verify.add_argument("--all", action="store_true")
+    verify.add_argument("--diff9", action="store_true")
+    verify.add_argument("--update-baseline", action="store_true")
+    verify.add_argument("--no-regenerate", action="store_true")
+    verify.add_argument("--no-baseline", action="store_true")
+
+    args = parser.parse_args()
+    started = time.monotonic()
+    rc = _dispatch(args)
+    log_usage(args, rc, time.monotonic() - started)
+    return rc
 
 
 if __name__ == "__main__":

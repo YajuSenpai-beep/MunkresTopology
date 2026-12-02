@@ -10,6 +10,7 @@
 - [x] **P2 L3.1 预览 CI**：path-filtered `preview.yml`，run #2 成功
 - [x] **P2 L3.2 跨章引用**：新增 `--refs`（xr-hyper，14/14 页数与 fast 一致）；`\cite` 仍用 `--full`
 - [x] **P2 L3.3 图在章内定位**：`preview.py figure N.M`，已测 51.1→ch9 p354、1.1→ch1 p9、83.1→ch14 p559
+- [x] **P2 L3.4 度量**：`preview.py` 写 `usage.jsonl`（gitignored；CI 不写），`usage.py` 汇总
 - [ ] **P2 清理**：历史桌面 `Munkres_preview_test/` 已迁移，可删除
 
 ## 现状：L1（已完成）
@@ -86,8 +87,9 @@
 4. **流程与文档**
    - 根 README / `preview/README` 的 PDF 发布策略
    - 贡献者一条命令上手
-5. **度量**
-   - 统计每周整书 `make` 次数、章级预览次数、CI 时长
+5. **度量（已实现本地 usage 日志）**
+   - `preview.py` 写 `preview/usage.jsonl`；`python preview/usage.py --days 7` 汇总
+   - 整书 `make` 次数不在 preview 内，需要人工或 CI 统计
 
 **验收**：CI 绿；贡献者无需整书就能改正文；整书 `make` 只在验收门运行。
 
