@@ -20,11 +20,33 @@ make clean    # 清理中间文件
 - 使用 **XeLaTeX**，需要 TeX Live 2025+；Python 3.10+。
 - **`make` = latexmk**（`latexmk -pdf -xelatex --shell-escape`）：自动重复编译到收敛，并自动跑 `biber`/`makeindex`，确保 hyperref `/PageLabels` 分界与书印页码一致。`make quick`/`make bib` 为低遍数，仅调试用。
 
+## 快速章级预览（可选）
+
+日常改正文或单章时，可以不跑整书（在仓库根目录执行）：
+
+```bash
+python preview/preview.py generate
+python preview/preview.py build 9
+python preview/preview.py verify --all
+```
+
+`preview/` 是只读工具，不参与 `make`、CI 或发布 PDF；详见 [`preview/README.md`](preview/README.md)，阶段计划见 [`preview/ROADMAP.md`](preview/ROADMAP.md)。
+
+## PDF 发布策略
+
+日常改动用 `preview/` 章级预览，**不要**在每次改动后重编并提交整书 PDF：
+
+- 预览输出只在 `preview/out/`（gitignored）
+- `Topology_by_Munkres.pdf` / `Cover.pdf` 只在**最终收工/发布**时用 `make` 重建
+- 重建后核对页数、目录/索引/PageLabels，再由你提交 PDF
+
 ## 文件结构
 
 ```
 ├── chapters/                   # 14 章正文 + 前言/版权 + cover2.tex（封面/书脊/封底合版）
+├── figures_src/                # 插图源（fig_N.M.tex）
 ├── images/                     # 插图（220 张 PNG + ISBN 条码 svg/pdf）
+├── preview/                    # 只读章级/实时预览工具（不参与 make/CI）
 ├── fonts/                      # 字体文件（XeTeX）
 ├── TopologyBook.sty            # 样式文件（内文）
 ├── Topology_by_Munkres.tex     # 主文件（内文）

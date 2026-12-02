@@ -1,0 +1,25 @@
+% Shared preamble for chapter previews.
+% NOT a standalone document: there is no \begin{document} or body here.
+% Preview preview/generated/preview-chNN.tex instead.
+%
+% The generated preview-chNN.tex files inline this content, so each one is a
+% complete document for both XeLaTeX and Realtime TeX.
+%
+% Compile from the repository root:
+%   xelatex -interaction=nonstopmode -shell-escape \
+%     -output-directory=preview/out/chNN preview/generated/preview-chNN.tex
+\documentclass[12pt,openany]{book}
+\usepackage{TopologyBook}
+
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+\usepackage{newtxmath}
+
+\ifdefined\PREVIEWFULL
+  \usepackage{xr-hyper}
+  \externaldocument{Topology_by_Munkres}
+\fi
+
+% Paths are relative to the repository root (the compile working directory).
+\graphicspath{{images/}}
