@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -13,6 +14,7 @@ REPO = PREVIEW_DIR.parent
 CHAPTERS = REPO / "chapters"
 GENERATED = PREVIEW_DIR / "generated"
 OUT = PREVIEW_DIR / "out"
+CATALOG = PREVIEW_DIR / "figure_catalog.json"
 
 
 def chapter_number(path: Path) -> int:
@@ -31,6 +33,14 @@ def find_chapter(number: str) -> Path | None:
         text = path.read_text(encoding="utf-8")
         if any(p.search(text) for p in patterns):
             return path
+
+    if CATALOG.exists():
+        try:
+            entry = json.loads(CATALOG.read_text(encoding="utf-8"))["figures"].get(number)
+            if entry and entry.get("chapter_file"):
+                return REPO / entry["chapter_file"]
+        except Exception:
+            pass
     return None
 
 

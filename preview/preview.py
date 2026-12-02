@@ -177,6 +177,47 @@ def run_watch(ch: int) -> int:
     return subprocess.run(cmd, cwd=REPO).returncode
 
 
+def run_doctor() -> int:
+    """Check the local preview environment without building anything."""
+    failed = 0
+
+    def check(label: str, ok: bool, hint: str = "") -> None:
+        nonlocal failed
+        print(f"[{'OK' if ok else 'WARN'}] {label}" + (f" — {hint}" if hint and not ok else ""))
+        if not ok and label in {"xelatex", "repo"}:
+            failed += 1
+
+    check("repo", (REPO / "Topology_by_Munkres.tex").exists(), "not in the expected repo")
+    check("xelatex", shutil.which("xelatex") is not None, "install TeX Live / add it to PATH")
+    check("lualatex", shutil.which("lualatex") is not None, "needed only for rtex")
+    check("TOC", (REPO / "Topology_by_Munkres.toc").exists(), "run xelatex/make quick once")
+    check("aux", (REPO / "Topology_by_Munkres.aux").exists(), "needed for --refs/--full")
+    generated = list((PREVIEW_DIR / "generated").glob("preview-ch*.tex"))
+    check("generated", len(generated) >= 42, f"found {len(generated)}; run preview.py generate")
+    check("baseline", (PREVIEW_DIR / "baseline.json").exists(), "run verify --update-baseline")
+    check("style copy", (PREVIEW_DIR / "TopologyBook.sty").exists(), "run preview.py rtex N")
+    check("chapters link", (PREVIEW_DIR / "chapters").exists(), "run preview.py rtex N")
+    check("images link", (PREVIEW_DIR / "images").exists(), "run preview.py rtex N")
+    try:
+        import fitz  # type: ignore  # noqa: F401
+        check("PyMuPDF", True)
+    except Exception:
+        check("PyMuPDF", False, "pip install pymupdf (needed for figure/diff9)")
+    appdata = os.environ.get("APPDATA")
+    base = (
+        Path(appdata) / "Code" / "User" / "globalStorage" / "henryxiaoyang.realtime-tex" / "rtex-release"
+        if appdata
+        else Path.home() / ".config" / "Code" / "User" / "globalStorage" / "henryxiaoyang.realtime-tex" / "rtex-release"
+    )
+    try:
+        version = (base / "current").read_text(encoding="utf-8").strip()
+        rtex = base / version / "bin" / ("rtex.exe" if os.name == "nt" else "rtex")
+    except Exception:
+        rtex = base / "missing"
+    check("rtex", rtex.exists(), "optional L2 engine; not installed")
+    return 1 if failed else 0
+
+
 def log_usage(args, rc: int, duration: float) -> None:
     if os.environ.get("CI"):
         return
@@ -207,6 +248,8 @@ def log_usage(args, rc: int, duration: float) -> None:
 def _dispatch(args) -> int:
     if args.command == "generate":
         return run_generate()
+    if args.command == "doctor":
+        return run_doctor()
     if args.command == "build":
         mode = "full" if args.full else "refs" if args.refs else "fast"
         if args.all:
@@ -251,6 +294,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("generate", help="generate preview-chNN.tex files")
+    sub.add_parser("doctor", help="check the local preview environment")
 
     build = sub.add_parser("build", help="compile one chapter preview, or --all")
     build.add_argument("chapter", type=int, nargs="?")

@@ -1,6 +1,7 @@
 # 章级预览（只读工具）
 
 > **新会话先读本页。** 只会 `make` 的旧会话，先看下面的“新旧结构对照”。
+> 工程文档（`PROJECT_STATE` / `CONTRIBUTING` / `CHANGELOG` / `docs`）在工作区 `工程化/`，不在本 repo。
 
 把“改一点就编译 596 页”换成“按反馈单位编译”：
 
@@ -71,6 +72,9 @@ CI 用**同一容器生成的 TOC**做相对页数校验（Linux 字体与 Windo
 ## 用法
 
 ```bash
+# 0. 环境自检（TOC/aux/xelatex/PyMuPDF/rtex/junction）
+python preview/preview.py doctor
+
 # 1. 生成 14 章预览主文件（写入 preview/generated/，已 gitignore）
 python preview/preview.py generate
 
@@ -226,6 +230,8 @@ python preview/usage.py --days 7
 | `baseline.json` | 已验收的页数基线；`verify` 默认对比它 |
 | `ROADMAP.md` | L2/L3/L4 的目标、工作包、验收与风险 |
 | `l2/` | 实时预览测试脚本、结果与 UI 验收步骤（只读） |
+| `tools/` | `health.py`、`check_refs.py`、`check_log.py`、`figure_catalog.py` |
+| `figure_catalog.json` | 图号 → 章/源/PDF/状态（供 `figure` 回退） |
 | `preview-context.tex` | 共享导言区模板，生成时内联 |
 | `generated/` | 生成物：`preview-chNN.tex` / `-refs.tex` / `-full.tex`（gitignored） |
 | `out/` | 编译产物（gitignored） |
