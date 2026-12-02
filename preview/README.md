@@ -17,7 +17,7 @@
 
 | 层 | 入口 | 怎么用 |
 |---|---|---|
-| **L1 章级 PDF** | `preview/generated/preview-chNN.tex` | `python preview/preview.py build N` / `build --all` / `verify --all` |
+| **L1 章级 PDF** | `preview/generated/preview-chNN.tex`（fast / refs / full） | `python preview/preview.py build N` / `build --all` / `verify --all` |
 | **L2 rtex 实时** | `preview/preview-rtex-chNN.tex`（14 个） | `python preview/preview.py rtex N`；`mainFile` 指向其中一个 |
 | **全书** | 仓库根目录 `make` | 只在最终收工/发布时构建并提交 PDF |
 
@@ -76,7 +76,8 @@ python preview/preview.py generate
 
 # 2. 编译一章 / 监视一章
 python preview/preview.py build 9
-python preview/preview.py build 9 --full     # 交叉引用 + 参考文献
+python preview/preview.py build 9 --full     # xr-hyper + 参考文献（多 1 页）
+python preview/preview.py build 9 --refs     # 仅 xr-hyper，跨章链接；页数与 fast 一致
 python preview/preview.py watch 9            # latexmk -pvc -view=none
 
 # 3. 页数一致性检查（默认第 9 章；--all 检查 14 章）
@@ -211,7 +212,7 @@ python preview.py watch 9
 | `ROADMAP.md` | L2/L3/L4 的目标、工作包、验收与风险 |
 | `l2/` | 实时预览测试脚本、结果与 UI 验收步骤（只读） |
 | `preview-context.tex` | 共享导言区模板，生成时内联 |
-| `generated/` | 生成物（gitignored） |
+| `generated/` | 生成物：`preview-chNN.tex` / `-refs.tex` / `-full.tex`（gitignored） |
 | `out/` | 编译产物（gitignored） |
 
 ## 版面前提
@@ -230,6 +231,7 @@ python preview.py watch 9
 
 - 14/14 章页数与 TOC 区间一致（第 8 章差 1 页是 Part II 分隔页）
 - 第 9 章 64/64 页相似度 ≥ 0.95（min 1.000，mean 1.000）
+- 14/14 章 `--refs` 页数与 fast 一致；第 13 章链接数 26 → 35
 - 单章 4–11 秒
 
 ## 页数基线
@@ -249,6 +251,7 @@ CI 里用 `--no-baseline`：容器先生成 TOC，再对比同一环境的章区
 ## 已知限制
 
 - 章级预览只覆盖该章；目录、索引、全书浮动体位置仍以 `make` 为准
-- `--full` 会多 1 页参考文献，并产生重名标签警告（本地标签优先，无害）
+- `--refs` 只解析跨章 `\hyperref` 链接，页数与 fast 一致；`\cite` 仍可能 `[?]`
+- `--full` 解析引用并打印参考文献，会多 1 页，并产生重名标签警告（本地标签优先，无害）
 - Realtime TeX（rtex）未包含在默认流程：L2 试验结果与 UI 验收步骤见 [`l2/README.md`](l2/README.md)。启用时运行 `python preview/preview.py rtex N`，它会在 `preview/` 下生成 `preview-rtex-chNN.tex`，并准备 `chapters`/`images` junction 与样式/参考文献副本；同时打开对应章节文件。`Ctrl+Alt+V` 与 LaTeX Workshop 冲突，用 `Ctrl+Alt+Shift+V` 或命令面板 “Realtime TeX: Open Live Preview to the Side”
 - 生成物不要提交；`preview/generated/`、`preview/out/` 已在 `preview/.gitignore` 中忽略

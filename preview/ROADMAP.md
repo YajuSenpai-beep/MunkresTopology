@@ -3,11 +3,13 @@
 ## 当前待办（2026-12-03）
 
 - [ ] **P1 L2 UI 体验确认（可选，不阻塞入库）**：`preview/preview-rtex-ch09.tex` + `preview/chapters/Chapter_9_...tex`，按 `Ctrl+Alt+Shift+V`（或命令面板）。若失败，看 Output “Realtime TeX” 日志
-- [ ] **P0 提交 `preview/` + 根 README**：提交 12 个 preview 源文件 + `README.md`；不要提交 `generated/`、`out/`、两个 junction、样式/参考文献副本、`preview-rtex-ch*` 入口
+- [x] **P0 提交 `preview/` + 根 README**：已提交并 push（`63d423f`）
 - [ ] **P1 最终收工 PDF**：当前跟踪的 `Topology_by_Munkres.pdf` 是 595 页，源码构建是 596 页；最终收工时 `make` 重建、核对后提交
 - [ ] **P1 文档**：根 README 文件结构已补 `preview/`、`figures_src/`
-- [ ] **P1 推送脱敏修复 + preview CI**：两个 L2 探针已去掉个人绝对路径；新增 `.github/workflows/preview.yml`；提交并 push 后看 Actions
-- [ ] **P2 L3**：CI 预览 job、跨章引用、图在章内定位
+- [x] **P1 推送脱敏修复 + preview CI**：已 push（`35692e50`），Preview run #2 通过
+- [x] **P2 L3.1 预览 CI**：path-filtered `preview.yml`，run #2 成功
+- [x] **P2 L3.2 跨章引用**：新增 `--refs`（xr-hyper，14/14 页数与 fast 一致）；`\cite` 仍用 `--full`
+- [ ] **P2 L3.3 图在章内定位**：按图号找所在章/页
 - [ ] **P2 清理**：历史桌面 `Munkres_preview_test/` 已迁移，可删除
 
 ## 现状：L1（已完成）
@@ -70,13 +72,14 @@
 
 **工作包**：
 
-1. **CI 预览检查（已加 workflow，待 push 验证）**
+1. **CI 预览检查（已通过 run #2）**
    - `.github/workflows/preview.yml` 在 `preview/**`、`chapters/**`、`TopologyBook.sty`、TOC、`Bibliography.bib`、`images/**` 变化时触发
    - Docker TeX Live + python3；`preview/ci.sh` 先跑两遍 xelatex 生成 TOC，再运行 `preview.py verify --all --no-baseline`（同容器 TOC 相对校验；`--diff9` 留本地）
    - 先观察；稳定后再设为必需检查
-2. **跨章引用**
-   - 默认快速模式可能 `[?]`；完善 `--full` 的 xr-hyper 路径
-   - 处理重名标签警告，明确“哪些引用必须用 full”
+2. **跨章引用（已实现 `--refs`）**
+   - 36 处跨章 `\hyperref`；`--refs` 用 xr-hyper 解析链接，14/14 页数与 fast 一致
+   - 第 13 章链接数 26 → 35，页数保持 27
+   - `\cite` 仍需 `--full`（多 1 页）；重名标签警告保留但无害
 3. **图在章内的位置**
    - 增加按图号定位所在章/页的入口，方便改图后看它在书里的位置
    - 与现有 `make figures` 流程衔接，不替代单图编译

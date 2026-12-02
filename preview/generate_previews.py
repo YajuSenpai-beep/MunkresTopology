@@ -127,6 +127,17 @@ def main() -> None:
             encoding="utf-8",
         )
 
+        refs = OUT / f"preview-ch{i:02d}-refs.tex"
+        refs.write_text(
+            common
+            + "\\def\\PREVIEWXREF{}\n"
+            + context
+            + body
+            + chapter_input
+            + "\\end{document}\n",
+            encoding="utf-8",
+        )
+
         rows.append((i, page, expected, section, chapter_file.name))
 
     print(f"{'ch':>3} {'start':>6} {'pages':>6} {'sec':>4}  file")

@@ -30,30 +30,33 @@ def run_generate() -> int:
     return subprocess.run([sys.executable, str(PREVIEW_DIR / "generate_previews.py")], cwd=REPO).returncode
 
 
-def source(ch: int, full: bool) -> Path:
-    n = f"{ch:02d}"
-    return GENERATED / f"preview-ch{n}{'-full' if full else ''}.tex"
+MODES = {"fast": "", "full": "-full", "refs": "-refs"}
 
 
-def outdir(ch: int, full: bool) -> Path:
+def source(ch: int, mode: str = "fast") -> Path:
     n = f"{ch:02d}"
-    path = PREVIEW_DIR / "out" / f"ch{n}{'-full' if full else ''}"
+    return GENERATED / f"preview-ch{n}{MODES[mode]}.tex"
+
+
+def outdir(ch: int, mode: str = "fast") -> Path:
+    n = f"{ch:02d}"
+    path = PREVIEW_DIR / "out" / f"ch{n}{MODES[mode]}"
     path.mkdir(parents=True, exist_ok=True)
     return path
 
 
-def run_build(ch: int, full: bool) -> int:
-    src = source(ch, full)
+def run_build(ch: int, mode: str = "fast") -> int:
+    src = source(ch, mode)
     if not src.exists():
         print(f"missing {src}; run: python preview/preview.py generate")
         return 2
-    if full:
+    if mode == "full":
         cmd = [
             "latexmk",
             "-xelatex",
             "-interaction=nonstopmode",
             "-shell-escape",
-            f"-outdir={outdir(ch, full)}",
+            f"-outdir={outdir(ch, mode)}",
             str(src),
         ]
     else:
@@ -61,7 +64,7 @@ def run_build(ch: int, full: bool) -> int:
             "xelatex",
             "-interaction=nonstopmode",
             "-shell-escape",
-            f"-output-directory={outdir(ch, full)}",
+            f"-output-directory={outdir(ch, mode)}",
             str(src),
         ]
     print(" ".join(cmd))
@@ -91,7 +94,7 @@ def prepare_rtex_project() -> None:
 
 
 def write_rtex_entry(ch: int) -> Path:
-    text = source(ch, False).read_text(encoding="utf-8")
+    text = source(ch, "fast").read_text(encoding="utf-8")
     main = PREVIEW_DIR / f"{RTEX_PREFIX}{ch:02d}.tex"
     header = (
         f"% Temporary Realtime TeX main file for chapter {ch}.\n"
@@ -153,7 +156,7 @@ def run_rtex(ch: int | None = None) -> int:
 
 
 def run_watch(ch: int) -> int:
-    src = source(ch, False)
+    src = source(ch, "fast")
     if not src.exists():
         print(f"missing {src}; run: python preview/preview.py generate")
         return 2
@@ -165,7 +168,7 @@ def run_watch(ch: int) -> int:
         "-pvc",
         "-view=none",
         "-bibtex-",
-        f"-outdir={outdir(ch, False)}",
+        f"-outdir={outdir(ch, 'fast')}",
         str(src),
     ]
     print(" ".join(cmd))
@@ -182,6 +185,7 @@ def main() -> int:
     build.add_argument("chapter", type=int, nargs="?")
     build.add_argument("--all", action="store_true", help="compile chapters 1-14")
     build.add_argument("--full", action="store_true", help="xr-hyper + bibliography via latexmk")
+    build.add_argument("--refs", action="store_true", help="xr-hyper only (cross-chapter links, no bibliography)")
 
     watch = sub.add_parser("watch", help="watch one chapter (latexmk -pvc -view=none)")
     watch.add_argument("chapter", type=int)
@@ -202,17 +206,18 @@ def main() -> int:
     if args.command == "generate":
         return run_generate()
     if args.command == "build":
+        mode = "full" if args.full else "refs" if args.refs else "fast"
         if args.all:
             for ch in range(1, 15):
                 print(f"[{ch}/14]")
-                rc = run_build(ch, args.full)
+                rc = run_build(ch, mode)
                 if rc != 0:
                     return rc
             return 0
         if args.chapter is None:
             print("usage: python preview/preview.py build <chapter> | build --all")
             return 2
-        return run_build(args.chapter, args.full)
+        return run_build(args.chapter, mode)
     if args.command == "watch":
         return run_watch(args.chapter)
     if args.command == "rtex":

@@ -23,6 +23,9 @@ python preview/l2/compare_engines.py
 
 # 仓库内多缓冲区 + 编辑快路径（写 preview/build/rtex-ui）
 python preview/l2/ui_probe.py
+
+# 跨章引用盘点（L3.2；优先读 full-book .aux，缺失时回退 literal labels）
+python preview/l2/inventory_refs.py
 ```
 
 所有输出目录都在 `preview/.gitignore` 覆盖范围内。

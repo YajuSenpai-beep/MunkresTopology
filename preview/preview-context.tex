@@ -16,7 +16,10 @@
   {\setmainfont{TeX Gyre Termes}}
 \usepackage{newtxmath}
 
-\ifdefined\PREVIEWFULL
+\newif\ifpreviewxref
+\ifdefined\PREVIEWFULL \previewxreftrue\fi
+\ifdefined\PREVIEWXREF \previewxreftrue\fi
+\ifpreviewxref
   \usepackage{xr-hyper}
   \externaldocument{Topology_by_Munkres}
 \fi
