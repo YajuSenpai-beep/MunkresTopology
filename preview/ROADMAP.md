@@ -72,7 +72,7 @@
 
 1. **CI 预览检查（已加 workflow，待 push 验证）**
    - `.github/workflows/preview.yml` 在 `preview/**`、`chapters/**`、`TopologyBook.sty`、TOC、`Bibliography.bib`、`images/**` 变化时触发
-   - Docker TeX Live + python3，运行 `preview.py verify --all`（页数门；`--diff9` 留本地）
+   - Docker TeX Live + python3；`preview/ci.sh` 先跑两遍 xelatex 生成 TOC，再运行 `preview.py verify --all --no-baseline`（同容器 TOC 相对校验；`--diff9` 留本地）
    - 先观察；稳定后再设为必需检查
 2. **跨章引用**
    - 默认快速模式可能 `[?]`；完善 `--full` 的 xr-hyper 路径

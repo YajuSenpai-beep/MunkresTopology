@@ -63,6 +63,11 @@ def clean_title(title: str) -> str:
 
 
 def main() -> None:
+    if not TOC.exists():
+        raise SystemExit(
+            "Topology_by_Munkres.toc is missing (it is gitignored). "
+            "Run xelatex once, or use preview/ci.sh in CI."
+        )
     toc, bibliography_page = parse_toc()
     files = parse_chapter_files()
     if len(files) != 14:

@@ -195,6 +195,7 @@ def main() -> int:
     verify.add_argument("--diff9", action="store_true")
     verify.add_argument("--update-baseline", action="store_true")
     verify.add_argument("--no-regenerate", action="store_true")
+    verify.add_argument("--no-baseline", action="store_true")
 
     args = parser.parse_args()
 
@@ -226,6 +227,8 @@ def main() -> int:
             cmd.append("--update-baseline")
         if args.no_regenerate:
             cmd.append("--no-regenerate")
+        if args.no_baseline:
+            cmd.append("--no-baseline")
         cmd.extend(str(c) for c in args.chapters)
         return subprocess.run(cmd, cwd=REPO).returncode
     return 2

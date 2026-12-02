@@ -126,6 +126,7 @@ def main() -> int:
     parser.add_argument("--diff9", action="store_true", help="compare chapter 9 text with the book PDF")
     parser.add_argument("--update-baseline", action="store_true", help="write preview/baseline.json")
     parser.add_argument("--no-regenerate", action="store_true", help="use existing generated files")
+    parser.add_argument("--no-baseline", action="store_true", help="compare to the generated TOC, not baseline.json")
     args = parser.parse_args()
 
     if not args.no_regenerate:
@@ -148,7 +149,7 @@ def main() -> int:
         return 2
 
     baseline = load_baseline()
-    baseline_chapters = baseline.get("chapters", {})
+    baseline_chapters = {} if args.no_baseline else baseline.get("chapters", {})
 
     print(f"{'ch':>3} {'toc':>5} {'base':>5} {'actual':>6} {'time':>6}  result")
     failed = False

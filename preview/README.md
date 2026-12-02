@@ -61,13 +61,12 @@ preview/
 
 ## CI
 
-`.github/workflows/preview.yml` 在 PR/push 触及 `preview/`、`chapters/`、`TopologyBook.sty`、TOC、`Bibliography.bib` 或 `images/` 时运行：
+`.github/workflows/preview.yml` 在 PR/push 触及 `preview/`、`chapters/`、`TopologyBook.sty`、TOC、`Bibliography.bib` 或 `images/` 时运行 `preview/ci.sh`：
 
-```bash
-python preview/preview.py verify --all
-```
+- 容器内先跑两遍 `xelatex`，生成 gitignored 的 `Topology_by_Munkres.toc`
+- 再执行 `python3 preview/preview.py verify --all --no-baseline`
 
-CI 只做 14 章页数门，不装 PyMuPDF；`--diff9` 的文本比对留本地跑。它不替代原来的 `Book` workflow；两边都绿才算通过。
+CI 用**同一容器生成的 TOC**做相对页数校验（Linux 字体与 Windows 基线不同，不能直接套 `baseline.json`）；`--diff9` 的文本比对留本地跑。它不替代原来的 `Book` workflow；两边都绿才算通过。
 
 ## 用法
 
@@ -90,6 +89,10 @@ python preview/preview.py verify --all --no-regenerate     # 用现有生成文�
 # 4. rtex 实时入口：生成全部 14 个，并选中第 N 章
 python preview/preview.py rtex 9
 ```
+
+> 干净 clone 没有 `Topology_by_Munkres.toc`（gitignored）。先跑一次
+> `xelatex -interaction=nonstopmode -shell-escape Topology_by_Munkres.tex`
+> 或 `make quick` 生成它；CI 里由 `preview/ci.sh` 自动做这一步。
 
 以上命令**在仓库根目录执行**。如果当前目录已经是 `preview/`，去掉前缀：
 
@@ -240,6 +243,8 @@ python preview/preview.py verify --all --diff9 --update-baseline
 ```
 
 然后 review `baseline.json` 的 diff 再提交。`verify` 默认会先重新生成预览文件；要复用现有生成物时加 `--no-regenerate`。
+
+CI 里用 `--no-baseline`：容器先生成 TOC，再对比同一环境的章区间，避免 Windows/Linux 字体差异造成误报。
 
 ## 已知限制
 
