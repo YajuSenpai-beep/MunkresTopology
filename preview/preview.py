@@ -193,6 +193,10 @@ def main() -> int:
     rtex = sub.add_parser("rtex", help="generate all 14 rtex entries, optionally select one")
     rtex.add_argument("chapter", type=int, nargs="?")
 
+    figure = sub.add_parser("figure", help="locate a figure's chapter/page and build its preview")
+    figure.add_argument("number", help="figure number, e.g. 51.1")
+    figure.add_argument("--no-build", action="store_true")
+
     verify = sub.add_parser("verify", help="compile and compare page counts")
     verify.add_argument("chapters", nargs="*", type=int)
     verify.add_argument("--all", action="store_true")
@@ -222,6 +226,11 @@ def main() -> int:
         return run_watch(args.chapter)
     if args.command == "rtex":
         return run_rtex(args.chapter)
+    if args.command == "figure":
+        cmd = [sys.executable, str(PREVIEW_DIR / "figure.py"), args.number]
+        if args.no_build:
+            cmd.append("--no-build")
+        return subprocess.run(cmd, cwd=REPO).returncode
     if args.command == "verify":
         cmd = [sys.executable, str(PREVIEW_DIR / "verify_previews.py")]
         if args.all:

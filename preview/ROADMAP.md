@@ -9,7 +9,7 @@
 - [x] **P1 推送脱敏修复 + preview CI**：已 push（`35692e50`），Preview run #2 通过
 - [x] **P2 L3.1 预览 CI**：path-filtered `preview.yml`，run #2 成功
 - [x] **P2 L3.2 跨章引用**：新增 `--refs`（xr-hyper，14/14 页数与 fast 一致）；`\cite` 仍用 `--full`
-- [ ] **P2 L3.3 图在章内定位**：按图号找所在章/页
+- [x] **P2 L3.3 图在章内定位**：`preview.py figure N.M`，已测 51.1→ch9 p354、1.1→ch1 p9、83.1→ch14 p559
 - [ ] **P2 清理**：历史桌面 `Munkres_preview_test/` 已迁移，可删除
 
 ## 现状：L1（已完成）
@@ -80,9 +80,9 @@
    - 36 处跨章 `\hyperref`；`--refs` 用 xr-hyper 解析链接，14/14 页数与 fast 一致
    - 第 13 章链接数 26 → 35，页数保持 27
    - `\cite` 仍需 `--full`（多 1 页）；重名标签警告保留但无害
-3. **图在章内的位置**
-   - 增加按图号定位所在章/页的入口，方便改图后看它在书里的位置
-   - 与现有 `make figures` 流程衔接，不替代单图编译
+3. **图在章内的位置（已实现 `figure` 命令）**
+   - `python preview/preview.py figure 51.1` → 第 9 章、预览第 3 页、书第 354 页
+   - 只定位/构建章预览，不替代 `make figures` 的单图编译
 4. **流程与文档**
    - 根 README / `preview/README` 的 PDF 发布策略
    - 贡献者一条命令上手

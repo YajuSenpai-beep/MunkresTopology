@@ -89,6 +89,9 @@ python preview/preview.py verify --all --no-regenerate     # 用现有生成文�
 
 # 4. rtex 实时入口：生成全部 14 个，并选中第 N 章
 python preview/preview.py rtex 9
+
+# 5. 按图号定位：章 / 预览页 / 书页
+python preview/preview.py figure 51.1
 ```
 
 > 干净 clone 没有 `Topology_by_Munkres.toc`（gitignored）。先跑一次
@@ -205,7 +208,8 @@ python preview.py watch 9
 
 | 文件 | 用途 |
 |---|---|
-| `preview.py` | 单一入口：generate / build / watch / verify |
+| `preview.py` | 单一入口：generate / build / watch / verify / rtex / figure |
+| `figure.py` | 按图号定位所在章、预览页、书页；必要时构建该章预览 |
 | `generate_previews.py` | 从 TOC、主文件、章节源生成预览主文件 |
 | `verify_previews.py` | 编译并对比页数；`--diff9` 做逐页文本比对 |
 | `baseline.json` | 已验收的页数基线；`verify` 默认对比它 |
@@ -253,5 +257,7 @@ CI 里用 `--no-baseline`：容器先生成 TOC，再对比同一环境的章区
 - 章级预览只覆盖该章；目录、索引、全书浮动体位置仍以 `make` 为准
 - `--refs` 只解析跨章 `\hyperref` 链接，页数与 fast 一致；`\cite` 仍可能 `[?]`
 - `--full` 解析引用并打印参考文献，会多 1 页，并产生重名标签警告（本地标签优先，无害）
+- `figure` 定位依赖图题文字 `Figure N.M`，并需要 PyMuPDF 才能读页码；没有图题或没有 PyMuPDF 时只报告所在章和预览 PDF
+- `figure` 只定位/构建章预览；单图本身仍用 `make figures` 或 standalone 编译
 - Realtime TeX（rtex）未包含在默认流程：L2 试验结果与 UI 验收步骤见 [`l2/README.md`](l2/README.md)。启用时运行 `python preview/preview.py rtex N`，它会在 `preview/` 下生成 `preview-rtex-chNN.tex`，并准备 `chapters`/`images` junction 与样式/参考文献副本；同时打开对应章节文件。`Ctrl+Alt+V` 与 LaTeX Workshop 冲突，用 `Ctrl+Alt+Shift+V` 或命令面板 “Realtime TeX: Open Live Preview to the Side”
 - 生成物不要提交；`preview/generated/`、`preview/out/` 已在 `preview/.gitignore` 中忽略
