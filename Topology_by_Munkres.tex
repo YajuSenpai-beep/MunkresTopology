@@ -1,9 +1,34 @@
 \documentclass[12pt,openany]{book}
 \usepackage{TopologyBook}   % 加载自定义样式
-\IfFontExistsTF{Times New Roman}
-  {\setmainfont{Times New Roman}}% 正文 Times
-  {\setmainfont{TeX Gyre Termes}}% Linux/CI 回退
+% 正文：书的原字体是 Adobe Times-Roman（PDF 内嵌 Times-Roman，
+% Copyright 1985-1990 Adobe/Linotype）。四个字形全部用 Adobe 原版
+% Type1（CMU 镜像 1995 版）转出的 OTF。
+\setmainfont{AdobeTimes}[
+  Path=./fonts/,
+  Extension=.otf,
+  UprightFont    = Times-Roman,
+  ItalicFont     = Times-Italic,
+  BoldFont       = Times-Bold,
+  BoldItalicFont = Times-BoldItalic
+]
+% Adobe Core Times-Roman 没有 Č / U+030C。原书的做法是把空格 caron
+% ˇ（U+02C7）叠在 C 上方，这里用同样的方式复刻。
+\usepackage{newunicodechar}
+\newcommand{\Cec}{\rlap{\raisebox{0.19em}{\kern0.164em ˇ}}C}
+\newunicodechar{Č}{\Cec}
+\newunicodechar{̌}{\llap{\raisebox{0.19em}{ˇ}\kern0.164em}}
 \usepackage{newtxmath}        % 数学 Times
+% 数学字母改用 Adobe Times-Italic（书上公式字母就是 Times-Italic）；
+% 运算符仍取自 newtxmath，标点/数字用文本框的 Times-Roman。
+\usepackage[italic,noequal,noplusnominus,nolessnomore,nospecials,noparenthesis]{mathastext}
+% 括号用数学字体（noparenthesis），避免 Times-Roman 括号贴住 f；
+% f^{-1} 的上标间距由源文件里的 \mkern1.5mu 处理。
+% \MTicinmath   % 在 14.4pt 槽位不生效，不用
+% 原书的上标约为正文的 0.76；默认 14.4pt 的 script 是 12，偏大。
+\DeclareMathSizes{14.4}{14.4}{10.9}{8.2}
+% 原书的花体字母（\mathcal）是 Computer Modern calligraphic，不是 newtx 的
+% chancery 脚本；显式改回 cmsy，使 𝒜/ℬ/𝒫 等与原书一致。
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
 
 \begin{document}
 \frontmatter

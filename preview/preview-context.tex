@@ -11,10 +11,28 @@
 \documentclass[12pt,openany]{book}
 \usepackage{TopologyBook}
 
-\IfFontExistsTF{Times New Roman}
-  {\setmainfont{Times New Roman}}
-  {\setmainfont{TeX Gyre Termes}}
+% 与正文一致：Adobe Times 四字形（Type1 1995 版转 OTF）
+\setmainfont{AdobeTimes}[
+  Path=./fonts/,
+  Extension=.otf,
+  UprightFont    = Times-Roman,
+  ItalicFont     = Times-Italic,
+  BoldFont       = Times-Bold,
+  BoldItalicFont = Times-BoldItalic
+]
+% Adobe Core 无 Č / U+030C；用空格 caron 叠在 C 上（与正文一致）
+\usepackage{newunicodechar}
+\newcommand{\Cec}{\rlap{\raisebox{0.19em}{\kern0.164em ˇ}}C}
+\newunicodechar{Č}{\Cec}
+\newunicodechar{̌}{\llap{\raisebox{0.19em}{ˇ}\kern0.164em}}
 \usepackage{newtxmath}
+% 数学字母用 Adobe Times-Italic（与正文一致）
+% 测试 noparenthesis：括号使用数学字体，而不是正文 Times-Roman
+% \DeclareMathSizes{14.3462}{14.3462}{10}{8}
+\usepackage[italic,noequal,noplusnominus,nolessnomore,nospecials,noparenthesis]{mathastext}
+% 与主文件一致：括号用数学字体；上标间距由源文件 \mkern 处理
+% \MTicinmath
+\DeclareMathSizes{14.3462}{14.3462}{10.9}{8.2}
 
 \newif\ifpreviewxref
 \ifdefined\PREVIEWFULL \previewxreftrue\fi

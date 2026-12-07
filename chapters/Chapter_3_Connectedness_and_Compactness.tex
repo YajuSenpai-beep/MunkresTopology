@@ -1,18 +1,18 @@
-\chapteropening[Connectedness and Compactness]{Connectedness and Compactness}
+\index{Subspace topology!connectedness@connectedness}\chapteropening[Connectedness and Compactness]{Connectedness and Compactness}
 
 In the study of calculus, there are three basic theorems about continuous functions, and on these theorems the rest of calculus depends. They are the following:
 
-Intermediate value theorem. If \(f : [ {a,b}] \rightarrow \mathbb{R}\) is continuous and if \(r\) is a real number between \(f( a)\) and \(f( b)\), then there exists an element \(c \in [ {a,b}]\) such that \(f( c) = r\).
+\index{Intermediate-value theorem}\textit{Intermediate value theorem}. If \(f : [ {a,b}] \rightarrow \mathbb{R}\) is continuous and if \(r\) is a real number between \(f( a)\) and \(f( b)\), then there exists an element \(c \in [ {a,b}]\) such that \(f( c) = r\).
 
- Maximum value theorem. If \(f : [ {a,b}] \rightarrow \mathbb{R}\) is continuous, then there exists an element \(c \in [ {a,b}]\) such that \(f(x) \leq f( c)\) for every \(x \in [ {a,b}]\).
+\index{Maximum value theorem:!calculus@of calculus} \textit{Maximum value theorem}. If \(f : [ {a,b}] \rightarrow \mathbb{R}\) is continuous, then there exists an element \(c \in [ {a,b}]\) such that \(f(x) \leq f( c)\) for every \(x \in [ {a,b}]\).
 
-\idx[Uniform continuity theorem]{Uniform continuity theorem}. If \(f : [ {a,b}] \rightarrow \mathbb{R}\) is continuous, then given \(\epsilon > 0\), there exists \(\delta > 0\) such that \(| {f( x_{1}) - f( x_{2}) }| < \epsilon\) for every pair of numbers \(x_{1},x_{2}\) of \([ {a,b}]\) for which \(| {x_{1} - x_{2}}| < \delta\).
+\idxit[Uniform continuity theorem]{Uniform continuity theorem}. If \(f : [ {a,b}] \rightarrow \mathbb{R}\) is continuous, then given \(\epsilon > 0\), there exists \(\delta > 0\) such that \(| {f( x_{1}) - f( x_{2}) }| < \epsilon\) for every pair of numbers \(x_{1},x_{2}\) of \([ {a,b}]\) for which \(| {x_{1} - x_{2}}| < \delta\).
 
-These theorems are used in a number of places. The intermediate value theorem is used for instance in constructing inverse functions, such as \(\sqrt[3]{x}\) and arcsin \(x\) ; and the maximum value theorem is used for proving the mean value theorem for derivatives, upon which the two fundamental theorems of calculus depend. The uniform continuity theorem is used, among other things, for proving that every continuous function is integrable.
+These theorems are used in a number of places. The intermediate value theorem is used for instance in constructing inverse functions, such as \(\sqrt[3]{x}\) and arcsin \(x\); and the maximum value theorem is used for proving the mean value theorem for derivatives, upon which the two \textit{fundamental theorems of calculus} depend. The uniform continuity theorem is used, among other things, for proving that every continuous function is integrable.
 
 We have spoken of these three theorems as theorems about continuous functions. But they can also be considered as theorems about the closed interval \([ {a,b}]\) of real numbers. The theorems depend not only on the continuity of \(f\) but also on properties of the topological space \([ {a,b}]\).
 
-The property of the space \([ {a,b}]\) on which the intermediate value theorem depends is the property called connectedness, and the property on which the other two depend is the property called compactness. In this chapter, we shall define these properties for arbitrary topological spaces, and shall prove the appropriate generalized versions of these theorems.
+\index{Subspace topology!connectedness@connectedness}\index{Connectedness!subspace@of subspace}\index{Connectedness}The property of the space \([ {a,b}]\) on which the intermediate value theorem depends is the property called \textit{connectedness}, and the property on which the other two depend is the property called \textit{compactness}. In this chapter, we shall define these properties for arbitrary topological spaces, and shall prove the appropriate generalized versions of these theorems.
 
 As the three quoted theorems are fundamental for the theory of calculus, so are the notions of connectedness and compactness fundamental in higher analysis, geometry, and topology-indeed, in almost any subject for which the notion of topological space itself is relevant.
 
@@ -21,14 +21,14 @@ As the three quoted theorems are fundamental for the theory of calculus, so are 
 The definition of connectedness for a topological space is a quite natural one. One says that a space can be ``separated'' if it can be broken up into two ``globs''—disjoint open sets. Otherwise, one says that it is connected. From this simple idea much follows.
 
 \begin{definition}
- Let \(X\) be a topological space. A \idx[separation]{Separation} of \(X\) is a pair \(U,V\) of disjoint nonempty open subsets of \(X\) whose union is \(X\). The space \(X\) is said to be connected if there does not exist a separation of \(X\).
+ Let \(X\) be a topological space. A \idx[separation]{Separation} of \(X\) is a pair \(U,V\) of disjoint nonempty open subsets of \(X\) whose union is \(X\). The space \(X\) is said to be \index{Connected space}\textbf{\textsl{connected}} if there does not exist a separation of \(X\).
 \end{definition}
 
 Connectedness is obviously a topological property, since it is formulated entirely in terms of the collection of open sets of \(X\). Said differently, if \(X\) is connected, so is any space homeomorphic to \(X\).
 
 Another way of formulating the definition of connectedness is the following:
 
-A space \(X\) is connected if and only if the only subsets of \(X\) that are both open and closed in \(X\) are the empty set and \(X\) itself.
+\textit{A space \(X\) is connected if and only if the only subsets of \(X\) that are both open and closed in \(X\) are the empty set and \(X\) itself.}
 
 For if \(A\) is a nonempty proper subset of \(X\) that is both open and closed in \(X\), then the sets \(U = A\) and \(V = X - A\) constitute a separation of \(X\), for they are open, disjoint, and nonempty, and their union is \(X\). Conversely, if \(U\) and \(V\) form a separation of \(X\), then \(U\) is nonempty and different from \(X\), and it is both open and closed in \(X\).
 
@@ -40,33 +40,33 @@ For a subspace \(Y\) of a topological space \(X\), there is another useful way o
 \end{lemma}
 
 \begin{proof}
-Suppose first that \(A\) and \(B\) form a separation of \(Y\). Then \(A\) is both open and closed in \(Y\). The closure of \(A\) in \(Y\) is the set \(\bar{A} \cap Y\) (where \(\bar{A}\) as usual denotes the closure of \(A\) in \(X\) ). Since \(A\) is closed in \(Y,A = \bar{A} \cap Y\) ; or to say the same thing, \(\bar{A} \cap B = \varnothing\). Since \(\bar{A}\) is the union of \(A\) and its limit points, \(B\) contains no limit points of \(A\). A similar argument shows that \(A\) contains no limit points of \(B\).
+Suppose first that \(A\) and \(B\) form a separation of \(Y\). Then \(A\) is both open and closed in \(Y\). The closure of \(A\) in \(Y\) is the set \(\bar{A} \cap Y\) (where \(\bar{A}\) as usual denotes the closure of \(A\) in \(X\) ). Since \(A\) is closed in \(Y,A = \bar{A} \cap Y\); or to say the same thing, \(\bar{A} \cap B = \varnothing\). Since \(\bar{A}\) is the union of \(A\) and its limit points, \(B\) contains no limit points of \(A\). A similar argument shows that \(A\) contains no limit points of \(B\).
 
-Conversely, suppose that \(A\) and \(B\) are disjoint nonempty sets whose union is \(Y\), neither of which contains a limit point of the other. Then \(\bar{A} \cap B = \varnothing\) and \(A \cap \bar{B} = \varnothing\) ; therefore, we conclude that \(\bar{A} \cap Y = A\) and \(\bar{B} \cap Y = B\). Thus both \(A\) and \(B\) are closed in \(Y\), and since \(A = Y - B\) and \(B = Y - A\), they are open in \(Y\) as well.
+Conversely, suppose that \(A\) and \(B\) are disjoint nonempty sets whose union is \(Y\), neither of which contains a limit point of the other. Then \(\bar{A} \cap B = \varnothing\) and \(A \cap \bar{B} = \varnothing\); therefore, we conclude that \(\bar{A} \cap Y = A\) and \(\bar{B} \cap Y = B\). Thus both \(A\) and \(B\) are closed in \(Y\), and since \(A = Y - B\) and \(B = Y - A\), they are open in \(Y\) as well.
 \end{proof}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  Let \(X\) denote a two-point space in the indiscrete topology. Obviously there is no separation of \(X\), so \(X\) is connected.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  Let \(Y\) denote the subspace \([ {-1,0)\cup (0,1}]\) of the real line \(\mathbb{R}\). Each of the sets \([ {-1,0)\text{ and }(0,1}]\) is nonempty and open in \(Y\) (although not in \(\mathbb{R}\) ); therefore, they form a separation of \(Y\). Alternatively, note that neither of these sets contains a limit point of the other. (They do have a limit point 0 in common, but that does not matter.)
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  Let \(X\) be the subspace \([ {-1,1}]\) of the real line. The sets \([ {-1,0}]\) and \((0,1\rbrack\) are disjoint and nonempty, but they do not form a separation of \(X\), because the first set is not open in \(X\). Alternatively, note that the first set contains a limit point,0, of the second. Indeed, there exists no separation of the space \([ {-1,1}]\). We shall prove this fact shortly.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  The rationals \(\mathbb{Q}\) are not connected. Indeed, the only connected subspaces of \(\mathbb{Q}\) are the one-point sets. If \(Y\) is a subspace of \(\mathbb{Q}\) containing two points \(p\) and \(q\), one can choose an irrational number a lying between \(p\) and \(q\), and write \(Y\) as the union of the open sets
@@ -75,9 +75,9 @@ Conversely, suppose that \(A\) and \(B\) are disjoint nonempty sets whose union 
  Y \cap ( {-\infty, a}) \;\text{ and }\;Y \cap ( {a, + \infty }).
  \]
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  Consider the following subset of the plane \(\mathbb{R}^{2}\) :
@@ -90,9 +90,9 @@ Then \(X\) is not connected, indeed, the two indicated sets form a separation of
 
 \munkresfig[0.6]{23.1}[Figure 23.1]
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-We have given several examples of spaces that are not connected. How can one construct spaces that are connected? We shall now prove several theorems that tell how to form new connected spaces from given ones. In the next section we shall apply these theorems to show that some specific spaces, such as intervals in \(\mathbb{R}\), and balls and cubes in \(\mathbb{R}^{n}\), are connected. First, a lemma:
+We have given several examples of spaces that are not connected. How can one construct spaces that \textit{are} connected? We shall now prove several theorems that tell how to form new connected spaces from given ones. In the next section we shall apply these theorems to show that some specific spaces, such as intervals in \(\mathbb{R}\), and balls and cubes in \(\mathbb{R}^{n}\), are connected. First, a lemma:
 
 \begin{lemma}
 \label{lem:\thetheorem}
@@ -100,7 +100,7 @@ We have given several examples of spaces that are not connected. How can one con
 \end{lemma}
 
 \begin{proof}
-Since \(C\) and \(D\) are both open in \(X\), the sets \(C \cap Y\) and \(D \cap Y\) are open in \(Y\). These two sets are disjoint and their union is \(Y\) ; if they were both nonempty, they would constitute a separation of \(Y\). Therefore, one of them is empty. Hence \(Y\) must lie entirely in \(C\) or in \(D\)
+Since \(C\) and \(D\) are both open in \(X\), the sets \(C \cap Y\) and \(D \cap Y\) are open in \(Y\). These two sets are disjoint and their union is \(Y\); if they were both nonempty, they would constitute a separation of \(Y\). Therefore, one of them is empty. Hence \(Y\) must lie entirely in \(C\) or in \(D\)
 \end{proof}
 
 \begin{theorem}
@@ -109,7 +109,7 @@ Since \(C\) and \(D\) are both open in \(X\), the sets \(C \cap Y\) and \(D \cap
 
 \end{theorem}
 \begin{proof}
- Let \(\{ A_{\alpha }\}\) be a collection of connected subspaces of a space \(X\) ; let \(p\) be a point of \(\bigcap {A}_{\alpha }\). We prove that the space \(Y = \bigcup {A}_{\alpha }\) is connected. Suppose that \(Y = C \cup D\) is a separation of \(Y\). The point \(p\) is in one of the sets \(C\) or \(D\) ; suppose \(p \in C\). Since \(A_{\alpha }\) is connected, it must lie entirely in either \(C\) or \(D\), and it cannot lie in \(D\) because it contains the point \(p\) of \(C\). Hence \(A_{\alpha } \subset C\) for every \(\alpha\), so that \(\bigcup {A}_{\alpha } \subset C\), contradicting the fact that \(D\) is nonempty.
+ Let \(\{ A_{\alpha }\}\) be a collection of connected subspaces of a space \(X\); let \(p\) be a point of \(\bigcap {A}_{\alpha }\). We prove that the space \(Y = \bigcup {A}_{\alpha }\) is connected. Suppose that \(Y = C \cup D\) is a separation of \(Y\). The point \(p\) is in one of the sets \(C\) or \(D\); suppose \(p \in C\). Since \(A_{\alpha }\) is connected, it must lie entirely in either \(C\) or \(D\), and it cannot lie in \(D\) because it contains the point \(p\) of \(C\). Hence \(A_{\alpha } \subset C\) for every \(\alpha\), so that \(\bigcup {A}_{\alpha } \subset C\), contradicting the fact that \(D\) is nonempty.
 \end{proof}
 
 \begin{theorem}
@@ -120,12 +120,12 @@ Said differently: If \(B\) is formed by adjoining to the connected subspace \(A\
 
 \end{theorem}
 \begin{proof}
- Let \(A\) be connected and let \(A \subset B \subset \bar{A}\). Suppose that \(B = C \cup D\) is a separation of \(B\). By \hyperref[lem:23.2]{Lemma 23.2}, the set \(A\) must lie entirely in \(C\) or in \(D\) ; suppose that \(A \subset C\). Then \(\bar{A} \subset \bar{C}\) ; since \(\bar{C}\) and \(D\) are disjoint, \(B\) cannot intersect \(D\). This contradicts the fact that \(D\) is a nonempty subset of \(B\).
+\index{Product topology!connectedness@connectedness}\index{Continuous image:!connectedspace@of a connected space}\index{Connectedness!closure@of closure}\index{Closure!connectedsubspace@of a connected subspace} Let \(A\) be connected and let \(A \subset B \subset \bar{A}\). Suppose that \(B = C \cup D\) is a separation of \(B\). By \hyperref[lem:23.2]{Lemma 23.2}, the set \(A\) must lie entirely in \(C\) or in \(D\); suppose that \(A \subset C\). Then \(\bar{A} \subset \bar{C}\); since \(\bar{C}\) and \(D\) are disjoint, \(B\) cannot intersect \(D\). This contradicts the fact that \(D\) is a nonempty subset of \(B\).
 \end{proof}
 
 \begin{theorem}
 \label{thm:\thetheorem}
- The image of a \idx[connected space]{Connected space} under a continuous map is connected.
+\index{Connectedness!continuousimage@of continuous image} The image of a connected space under a continuous map is connected.
 
 \end{theorem}
 \begin{proof}
@@ -135,12 +135,12 @@ Said differently: If \(B\) is formed by adjoining to the connected subspace \(A\
  g : X \rightarrow Z\text{.}
  \]
 
-Suppose that \(Z = A \cup B\) is a separation of \(Z\) into two disjoint nonempty sets open in \(Z\). Then \(g^{-1}( A)\) and \(g^{-1}( B)\) are disjoint sets whose union is \(X\) ; they are open in \(X\) because \(g\) is continuous, and nonempty because \(g\) is surjective. Therefore, they form a separation of \(X\), contradicting the assumption that \(X\) is connected.
+Suppose that \(Z = A \cup B\) is a separation of \(Z\) into two disjoint nonempty sets open in \(Z\). Then \(g\mkern1.5mu^{-1}( A)\) and \(g\mkern1.5mu^{-1}( B)\) are disjoint sets whose union is \(X\); they are open in \(X\) because \(g\) is continuous, and nonempty because \(g\) is surjective. Therefore, they form a separation of \(X\), contradicting the assumption that \(X\) is connected.
 \end{proof}
 
 \begin{theorem}
 \label{thm:\thetheorem}
-A finite cartesian product of connected spaces is connected.
+\index{Connectedness!finiteproducts@of finite products}A finite cartesian product of connected spaces is connected.
 \end{theorem}
 
 \begin{proof}
@@ -157,8 +157,8 @@ The proof for any finite product of connected spaces follows by induction, using
 It is natural to ask whether this theorem extends to arbitrary products of connected spaces. The answer depends on which topology is used for the product, as the following examples show.
 \end{proof}
 
-\begin{centeredblock}
-\begin{example}
+\begin{exampleblock}
+\index{Connectedness!romega@of $R^{\omega}$}\begin{example}
 \label{ex:\thesection.\theexample}
  Consider the cartesian product \(\mathbb{R}^{\omega }\) in the box topology. We can write \(\mathbb{R}^{\omega }\) as the union of the set \(A\) consisting of all bounded sequences of real numbers, and the set \(B\) of all unbounded sequences. These sets are disjoint, and each is open in the box topology. For if \(\mathbf{a}\) is a point of \(\mathbb{R}^{\omega }\), the open set
 
@@ -167,54 +167,54 @@ It is natural to ask whether this theorem extends to arbitrary products of conne
  \]
 consists entirely of bounded sequences if \(a\) is bounded, and of unbounded sequences if \(a\) is unbounded. Thus, even though \(\mathbb{R}\) is connected (as we shall prove in the next section), \(\mathbb{R}^{\omega }\) is not connected in the box topology.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Now consider \(\mathbb{R}^{\omega }\) in the product topology. Assuming that \(\mathbb{R}\) is connected, we show that \(\mathbb{R}^{\omega }\) is connected. Let \({\overline{\mathbb{R}}}^{n}\) denote the subspace of \(\mathbb{R}^{\omega }\) consisting of all sequences \(\mathbf{x} = ( {x_{1},x_{2},\ldots })\) such that \(x_{i} = 0\) for \(i > n\). The space \({\overline{\mathbb{R}}}^{n}\) is clearly homeomorphic to \(\mathbb{R}^{n}\), so that it is connected, by the preceding theorem. It follows that the space \(\mathbb{R}^{\infty }\) that is the union of the spaces \({\overline{\mathbb{R}}}^{n}\) is connected, for these spaces have the point \(\mathbf{0} = ( {0,0,\ldots })\) in common. We show that the closure of \(\mathbb{R}^{\infty }\) equals all of \(\mathbb{R}^{\omega }\), from which it follows that \(\mathbb{R}^{\omega }\) is connected as well.
+\index{Product topology!connectedness@connectedness} Now consider \(\mathbb{R}^{\omega }\) in the product topology. Assuming that \(\mathbb{R}\) is connected, we show that \(\mathbb{R}^{\omega }\) is connected. Let \({\overline{\mathbb{R}}}^{n}\) denote the subspace of \(\mathbb{R}^{\omega }\) consisting of all sequences \(\mathbf{x} = ( {x_{1},x_{2},\ldots })\) such that \(x_{i} = 0\) for \(i > n\). The space \({\overline{\mathbb{R}}}^{n}\) is clearly homeomorphic to \(\mathbb{R}^{n}\), so that it is connected, by the preceding theorem. It follows that the space \(\mathbb{R}^{\infty }\) that is the union of the spaces \({\overline{\mathbb{R}}}^{n}\) is connected, for these spaces have the point \(\mathbf{0} = ( {0,0,\ldots })\) in common. We show that the closure of \(\mathbb{R}^{\infty }\) equals all of \(\mathbb{R}^{\omega }\), from which it follows that \(\mathbb{R}^{\omega }\) is connected as well.
 
 Let \(\mathbf{a} = ( {a_{1},a_{2},\ldots })\) be a point of \(\mathbb{R}^{\omega }\). Let \(U = \prod {U}_{i}\) be a basis element for the product topology that contains a. We show that \(U\) intersects \(\mathbb{R}^{\infty }\). There is an integer \(N\) such that \(U_{i} = \mathbb{R}\) for \(i > N\). Then the point
 
 \[
-\mathbf{x} = ( {a_{1},\ldots ,a_{n},0,0,\;})
+\mathbf{x} = ( {a_{1},\ldots ,a_{N},0,0,\;})
 \]
 of \(\mathbb{R}^{\infty }\) belongs to \(U\), since \(a_{i} \in {U}_{i}\) for all \(i\), and \(0 \in {U}_{i}\) for \(i > N\).
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
 The argument just given generalizes to show that an arbitrary product of connected spaces is connected in the product topology. Since we shall not need this result, we leave the proof to the exercises.
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\arabic*., ref=\arabic*]
-\item Let \(\mathcal{T}\) and \(\mathcal{T}^{\prime }\) be two topologies on \(X\). If \(\mathcal{T}^{\prime } \supset \mathcal{T}\), what does connectedness of \(X\) in one topology imply about connectedness in the other?
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\item\index{romega in product topology@$R^{\omega}$ in product topology:!connectedness@connectedness}\index{romega in box topology@$R^{\omega}$ in box topology:!connectedness@connectedness}\index{Connectedness!finiteproducts@of finite products}\index{Continuous image:!connectedspace@of a connected space}\index{Connectedness!productspace@of a product space}\index{Connectedness!finitecomplementtopology@in finite complement topology}\index{Connectedness!continuousimage@of continuous image}\index{Connectedness!closure@of closure}\index{Connectedness!boxtopology@in box topology} Let \(\mathcal{T}\) and \(\mathcal{T}^{\prime }\) be two topologies on \(X\). If \(\mathcal{T}^{\prime } \supset \mathcal{T}\), what does connectedness of \(X\) in one topology imply about connectedness in the other?
 \item Let \(\{ A_{n}\}\) be a sequence of connected subspaces of \(X\), such that \(A_{n} \cap {A}_{n + 1} \neq \varnothing\) for all \(n\). Show that \(\bigcup {A}_{n}\) is connected.
-\item Let \(\{ A_{\alpha }\}\) be a collection of connected subspaces of \(X\) ; let \(A\) be a connected subspace of \(X\). Show that if \(A \cap {A}_{\alpha } \neq \varnothing\) for all \(\alpha\), then \(A \cup ( {\bigcup {A}_{\alpha }})\) is connected.
-\item Show that if \(X\) is an infinite set, it is connected in the finite complement topology.
+\item\index{Connectedness!productspace@of a product space} Let \(\{ A_{\alpha }\}\) be a collection of connected subspaces of \(X\); let \(A\) be a connected subspace of \(X\). Show that if \(A \cap {A}_{\alpha } \neq \varnothing\) for all \(\alpha\), then \(A \cup ( {\bigcup {A}_{\alpha }})\) is connected.
+\item\index{Product topology!connectedness@connectedness}\index{Connectedness!finitecomplementtopology@in finite complement topology}\index{Finite complement topology!connectedness@connectedness} Show that if \(X\) is an infinite set, it is connected in the finite complement topology.
 \item A space is \idx[totally disconnected]{Totally disconnected} if its only connected subspaces are one-point sets. Show that if \(X\) has the discrete topology, then \(X\) is totally disconnected. Does the converse hold?
 \item Let \(A \subset X\). Show that if \(C\) is a connected subspace of \(X\) that intersects both \(A\) and \(X - A\), then \(C\) intersects \(\operatorname{Bd}A\).
 \item Is the space \(\mathbb{R}_{\ell }\) connected? Justify your answer.
 \item Determine whether or not \(\mathbb{R}^{\omega }\) is connected in the uniform topology.
 \item Let \(A\) be a proper subset of \(X\), and let \(B\) be a proper subset of \(Y\). If \(X\) and \(Y\) are connected, show that \[ ( {X \times Y}) - ( {A \times B}) \] is connected.
-\item Let \({\{ X_{\alpha }\} }_{\alpha \in J}\) be an indexed family of connected spaces; let \(X\) be the product space \[ X = \mathop{\prod }\limits_{{\alpha \in J}}X_{\alpha } \] Let \(\mathbf{a} = ( a_{\alpha })\) be a \idx[fixed point]{Fixed point} of \(X\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+\item Let \({\{ X_{\alpha }\} }_{\alpha \in J}\) be an indexed family of connected spaces; let \(X\) be the product space \[ X = \mathop{\prod }\limits_{{\alpha \in J}}X_{\alpha } \] Let \(\mathbf{a} = ( a_{\alpha })\) be a fixed point of \(X\).
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Given any finite subset \(K\) of \(J\), let \(X_{K}\) denote the subspace of \(X\) consisting of all points \(\mathbf{x} = ( x_{\alpha })\) such that \(x_{\alpha } = a_{\alpha }\) for \(\alpha \notin K\). Show that \(X_{K}\) is connected.
  \item Show that the union \(Y\) of the spaces \(X_{K}\) is connected.
- \item Show that \(X\) equals the closure of \(Y\) ; conclude that \(X\) is connected
+ \item Show that \(X\) equals the closure of \(Y\); conclude that \(X\) is connected
  \end{enumerate}
-\item Let \(p : X \rightarrow Y\) be a quotient map. Show that if each set \(p^{-1}( {\{ y\} })\) is connected, and if \(Y\) is connected, then \(X\) is connected.
-\item Let \(Y \subset X\) ; let \(X\) and \(Y\) be connected. Show that if \(A\) and \(B\) form a separation of \(X - Y\), then \(Y \cup A\) and \(Y \cup B\) are connected.
+\item Let \(p : X \rightarrow Y\) be a quotient map. Show that if each set \(p\mkern1.5mu^{-1}( {\{ y\} })\) is connected, and if \(Y\) is connected, then \(X\) is connected.
+\item Let \(Y \subset X\); let \(X\) and \(Y\) be connected. Show that if \(A\) and \(B\) form a separation of \(X - Y\), then \(Y \cup A\) and \(Y \cup B\) are connected.
 \end{enumerate}
-\booksection{24}{Connected Subspaces of the Real Line}
+\index{Sphere, unit}\index{Convex set:!orderedset@in an ordered set}\booksection{24}{Connected Subspaces of the Real Line}
 
 The theorems of the preceding section show us how to construct new connected spaces out of given ones. But where can we find some connected spaces to start with \({}^{2}\) The best place to begin is the real line. We shall prove that \(\mathbb{R}\) is connected, and so are the intervals and rays in \(\mathbb{R}\).
 
-One application is the intermediate value theorem of calculus, suitably generalized. Another is the result that such familiar spaces as balls and spheres in euclidean space are connected; the proof involves a new notion, called \idx[path]{Path} connectedness, which we also discuss.
+\index{Linear continuum!connectedsubspaces@connected subspaces}\index{Connectedness!linearcontinuum@in a linear continuum}One application is the intermediate value theorem of calculus, suitably generalized. Another is the result that such familiar spaces as balls and spheres in euclidean space are connected; the proof involves a new notion, called \textit{path connectedness}, which we also discuss.
 
-The fact that intervals and rays in \(\mathbb{R}\) are connected may be familiar to you from analysis. We prove it again here, in generalized form. It turns out that this fact does not depend on the algebraic properties of \(\mathbb{R}\), but only on its order properties. To make this clear, we shall prove the theorem for an arbitrary ordered set that has the order properties of \(\mathbb{R}\). Such a set is called a linear continuum.
+\index{Convex set:!orderedset@in an ordered set}\index{Linear continuum}The fact that intervals and rays in \(\mathbb{R}\) are connected may be familiar to you from analysis. We prove it again here, in generalized form. It turns out that this fact does not depend on the algebraic properties of \(\mathbb{R}\), but only on its order properties. To make this clear, we shall prove the theorem for an arbitrary ordered set that has the order properties of \(\mathbb{R}\). Such a set is called a \textit{linear continuum}.
 
 \begin{definition}
- A simply ordered set \(L\) having more than one element is called a linear continuum if the following hold:
+ A simply ordered set \(L\) having more than one element is called a \textbf{\textsl{linear continuum}} if the following hold:
 
  \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\arabic*), align=left]
  \item \(L\) has the least upper bound property.
@@ -228,9 +228,9 @@ The fact that intervals and rays in \(\mathbb{R}\) are connected may be familiar
 
 \end{theorem}
 \begin{proof}
-Recall that a subspace \(Y\) of \(L\) is said to be convex if for every pair of points \(a,b\) of \(Y\) with \(a < b\), the entire interval \([ {a,b}]\) of points of \(L\) lies in \(Y\). We prove that if \(Y\) is a convex subspace of \(L\), then \(Y\) is connected.
+Recall that a subspace \(Y\) of \(L\) is said to be \textit{convex} if for every pair of points \(a,b\) of \(Y\) with \(a < b\), the entire interval \([ {a,b}]\) of points of \(L\) lies in \(Y\). We prove that if \(Y\) is a convex subspace of \(L\), then \(Y\) is connected.
 
-So suppose that \(Y\) is the union of the disjoint nonempty sets \(A\) and \(B\), each of which is open in \(Y\). Choose \(a \in A\) and \(b \in B\) ; suppose for convenience that \(a < b\). The interval \([ {a,b}]\) of points of \(L\) is contained in \(Y\). Hence \([ {a,b}]\) is the union of the disjoint sets
+So suppose that \(Y\) is the union of the disjoint nonempty sets \(A\) and \(B\), each of which is open in \(Y\). Choose \(a \in A\) and \(b \in B\); suppose for convenience that \(a < b\). The interval \([ {a,b}]\) of points of \(L\) is contained in \(Y\). Hence \([ {a,b}]\) is the union of the disjoint sets
 
 \[
 A_{0} = A \cap [ {a,b}] \;\text{ and }\;B_{0} = B \cap [ {a,b}] ,
@@ -248,21 +248,21 @@ does not intersect \(A_{0}\). Again, \(d\) is a smaller upper bound on \(A_{0}\)
 
 \munkresfig[0.2]{24.1}[Figure 24.1]
 \munkresfig[0.2]{24.2}[Figure 24.2]
-Case 2. Suppose that \(c \in {A}_{0}\). Then \(c \neq b\), so either \(c = a\) or \(a < c < b\). Because \(A_{0}\) is open in \([ {a,b}]\), there must be some interval of the form \(\lbrack c,e)\) contained in \(A_{0}\). See \hyperref[fig:24.2]{Figure 24.2}. Because of order property (2) of the linear continuum \(L\), we can choose a point \(z\) of \(L\) such that \(c < z < e\). Then \(z \in {A}_{0}\), contrary to the fact that \(c\) is an upper bound for \(A_{0}\).
+\index{Intervals in R:!connectedness@connectedness}Case 2. Suppose that \(c \in {A}_{0}\). Then \(c \neq b\), so either \(c = a\) or \(a < c < b\). Because \(A_{0}\) is open in \([ {a,b}]\), there must be some interval of the form \(\lbrack c,e)\) contained in \(A_{0}\). See \hyperref[fig:24.2]{Figure 24.2}. Because of order property (2) of the linear continuum \(L\), we can choose a point \(z\) of \(L\) such that \(c < z < e\). Then \(z \in {A}_{0}\), contrary to the fact that \(c\) is an upper bound for \(A_{0}\).
 \end{proof}
 
 \begin{corollary}
 \label{cor:\thetheorem}
- The real line \(\mathbb{R}\) is connected and so are intervals and rays in \(\mathbb{R}\).
+\index{R (reals)!connectedsubspaces@connected subspaces} The real line \(\mathbb{R}\) is connected and so are intervals and rays in \(\mathbb{R}\).
 \end{corollary}
 
 As an application, we prove the intermediate value theorem of calculus, suitably generalized.
 
-\begin{theorem}
-\label{thm:\thetheorem}[Intermediate value theorem]
+\begin{theorem}[Intermediate value theorem]
+\index{Intermediate-value theorem}\label{thm:\thetheorem}
  Let \(f : X \rightarrow Y\) be a continuous map, where \(X\) is a connected space and \(Y\) is an ordered set in the order topology. If a and \(b\) are two points of \(X\) and if \(r\) is a point of \(Y\) lying between \(f( a)\) and \(f( b)\), then there exists a point \(c\) of \(X\) such that \(f( c) = r\).
 
-The intermediate value theorem of calculus is the special case of this theorem that occurs when we take \(X\) to be a closed interval in \(\mathbb{R}\) and \(Y\) to be \(\mathbb{R}\).
+\textnormal{The intermediate value theorem of calculus is the special case of this theorem that occurs when we take \(X\) to be a closed interval in \(\mathbb{R}\) and \(Y\) to be \(\mathbb{R}\).}
 
 \end{theorem}
 \begin{proof}
@@ -274,44 +274,44 @@ A = f( X) \cap ( {-\infty, r}) \;\text{ and }\;B = f( X) \cap ( {r, + \infty })
 are disjoint, and they are nonempty because one contains \(f( a)\) and the other contains \(f( b)\). Each is open in \(f( X)\), being the intersection of an open ray in \(Y\) with \(f( X)\). If there were no point \(c\) of \(X\) such that \(f( c) = r\), then \(f( X)\) would be the union of the sets \(A\) and \(B\). Then \(A\) and \(B\) would constitute a separation of \(f( X)\), contradicting the fact that the image of a connected space under a continuous map is connected.
 \end{proof}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- One example of a linear continuum different from \(\mathbb{R}\) is the ordered square. We check the least upper bound property. (The second property of a linear continuum is trivial to check.) Let \(A\) be a subset of \(I \times I\), let \({\pi }_{1} : I \times I \rightarrow I\) be projection on the first coordinate; let \(b = \sup {\pi }_{1}( A)\). If \(b \in {\pi }_{1}( A)\), then \(A\) intersects the subset \(b \times I\) of \(I \times I\). Because \(b \times I\) has the order type of \(I\), the set \(A \cap ( {b \times I})\) will have a least upper bound \(b \times c\), which will be the least upper bound of \(A\). See \hyperref[fig:24.3]{Figure 24.3}. If \(b \notin {\pi }_{1}( A)\), then \(b \times 0\) is the least upper bound of \(A\) ; no element of the form \(b^{\prime } \times c\) with \(b^{\prime } < b\) can be an upper bound for \(A\), for then \(b^{\prime }\) would be an upper bound for \({\pi }_{1}( A)\).
+\index{Ordered square!islinearcontinuum@is linear continuum}\index{Linear continuum!orderedsquare@ordered square} One example of a linear continuum different from \(\mathbb{R}\) is the ordered square. We check the least upper bound property. (The second property of a linear continuum is trivial to check.) Let \(A\) be a subset of \(I \times I\), let \({\pi }_{1} : I \times I \rightarrow I\) be projection on the first coordinate; let \(b = \sup {\pi }_{1}( A)\). If \(b \in {\pi }_{1}( A)\), then \(A\) intersects the subset \(b \times I\) of \(I \times I\). Because \(b \times I\) has the order type of \(I\), the set \(A \cap ( {b \times I})\) will have a least upper bound \(b \times c\), which will be the least upper bound of \(A\). See \hyperref[fig:24.3]{Figure 24.3}. If \(b \notin {\pi }_{1}( A)\), then \(b \times 0\) is the least upper bound of \(A\); no element of the form \(b^{\prime } \times c\) with \(b^{\prime } < b\) can be an upper bound for \(A\), for then \(b^{\prime }\) would be an upper bound for \({\pi }_{1}( A)\).
 
 \munkresfig[1.0]{24.3}[Figure 24.3]
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  If \(X\) is a well-ordered set, then \(X \times \lbrack 0,1)\) is a linear continuum in the dictionary order; this we leave to you to check. This set can be thought of as having been constructed by ``fitting in'' a set of the order type of \((0,1)\) immediately following each element of \(X\).
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-Connectedness of intervals in \(\mathbb{R}\) gives rise to an especially useful criterion for showing that a space \(X\) is connected; namely, the condition that every pair of points of \(X\) can be joined by a path in \(X\) :
+\index{Intervals in R:!connectedness@connectedness}\index{Path connectedness}Connectedness of intervals in \(\mathbb{R}\) gives rise to an especially useful criterion for showing that a space \(X\) is connected; namely, the condition that every pair of points of \(X\) can be joined by a \textit{path} in \(X\) :
 
 \begin{definition}
- Given points \(x\) and \(y\) of the space \(X\), a path in \(X\) from \(x\) to \(y\) is a continuous map \(f : [ {a,b}] \rightarrow X\) of some closed interval in the real line into \(X\), such that \(f( a) = x\) and \(f( b) = y\). A space \(X\) is said to be path connected if every pair of points of \(X\) can be joined by a path in \(X\).
+\index{Path} Given points \(x\) and \(y\) of the space \(X\), a \textbf{\textsl{path}} in \(X\) from \(x\) to \(y\) is a continuous map \(f : [ {a,b}] \rightarrow X\) of some closed interval in the real line into \(X\), such that \(f( a) = x\) and \(f( b) = y\). A space \(X\) is said to be \textbf{\textsl{path connected}} if every pair of points of \(X\) can be joined by a path in \(X\).
 \end{definition}
 
 It is easy to see that a path-connected space \(X\) is connected. Suppose \(X = A \cup B\) is a separation of \(X\). Let \(f : [ {a,b}] \rightarrow X\) be any path in \(X\). Being the continuous image of a connected set, the set \(f( [ {a,b}] )\) is connected, so that it lies entirely in either \(A\) or \(B\). Therefore, there is no path in \(X\) joining a point of \(A\) to a point of \(B\), contrary to the assumption that \(X\) is path connected.
 
 The converse does not hold; a connected space need not be path connected. See Examples 6 and 7 following.
 
-\begin{centeredblock*}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Define the unit ball \( B^{n}\) in \(\mathbb{R}^{n}\) by the equation
+\index{bn@$B^{n}$!pathconnectedness@path connectedness} Define the \textbf{\textsl{unit ball}} \( B^{n}\) in \(\mathbb{R}^{n}\) by the equation
 
  \[
- B^{n} = \{ \mathbf{x} \mid \parallel \mathbf{x}\parallel \leq 1\}
+ B^{n} = \{ \mathbf{x} \mid \Vert \mathbf{x}\Vert \leq 1\}
  \]
  where
 
  \[
- \parallel \mathbf{x}\parallel = \begin{Vmatrix}( {x_{1},\ldots ,x_{n}}) \end{Vmatrix} = {( x_1^{2} + \cdots + x_n^{2}) }^{1/2}
+ \Vert \mathbf{x}\Vert = \begin{Vmatrix}( {x_{1},\ldots ,x_{n}}) \end{Vmatrix} = {( x_1^{2} + \cdots + x_n^{2}) }^{1/2}
  \]
 The unit ball is path connected; given any two points \(\mathbf{x}\) and \(\mathbf{y}\) of \(B^{n}\), the straight-line path \(f : [ {0,1}] \rightarrow {\mathbb{R}}^{n}\) defined by
 
@@ -321,48 +321,48 @@ f( t) = ( {1 - t}) \mathbf{x} + t\mathbf{y}
 lies in \(B^{n}\). For if \(\mathbf{x}\) and \(\mathbf{y}\) are in \(B^{n}\) and \(t\) is in \([ {0,1}]\),
 
 \[
-\parallel f( t) \parallel \leq ( {1 - t}) \parallel \mathbf{x}\parallel + t\parallel \mathbf{y}\parallel \leq 1.
+\Vert f( t) \Vert \leq ( {1 - t}) \Vert \mathbf{x}\Vert + t\Vert \mathbf{y}\Vert \leq 1.
 \]
 
 A similar argument shows that every open ball \(B_{d}( {\mathbf{x},\epsilon })\) and every closed ball \(\bar{B}_{d}( {\mathbf{x},\epsilon })\) in \(\mathbb{R}^{n}\) is path connected.
 \end{example}
-\end{centeredblock*}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Define punctured euclidean space to be the space \(\mathbb{R}^{n} - \{ \mathbf{0}\}\), where 0 is the origin in \(\mathbb{R}^{n}\). If \(n > 1\), this space is path connected. Given \(\mathbf{x}\) and \(\mathbf{y}\) different from 0, we can join \(x\) and \(y\) by the straight-line path between them if that path does not go through the origin. Otherwise, we can choose a point \(\mathbf{z}\) not on the line joining \(\mathbf{x}\) and \(\mathbf{y}\), and take the broken-line path from \(x\) to \(z\), and then from \(z\) to \(y\)
+\index{rn 0@$R^{n}-0$!pathconnectedness@path connectedness}\index{Punctured euclidean space} Define \textbf{\textsl{punctured euclidean space}} to be the space \(\mathbb{R}^{n} - \{ \mathbf{0}\}\), where 0 is the origin in \(\mathbb{R}^{n}\). If \(n > 1\), this space is path connected. Given \(\mathbf{x}\) and \(\mathbf{y}\) different from 0, we can join \(x\) and \(y\) by the straight-line path between them if that path does not go through the origin. Otherwise, we can choose a point \(\mathbf{z}\) not on the line joining \(\mathbf{x}\) and \(\mathbf{y}\), and take the broken-line path from \(x\) to \(z\), and then from \(z\) to \(y\)
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Define the unit sphere \(S^{n - 1}\) in \(\mathbb{R}^{n}\) by the equation
+\index{Unit sphere} Define the \textbf{\textsl{unit sphere}} \(S^{n - 1}\) in \(\mathbb{R}^{n}\) by the equation
 
  \[
- S^{n - 1} = \{ \mathbf{x} \mid \parallel \mathbf{x}\parallel = 1\}.
+ S^{n - 1} = \{ \mathbf{x} \mid \Vert \mathbf{x}\Vert = 1\}.
  \]
 
-If \(n > 1\), it is path connected. For the map \(g : \mathbb{R}^{n} - \{ \mathbf{0}\} \rightarrow {S}^{n - 1}\) defined by \(g( \mathbf{x}) = \mathbf{x}/\parallel \mathbf{x}\parallel\) is continuous and surjective; and it is easy to show that the continuous image of a path-connected space is path connected.
+If \(n > 1\), it is path connected. For the map \(g : \mathbb{R}^{n} - \{ \mathbf{0}\} \rightarrow {S}^{n - 1}\) defined by \(g( \mathbf{x}) = \mathbf{x}/\Vert \mathbf{x}\Vert\) is continuous and surjective; and it is easy to show that the continuous image of a path-connected space is path connected.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
-\begin{example}
+\begin{exampleblock}
+\index{sn unit sphere@$S^{n}$ (unit sphere)}\index{rn 0@$R^{n}-0$}\index{Path connectedness!sn@of $S^{n}$}\index{Path connectedness!rnzz0@of $R^{n}-0$}\index{Path connectedness!bn@of $B^{n}$}\index{bn@$B^{n}$}\index{Ball, unit}\begin{example}
 \label{ex:\thesection.\theexample}
- The ordered square \(I_o^{2}\) is connected but not path connected.
+\index{sn unit sphere@$S^{n}$ (unit sphere)!pathconnectedness@path connectedness}\index{rn 0@$R^{n}-0$!pathconnectedness@path connectedness}\index{Connectedness!vspathconnectedness@vs. path connectedness}\index{bn@$B^{n}$!pathconnectedness@path connectedness}\index{Ordered square!pathconnectedness@path connectedness}\index{Ordered square!connectedness@connectedness} \textit{The ordered square \(I_o^{2}\) is connected but not path connected.}
 
 Being a linear continuum, the ordered square is connected. Let \(p = 0 \times 0\) and \(q =\) \(1 \times 1\). We suppose there is a path \(f : [ {a,b}] \rightarrow {I}_o^{2}\) joining \(p\) and \(q\) and derive a contradiction. The image set \(f( [ {a,b}] )\) must contain every point \(x \times y\) of \(I_o^{2}\), by the intermediate value theorem. Therefore, for each \(x \in I\), the set
 
 \[
-U_{x} = f^{-1}( {x \times ( {0,1}) })
+U_{x} = f\mkern1.5mu^{-1}( {x \times ( {0,1}) })
 \]
-is a nonempty subset of \([ {a,b}]\) ; by continuity, it is open in \([ {a,b}]\). See \hyperref[fig:24.4]{Figure 24.4}. Choose, for each \(x \in I\), a rational number \(q_{x}\) belonging to \(U_{x}\). Since the sets \(U_{x}\) are disjoint, the map \(x \rightarrow {q}_{x}\) is an injective mapping of \(I\) into \(\mathbb{Q}\). This contradicts the fact that the interval \(I\) is uncountable (which we shall prove later).
+is a nonempty subset of \([ {a,b}]\); by continuity, it is open in \([ {a,b}]\). See \hyperref[fig:24.4]{Figure 24.4}. Choose, for each \(x \in I\), a rational number \(q_{x}\) belonging to \(U_{x}\). Since the sets \(U_{x}\) are disjoint, the map \(x \rightarrow {q}_{x}\) is an injective mapping of \(I\) into \(\mathbb{Q}\). This contradicts the fact that the interval \(I\) is uncountable (which we shall prove later).
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock*}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  Let \(S\) denote the following subset of the plane.
@@ -371,7 +371,7 @@ is a nonempty subset of \([ {a,b}]\) ; by continuity, it is open in \([ {a,b}]\)
  S = \{ x \times \sin ( {1/x}) \mid 0 < x \leq 1\}.
  \]
 
-Because \(S\) is the image of the connected set \((0,1\rbrack\) under a continuous map, \(S\) is connected. Therefore, its closure \(\bar{S}\) in \(\mathbb{R}^{2}\) is also connected. The set \(\bar{S}\) is a classical example in topology called the \idx[topologist's sine curve]{Topologist's sine curve}. It is illustrated in \hyperref[fig:24.5]{Figure 24.5}; it equals the union of \(S\) and the vertical interval \(0 \times [ {-1,1}]\). We show that \(\bar{S}\) is not path connected.
+\index{Path connectedness!topologistssinecurve@of topologist's sine curve}\index{Path connectedness!vsconnectedness@vs. connectedness}\index{Connectedness!topologistssinecurve@of topologist's sine curve}\index{Connectedness!orderedsquare@of ordered square}\index{Path connectedness!orderedsquare@of ordered square}\index{Topologist's sine curve!connectedness@connectedness}\index{Topologist's sine curve!pathconnectedness@path connectedness}Because \(S\) is the image of the connected set \((0,1\rbrack\) under a continuous map, \(S\) is connected. Therefore, its closure \(\bar{S}\) in \(\mathbb{R}^{2}\) is also connected. The set \(\bar{S}\) is a classical example in topology called the \idxit[topologist's sine curve]{Topologist's sine curve}. It is illustrated in \hyperref[fig:24.5]{Figure 24.5}; it equals the union of \(S\) and the vertical interval \(0 \times [ {-1,1}]\). We show that \(\bar{S}\) is not path connected.
 
 \munkresfig[0.7]{24.4}[Figure 24.4]
 Suppose there is a path \(f : [ {a,c}] \rightarrow \bar{S}\) beginning at the origin and ending at a point of \(S\). The set of those \(t\) for which \(f( t) \in 0 \times [ {-1,1}]\) is closed, so it has a largest element \(b\). Then \(f : [ {b,c}] \rightarrow \bar{S}\) is a path that maps \(b\) into the vertical interval \(0 \times [ {-1,1}]\) and maps the other points of \([ {b,c}]\) to points of \(S\).
@@ -382,22 +382,22 @@ To find \(t_{n}\), we proceed as follows: Given \(n\), choose \(u\) with \(0 < u
 
 \munkresfig[0.7]{24.5}[Figure 24.5]
 \end{example}
-\end{centeredblock*}
+\end{exampleblock}
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\arabic*., ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Show that no two of the spaces \(( {0,1}),(0,1\rbrack\), and \([ {0,1}]\) are homeomorphic. [Hint: What happens if you remove a point from each of these spaces?]
 
  \item Suppose that there exist imbeddings \(f : X \rightarrow Y\) and \(g : Y \rightarrow X\). Show by means of an example that \(X\) and \(Y\) need not be homeomorphic.
  \item Show \(\mathbb{R}^{n}\) and \(\mathbb{R}\) are not homeomorphic if \(n > 1\).
  \end{enumerate}
-\item Let \(f : S^{1} \rightarrow \mathbb{R}\) be a continuous map. Show there exists a point \(x\) of \(S^{1}\) such that \(f(x) = f( {-x})\).
-\item Let \(f : X \rightarrow X\) be continuous. Show that if \(X = [ {0,1}]\), there is a point \(x\) such that \(f(x) = x\). The point \(x\) is called a fixed point of \(f\). What happens if \(X\) equals \(\lbrack 0,1)\) or \(( {0,1})\) ?
-\item Let \(X\) be an ordered set in the order topology. Show that if \(X\) is connected, then \(X\) is a linear continuum.
+\item\index{Topologist's sine curve}\index{Path connectedness!topologistssinecurve@of topologist's sine curve} Let \(f : S^{1} \rightarrow \mathbb{R}\) be a continuous map. Show there exists a point \(x\) of \(S^{1}\) such that \(f(x) = f( {-x})\).
+\item Let \(f : X \rightarrow X\) be continuous. Show that if \(X = [ {0,1}]\), there is a point \(x\) such that \(f(x) = x\). The point \(x\) is called a \index{Fixed point}\textbf{\textsl{fixed point}} of \(f\). What happens if \(X\) equals \(\lbrack 0,1)\) or \(( {0,1})\)?
+\item\index{Linear continuum!longline@long line} Let \(X\) be an ordered set in the order topology. Show that if \(X\) is connected, then \(X\) is a linear continuum.
 \item Consider the following sets in the dictionary order. Which are linear continua?
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item \(\mathbb{Z}_{ + } \times \lbrack 0,1)\)
  \item \(\lbrack 0,1) \times {\mathbb{Z}}_{ + }\)
  \item \(\lbrack 0,1) \times [ {0,1}]\)
@@ -405,41 +405,41 @@ To find \(t_{n}\), we proceed as follows: Given \(n\), choose \(u\) with \(0 < u
  \end{enumerate}
 \item Show that if \(X\) is a well-ordered set, then \(X \times \lbrack 0,1)\) in the dictionary order is a linear continuum.
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Let \(X\) and \(Y\) be ordered sets in the order topology. Show that if \(f : X \rightarrow Y\) is order preserving and surjective, then \(f\) is a homeomorphism.
 
- \item Let \(X = Y = {\overline{\mathbb{R}}}_{ + }\). Given a positive integer \(n\), show that the function \(f(x) =\) \(x^{n}\) is order preserving and surjective. Conclude that its inverse, the nth root function, is continuous.
+ \item\index{Linear continuum!longline@long line} Let \(X = Y = {\overline{\mathbb{R}}}_{ + }\). Given a positive integer \(n\), show that the function \(f(x) =\) \(x^{n}\) is order preserving and surjective. Conclude that its inverse, the \textit{nth root function}, is continuous.
  \item Let \(X\) be the subspace \(( {-\infty , - 1}) \cup \lbrack 0,\infty )\) of \(\mathbb{R}\). Show that the function \(f : X \rightarrow \mathbb{R}\) defined by setting \(f(x) = x + 1\) if \(x < - 1\), and \(f(x) = x\) if \(x \geq 0\), is order preserving and surjective. Is \(f\) a homeomorphism? Compare with (a).
  \end{enumerate}
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Is a product of path-connected spaces necessarily path connected?
 
  \item If \(A \subset X\) and \(A\) is path connected, is \(\bar{A}\) necessarily path connected?
  \item If \(f : X \rightarrow Y\) is continuous and \(X\) is path connected, is \(f( X)\) necessarily path connected?
  \item If \(\{ A_{\alpha }\}\) is a collection of path-connected subspaces of \(X\) and if \(\bigcap {A}_{\alpha } \neq \varnothing\), is \(\bigcup {A}_{\alpha }\) necessarily path connected?
  \end{enumerate}
-\item Assume that \(\mathbb{R}\) is uncountable. Show that if \(A\) is a countable subset of \(\mathbb{R}^{2}\), then \(\mathbb{R}^{2} - A\) is path connected. [Hint: How many lines are there passing through a given point of \(\mathbb{R}^{2}\) ?]
-\item Show that if \(U\) is an open connected subspace of \(\mathbb{R}^{2}\), then \(U\) is path connected. [Hint: Show that given \(x_{0} \in U\), the set of points that can be joined to \(x_{0}\) by a path in \(U\) is both open and closed in \(U\).]
+\item\index{Fixed point theorem:!zz0zz1@for [0, 1]} Assume that \(\mathbb{R}\) is uncountable. Show that if \(A\) is a countable subset of \(\mathbb{R}^{2}\), then \(\mathbb{R}^{2} - A\) is path connected. [\textit{Hint:} How many lines are there passing through a given point of \(\mathbb{R}^{2}\)?]
+\item Show that if \(U\) is an \textit{open} connected subspace of \(\mathbb{R}^{2}\), then \(U\) is path connected. [\textit{Hint:} Show that given \(x_{0} \in U\), the set of points that can be joined to \(x_{0}\) by a path in \(U\) is both open and closed in \(U\).]
 \item If \(A\) is a connected subspace of \(X\), does it follow that Int \(A\) and Bd \(A\) are connected? Does the converse hold? Justify your answers.
 
-\item[*12.] Recall that \(S_{\Omega }\) denotes the minimal uncountable well-ordered set. Let \(L\) denote the ordered set \(S_{\Omega } \times \lbrack 0,1)\) in the dictionary order, with its smallest element deleted. The set \(L\) is a classical example in topology called the \idx[long line]{Long line}. \textsl{Theorem.} The long line is path connected and locally homeomorphic to \(\mathbb{R}\), but it cannot be imbedded in \(\mathbb{R}\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+\item[*12.]\index{Long line!pathconnectedness@path connectedness}Recall that \(S_{\Omega }\) denotes the minimal uncountable well-ordered set. Let \(L\) denote the ordered set \(S_{\Omega } \times \lbrack 0,1)\) in the dictionary order, with its smallest element deleted. The set \(L\) is a classical example in topology called the \idx[long line]{Long line}. {\ThmBody Theorem.} {\ThmBody The long line is path connected and locally homeomorphic to \(\mathbb{R}\), but it cannot be imbedded in \(\mathbb{R}\).}
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Let \(X\) be an ordered set; let \(a < b < c\) be points of \(X\). Show that \(\lbrack a,c)\) has the order type of \(\lbrack 0,1)\) if and only if both \(\lbrack a,b)\) and \(\lbrack b,c)\) have the order type of \(\lbrack 0,1)\)
- \item Let \(X\) be an ordered set. Let \(x_{0} < x_{1} < \cdots\) be an increasing sequence of points of \(X\) ; suppose \(b = \sup \{ x_{t}\}\) Show that \([ {x_{0},b})\) has the order type of \(\lbrack 0,1)\) if and only if each interval \([ {x_{i},x_{i + 1}})\) has the order type of \(\lbrack 0,1)\).
+ \item Let \(X\) be an ordered set. Let \(x_{0} < x_{1} < \cdots\) be an increasing sequence of points of \(X\); suppose \(b = \sup \{ x_{i}\}\) Show that \([ {x_{0},b})\) has the order type of \(\lbrack 0,1)\) if and only if each interval \([ {x_{i},x_{i + 1}})\) has the order type of \(\lbrack 0,1)\).
  \item Let \(a_{0}\) denote the smallest element of \(S_{\Omega }\). For each element \(a\) of \(S_{\Omega }\) different from \(a_{0}\), show that the interval \([ {a_{0} \times 0,a \times 0})\) of \(S_{\Omega } \times \lbrack 0,1)\) has the order type of \(\lbrack 0,1)\). [Hint: Proceed by transfinite induction. Either \(a\) has an immediate predecessor in \(S_{\Omega }\), or there is an increasing sequence \(a_{i}\) in \(S_{\Omega }\) with \(a = \sup \{ a_{i}\}\).]
  \item Show that \(L\) is path connected.
  \item Show that every point of \(L\) has a neighborhood homeomorphic with an open interval in \(\mathbb{R}\).
  \item Show that \(L\) cannot be imbedded in \(\mathbb{R}\), or indeed in \(\mathbb{R}^{n}\) for any \(n\). [Hint: Any subspace of \(\mathbb{R}^{n}\) has a countable basis for its topology.]
  \end{enumerate}
 \end{enumerate}
-\booksection*{25}{Components and Local Connectedness}[\protect\sectionDagger]
+\index{Path connectedness!longline@of long line}\index{Long line!pathconnectedness@path connectedness}\index{Long line!connectedness@connectedness}\index{Connectedness!longline@of long line}\booksection*{25}{Components and Local Connectedness}[\protect\sectionDagger]
 \customfootnote{${}^{\dagger}$ This section will be assumed in Part II of the book.}
 
 Given an arbitrary space \(X\), there is a natural way to break it up into pieces that are connected (or path connected). We consider that process now.
 
 \begin{definition}
- Given \(X\), define an equivalence relation on \(X\) by setting \(x \sim y\) if there is a connected subspace of \(X\) containing both \(x\) and \(y\). The equivalence classes are called the components (or the ``\idx[connected components]{Connected component}'') of \(X\).
+\index{Component} Given \(X\), define an equivalence relation on \(X\) by setting \(x \sim y\) if there is a connected subspace of \(X\) containing both \(x\) and \(y\). The equivalence classes are called the \textbf{\textsl{components}} (or the ``\idxrm[connected components]{Connected component}'') of \(X\).
 \end{definition}
 
 Symmetry and reflexivity of the relation are obvious. Transitivity follows by noting that if \(A\) is a connected subspace containing \(x\) and \(y\), and if \(B\) is a connected subspace containing \(y\) and \(z\), then \(A \cup B\) is a subspace containing \(x\) and \(z\) that is connected because \(A\) and \(B\) have the point \(y\) in common.
@@ -455,7 +455,7 @@ The components of \(X\) can also be described as follows:
 Being equivalence classes, the components of \(X\) are disjoint and their union is \(X\). Each connected subspace \(A\) of \(X\) intersects only one of them. For if \(A\) intersects the components \(C_{1}\) and \(C_{2}\) of \(X\), say in points \(x_{1}\) and \(x_{2}\), respectively, then \(x_{1} \sim {x}_{2}\) by definition; this cannot happen unless \(C_{1} = C_{2}\).
 
 
-To show the \idx[component]{Component} \(C\) is connected, choose a point \(x_{0}\) of \(C\). For each point \(x\) of \(C\), we know that \(x_{0} \sim x\), so there is a connected subspace \(A_{x}\) containing \(x_{0}\) and \(x\). By the result just proved, \(A_{x} \subset C\). Therefore,
+To show the \idxrm[component]{Component} \(C\) is connected, choose a point \(x_{0}\) of \(C\). For each point \(x\) of \(C\), we know that \(x_{0} \sim x\), so there is a connected subspace \(A_{x}\) containing \(x_{0}\) and \(x\). By the result just proved, \(A_{x} \subset C\). Therefore,
 
 \[
 C = \mathop{\bigcup }\limits_{{x \in C}}A_{x}
@@ -464,10 +464,10 @@ Since the subspaces \(A_{x}\) are connected and have the point \(x_{0}\) in comm
 \end{proof}
 
 \begin{definition}
- We define another equivalence relation on the space \(X\) by defining \(x \sim y\) if there is a path in \(X\) from \(x\) to \(y\). The equivalence classes are called the path components of \(X\).
+ We define another equivalence relation on the space \(X\) by defining \(x \sim y\) if there is a path in \(X\) from \(x\) to \(y\). The equivalence classes are called the \textbf{\textsl{path components}} of \(X\).
 \end{definition}
 
-Let us show this is an equivalence relation. First we note that if there exists a path \(f : [ {a,b}] \rightarrow X\) from \(x\) to \(y\) whose domain is the interval \([ {a,b}]\), then there is also a path \(g\) from \(x\) to \(y\) having the closed interval \([ {c,d}]\) as its domain. (This follows from the fact that any two closed intervals in \(\mathbb{R}\) are homeomorphic.) Now the fact that \(x \sim x\) for each \(x\) in \(X\) follows from the existence of the constant path \(f : [ {a,b}] \rightarrow X\) defined by the equation \(f( t) = x\) for all \(t\). Symmetry follows from the fact that if \(f : [ {0,1}] \rightarrow X\) is a path from \(x\) to \(y\), then the ``reverse path'' \(g : [ {0,1}] \rightarrow X\) defined by \(g( t) = f( {1 - t})\) is a path from \(y\) to \(x\). Finally, transitivity is proved as follows: Let \(f : [ {0,1}] \rightarrow X\) be a path from \(x\) to \(y\), and let \(g : [ {1,2}] \rightarrow X\) be a path from \(y\) to \(z\). We can ``paste \(f\) and \(g\) together'' to get a path \(h : [ {0,2}] \rightarrow X\) from \(x\) to \(z\) ; the path \(h\) will be continuous by the ``pasting lemma,'' \hyperref[thm:18.3]{Theorem 18.3}.
+Let us show this is an equivalence relation. First we note that if there exists a path \(f : [ {a,b}] \rightarrow X\) from \(x\) to \(y\) whose domain is the interval \([ {a,b}]\), then there is also a path \(g\) from \(x\) to \(y\) having the closed interval \([ {c,d}]\) as its domain. (This follows from the fact that any two closed intervals in \(\mathbb{R}\) are homeomorphic.) Now the fact that \(x \sim x\) for each \(x\) in \(X\) follows from the existence of the constant path \(f : [ {a,b}] \rightarrow X\) defined by the equation \(f( t) = x\) for all \(t\). Symmetry follows from the fact that if \(f : [ {0,1}] \rightarrow X\) is a path from \(x\) to \(y\), then the ``reverse path'' \(g : [ {0,1}] \rightarrow X\) defined by \(g( t) = f( {1 - t})\) is a path from \(y\) to \(x\). Finally, transitivity is proved as follows: Let \(f : [ {0,1}] \rightarrow X\) be a path from \(x\) to \(y\), and let \(g : [ {1,2}] \rightarrow X\) be a path from \(y\) to \(z\). We can ``paste \(f\) and \(g\) together'' to get a path \(h : [ {0,2}] \rightarrow X\) from \(x\) to \(z\); the path \(h\) will be continuous by the ``pasting lemma,'' \hyperref[thm:18.3]{Theorem 18.3}.
 
 One has the following theorem, whose proof is similar to that of the theorem preceding:
 
@@ -480,34 +480,34 @@ Note that each component of a space \(X\) is closed in \(X\), since the closure 
 
 One can say even less about the path components of \(X\), for they need be neither open nor closed in \(X\). Consider the following examples:
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  If \(\mathbb{Q}\) is the subspace of \(\mathbb{R}\) consisting of the rational numbers, then each component of \(\mathbb{Q}\) consists of a single point. None of the components of \(\mathbb{Q}\) are open in \(\mathbb{Q}\).
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- The topologist's sine curve'' \(\bar{S}\) of the preceding section is a space that has a single component (since it is connected) and two path components. One \idx[path component]{Path component} is the curve \(S\) and the other is the vertical interval \(V = 0 \times [ {-1,1}]\). Note that \(S\) is open in \(\bar{S}\) but not closed, while \(V\) is closed but not open.
+\index{Long line!connectedness@connectedness}\index{Path connectedness!longline@of long line}\index{Topologist's sine curve!pathcomponents@path components}\index{Topologist's sine curve!components@components} The ``topologist's sine curve'' \(\bar{S}\) of the preceding section is a space that has a single component (since it is connected) and two path components. One \index{Path component}path component is the curve \(S\) and the other is the vertical interval \(V = 0 \times [ {-1,1}]\). Note that \(S\) is open in \(\bar{S}\) but not closed, while \(V\) is closed but not open.
 
 If one forms a space from \(\bar{S}\) by deleting all points of \(V\) having rational second coordinate, one obtains a space that has only one component but uncountably many path components.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-Connectedness is a useful property for a space to possess. But for some purposes, it is more important that the space satisfy a connectedness condition locally. Roughly speaking, local connectedness means that each point has ``arbitrarily small'' neighborhoods that are connected. More precisely, one has the following definition:
+\index{Local connectedness}Connectedness is a useful property for a space to possess. But for some purposes, it is more important that the space satisfy a connectedness condition locally. Roughly speaking, local connectedness means that each point has ``arbitrarily small'' neighborhoods that are connected. More precisely, one has the following definition:
 
 \begin{definition}
- A space \(X\) is said to be locally connected at \(x\) if for every neighborhood \(U\) of \(x\), there is a connected neighborhood \(V\) of \(x\) contained in \(U\). If \(X\) is locally connected at each of its points, it is said simply to be locally connected. Similarly, a space \(X\) is said to be locally path connected at \(x\) if for every neighborhood \(U\) of \(x\), there is a path-connected neighborhood \(V\) of \(x\) contained in \(U\). If \(X\) is locally path connected at each of its points, then it is said to be locally path connected.
+ A space \(X\) is said to be \textbf{\textsl{locally connected at \(x\)}} if for every neighborhood \(U\) of \(x\), there is a connected neighborhood \(V\) of \(x\) contained in \(U\). If \(X\) is locally connected at each of its points, it is said simply to be \textbf{\textsl{locally connected}}. Similarly, a space \(X\) is said to be \textbf{\textsl{locally path connected at \(x\)}} if for every neighborhood \(U\) of \(x\), there is a path-connected neighborhood \(V\) of \(x\) contained in \(U\). If \(X\) is locally path connected at each of its points, then it is said to be \textbf{\textsl{locally path connected}}.
 \end{definition}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Each interval and each ray in the real line is both connected and locally connected. The subspace \([ {-1,0)\cup (0,1}]\) of \(\mathbb{R}\) is not connected, but it is locally connected. The topologist's sine curve is connected but not locally connected. The rationals \(\mathbb{Q}\) are neither connected nor locally connected.
+\index{Topologist's sine curve!components@components} Each interval and each ray in the real line is both connected and locally connected. The subspace \([ {-1,0)\cup (0,1}]\) of \(\mathbb{R}\) is not connected, but it is locally connected. The topologist's sine curve is connected but not locally connected. The rationals \(\mathbb{Q}\) are neither connected nor locally connected.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
 \begin{theorem}
 \label{thm:\thetheorem}
@@ -515,16 +515,16 @@ Connectedness is a useful property for a space to possess. But for some purposes
 
 \end{theorem}
 \begin{proof}
-Suppose that \(X\) is locally connected; let \(U\) be an open set in \(X\) ; let \(C\) be a component of \(U\). If \(x\) is a point of \(C\), we can choose a connected neighborhood \(V\) of \(x\) such that \(V \subset U\). Since \(V\) is connected, it must lie entirely in the component \(C\) of \(U\). Therefore, \(C\) is open in \(X\).
+Suppose that \(X\) is locally connected; let \(U\) be an open set in \(X\); let \(C\) be a component of \(U\). If \(x\) is a point of \(C\), we can choose a connected neighborhood \(V\) of \(x\) such that \(V \subset U\). Since \(V\) is connected, it must lie entirely in the component \(C\) of \(U\). Therefore, \(C\) is open in \(X\).
 
 Conversely, suppose that components of open sets in \(X\) are open. Given a point \(x\) of \(X\) and a neighborhood \(U\) of \(x\), let \(C\) be the component of \(U\) containing \(x\). Now \(C\) is connected; since it is open in \(X\) by hypothesis, \(X\) is locally connected at \(x\).
 
 A similar proof holds for the following theorem:
 \end{proof}
 
-\begin{theorem}
+\index{Local path connectedness}\begin{theorem}
 \label{thm:\thetheorem}
- A space \(X\) is locally path connected if and only if for every open set \(U\) of \(X\), each path component of \(U\) is open in \(X\).
+\index{Path component!vscomponent@vs. component}\index{Component!vspathcomponent@vs. path component} A space \(X\) is locally path connected if and only if for every open set \(U\) of \(X\), each path component of \(U\) is open in \(X\).
 \end{theorem}
 
 The relation between path components and components is given in the following theorem:
@@ -534,7 +534,7 @@ The relation between path components and components is given in the following th
  If \(X\) is a topological space, each path component of \(X\) lies in a component of \(X\). If \(X\) is locally path connected, then the components and the path components of \(X\) are the same.
 \end{theorem}
 \begin{proof}
-Let \(C\) be a component of \(X\) ; let \(x\) be a point of \(C\) ; let \(P\) be the path component of \(X\) containing \(x\). Since \(P\) is connected, \(P \subset C\). We wish to show that if \(X\) is locally path connected, \(P = C\). Suppose that \(P \subsetneq C\). Let \(Q\) denote the union of all the path components of \(X\) that are different from \(P\) and intersect \(C\), each of them necessarily lies in \(C\), so that
+Let \(C\) be a component of \(X\); let \(x\) be a point of \(C\); let \(P\) be the path component of \(X\) containing \(x\). Since \(P\) is connected, \(P \subset C\). We wish to show that if \(X\) is locally path connected, \(P = C\). Suppose that \(P \subsetneq C\). Let \(Q\) denote the union of all the path components of \(X\) that are different from \(P\) and intersect \(C\), each of them necessarily lies in \(C\), so that
 
 \[
 C = P \cup Q\text{.}
@@ -543,10 +543,10 @@ C = P \cup Q\text{.}
 Because \(X\) is locally path connected, each path component of \(X\) is open in \(X\). Therefore, \(P\) (which is a path component) and \(Q\) (which is a union of path components) are open in \(X\), so they constitute a separation of \(C\). This contradicts the fact that \(C\) is connected.
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\arabic*., ref=\arabic*]
-\item What are the components and path components of \(\mathbb{R}_{\ell }\) ? What are the continuous maps \(f : \mathbb{R} \rightarrow {\mathbb{R}}_{\ell }\) ?
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\item\index{romega in uniform topology@$R^{\omega}$ in uniform topology:!components@components}\index{romega in box topology@$R^{\omega}$ in box topology:!components@components}\index{Local connectedness!quotientspace@of quotient space}\index{Component!romegainuniformtopology@of $R^{\omega}$ in uniform topology}\index{Component!romegainboxtopology@of $R^{\omega}$ in box topology}\index{Weak local connectedness!vsconnectedness@vs. connectedness}\index{Weak local connectedness}\index{Local connectedness!vsweaklocalconnectedness@vs. weak local connectedness} What are the components and path components of \(\mathbb{R}_{\ell }\)? What are the continuous maps \(f : \mathbb{R} \rightarrow {\mathbb{R}}_{\ell }\)?
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item What are the components and path components of \(\mathbb{R}^{\omega }\) (in the product topology)?
 
  \item Consider \(\mathbb{R}^{\omega }\) in the uniform topology. Show that \(\mathbf{x}\) and \(\mathbf{y}\) lie in the same component of \(\mathbb{R}^{\omega }\) if and only if the sequence \[ \mathbf{x} - \mathbf{y} = ( {x_{1} - y_{1},x_{2} - y_{2},\ldots }) \] is bounded. [Hint: It suffices to consider the case where \(\mathbf{y} = \mathbf{0}\).]
@@ -555,66 +555,66 @@ Because \(X\) is locally path connected, each path component of \(X\) is open in
 \item Show that the ordered square is locally connected but not locally path connected. What are the path components of this space?
 \item Let \(X\) be locally path connected. Show that every connected open set in \(X\) is path connected.
 \item Let \(X\) denote the rational points of the interval \([ {0,1}] \times 0\) of \(\mathbb{R}^{2}\). Let \(T\) denote the union of all line segments joining the point \(p = 0 \times 1\) to points of \(X\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Show that \(T\) is path connected, but is locally connected only at the point \(p\).
  \item Find a subset of \(\mathbb{R}^{2}\) that is path connected but is locally connected at none of its points.
  \end{enumerate}
-\item A space \(X\) is said to be weakly locally connected at \(x\) if for every neighborhood \(U\) of \(x\), there is a connected subspace of \(X\) contained in \(U\) that contains a neighborhood of \(x\). Show that if \(X\) is weakly locally connected at each of its points, then \(X\) is locally connected. [Hint: Show that components of open sets are open.]
-\item Consider the ``\idx[infinite broom]{Infinite broom}'' \(X\) pictured in \hyperref[fig:25.1]{Figure 25.1}. Show that \(X\) is not locally connected at \(p\), but is weakly locally connected at \(p\). [Hint: Any connected neighborhood of \(p\) must contain all the points \(a_{i}\).] \munkresfig[1.0]{25.1}[Figure 25.1]
-\item Let \(p : X \rightarrow Y\) be a quotient map. Show that if \(X\) is locally connected, then \(Y\) is locally connected. [Hint: If \(C\) is a component of the open set \(U\) of \(Y\), show that \(p^{-1}( C)\) is a union of components of \(p^{-1}( U)\).]
+\item A space \(X\) is said to be \textbf{\textsl{weakly locally connected at \(x\)}} if for every neighborhood \(U\) of \(x\), there is a connected subspace of \(X\) contained in \(U\) that contains a neighborhood of \(x\). Show that if \(X\) is weakly locally connected at each of its points, then \(X\) is locally connected. [Hint: Show that components of open sets are open.]
+\item Consider the ``\index{Infinite broom}infinite broom'' \(X\) pictured in \hyperref[fig:25.1]{Figure 25.1}. Show that \(X\) is not locally connected at \(p\), but is weakly locally connected at \(p\). [Hint: Any connected neighborhood of \(p\) must contain all the points \(a_{i}\).] \munkresfig[1.0]{25.1}[Figure 25.1]
+\item\index{Quotient topology!localconnectedness@local connectedness}\index{Local connectedness!quotientspace@of quotient space} Let \(p : X \rightarrow Y\) be a quotient map. Show that if \(X\) is locally connected, then \(Y\) is locally connected. [Hint: If \(C\) is a component of the open set \(U\) of \(Y\), show that \(p\mkern1.5mu^{-1}( C)\) is a union of components of \(p\mkern1.5mu^{-1}( U)\).]
 \item Let \(G\) be a topological group; let \(C\) be the component of \(G\) containing the identity element \(e\). Show that \(C\) is a normal subgroup of \(G\). [Hint: If \(x \in G\), then \({xC}\) is the component of \(G\) containing \(x\).]
 \item Let \(X\) be a space. Let us define \(x \sim y\) if there is no separation \(X = A \cup B\) of \(X\) into disjoint open sets such that \(x \in A\) and \(y \in B\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
- \item Show this relation is an equivalence relation. The equivalence classes are called the quasicomponents of \(X\).
- \item Show that each component of \(X\) lies in a \idx[quasicomponent]{Quasicomponent} of \(X\), and that the components and quasicomponents of \(X\) are the same if \(X\) is locally connected.
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \item\index{Quasicomponent!vscomponent@vs. component}\index{Component!vsquasicomponent@vs. quasicomponent} Show this relation is an equivalence relation. The equivalence classes are called the \textbf{\textsl{quasicomponents}} of \(X\).
+ \item Show that each component of \(X\) lies in a \index{Quasicomponent}quasicomponent of \(X\), and that the components and quasicomponents of \(X\) are the same if \(X\) is locally connected.
  \item Let \(K\) denote the set \(\{ {1/n \mid n \in {\mathbb{Z}}_{ + }}\}\) and let \(- K\) denote the set \(\{ - 1/n \mid n \in {\mathbb{Z}}_{ + }\}\). Determine the components, path components, and quasicomponents of the following subspaces of \(\mathbb{R}^{2}\) : \[ A = ( {K \times [ {0,1}] }) \cup \{ 0 \times 0\} \cup \{ 0 \times 1\}. \] \[ B = A \cup ( {[ {0,1}] \times \{ 0\rbrack }) \text{.} \] \[ C = ( {K \times [ {0,1}] }) \cup ( {-K \times [ {-1,0}] }) \cup ( {[ {0,1}] \times - K}) \cup ( {[ {-1,0}] \times K}). \]
  \end{enumerate}
 \end{enumerate}
 \booksection{26}{Compact Spaces}
 
-The notion of compactness is not nearly so natural as that of connectedness. From the beginnings of topology, it was clear that the closed interval \([ {a,b}]\) of the real line had a certain property that was crucial for proving such theorems as the maximum value theorem and the uniform continuity theorem. But for a long time, it was not clear how this property should be formulated for an arbitrary topological space. It used to be thought that the crucial property of \([ {a,b}]\) was the fact that every infinite subset of \([ {a,b}]\) has a limit point, and this property was the one dignified with the name of compactness. Later, mathematicians realized that this formulation does not lie at the heart of the matter, but rather that a stronger formulation, in terms of open coverings of the space, is more central. The latter formulation is what we now call compactness. It is not as natural or intuitive as the former; some familiarity with it is needed before its usefulness becomes apparent.
+\index{Compactness!subspace@of subspace}\index{Compactness}The notion of compactness is not nearly so natural as that of connectedness. From the beginnings of topology, it was clear that the closed interval \([ {a,b}]\) of the real line had a certain property that was crucial for proving such theorems as the maximum value theorem and the uniform continuity theorem. But for a long time, it was not clear how this property should be formulated for an arbitrary topological space. It used to be thought that the crucial property of \([ {a,b}]\) was the fact that every infinite subset of \([ {a,b}]\) has a limit point, and this property was the one dignified with the name of compactness. Later, mathematicians realized that this formulation does not lie at the heart of the matter, but rather that a stronger formulation, in terms of open coverings of the space, is more central. The latter formulation is what we now call compactness. It is not as natural or intuitive as the former; some familiarity with it is needed before its usefulness becomes apparent.
 
 \begin{definition}
- A collection \(\mathcal{A}\) of subsets of a space \(X\) is said to cover \(X\), or to be a \idx[covering]{Covering} of \(X\), if the union of the elements of \(\mathcal{A}\) is equal to \(X\). It is called an \idx[open covering]{Open covering} of \(X\) if its elements are open subsets of \(X\).
+ A collection \(\mathcal{A}\) of subsets of a space \(X\) is said to \textbf{\textsl{cover \(X\)}}, or to be a \idx[covering]{Covering} of \(X\), if the union of the elements of \(\mathcal{A}\) is equal to \(X\). It is called an \idx[open covering]{Open covering} of \(X\) if its elements are open subsets of \(X\).
 \end{definition}
 
 \begin{definition}
- A space \(X\) is said to be compact if every open covering \(\mathcal{A}\) of \(X\) contains a finite subcollection that also covers \(X\).
+ A space \(X\) is said to be \textbf{\textsl{compact}} if every open covering \(\mathcal{A}\) of \(X\) contains a finite subcollection that also covers \(X\).
 \end{definition}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- The real line \(\mathbb{R}\) is not compact, for the covering of \(\mathbb{R}\) by open intervals
+\index{Subspace topology!compactness@compactness}\index{Covering}\index{Compact} The real line \(\mathbb{R}\) is not compact, for the covering of \(\mathbb{R}\) by open intervals
 
  \[
  \mathcal{A} = \{ ( {n,n + 2}) \mid n \in \mathbb{Z}\}
  \]
  contains no finite subcollection that covers \(\mathbb{R}\).
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- The following subspace of \(\mathbb{R}\) is compact:
+\index{Compactness!subspace@of subspace} The following subspace of \(\mathbb{R}\) is compact:
 
  \[
  X = \{ 0\} \cup \{ 1/n \mid n \in {\mathbb{Z}}_{ + }\}.
  \]
 
-Given an open covering \(\mathcal{A}\) of \(X\), there is an element \(U\) of \(\mathcal{A}\) containing 0 . The set \(U\) contains all but finitely many of the points \(1/n\) ; choose, for each point of \(X\) not in \(U\), an element of \(\mathcal{A}\) containing it. The collection consisting of these elements of \(\mathcal{A}\), along with the element \(U\), is a finite subcollection of \(\mathcal{A}\) that covers \(X\).
+\index{Open covering}Given an open covering \(\mathcal{A}\) of \(X\), there is an element \(U\) of \(\mathcal{A}\) containing 0 . The set \(U\) contains all but finitely many of the points \(1/n\); choose, for each point of \(X\) not in \(U\), an element of \(\mathcal{A}\) containing it. The collection consisting of these elements of \(\mathcal{A}\), along with the element \(U\), is a finite subcollection of \(\mathcal{A}\) that covers \(X\).
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  Any space \(X\) containing only finitely many points is necessarily compact, because in this case every open covering of \(X\) is finite.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  The interval \((0,1\rbrack\) is not compact; the open covering
@@ -622,17 +622,17 @@ Given an open covering \(\mathcal{A}\) of \(X\), there is an element \(U\) of \(
 \[
 \mathcal{A} = \{ {(1/n,1\rbrack \mid n \in {\mathbb{Z}}_{ + }}\}
 \]
-contains no finite subcollection covering \((0,1)\). Nor is the interval \((0,1)\) compact; the same argument applies. On the other hand, the interval \([ {0,1}]\) is compact; you are probably already familiar with this fact from analysis. In any case, we shall prove it shortly.
+contains no finite subcollection covering \((0,1\rbrack\). Nor is the interval \((0,1)\) compact; the same argument applies. On the other hand, the interval \([ {0,1}]\) \textit{is} compact; you are probably already familiar with this fact from analysis. In any case, we shall prove it shortly.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
 In general, it takes some effort to decide whether a given space is compact or not. First we shall prove some general theorems that show us how to construct new compact spaces out of existing ones. Then in the next section we shall show certain specific spaces are compact. These spaces include all closed intervals in the real line, and all closed and bounded subsets of \(\mathbb{R}^{n}\).
 
-Let us first prove some facts about subspaces. If \(Y\) is a subspace of \(X\), a collection \(\mathcal{A}\) of subsets of \(X\) is said to cover \(Y\) if the union of its elements contains \(Y\).
+Let us first prove some facts about subspaces. If \(Y\) is a subspace of \(X\), a collection \(\mathcal{A}\) of subsets of \(X\) is said to \textbf{\textsl{cover \(Y\)}} if the union of its elements contains \(Y\).
 
 \begin{lemma}
 \label{lem:\thetheorem}
- Let \(Y\) be a subspace of \(X\). Then \(Y\) is compact if and only if every covering of \(Y\) by sets open in \(X\) contains a finite subcollection covering \(Y\).
+\index{Covering!subspace@of subspace} Let \(Y\) be a subspace of \(X\). Then \(Y\) is compact if and only if every covering of \(Y\) by sets open in \(X\) contains a finite subcollection covering \(Y\).
 \end{lemma}
 
 \begin{proof}
@@ -641,7 +641,7 @@ Suppose that \(Y\) is compact and \(\mathcal{A} = {\{ A_{\alpha }\} }_{\alpha \i
 \[
 \{ {A_{\alpha } \cap Y \mid \alpha \in J}\}
 \]
-is a covering of \(Y\) by sets open in \(Y\) ; hence a finite subcollection
+is a covering of \(Y\) by sets open in \(Y\); hence a finite subcollection
 
 \[
 \{ {A_{{\alpha }_{1}} \cap Y,\ldots ,A_{{\alpha }_{n}} \cap Y}\}
@@ -668,7 +668,7 @@ Let \(Y\) be a closed subspace of the compact space \(X\). Given a covering \(\m
 \mathcal{B} = \mathcal{A} \cup \{ X - Y\}.
 \]
 
-Some finite subcollection of \(\mathcal{B}\) covers \(X\). If this subcollection contains the set \(X - Y\), discard \(X - Y\) ; otherwise, leave the subcollection alone. The resulting collection is a finite subcollection of \(\mathcal{A}\) that covers \(Y\).
+Some finite subcollection of \(\mathcal{B}\) covers \(X\). If this subcollection contains the set \(X - Y\), discard \(X - Y\); otherwise, leave the subcollection alone. The resulting collection is a finite subcollection of \(\mathcal{A}\) that covers \(Y\).
 \end{proof}
 
 \begin{theorem}
@@ -679,7 +679,7 @@ Every compact subspace of a Hausdorff space is closed.
 \begin{proof}
 Let \(Y\) be a compact subspace of the Hausdorff space \(X\). We shall prove that \(X - Y\) is open, so that \(Y\) is closed.
 
-Let \(x_{0}\) be a point of \(X - Y\). We show there is a neighborhood of \(x_{0}\) that is disjoint from \(Y\). For each point \(y\) of \(Y\), let us choose disjoint neighborhoods \(U_{y}\) and \(V_{y}\) of the points \(x_{0}\) and \(y\), respectively (using the Hausdorff condition). The collection \(\{ {V_{y} \mid y \in Y}\}\) is a covering of \(Y\) by sets open in \(X\) ; therefore, finitely many of them \(V_{y_{1}},\ldots ,V_{y_{n}}\) cover \(Y\). The open set
+Let \(x_{0}\) be a point of \(X - Y\). We show there is a neighborhood of \(x_{0}\) that is disjoint from \(Y\). For each point \(y\) of \(Y\), let us choose disjoint neighborhoods \(U_{y}\) and \(V_{y}\) of the points \(x_{0}\) and \(y\), respectively (using the Hausdorff condition). The collection \(\{ {V_{y} \mid y \in Y}\}\) is a covering of \(Y\) by sets open in \(X\); therefore, finitely many of them \(V_{y_{1}},\ldots ,V_{y_{n}}\) cover \(Y\). The open set
 
 \[
 V = V_{y_{1}} \cup \cdots \cup {V}_{y_{n}}
@@ -702,35 +702,35 @@ The statement we proved in the course of the preceding proof will be useful to u
  If \(Y\) is a compact subspace of the Hausdorff space \(X\) and \(x_{0}\) is not in \(Y\), then there exist disjoint open sets \(U\) and \(V\) of \(X\) containing \(x_{0}\) and \(Y\), respectively.
 \end{lemma}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  Once we prove that the interval \([ {a,b}]\) in \(\mathbb{R}\) is compact, it follows from \hyperref[thm:26.2]{Theorem 26.2} that any closed subspace of \([ {a,b}]\) is compact. On the other hand, it follows from \hyperref[thm:26.3]{Theorem 26.3} that the intervals \((a,b\rbrack\) and \((a, b)\) in \(\mathbb{R}\) cannot be compact (which we knew already) because they are not closed in the Hausdorff space \(\mathbb{R}\)
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- One needs the Hausdorff condition in the hypothesis of \hyperref[thm:26.3]{Theorem 26.3}. Consider, for example, the finite complement topology on the real line. The only proper subsets of \(\mathbb{R}\) that are closed in this topology are the finite sets. But every subset of \(\mathbb{R}\) is compact in this topology, as you can check.
+\index{Compactness!finitecomplementtopology@in finite complement topology}\index{Finite complement topology!compactness@compactness} One needs the Hausdorff condition in the hypothesis of \hyperref[thm:26.3]{Theorem 26.3}. Consider, for example, the finite complement topology on the real line. The only proper subsets of \(\mathbb{R}\) that are closed in this topology are the finite sets. But \textit{every} subset of \(\mathbb{R}\) is compact in this topology, as you can check.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{theorem}
+\index{Continuous image:!compactspace@of a compact space}\begin{theorem}
 \label{thm:\thetheorem}
- The image of a compact space under a continuous map is compact.
+\index{Compactness!continuousimage@of continuous image} The image of a compact space under a continuous map is compact.
 
 \end{theorem}
 \begin{proof}
 Let \(f : X \rightarrow Y\) be continuous; let \(X\) be compact. Let \(\mathcal{A}\) be a covering of the set \(f( X)\) by sets open in \(Y\). The collection
 
 \[
-\{ {f^{-1}( A) \mid A \in \mathcal{A}}\}
+\{ {f\mkern1.5mu^{-1}( A) \mid A \in \mathcal{A}}\}
 \]
-is a collection of sets covering \(X\) ; these sets are open in \(X\) because \(f\) is continuous. Hence finitely many of them, say
+\index{Tychonoff theorem!finiteproducts@for finite products}\index{Product topology!compactness@compactness}\index{Compactness!finiteproducts@of finite products}is a collection of sets covering \(X\); these sets are open in \(X\) because \(f\) is continuous. Hence finitely many of them, say
 
 \[
-f^{-1}( A_{1}),\ldots ,f^{-1}( A_{n}),
+f\mkern1.5mu^{-1}( A_{1}),\ldots ,f\mkern1.5mu^{-1}( A_{n}),
 \]
 cover \(X\). Then the sets \(A_{1},\ldots ,A_{n}\) cover \(f( X)\).
 \end{proof}
@@ -739,11 +739,11 @@ One important use of the preceding theorem is as a tool for verifying that a map
 
 \begin{theorem}
 \label{thm:\thetheorem}
- Let \(f : X \rightarrow Y\) be a bijective continuous function. If \(X\) is compact and \(Y\) is Hausdorff, then \(f\) is a homeomorphism.
+\index{Homeomorphism!vscontinuousbijectivemap@vs. continuous bijective map} Let \(f : X \rightarrow Y\) be a bijective continuous function. If \(X\) is compact and \(Y\) is Hausdorff, then \(f\) is a homeomorphism.
 
 \end{theorem}
 \begin{proof}
- We shall prove that images of closed sets of \(X\) under \(f\) are closed in \(Y\) ; this will prove continuity of the map \(f^{-1}\). If \(A\) is closed in \(X\), then \(A\) is compact, by \hyperref[thm:26.2]{Theorem 26.2}. Therefore, by the theorem just proved, \(f( A)\) is compact. Since \(Y\) is Hausdorff, \(f( A)\) is closed in \(Y\), by \hyperref[thm:26.3]{Theorem 26.3}.
+ We shall prove that images of closed sets of \(X\) under \(f\) are closed in \(Y\); this will prove continuity of the map \(f\mkern1.5mu^{-1}\). If \(A\) is closed in \(X\), then \(A\) is compact, by \hyperref[thm:26.2]{Theorem 26.2}. Therefore, by the theorem just proved, \(f( A)\) is compact. Since \(Y\) is Hausdorff, \(f( A)\) is closed in \(Y\), by \hyperref[thm:26.3]{Theorem 26.3}.
 \end{proof}
 
 \begin{theorem}
@@ -754,9 +754,9 @@ One important use of the preceding theorem is as a tool for verifying that a map
 \begin{proof}
  We shall prove that the product of two compact spaces is compact; the theorem follows by induction for any finite product.
 
-Step 1. Suppose that we are given spaces \(X\) and \(Y\), with \(Y\) compact. Suppose that \(x_{0}\) is a point of \(X\), and \(N\) is an open set of \(X \times Y\) containing the ``slice'' \(x_{0} \times Y\) of \(X \times Y\) We prove the following
+\index{Slice:!productspace@in product space}Step 1. Suppose that we are given spaces \(X\) and \(Y\), with \(Y\) compact. Suppose that \(x_{0}\) is a point of \(X\), and \(N\) is an open set of \(X \times Y\) containing the ``slice'' \(x_{0} \times Y\) of \(X \times Y\) We prove the following
 
-There is a neighborhood \(W\) of \(x_{0}\) in \(X\) such that \(N\) contains the entire set \(W \times Y\)
+\textit{There is a neighborhood \(W\) of \(x_{0}\) in \(X\) such that \(N\) contains the entire set \(W \times Y\)}
 
 The set \(W \times Y\) is often called a \idx[tube]{Tube} about \(x_{0} \times Y\).
 
@@ -772,14 +772,14 @@ W = U_{1} \cap \cdots \cap {U}_{n}
 \]
 The set \(W\) is open, and it contains \(x_{0}\) because each set \(U_{i} \times {V}_{i}\) intersects \(x_{0} \times Y\).
 
-We assert that the sets \(U_{i} \times {V}_{i}\), which were chosen to cover the slice \(x_{0} \times Y\), actually cover the tube \(W \times Y\). Let \(x \times y\) be a point of \(W \times Y\). Consider the point \(x_{0} \times y\) of the slice \(x_{0} \times Y\) having the same \(y\) -coordinate as this point. Now \(x_{0} \times y\) belongs to \(U_{i} \times {V}_{i}\) for some \(i\), so that \(y \in {V}_{i}\). But \(x \in {U}_{j}\) for every \(j\) (because \(x \in W\) ). Therefore, we have \(x \times y \in {U}_{i} \times {V}_{i}\), as desired.
+We assert that the sets \(U_{i} \times {V}_{i}\), which were chosen to cover the slice \(x_{0} \times Y\), actually cover the tube \(W \times Y\). Let \(x \times y\) be a point of \(W \times Y\). Consider the point \(x_{0} \times y\) of the slice \(x_{0} \times Y\) having the same \(y\)-coordinate as this point. Now \(x_{0} \times y\) belongs to \(U_{i} \times {V}_{i}\) for some \(i\), so that \(y \in {V}_{i}\). But \(x \in {U}_{j}\) for \textit{every} \(j\) (because \(x \in W\) ). Therefore, we have \(x \times y \in {U}_{i} \times {V}_{i}\), as desired.
 
 Since all the sets \(U_{i} \times {V}_{i}\) lie in \(N\), and since they cover \(W \times Y\), the tube \(W \times Y\) lies in \(N\) also. See \hyperref[fig:26.2]{Figure 26.2}.
 
-Step 2. Now we prove the theorem. Let \(X\) and \(Y\) be compact spaces. Let \(\mathcal{A}\) be an open covering of \(X \times Y\). Given \(x_{0} \in X\), the slice \(x_{0} \times Y\) is compact and may therefore be covered by finitely many elements \(A_{1},\ldots ,A_{m}\) of \(\mathcal{A}\). Their union \(N = A_{1} \cup \cdots \cup {A}_{m}\) is an open set containing \(x_{0} \times Y\) ; by Step 1, the open set \(N\) contains a tube \(W \times Y\) about \(x_{0} \times Y\), where \(W\) is open in \(X\). Then \(W \times Y\) is covered by finitely many elements \(A_{1},\ldots ,A_{m}\) of \(\mathcal{A}\).
+Step 2. Now we prove the theorem. Let \(X\) and \(Y\) be compact spaces. Let \(\mathcal{A}\) be an open covering of \(X \times Y\). Given \(x_{0} \in X\), the slice \(x_{0} \times Y\) is compact and may therefore be covered by finitely many elements \(A_{1},\ldots ,A_{m}\) of \(\mathcal{A}\). Their union \(N = A_{1} \cup \cdots \cup {A}_{m}\) is an open set containing \(x_{0} \times Y\); by Step 1, the open set \(N\) contains a tube \(W \times Y\) about \(x_{0} \times Y\), where \(W\) is open in \(X\). Then \(W \times Y\) is covered by finitely many elements \(A_{1},\ldots ,A_{m}\) of \(\mathcal{A}\).
 
 \munkresfig[0.8]{26.2}[Figure 26.2]
-Thus, for each \(x\) in \(X\), we can choose a neighborhood \(W_{x}\) of \(x\) such that the tube \(W_{x} \times Y\) can be covered by finitely many elements of \(\mathcal{A}\). The collection of all the neighborhoods \(W_{x}\) is an open covering of \(X\) ; therefore by compactness of \(X\), there exists a finite subcollection
+\index{Compactness!finiteproducts@of finite products}Thus, for each \(x\) in \(X\), we can choose a neighborhood \(W_{x}\) of \(x\) such that the tube \(W_{x} \times Y\) can be covered by finitely many elements of \(\mathcal{A}\). The collection of all the neighborhoods \(W_{x}\) is an open covering of \(X\); therefore by compactness of \(X\), there exists a finite subcollection
 
 \[
 \{ {W_{1},\ldots ,W_{k}}\}
@@ -789,20 +789,20 @@ covering \(X\). The union of the tubes
 \[
 W_{1} \times Y,\ldots ,W_{k} \times Y
 \]
-is all of \(X \times Y\) ; since each may be covered by finitely many elements of \(\mathcal{A}\), so may \(X \times Y\) be covered.
+is all of \(X \times Y\); since each may be covered by finitely many elements of \(\mathcal{A}\), so may \(X \times Y\) be covered.
 
 The statement proved in Step 1 of the preceding proof will be useful to us later, so we repeat it here as a lemma, for reference purposes:
 \end{proof}
 
-\begin{lemma}
-\label{lem:\thetheorem}[The tube lemma]
+\begin{lemma}[The tube lemma]
+\index{Tube lemma}\label{lem:\thetheorem}
  Consider the product space \(X \times Y\), where \(Y\) is compact. If \(N\) is an open set of \(X \times Y\) containing the slice \(x_{0} \times Y\) of \(X \times Y\), then \(N\) contains some tube \(W \times Y\) about \(x_{0} \times Y\), where \(W\) is a neighborhood of \(x_{0}\) in \(X\).
 \end{lemma}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- The tube lemma is certainly not true if \(Y\) is not compact. For example, let \(Y\) be the \(y\) -axis in \(\mathbb{R}^{2}\), and let
+ The tube lemma is certainly not true if \(Y\) is not compact. For example, let \(Y\) be the \(y\)-axis in \(\mathbb{R}^{2}\), and let
 
 \[
 N = \{ {x \times y,| x| < 1/( {y^{2} + 1}) }\}.
@@ -812,11 +812,11 @@ Then \(N\) is an open set containing the set \(0 \times \mathbb{R}\), but it con
 
 \munkresfig[0.3]{26.3}[Figure 26.3]
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-There is an obvious question to ask at this point. Is the product of infinitely many compact spaces compact? One would hope that the answer is ``yes,'' and in fact it is. The result is important (and difficult) enough to be called by the name of the man who proved it; it is called the Tychonoff theorem.
+There is an obvious question to ask at this point. \textit{Is the product of infinitely many compact spaces compact?} One would hope that the answer is ``yes,'' and in fact it is. The result is important (and difficult) enough to be called by the name of the man who proved it; it is called the \textit{Tychonoff theorem}.
 
-In proving the fact that a cartesian product of connected spaces is connected, one proves it first for finite products and derives the general case from that. In proving that cartesian products of compact spaces are compact, however, there is no way to go directly from finite products to infinite ones. The infinite case demands a new approach, and the proof is a difficult one. Because of its difficulty, and also to avoid losing the main thread of our discussion in this chapter, we have decided to postpone it until later. However, you can study it now if you wish; the section in which it is proved (\S\ 37) can be studied immediately after this section without causing any disruption in continuity.
+\index{Compactness!closedsetcriterion@closed set criterion}In proving the fact that a cartesian product of connected spaces is connected, one proves it first for finite products and derives the general case from that. In proving that cartesian products of compact spaces are compact, however, there is no way to go directly from finite products to infinite ones. The infinite case demands a new approach, and the proof is a difficult one. Because of its difficulty, and also to avoid losing the main thread of our discussion in this chapter, we have decided to postpone it until later. However, you can study it now if you wish; the section in which it is proved (\S\ 37) can be studied immediately after this section without causing any disruption in continuity.
 
 There is one final criterion for a space to be compact, a criterion that is formulated in terms of closed sets rather than open sets. It does not look very natural nor very useful at first glance, but it in fact proves to be useful on a number of occasions. First we make a definition.
 
@@ -852,11 +852,11 @@ The first statement is trivial, while the second and third follow from DeMorgan'
 \[
 X - ( {\mathop{\bigcup }\limits_{{\alpha \in J}}A_{\alpha }}) = \mathop{\bigcap }\limits_{{\alpha \in J}}( {X - A_{\alpha }})
 \]
-The proof of the theorem now proceeds in two easy steps: taking the contrapositive (of the theorem), and then the complement (of the sets)!
+The proof of the theorem now proceeds in two easy steps: taking the \textit{contrapositive} (of the theorem), and then the \textit{complement} (of the sets)!
 
 The statement that \(X\) is compact is equivalent to saying: ``Given any collection \(\mathcal{A}\) of open subsets of \(X\), if \(\mathcal{A}\) covers \(X\), then some finite subcollection of \(\mathcal{A}\) covers \(X\).'' This statement is equivalent to its contrapositive, which is the following: ``Given any collection \(\mathcal{A}\) of open sets, if no finite subcollection of \(\mathcal{A}\) covers \(X\), then \(\mathcal{A}\) does not cover \(X\).'' Letting \(\mathcal{C}\) be, as earlier, the collection \(\{ X - A \mid A \in \mathcal{A}\}\) and applying (1)-(3), we see that this statement is in turn equivalent to the following: ``Given any collection \(\mathcal{C}\) of closed sets, if every finite intersection of elements of \(\mathcal{C}\) is nonempty, then the intersection of all the elements of \(\mathcal{C}\) is nonempty.'' This is just the condition of our theorem.
 
-A special case of this theorem occurs when we have a nested sequence \(C_{1} \supset {C}_{2} \supset\) \(\cdots \supset {C}_{n} \supset {C}_{n + 1} \supset \cdots\) of closed sets in a compact space \(X\). If each of the sets \(C_{n}\) is nonempty, then the collection \(\mathcal{C} = {\{ C_{n}\} }_{n \in {\mathbb{Z}}_{ + }}\) automatically has the finite intersection property. Then the intersection
+A special case of this theorem occurs when we have a \textbf{\textsl{nested sequence}} \(C_{1} \supset {C}_{2} \supset\) \(\cdots \supset {C}_{n} \supset {C}_{n + 1} \supset \cdots\) of closed sets in a compact space \(X\). If each of the sets \(C_{n}\) is nonempty, then the collection \(\mathcal{C} = {\{ C_{n}\} }_{n \in {\mathbb{Z}}_{ + }}\) automatically has the finite intersection property. Then the intersection
 
 \[
 \mathop{\bigcap }\limits_{{n \in {\mathbb{Z}}_{ + }}}C_{n}
@@ -867,64 +867,64 @@ We shall use the closed set criterion for compactness in the next section to pro
 
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\arabic*., ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
- \item Let \(\mathcal{T}\) and \(\mathcal{T}^{\prime }\) be two topologies on the set \(X\) ; suppose that \(\mathcal{T}^{\prime } \supset \mathcal{T}\). What does compactness of \(X\) under one of these topologies imply about compactness under the other?
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \item Let \(\mathcal{T}\) and \(\mathcal{T}^{\prime }\) be two topologies on the set \(X\); suppose that \(\mathcal{T}^{\prime } \supset \mathcal{T}\). What does compactness of \(X\) under one of these topologies imply about compactness under the other?
 
  \item Show that if \(X\) is compact Hausdorff under both \(\mathcal{T}\) and \(\mathcal{T}^{\prime }\), then either \(\mathcal{T}\) and \(\mathcal{T}^{\prime }\) are equal or they are not comparable.
  \end{enumerate}
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Show that in the finite complement topology on \(\mathbb{R}\), every subspace is compact.
 
  \item If \(\mathbb{R}\) has the topology consisting of all sets \(A\) such that \(\mathbb{R} - A\) is either countable or all of \(\mathbb{R}\), is \([ {0,1}]\) a compact subspace?
  \end{enumerate}
-\item Show that a finite union of compact subspaces of \(X\) is compact.
+\item\index{Nested sequence of sets} Show that a finite union of compact subspaces of \(X\) is compact.
 \item Show that every compact subspace of a metric space is bounded in that metric and is closed. Find a metric space in which not every closed bounded subspace is compact.
 \item Let \(A\) and \(B\) be disjoint compact subspaces of the Hausdorff space \(X\). Show that there exist disjoint open sets \(U\) and \(V\) containing \(A\) and \(B\), respectively.
 \item Show that if \(f : X \rightarrow Y\) is continuous, where \(X\) is compact and \(Y\) is Hausdorff, then \(f\) is a closed map (that is, \(f\) carries closed sets to closed sets).
 \item Show that if \(Y\) is compact, then the projection \({\pi }_{1} : X \times Y \rightarrow X\) is a closed map.
-\item \textsl{Theorem.} Let \(f : X \rightarrow Y\) ; let \(Y\) be compact Hausdorff. Then \(f\) is continuous if and only if the graph of \(f\), \[ G_{f} = \{ x \times f(x) \mid x \in X\} \] is closed in \(X \times Y\). [Hint: If \(G_{f}\) is closed and \(V\) is a neighborhood of \(f( x_{0})\), then the intersection of \(G_{f}\) and \(X \times ( {Y - V})\) is closed. Apply Exercise 7.]
-\item Generalize the tube lemma as follows: \textsl{Theorem.} Let \(A\) and \(B\) be subspaces of \(X\) and \(Y\), respectively; let \(N\) be an open set in \(X \times Y\) containing \(A \times B\). If \(A\) and \(B\) are compact, then there exist open sets \(U\) and \(V\) in \(X\) and \(Y\), respectively, such that \[ A \times B \subset U \times V \subset N. \]
+\item {\ThmBody Theorem.} {\ThmBody Let \(f : X \rightarrow Y\); let \(Y\) be compact \textnormal{Hausdorff}. Then \(f\) is continuous if and only if the }\textbf{\textsl{graph}}{\ThmBody  of \(f\), \[ G_{f} = \{ x \times f(x) \mid x \in X\} \] is closed in \(X \times Y\).} [\textit{Hint}: If \(G_{f}\) is closed and \(V\) is a neighborhood of \(f( x_{0})\), then the intersection of \(G_{f}\) and \(X \times ( {Y - V})\) is closed. Apply Exercise 7.]
+\item\index{Tube lemma!generalized@generalized}\index{Graph of a function}\index{Continuity:!closednessofgraph@and closedness of graph}\index{Closed graph theorem} Generalize the tube lemma as follows: {\ThmBody Theorem.} {\ThmBody Let \(A\) and \(B\) be subspaces of \(X\) and \(Y\), respectively; let \(N\) be an open set in \(X \times Y\) containing \(A \times B\). If \(A\) and \(B\) are compact, then there exist open sets \(U\) and \(V\) in \(X\) and \(Y\), respectively, such that \[ A \times B \subset U \times V \subset N. \]}
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
- \item Prove the following partial converse to the uniform limit theorem: \textsl{Theorem.} Let \(f_{n} : X \rightarrow \mathbb{R}\) be a sequence of continuous functions, with \(f_{n}(x) \rightarrow f(x)\) for each \(x \in X\). If \(f\) is continuous, and if the sequence \(f_{n}\) is monotone increasing, and if \(X\) is compact, then the convergence is uniform. [We say that \(f_{n}\) is monotone increasing if \(f_{n}(x) \leq {f}_{n + 1}(x)\) for all \(n\) and \(x\).]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \item\index{Uniform limit theorem!partialconverse@partial converse} Prove the following partial converse to the uniform limit theorem: {\ThmBody Theorem.} {\ThmBody Let \(f_{n} : X \rightarrow \mathbb{R}\) be a sequence of continuous functions, with \(f_{n}(x) \rightarrow f(x)\) for each \(x \in X\). If \(f\) is continuous, and if the sequence \(f_{n}\) is monotone increasing, and if \(X\) is compact, then the convergence is uniform.} [We say that \(f_{n}\) is \textit{monotone increasing} if \(f_{n}(x) \leq {f}_{n + 1}(x)\) for all \(n\) and \(x\).]
 
- \item Give examples to show that this theorem fails if you delete the requirement that \(X\) be compact, or if you delete the requirement that the sequence be monotone. [Hint: See the exercises of \S\ 21.]
+ \item Give examples to show that this theorem fails if you delete the requirement that \(X\) be compact, or if you delete the requirement that the sequence be monotone. [\textit{Hint}: See the exercises of \S\ 21.]
  \end{enumerate}
-\item \textsl{Theorem.} Let \(X\) be a compact Hausdorff space. Let \(\mathcal{A}\) be a collection of closed connected subsets of \(X\) that is simply ordered by proper inclusion. Then \[ Y = \mathop{\bigcap }\limits_{{A \in \mathcal{A}}}A \] is connected. [Hint: If \(C \cup D\) is a separation of \(Y\), choose disjoint open sets \(U\) and \(V\) of \(X\) containing \(C\) and \(D\), respectively, and show that \[ \mathop{\bigcap }\limits_{{A \in \mathcal{A}}}( {A - ( {U \cup V}) }) \] is not empty.]
-\item Let \(p : X \rightarrow Y\) be a closed continuous surjective map such that \(p^{-1}( {\{ y\} })\) is compact, for each \(y \in Y\). (Such a map is called a \idx[perfect map]{Perfect map}.) Show that if \(Y\) is compact, then \(X\) is compact. [Hint: If \(U\) is an open set containing \(p^{-1}( {\{ y\} })\), there is a neighborhood \(W\) of \(y\) such that \(p^{-1}( W)\) is contained in \(U\) ]
+\item {\ThmBody Theorem.} {\ThmBody Let \(X\) be a compact \textnormal{Hausdorff} space. Let \(\mathcal{A}\) be a collection of closed connected subsets of \(X\) that is simply ordered by proper inclusion. Then \[ Y = \mathop{\bigcap }\limits_{{A \in \mathcal{A}}}A \] is connected.} [\textit{Hint}: If \(C \cup D\) is a separation of \(Y\), choose disjoint open sets \(U\) and \(V\) of \(X\) containing \(C\) and \(D\), respectively, and show that \[ \mathop{\bigcap }\limits_{{A \in \mathcal{A}}}( {A - ( {U \cup V}) }) \] is not empty.]
+\item Let \(p : X \rightarrow Y\) be a closed continuous surjective map such that \(p\mkern1.5mu^{-1}( {\{ y\} })\) is compact, for each \(y \in Y\). (Such a map is called a \idx[perfect map]{Perfect map}.) Show that if \(Y\) is compact, then \(X\) is compact. [Hint: If \(U\) is an open set containing \(p\mkern1.5mu^{-1}( {\{ y\} })\), there is a neighborhood \(W\) of \(y\) such that \(p\mkern1.5mu^{-1}( W)\) is contained in \(U\) ]
 \item Let \(G\) be a topological group.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Let \(A\) and \(B\) be subspaces of \(G\). If \(A\) is closed and \(B\) is compact, show \(A \cdot B\) is closed. [Hint: If \(c\) is not in \(A \cdot B\), find a neighborhood \(W\) of \(c\) such that \(W \cdot {B}^{-1}\) is disjoint from \(A\).]
- \item Let \(H\) be a subgroup of \(G\) ; let \(p : G \rightarrow G/H\) be the quotient map. If \(H\) is compact, show that \(p\) is a closed map.
+ \item Let \(H\) be a subgroup of \(G\); let \(p : G \rightarrow G/H\) be the quotient map. If \(H\) is compact, show that \(p\) is a closed map.
  \item Let \(H\) be a compact subgroup of \(G\). Show that if \(G/H\) is compact, then \(G\) is compact.
  \end{enumerate}
 \end{enumerate}
-\booksection{27}{Compact Subspaces of the Real Line}
+\index{Linear continuum!compactsubspaces@compact subspaces}\index{Perfect map}\index{Perfect map!compactness@and compactness}\booksection{27}{Compact Subspaces of the Real Line}
 
-The theorems of the preceding section enable us to construct new compact spaces from existing ones, but in order to get very far we have to find some compact spaces to start with. The natural place to begin is the real line; we shall prove that every closed interval in \(\mathbb{R}\) is compact. Applications include the \idx[extreme value theorem]{Extreme value theorem} and the uniform continuity theorem of calculus, suitably generalized. We also give a characterization of all compact subspaces of \(\mathbb{R}^{n}\), and a proof of the uncountability of the set of real numbers.
+\index{Linear continuum!compactsubspaces@compact subspaces}The theorems of the preceding section enable us to construct new compact spaces from existing ones, but in order to get very far we have to find some compact spaces to start with. The natural place to begin is the real line; we shall prove that every closed interval in \(\mathbb{R}\) is compact. Applications include the extreme value theorem and the uniform continuity theorem of calculus, suitably generalized. We also give a characterization of all compact subspaces of \(\mathbb{R}^{n}\), and a proof of the uncountability of the set of real numbers.
 
-It turns out that in order to prove every closed interval in \(\mathbb{R}\) is compact, we need only one of the order properties of the real line-the least upper bound property. We shall prove the theorem using only this hypothesis; then it will apply not only to the real line, but to well-ordered sets and other ordered sets as well.
+\index{Perfect map!compactness@and compactness}\index{Least upper bound property!compactness@and compactness}\index{Well-ordered set!compactsubspaces@compact subspaces}It turns out that in order to prove every closed interval in \(\mathbb{R}\) is compact, we need only \textit{one} of the order properties of the real line-the least upper bound property. We shall prove the theorem using only this hypothesis; then it will apply not only to the real line, but to well-ordered sets and other ordered sets as well.
 
-\begin{theorem}
+\index{Topological group!closednessofab@closedness of $A \cdot B$}\begin{theorem}
 \label{thm:\thetheorem}
- Let \(X\) be a simply ordered set having the least upper bound property. In the order topology, each closed interval in \(X\) is compact.
+\index{Order topology!compactsubspaces@compact subspaces} Let \(X\) be a simply ordered set having the least upper bound property. In the order topology, each closed interval in \(X\) is compact.
 
 \end{theorem}
 \begin{proof}
-Step 1. Given \(a < b\), let \(\mathcal{A}\) be a covering of \([ {a,b}]\) by sets open in \([ {a,b}]\) in the subspace topology (which is the same as the order topology). We wish to prove the existence of a finite subcollection of \(\mathcal{A}\) covering \([ {a,b}]\). First we prove the following: If \(x\) is a point of \([ {a,b}]\) different from \(b\), then there is a point \(y > x\) of \([ {a,b}]\) such that the interval \([ {x,y}]\) can be covered by at most two elements of \(\mathcal{A}\).
+\index{Intervals in R:!compactness@compactness}\index{Compactness!perfectmaps@and perfect maps}\index{Compactness!leastupperboundproperty@and least upper bound property}\index{Compactness!ordertopology@in order topology}\index{Compactness!closedintervalsinr@of closed intervals in R}\textit{Step 1.} Given \(a < b\), let \(\mathcal{A}\) be a covering of \([ {a,b}]\) by sets open in \([ {a,b}]\) in the subspace topology (which is the same as the order topology). We wish to prove the existence of a finite subcollection of \(\mathcal{A}\) covering \([ {a,b}]\). First we prove the following: If \(x\) is a point of \([ {a,b}]\) different from \(b\), then there is a point \(y > x\) of \([ {a,b}]\) such that the interval \([ {x,y}]\) can be covered by at most two elements of \(\mathcal{A}\).
 
 If \(x\) has an immediate successor in \(X\), let \(y\) be this immediate successor. Then \([ {x,y}]\) consists of the two points \(x\) and \(y\), so that it can be covered by at most two elements of \(\mathcal{A}\). If \(x\) has no immediate successor in \(X\), choose an element \(A\) of \(\mathcal{A}\) containing \(x\). Because \(x \neq b\) and \(A\) is open, \(A\) contains an interval of the form \(\lbrack x,c)\), for some \(c\) in \([ {a,b}]\). Choose a point \(y\) in \((x, c)\); then the interval \([ {x,y}]\) is covered by the single element \(A\) of \(\mathcal{A}\).
 
-Step 2. Let \(C\) be the set of all points \(y > a\) of \([ {a,b}]\) such that the interval \([ {a,y}]\) can be covered by finitely many elements of \(\mathcal{A}\). Applying Step 1 to the case \(x = a\), we see that there exists at least one such \(y\), so \(C\) is not empty. Let \(c\) be the least upper bound of the set \(C\) ; then \(a < c \leq b\).
+\textit{Step 2.} Let \(C\) be the set of all points \(y > a\) of \([ {a,b}]\) such that the interval \([ {a,y}]\) can be covered by finitely many elements of \(\mathcal{A}\). Applying Step 1 to the case \(x = a\), we see that there exists at least one such \(y\), so \(C\) is not empty. Let \(c\) be the least upper bound of the set \(C\); then \(a < c \leq b\).
 
-Step 3. We show that \(c\) belongs to \(C\) ; that is, we show that the interval \([ {a,c}]\) can be covered by finitely many elements of \(\mathcal{A}\). Choose an element \(A\) of \(\mathcal{A}\) containing \(c\) ; since \(A\) is open, it contains an interval of the form \((d,c\rbrack\) for some \(d\) in \([ {a,b}]\). If \(c\) is not in \(C\), there must be a point \(z\) of \(C\) lying in the interval \((d, c)\), because otherwise \(d\) would be a smaller upper bound on \(C\) than \(c\). See \hyperref[fig:27.1]{Figure 27.1}. Since \(z\) is in \(C\), the interval \([ {a,z}]\) can be covered by finitely many, say \(n\), elements of \(\mathcal{A}\). Now \([ {z,c}]\) lies in the single element \(A\) of \(\mathcal{A}\), hence \([ {a,c}] = [ {a,z}] \cup [ {z,c}]\) can be covered by \(n + 1\) elements of \(\mathcal{A}\). Thus \(c\) is in \(C\), contrary to assumption.
+\textit{Step 3.} We show that \(c\) belongs to \(C\); that is, we show that the interval \([ {a,c}]\) can be covered by finitely many elements of \(\mathcal{A}\). Choose an element \(A\) of \(\mathcal{A}\) containing \(c\); since \(A\) is open, it contains an interval of the form \((d,c\rbrack\) for some \(d\) in \([ {a,b}]\). If \(c\) is not in \(C\), there must be a point \(z\) of \(C\) lying in the interval \((d, c)\), because otherwise \(d\) would be a smaller upper bound on \(C\) than \(c\). See \hyperref[fig:27.1]{Figure 27.1}. Since \(z\) is in \(C\), the interval \([ {a,z}]\) can be covered by finitely many, say \(n\), elements of \(\mathcal{A}\). Now \([ {z,c}]\) lies in the single element \(A\) of \(\mathcal{A}\), hence \([ {a,c}] = [ {a,z}] \cup [ {z,c}]\) can be covered by \(n + 1\) elements of \(\mathcal{A}\). Thus \(c\) is in \(C\), contrary to assumption.
 
 \munkresfig[0.4]{27.1}[Figure 27.1]
 \munkresfig[0.3]{27.2}[Figure 27.2]
-Step 4. Finally, we show that \(c = b\), and our theorem is proved. Suppose that \(c < b\). Applying Step 1 to the case \(x = c\), we conclude that there exists a point \(y > c\) of \([ {a,b}]\) such that the interval \([ {c,y}]\) can be covered by finitely many elements of \(\mathcal{A}\). See \hyperref[fig:27.2]{Figure 27.2}. We proved in Step 3 that \(c\) is in \(C\), so \([ {a,c}]\) can be covered by finitely many elements of \(\mathcal{A}\). Therefore, the interval
+\textit{Step 4.} Finally, we show that \(c = b\), and our theorem is proved. Suppose that \(c < b\). Applying Step 1 to the case \(x = c\), we conclude that there exists a point \(y > c\) of \([ {a,b}]\) such that the interval \([ {c,y}]\) can be covered by finitely many elements of \(\mathcal{A}\). See \hyperref[fig:27.2]{Figure 27.2}. We proved in Step 3 that \(c\) is in \(C\), so \([ {a,c}]\) can be covered by finitely many elements of \(\mathcal{A}\). Therefore, the interval
 
 \[
 [ {a,y}] = [ {a,c}] \cup [ {c,y}]
@@ -932,12 +932,12 @@ Step 4. Finally, we show that \(c = b\), and our theorem is proved. Suppose that
 can also be covered by finitely many elements of \(\mathcal{A}\). This means that \(y\) is in \(C\), contradicting the fact that \(c\) is an upper bound on \(C\).
 \end{proof}
 
-\begin{corollary}
+\index{Compactness!randrn@in $R$ and $R^{n}$}\begin{corollary}
 \label{cor:\thetheorem}
  Every closed interval in \(\mathbb{R}\) is compact.
 \end{corollary}
 
-Now we characterize the compact subspaces of \(\mathbb{R}^{n}\) :
+\index{rn@$R^{n}$!compactsubspaces@compact subspaces}Now we characterize the compact subspaces of \(\mathbb{R}^{n}\) :
 
 \begin{theorem}
 \label{thm:\thetheorem}
@@ -945,7 +945,7 @@ Now we characterize the compact subspaces of \(\mathbb{R}^{n}\) :
 
 \end{theorem}
 \begin{proof}
-It will suffice to consider only the metric \(\rho\) ; the inequalities
+It will suffice to consider only the metric \(\rho\); the inequalities
 
 \[
 \rho ( {x,y}) \leq d( {x,y}) \leq \sqrt{n}\rho ( {x,y})
@@ -959,15 +959,15 @@ Suppose that \(A\) is compact. Then, by \hyperref[thm:26.3]{Theorem 26.3}, it is
 \]
 whose union is all of \(\mathbb{R}^{n}\). Some finite subcollection covers \(A\). It follows that \(A \subset\) \(B_{\rho }( {0,M})\) for some \(M\). Therefore, for any two points \(x\) and \(y\) of \(A\), we have \(\rho ( {x,y}) \leq\) \({2M}\). Thus \(A\) is bounded under \(\rho\).
 
-Conversely, suppose that \(A\) is closed and bounded under \(\rho\) ; suppose that \(\rho ( {x,y}) \leq\) \(N\) for every pair \(x,y\) of points of \(A\). Choose a point \(x_{0}\) of \(A\), and let \(\rho ( {x_{0},\mathbf{0}}) = b\). The triangle inequality implies that \(\rho ( {x,\mathbf{0}}) \leq N + b\) for every \(x\) in \(A\). If \(P = N + b\), then \(A\) is a subset of the cube \([ -P,P{] }^{n}\), which is compact. Being closed, \(A\) is also compact.
+\index{R (reals)!compactsubspaces@compact subspaces}\index{Intervals in R:!compactness@compactness}\index{Compactness!closedintervalsinr@of closed intervals in R}Conversely, suppose that \(A\) is closed and bounded under \(\rho\); suppose that \(\rho ( {x,y}) \leq\) \(N\) for every pair \(x,y\) of points of \(A\). Choose a point \(x_{0}\) of \(A\), and let \(\rho ( {x_{0},\mathbf{0}}) = b\). The triangle inequality implies that \(\rho ( {x,\mathbf{0}}) \leq N + b\) for every \(x\) in \(A\). If \(P = N + b\), then \(A\) is a subset of the cube \([ -P,P{] }^{n}\), which is compact. Being closed, \(A\) is also compact.
 
-Students often remember this theorem as stating that the collection of compact sets in a metric space equals the collection of closed and bounded sets. This statement is clearly ridiculous as it stands, because the question as to which sets are bounded depends for its answer on the metric, whereas which sets are compact depends only on the topology of the space.
+Students often remember this theorem as stating that the collection of compact sets in a \textit{metric space} equals the collection of closed and bounded sets. This statement is clearly ridiculous as it stands, because the question as to which sets are bounded depends for its answer on the metric, whereas which sets are compact depends only on the topology of the space.
 \end{proof}
 
-\begin{centeredblock*}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- The unit sphere \(S^{n - 1}\) and the closed unit ball \(B^{n}\) in \(\mathbb{R}^{n}\) are compact because they are closed and bounded. The set
+\index{bn@$B^{n}$!compactness@compactness} The unit sphere \(S^{n - 1}\) and the closed unit ball \(B^{n}\) in \(\mathbb{R}^{n}\) are compact because they are closed and bounded. The set
 
 \[
 A = \{ x \times ( {1/x}) \mid 0 < x \leq 1\}
@@ -979,15 +979,15 @@ S = \{ x \times ( {\sin ( {1/x}) }) \mid 0 < x \leq 1\}
 \]
 is bounded in \(\mathbb{R}^{2}\), but it is not compact because it is not closed.
 \end{example}
-\end{centeredblock*}
+\end{exampleblock}
 
-Now we prove the extreme value theorem of calculus, in suitably generalized form.
+\index{Maximum value theorem:!general@general}Now we prove the extreme value theorem of calculus, in suitably generalized form.
 
-\begin{theorem}
-\label{thm:\thetheorem}[Extreme value theorem]
+\index{Extreme value theorem}\index{sn unit sphere@$S^{n}$ (unit sphere)!compactness@compactness}\begin{theorem}[Extreme value theorem]
+\label{thm:\thetheorem}
  Let \(f : X \rightarrow Y\) be continuous, where \(Y\) is an ordered set in the order topology. If \(X\) is compact, then there exist points \(c\) and \(d\) in \(X\) such that \(f( c) \leq f(x) \leq f( d)\) for every \(x \in X\).
 
-The extreme value theorem of calculus is the special case of this theorem that occurs when we take \(X\) to be a closed interval in \(\mathbb{R}\) and \(Y\) to be \(\mathbb{R}\).
+\textnormal{The extreme value theorem of calculus is the special case of this theorem that occurs when we take \(X\) to be a closed interval in \(\mathbb{R}\) and \(Y\) to be \(\mathbb{R}\).}
 
 \end{theorem}
 \begin{proof}
@@ -1011,10 +1011,10 @@ A similar argument shows that \(A\) has a smallest element.
 Now we prove the uniform continuity theorem of calculus. In the process, we are led to introduce a new notion that will prove to be surprisingly useful, that of a \idx[Lebesgue number]{Lebesgue number} for an open covering of a metric space. First, a preliminary notion:
 
 \begin{definition}
- Let (X, d) be a metric space; let \(A\) be a nonempty subset of \(X\). For each \(x \in X\), we define the \idx[distance from \(x\) to \(A\)]{Distance from \(x\) to \(A\)} by the equation
+Let (X, d) be a metric space; let \(A\) be a nonempty subset of \(X\). For each \(x \in X\), we define the \idx[distance from \(x\) to \(A\)]{Distance from \(x\) to \(A\)} by the equation
 
 \[
-d( {x,A}) = \inf \{ d( {x,a}) \mid a \in A\}.
+\index{d(x, A)}d( {x,A}) = \inf \{ d( {x,a}) \mid a \in A\}.
 \]
 \end{definition}
 
@@ -1036,18 +1036,18 @@ d( {x,A}) - d( {y,A}) \leq d( {x,y}).
 
 The same inequality holds with \(x\) and \(y\) interchanged; continuity of the function \(d( {x,A})\) follows.
 
-Now we introduce the notion of Lebesgue number. Recall that the diameter of a bounded subset \(A\) of a metric space (X, d) is the number
+Now we introduce the notion of Lebesgue number. Recall that the \textit{diameter} of a bounded subset \(A\) of a metric space (X, d) is the number
 
 \[
 \sup \{ {d( {a_{1},a_{2}}) \mid {a}_{1},a_{2} \in A}\}.
 \]
 
-\begin{lemma}
-\label{lem:\thetheorem}[The Lebesgue number lemma]
+\begin{lemma}[The Lebesgue number lemma]
+\index{Lebesgue number lemma}\label{lem:\thetheorem}
  Let \(\mathcal{A}\) be an open covering of the metric space (X, d). If \(X\) is compact, there is a \(\delta > 0\) such that for each subset of \(X\) having diameter less than \(\delta\), there exists an element of \(\mathcal{A}\) containing it.
 \end{lemma}
 
-The number \(\delta\) is called a Lebesgue number for the covering \(\mathcal{A}\).
+The number \(\delta\) is called a \textbf{\textsl{Lebesgue number}} for the covering \(\mathcal{A}\).
 
 \begin{proof}
 Let \(\mathcal{A}\) be an open covering of \(X\). If \(X\) itself is an element of \(\mathcal{A}\), then any positive number is a Lebesgue number for \(\mathcal{A}\). So assume \(X\) is not an element of \(\mathcal{A}\).
@@ -1058,14 +1058,14 @@ Choose a finite subcollection \(\{ {A_{1},\ldots ,A_{n}}\}\) of \(\mathcal{A}\) 
 f(x) = \frac{1}{n}\mathop{\sum }\limits_{{i = 1}}^{n}d( {x,C_{i}}).
 \]
 
-We show that \(f(x) > 0\) for all \(x\). Given \(x \in X\), choose \(i\) so that \(x \in {A}_{i}\). Then choose \(\epsilon\) so the \(\epsilon\) -neighborhood of \(x\) lies in \(A_{i}\). Then \(d( {x,C_{i}}) \geq \epsilon\), so that \(f(x) \geq \epsilon /n\).
+We show that \(f(x) > 0\) for all \(x\). Given \(x \in X\), choose \(i\) so that \(x \in {A}_{i}\). Then choose \(\epsilon\) so the \(\epsilon\)-neighborhood of \(x\) lies in \(A_{i}\). Then \(d( {x,C_{i}}) \geq \epsilon\), so that \(f(x) \geq \epsilon /n\).
 
-Since \(f\) is continuous, it has a minimum value \(\delta\) ; we show that \(\delta\) is our required Lebesgue number Let \(B\) be a subset of \(X\) of diameter less than \(\delta\). Choose a point \(x_{0}\) of \(B\), then \(B\) lies in the \(\delta\) -neighborhood of \(x_{0}\). Now
+Since \(f\) is continuous, it has a minimum value \(\delta\); we show that \(\delta\) is our required Lebesgue number Let \(B\) be a subset of \(X\) of diameter less than \(\delta\). Choose a point \(x_{0}\) of \(B\), then \(B\) lies in the \(\delta\)-neighborhood of \(x_{0}\). Now
 
 \[
 \delta \leq f( x_{0}) \leq d( {x_{0},C_{m}})
 \]
-where \(d( {x_{0},C_{m}})\) is the largest of the numbers \(d( {x_{0},C_{i}})\). Then the \(\delta\) -neighborhood of \(x_{0}\) is contained in the element \(A_{m} = X - C_{m}\) of the covering \(\mathcal{A}\).
+where \(d( {x_{0},C_{m}})\) is the largest of the numbers \(d( {x_{0},C_{i}})\). Then the \(\delta\)-neighborhood of \(x_{0}\) is contained in the element \(A_{m} = X - C_{m}\) of the covering \(\mathcal{A}\).
 \end{proof}
 
 \begin{definition}
@@ -1076,8 +1076,8 @@ d_{X}( {x_{0},x_{1}}) < \delta \Rightarrow {d}_{Y}( {f( x_{0}),f( x_{1}) }) < \e
 \]
 \end{definition}
 
-\begin{theorem}
-\label{thm:\thetheorem}[Uniform continuity theorem]
+\begin{theorem}[Uniform continuity theorem]
+\index{Uniform continuity theorem}\label{thm:\thetheorem}
  Let \(f : X \rightarrow Y\) be a continuous map of the compact metric space \(( {X,d_{X}})\) to the metric space \(( {Y,d_{Y}})\). Then \(f\) is uniformly continuous.
 
 \end{theorem}
@@ -1099,7 +1099,7 @@ Finally, we prove that the real numbers are uncountable. The interesting thing a
 \begin{proof}
 Step 1. We show first that given any nonempty open set \(U\) of \(X\) and any point \(x\) of \(X\), there exists a nonempty open set \(V\) contained in \(U\) such that \(x \notin \bar{V}\).
 
-Choose a point \(y\) of \(U\) different from \(x\) ; this is possible if \(x\) is in \(U\) because \(x\) is not an isolated point of \(X\) and it is possible if \(x\) is not in \(U\) simply because \(U\) is nonempty. Now choose disjoint open sets \(W_{1}\) and \(W_{2}\) about \(x\) and \(y\), respectively. Then the set \(V = W_{2} \cap U\) is the desired open set, it is contained in \(U\), it is nonempty because it contains \(y\), and its closure does not contain \(x\). See \hyperref[fig:27.3]{Figure 27.3}
+\index{Uncountability:!r@of R}\index{R (reals)!uncountability@uncountability}Choose a point \(y\) of \(U\) different from \(x\); this is possible if \(x\) is in \(U\) because \(x\) is not an isolated point of \(X\) and it is possible if \(x\) is not in \(U\) simply because \(U\) is nonempty. Now choose disjoint open sets \(W_{1}\) and \(W_{2}\) about \(x\) and \(y\), respectively. Then the set \(V = W_{2} \cap U\) is the desired open set, it is contained in \(U\), it is nonempty because it contains \(y\), and its closure does not contain \(x\). See \hyperref[fig:27.3]{Figure 27.3}
 
 Step 2. We show that given \(f : \mathbb{Z}_{ + } \rightarrow X\), the function \(f\) is not surjective. It follows that \(X\) is uncountable.
 
@@ -1112,75 +1112,75 @@ Let \(x_{n} = f(n)\). Apply Step 1 to the nonempty open set \(U = X\) to choose 
 of nonempty closed sets of \(X\). Because \(X\) is compact, there is a point \(x \in \bigcap {\bar{V}}_{n}\), by \hyperref[thm:26.9]{Theorem 26.9}. Now \(x\) cannot equal \(x_{n}\) for any \(n\), since \(x\) belongs to \(\bar{V}_{n}\) and \(x_{n}\) does not.
 \end{proof}
 
-\begin{corollary}
+\index{uaepsilon@$U(A,\varepsilon)$}\index{epsilon neighborhood of a set@$\varepsilon$-neighborhood of a set}\index{Connectedness!rk@of $R_{K}$}\begin{corollary}
 \label{cor:\thetheorem}
  Every closed interval in \(\mathbb{R}\) is uncountable.
 \end{corollary}
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\arabic*., ref=\arabic*]
-\item Prove that if \(X\) is an ordered set in which every closed interval is compact, then \(X\) has the least upper bound property.
-\item Let \(X\) be a metric space with metric \(d\) ; let \(A \subset X\) be nonempty.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\item\index{Least upper bound property!compactness@and compactness} Prove that if \(X\) is an ordered set in which every closed interval is compact, then \(X\) has the least upper bound property.
+\item Let \(X\) be a metric space with metric \(d\); let \(A \subset X\) be nonempty.
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Show that \(d( {x,A}) = 0\) if and only if \(x \in \bar{A}\).
  \item Show that if \(A\) is compact, \(d( {x,A}) = d( {x,a})\) for some \(a \in A\).
- \item Define the \(\epsilon\) -neighborhood of \(A\) in \(X\) to be the set \[ U( {A,\epsilon }) = \{ x \mid d( {x,A}) < \epsilon \}. \] Show that \(U( {A,\epsilon })\) equals the union of the open balls \(B_{d}( {a,\epsilon })\) for \(a \in A\)
- \item Assume that \(A\) is compact; let \(U\) be an open set containing \(A\). Show that some \(\epsilon\) -neighborhood of \(A\) is contained in \(U\).
+ \item Define the \textit{\(\epsilon\)-neighborhood} of \(A\) in \(X\) to be the set \[ U( {A,\epsilon }) = \{ x \mid d( {x,A}) < \epsilon \}. \] Show that \(U( {A,\epsilon })\) equals the union of the open balls \(B_{d}( {a,\epsilon })\) for \(a \in A\)
+ \item Assume that \(A\) is compact; let \(U\) be an open set containing \(A\). Show that some \(\epsilon\)-neighborhood of \(A\) is contained in \(U\).
  \item Show the result in (d) need not hold if \(A\) is closed but not compact.
  \end{enumerate}
-\item Recall that \(\mathbb{R}_{K}\) denotes \(\mathbb{R}\) in the \(K\) -topology.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+\item\index{rk@$R_{K}$!connectedness@connectedness} Recall that \(\mathbb{R}_{K}\) denotes \(\mathbb{R}\) in the \(K\)-topology.
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Show that \([ {0,1}]\) is not compact as a subspace of \(\mathbb{R}_{K}\).
- \item Show that \(\mathbb{R}_{K}\) is connected. [Hint \(( {-\infty, 0})\) and \(( {0,\infty })\) inherit their usual topologies as subspaces of \(\mathbb{R}_{K}\).]
+ \item Show that \(\mathbb{R}_{K}\) is connected. [\textit{Hint} \(( {-\infty, 0})\) and \(( {0,\infty })\) inherit their usual topologies as subspaces of \(\mathbb{R}_{K}\).]
  \item Show that \(\mathbb{R}_{K}\) is not path connected.
  \end{enumerate}
-\item Show that a connected metric space having more than one point is uncountable.
-\item Let \(X\) be a compact Hausdorff space, let \(\{ A_{n}\}\) be a countable collection of closed sets of \(X\). Show that if each set \(A_{n}\) has empty interior in \(X\), then the union \(\cup {A}_{n}\) has empty interior in \(X\). [Hint: Imitate the proof of Theorem 27.7.] This is a special case of the Baire category theorem, which we shall study in Chapter 8.
+\item\index{Limit point compactness} Show that a connected metric space having more than one point is uncountable.
+\item\index{Baire category theorem!specialcase@special case} Let \(X\) be a compact Hausdorff space, let \(\{ A_{n}\}\) be a countable collection of closed sets of \(X\). Show that if each set \(A_{n}\) has empty interior in \(X\), then the union \(\cup {A}_{n}\) has empty interior in \(X\). [\textit{Hint}: Imitate the proof of Theorem 27.7.] This is a special case of the \textit{Baire category theorem}, which we shall study in Chapter 8.
 \item Let \(A_{0}\) be the closed interval \([ {0,1}]\) in \(\mathbb{R}\). Let \(A_{1}\) be the set obtained from \(A_{0}\) by deleting its ``middle third'' \(( {\frac{1}{3},\frac{2}{3}})\). Let \(A_{2}\) be the set obtained from \(A_{1}\) by deleting its ``middle thirds'' \(( {\frac{1}{9},\frac{2}{9}})\) and \(( {\frac{7}{9},\frac{8}{9}})\) In general, define \(A_{n}\) by the equation \[ A_{n} = A_{n - 1} - \mathop{\bigcup }\limits_{{k = 0}}^{\infty }( {\frac{1 + {3k}}{3^{n}},\frac{2 + {3k}}{3^{n}}}). \] The intersection \[ C = \mathop{\bigcap }\limits_{{n \in {\mathbb{Z}}_{ + }}}A_{n} \] is called the \idx[Cantor set]{Cantor set}; it is a subspace of \([ {0,1}]\)
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Show that \(C\) is totally disconnected.
  \item Show that \(C\) is compact.
- \item Show that each set \(A_{n}\) is a union of finitely many disjoint closed intervals of length \(1/3^{n}\) ; and show that the end points of these intervals lie in \(C\).
+ \item Show that each set \(A_{n}\) is a union of finitely many disjoint closed intervals of length \(1/3^{n}\); and show that the end points of these intervals lie in \(C\).
  \item Show that \(C\) has no isolated points.
  \item Conclude that \(C\) is uncountable.
  \end{enumerate}
 \end{enumerate}
 \booksection{28}{Limit Point Compactness}
 
-As indicated when we first mentioned compact sets, there are other formulations of the notion of compactness that are frequently useful. In this section we introduce one of them. Weaker in general than compactness, it coincides with compactness for metrizable spaces.
+\index{Compactness!vslimitpointcompactness@vs. limit point compactness}As indicated when we first mentioned compact sets, there are other formulations of the notion of compactness that are frequently useful. In this section we introduce one of them. Weaker in general than compactness, it coincides with compactness for metrizable spaces.
 
 \begin{definition}
- A space \(X\) is said to be limit point compact if every infinite subset of \(X\) has a limit point.
+ A space \(X\) is said to be \textbf{\textsl{limit point compact}} if every infinite subset of \(X\) has a limit point.
 \end{definition}
 
-In some ways this property is more natural and intuitive than that of compactness. In the early days of topology, it was given the name ``compactness,'' while the open covering formulation was called ``\idx[bicompactness]{Bicompactness}.'' Later, the word ``compact'' was shifted to apply to the open covering definition, leaving this one to search for a new name. It still has not found a name on which everyone agrees. On historical grounds, some call it ``Fréchet compactness'', others call it the ``Bolzano-Weierstrass property''. We have invented the term ``limit point compactness''. It seems as good a term as any; at least it describes what the property is about.
+In some ways this property is more natural and intuitive than that of compactness. In the early days of topology, it was given the name ``compactness,'' while the open covering formulation was called ``\index{Bicompactness}bicompactness.'' Later, the word ``compact'' was shifted to apply to the open covering definition, leaving this one to search for a new name. It still has not found a name on which everyone agrees. On historical grounds, some call it ``Fréchet compactness'', others call it the ``Bolzano-Weierstrass property''. We have invented the term ``limit point compactness''. It seems as good a term as any; at least it describes what the property is about.
 
 \begin{theorem}
 \label{thm:\thetheorem}
-Compactness implies limit point compactness, but not conversely.
+\index{Limit point compactness!vscompactness@vs. compactness}\index{Compactness!vssequentialcompactness@vs. sequential compactness}Compactness implies limit point compactness, but not conversely.
 \end{theorem}
 
 \begin{proof}
 Let \(X\) be a compact space. Given a subset \(A\) of \(X\), we wish to prove that if \(A\) is infinite, then \(A\) has a limit point. We prove the contrapositive-if \(A\) has no limit point, then \(A\) must be finite.
 
-So suppose \(A\) has no limit point. Then \(A\) contains all its limit points, so that \(A\) is closed. Furthermore, for each \(a \in A\) we can choose a neighborhood \(U_{a}\) of \(a\) such that \(U_{a}\) intersects \(A\) in the point \(a\) alone. The space \(X\) is covered by the open set \(X - A\) and the open sets \(U_{a}\) ; being compact, it can be covered by finitely many of these sets. Since \(X - A\) does not intersect \(A\), and each set \(U_{a}\) contains only one point of \(A\), the set \(A\) must be finite.
+So suppose \(A\) has no limit point. Then \(A\) contains all its limit points, so that \(A\) is closed. Furthermore, for each \(a \in A\) we can choose a neighborhood \(U_{a}\) of \(a\) such that \(U_{a}\) intersects \(A\) in the point \(a\) alone. The space \(X\) is covered by the open set \(X - A\) and the open sets \(U_{a}\); being compact, it can be covered by finitely many of these sets. Since \(X - A\) does not intersect \(A\), and each set \(U_{a}\) contains only one point of \(A\), the set \(A\) must be finite.
 \end{proof}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Let \(Y\) consist of two points, give \(Y\) the topology consisting of \(Y\) and the empty set. Then the space \(X = \mathbb{Z}_{ + } \times Y\) is limit point compact, for every nonempty subset of \(X\) has a limit point. It is not compact, for the covering of \(X\) by the open sets \(U_{n} = \{ n\} \times Y\) has no finite subcollection covering \(X\)
+ Let \(Y\) consist of two points, give \(Y\) the topology consisting of \(Y\) and the empty set. Then the space \(X = \mathbb{Z}_{ + } \times Y\) is limit point compact, for \textit{every} nonempty subset of \(X\) has a limit point. It is not compact, for the covering of \(X\) by the open sets \(U_{n} = \{ n\} \times Y\) has no finite subcollection covering \(X\)
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Here is a less trivial example. Consider the minimal uncountable well-ordered set \(S_{\Omega }\), in the order topology. The space \(S_{\Omega }\) is not compact, since it has no largest element. However, it is limit point compact. Let \(A\) be an infinite subset of \(S_{\Omega }\). Choose a subset \(B\) of \(A\) that is countably infinite. Being countable, the set \(B\) has an upper bound \(b\) in \(S_{\Omega }\) ; then \(B\) is a subset of the interval \([ {a_{0},b}]\) of \(S_{\Omega }\), where \(a_{0}\) is the smallest element of \(S_{\Omega }\). Since \(S_{\Omega }\) has the least upper bound property, the interval \([ {a_{0},b}]\) is compact. By the preceding theorem, \(B\) has a limit point \(x\) in \([ {a_{0},b}]\). The point \(x\) is also a limit point of \(A\). Thus \(S_{\Omega }\) is limit point compact.
+\index{Compactness!vslimitpointcompactness@vs. limit point compactness} Here is a less trivial example. Consider the minimal uncountable well-ordered set \(S_{\Omega }\), in the order topology. The space \(S_{\Omega }\) is not compact, since it has no largest element. However, it is limit point compact. Let \(A\) be an infinite subset of \(S_{\Omega }\). Choose a subset \(B\) of \(A\) that is countably infinite. Being countable, the set \(B\) has an upper bound \(b\) in \(S_{\Omega }\); then \(B\) is a subset of the interval \([ {a_{0},b}]\) of \(S_{\Omega }\), where \(a_{0}\) is the smallest element of \(S_{\Omega }\). Since \(S_{\Omega }\) has the least upper bound property, the interval \([ {a_{0},b}]\) is compact. By the preceding theorem, \(B\) has a limit point \(x\) in \([ {a_{0},b}]\). The point \(x\) is also a limit point of \(A\). Thus \(S_{\Omega }\) is limit point compact.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-We now show these two versions of compactness coincide for metrizable spaces; for this purpose, we introduce yet another version of compactness called \idx[sequential compactness]{Sequential compactness}. This result will be used in Chapter 7.
+\index{Limit point compactness!vscompactness@vs. compactness}\index{Compactness!vssequentialcompactness@vs. sequential compactness}\index{Sequential compactness!vscompactness@vs. compactness}We now show these two versions of compactness coincide for metrizable spaces; for this purpose, we introduce yet another version of compactness called \idxit[sequential compactness]{Sequential compactness}. This result will be used in Chapter 7.
 
 \begin{definition}
  Let \(X\) be a topological space. If \(( x_{n})\) is a sequence of points of \(X\), and if
@@ -1188,10 +1188,10 @@ We now show these two versions of compactness coincide for metrizable spaces; fo
 \[
 n_{1} < n_{2} < \cdots < n_{i} < \cdots
 \]
-is an increasing sequence of positive integers, then the sequence \(( y_{i})\) defined by setting \(y_{i} = x_{n_{i}}\) is called a \idx[subsequence]{Subsequence} of the sequence \(( x_{n})\). The space \(X\) is said to be sequentially compact if every sequence of points of \(X\) has a convergent subsequence.
+is an increasing sequence of positive integers, then the sequence \(( y_{i})\) defined by setting \(y_{i} = x_{n_{i}}\) is called a \idx[subsequence]{Subsequence} of the sequence \(( x_{n})\). The space \(X\) is said to be \textbf{\textsl{sequentially compact}} if every sequence of points of \(X\) has a convergent subsequence.
 \end{definition}
 
-*Theorem 28.2. Let \(X\) be a metrizable space. Then the following are equivalent:
+\textbf{*Theorem 28.2.} {\ThmBody Let \(X\) be a metrizable space. Then the following are equivalent:}
 
 \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\arabic*), align=left]
 \item \(X\) is compact.
@@ -1199,7 +1199,7 @@ is an increasing sequence of positive integers, then the sequence \(( y_{i})\) d
 \item \(X\) is sequentially compact.
 \end{enumerate}
 
-Proof. We have already proved that (1) \(\Rightarrow\) (2). To show that (2) \(\Rightarrow\) (3), assume that \(X\) is limit point compact. Given a sequence \(( x_{n})\) of points of \(X\), consider the set \(A = \{ {x_{n} \mid n \in {\mathbb{Z}}_{ + }}\}\). If the set \(A\) is finite, then there is a point \(x\) such that \(x = x_{n}\) for infinitely many values of \(n\). In this case, the sequence \(( x_{n})\) has a subsequence that is constant, and therefore converges trivially. On the other hand, if \(A\) is infinite, then \(A\) has a limit point \(x\). We define a subsequence of \(( x_{n})\) converging to \(x\) as follows: First choose \(n_{1}\) so that
+\textit{Proof.} We have already proved that (1) \(\Rightarrow\) (2). To show that (2) \(\Rightarrow\) (3), assume that \(X\) is limit point compact. Given a sequence \(( x_{n})\) of points of \(X\), consider the set \(A = \{ {x_{n} \mid n \in {\mathbb{Z}}_{ + }}\}\). If the set \(A\) is finite, then there is a point \(x\) such that \(x = x_{n}\) for infinitely many values of \(n\). In this case, the sequence \(( x_{n})\) has a subsequence that is constant, and therefore converges trivially. On the other hand, if \(A\) is infinite, then \(A\) has a limit point \(x\). We define a subsequence of \(( x_{n})\) converging to \(x\) as follows: First choose \(n_{1}\) so that
 
 \[
 x_{n_{1}} \in B( {x,1}) \text{.}
@@ -1217,66 +1217,66 @@ Finally, we show that \(( 3) \Rightarrow (1)\). This is the hardest part of the 
 
 First, we show that if \(X\) is sequentially compact, then the Lebesgue number lemma holds for \(X\). (This would follow from compactness, but compactness is what we are trying to prove!) Let \(\mathcal{A}\) be an open covering of \(X\). We assume that there is no \(\delta > 0\) such that each set of diameter less than \(\delta\) has an element of \(\mathcal{A}\) containing it, and derive a contradiction.
 
-Our assumption implies in particular that for each positive integer \(n\), there exists a set of diameter less than \(1/n\) that is not contained in any element of \(\mathcal{A}\) ; let \(C_{n}\) be such a set. Choose a point \(x_{n} \in {C}_{n}\), for each \(n\). By hypothesis, some subsequence \(( x_{n_{i}})\) of the sequence \(( x_{n})\) converges, say to the point \(a\). Now \(a\) belongs to some element \(A\) of the collection \(\mathcal{A}\) ; because \(A\) is open, we may choose an \(\epsilon > 0\) such that \(B( {a,\epsilon }) \subset A\). If \(i\) is large enough that \(1/n_{i} < \epsilon /2\), then the set \(C_{n_{i}}\) lies in the \(\epsilon /2\) -neighborhood of \(x_{n_{i}}\) ; if \(i\) is also chosen large enough that \(d( {x_{n_{i}},a}) < \epsilon /2\), then \(C_{n_{i}}\) lies in the \(\epsilon\) -neighborhood of \(a\). But this means that \(C_{n_{i}} \subset A\), contrary to hypothesis.
+Our assumption implies in particular that for each positive integer \(n\), there exists a set of diameter less than \(1/n\) that is not contained in any element of \(\mathcal{A}\); let \(C_{n}\) be such a set. Choose a point \(x_{n} \in {C}_{n}\), for each \(n\). By hypothesis, some subsequence \(( x_{n_{i}})\) of the sequence \(( x_{n})\) converges, say to the point \(a\). Now \(a\) belongs to some element \(A\) of the collection \(\mathcal{A}\); because \(A\) is open, we may choose an \(\epsilon > 0\) such that \(B( {a,\epsilon }) \subset A\). If \(i\) is large enough that \(1/n_{i} < \epsilon /2\), then the set \(C_{n_{i}}\) lies in the \(\epsilon /2\)-neighborhood of \(x_{n_{i}}\); if \(i\) is also chosen large enough that \(d( {x_{n_{i}},a}) < \epsilon /2\), then \(C_{n_{i}}\) lies in the \(\epsilon\)-neighborhood of \(a\). But this means that \(C_{n_{i}} \subset A\), contrary to hypothesis.
 
-Second, we show that if \(X\) is sequentially compact, then given \(\epsilon > 0\), there exists a finite covering of \(X\) by open \(\epsilon\) -balls. Once again, we proceed by contradiction. Assume that there exists an \(\epsilon > 0\) such that \(X\) cannot be covered by finitely many \(\epsilon\) -balls. Construct a sequence of points \(x_{n}\) of \(X\) as follows: First, choose \(x_{1}\) to be any point of \(X\). Noting that the ball \(B( {x_{1},\epsilon })\) is not all of \(X\) (otherwise \(X\) could be covered by a single \(\epsilon\) -ball), choose \(x_{2}\) to be a point of \(X\) not in \(B( {x_{1},\epsilon })\). In general, given \(x_{1},\ldots ,x_{n}\), choose \(x_{n + 1}\) to be a point not in the union
+Second, we show that if \(X\) is sequentially compact, then given \(\epsilon > 0\), there exists a finite covering of \(X\) by open \(\epsilon\)-balls. Once again, we proceed by contradiction. Assume that there exists an \(\epsilon > 0\) such that \(X\) cannot be covered by finitely many \(\epsilon\)-balls. Construct a sequence of points \(x_{n}\) of \(X\) as follows: First, choose \(x_{1}\) to be any point of \(X\). Noting that the ball \(B( {x_{1},\epsilon })\) is not all of \(X\) (otherwise \(X\) could be covered by a single \(\epsilon\)-ball), choose \(x_{2}\) to be a point of \(X\) not in \(B( {x_{1},\epsilon })\). In general, given \(x_{1},\ldots ,x_{n}\), choose \(x_{n + 1}\) to be a point not in the union
 
 \[
 B( {x_{1},\epsilon }) \cup \cdots \cup B( {x_{n},\epsilon }),
 \]
-using the fact that these balls do not cover \(X\). Note that by construction \(d( {x_{n + 1},x_{i}}) \geq\) \(\epsilon\) for \(i = 1,\ldots, n\). Therefore, the sequence \(( x_{n})\) can have no convergent subsequence; in fact, any ball of radius \(\epsilon /2\) can contain \(x_{n}\) for at most one value of \(n\).
+using the fact that these balls do not cover \(X\). Note that by construction \(d( {x_{n + 1},x_{i}}) \geq\) \(\epsilon\) for \(i = 1,\ldots, n\). Therefore, the sequence \(( x_{n})\) can have no convergent subsequence; in fact, any ball of radius \(\epsilon /2\) can contain \(x_{n}\) for at most \textit{one} value of \(n\).
 
-Finally, we show that if \(X\) is sequentially compact, then \(X\) is compact. Let \(\mathcal{A}\) be an open covering of \(X\). Because \(X\) is sequentially compact, the open covering \(\mathcal{A}\) has a Lebesgue number \(\delta\). Let \(\epsilon = \delta /3\) ; use sequential compactness of \(X\) to find a finite covering of \(X\) by open \(\epsilon\) -balls. Each of these balls has diameter at most \({2\delta }/3\), so it lies in an element of \(\mathcal{A}\). Choosing one such element of \(\mathcal{A}\) for each of these \(\epsilon\) -balls, we obtain a finite subcollection of \(\mathcal{A}\) that covers \(X\).
+Finally, we show that if \(X\) is sequentially compact, then \(X\) is compact. Let \(\mathcal{A}\) be an open covering of \(X\). Because \(X\) is sequentially compact, the open covering \(\mathcal{A}\) has a Lebesgue number \(\delta\). Let \(\epsilon = \delta /3\); use sequential compactness of \(X\) to find a finite covering of \(X\) by open \(\epsilon\)-balls. Each of these balls has diameter at most \({2\delta }/3\), so it lies in an element of \(\mathcal{A}\). Choosing one such element of \(\mathcal{A}\) for each of these \(\epsilon\)-balls, we obtain a finite subcollection of \(\mathcal{A}\) that covers \(X\).
 
-\begin{centeredblock}
-\begin{example}
+\begin{exampleblock}
+\index{Metrizability:!somegaandsbaromega@of $S_{\Omega}$ and $\bar{S}_{\Omega}$}\begin{example}
 \label{ex:\thesection.\theexample}
- Recall that \(\bar{S}_{\Omega }\) denotes the minimal uncountable well-ordered set \(S_{\Omega }\) with the point \(\Omega\) adjoined. (In the order topology, \(\Omega\) is a limit point of \(S_{\Omega }\), which is why we introduced the notation \(\bar{S}_{\Omega }\) for \(S_{\Omega } \cup \{ \Omega \}\), back in \S\ 10) It is easy to see that the space \(\bar{S}_{\Omega }\) is not metrizable, for it does not satisfy the sequence lemma: The point \(\Omega\) is a limit point of \(S_{\Omega }\), but it is not the limit of a sequence of points of \(S_{\Omega }\), for any sequence of points of \(S_{\Omega }\) has an upper bound in \(S_{\Omega }\). The space \(S_{\Omega }\), on the other hand, does satisfy the sequence lemma, as you can readily check. Nevertheless, \(S_{\Omega }\) is not metrizable, for it is limit point compact but not compact.
+\index{sbaromega@$\bar{S}_{\Omega}$!metrizability@metrizability}\index{somega@$S_{\Omega}$!metrizability@metrizability} Recall that \(\bar{S}_{\Omega }\) denotes the minimal uncountable well-ordered set \(S_{\Omega }\) with the point \(\Omega\) adjoined. (In the order topology, \(\Omega\) is a limit point of \(S_{\Omega }\), which is why we introduced the notation \(\bar{S}_{\Omega }\) for \(S_{\Omega } \cup \{ \Omega \}\), back in \S\ 10) It is easy to see that the space \(\bar{S}_{\Omega }\) is not metrizable, for it does not satisfy the sequence lemma: The point \(\Omega\) is a limit point of \(S_{\Omega }\), but it is not the limit of a sequence of points of \(S_{\Omega }\), for any sequence of points of \(S_{\Omega }\) has an upper bound in \(S_{\Omega }\). The space \(S_{\Omega }\), on the other hand, does satisfy the sequence lemma, as you can readily check. Nevertheless, \(S_{\Omega }\) is not metrizable, for it is limit point compact but not compact.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\arabic*., ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Give \({[ 0,1] }^{\omega }\) the uniform topology. Find an infinite subset of this space that has no limit point
 \item Show that \([ {0,1}]\) is not limit point compact as a subspace of \(\mathbb{R}_{\ell }\).
 \item Let \(X\) be limit point compact.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item If \(f : X \rightarrow Y\) is continuous, does it follow that \(f( X)\) is limit point compact?
  \item If \(A\) is a closed subset of \(X\), does it follow that \(A\) is limit point compact?
- \item If \(X\) is a subspace of the Hausdorff space \(Z\), does it follow that \(X\) is closed in \(Z\) ? We comment that it is not in general true that the product of two limit point compact spaces is limit point compact, even if the Hausdorff condition is assumed. But the examples are fairly sophisticated. See \cite{SteenSeebach1970}, Example II2.
+ \item If \(X\) is a subspace of the Hausdorff space \(Z\), does it follow that \(X\) is closed in \(Z\)? We comment that it is not in general true that the product of two limit point compact spaces is limit point compact, even if the Hausdorff condition is assumed. But the examples are fairly sophisticated. See \cite{SteenSeebach1970}, Example 112.
  \end{enumerate}
-\item A space \(X\) is said to be countably compact if every countable open covering of \(X\) contains a finite subcollection that covers \(X\). Show that for a \(T_{1}\) space \(X\), \idx[countable compactness]{Countable compactness} is equivalent to limit point compactness. [Hint: If no finite subcollection of \(U_{n}\) covers \(X\), choose \(x_{n} \notin {U}_{1} \cup \cdots \cup {U}_{n}\), for each \(n\).]
-\item Show that \(X\) is countably compact if and only if every nested sequence \(C_{1} \supset\) \(C_{2} \supset\) - of closed nonempty sets of \(X\) has a nonempty intersection.
-\item Let \((X, d)\) be a metric space. If \(f : X \rightarrow X\) satisfies the condition \[ d( {f(x),f( y) }) = d( {x,y}) \] for all \(x,y \in X\), then \(f\) is called an \idx[isometry]{Isometry} of \(X\). Show that if \(f\) is an isometry and \(X\) is compact, then \(f\) is bijective and hence a homeomorphism. [Hint: If \(a \notin f( X)\), choose \(\epsilon\) so that the \(\epsilon\) -neighborhood of \(a\) is disjoint from \(f( X)\). Set \(x_{1} = a\), and \(x_{n + 1} = f( x_{n})\) in general. Show that \(d( {x_{n},x_{m}}) \geq \epsilon\) for \(n \neq m\).]
-\item Let \((X, d)\) be a metric space. If \(f\) satisfies the condition \[ d( {f(x),f( y) }) < d( {x,y}) \] for all \(x,y \in X\) with \(x \neq y\), then \(f\) is called a \idx[shrinking map]{Shrinking map}. If there is a number \(\alpha < 1\) such that \[ d( {f(x),f( y) }) \leq {\alpha d}( {x,y}) \] for all \(x,y \in X\), then \(f\) is called a \idx[contraction]{Contraction}. A fixed point of \(f\) is a point \(x\) such that \(f(x) = x\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
- \item If \(f\) is a contraction and \(X\) is compact, show \(f\) has a unique fixed point. [Hint: Define \(f^{1} = f\) and \(f^{n + 1} = f \circ {f}^{n}\). Consider the intersection \(A\) of the sets \(A_{n} = f^{n}( X)\).]
- \item Show more generally that if \(f\) is a shrinking map and \(X\) is compact, then \(f\) has a unique fixed point. [Hint: Let \(A\) be as before. Given \(x \in A\), choose \(x_{n}\) so that \(x = f^{n + 1}( x_{n})\). If \(a\) is the limit of some subsequence of the sequence \(y_{n} = f^{n}( x_{n})\), show that \(a \in A\) and \(f( a) = x\). Conclude that \(A = f( A)\), so that diam \(A = 0\).]
- \item Let \(X = [ {0,1}]\). Show that \(f(x) = x - x^{2}/2\) maps \(X\) into \(X\) and is a shrinking map that is not a contraction. [Hint Use the mean-value theorem of calculus.]
- \item The result in (a) holds if \(X\) is a complete metric space, such as \(\mathbb{R}\) ; see the exercises of \(\S\ {43}\). The result in (b) does not. Show that the map \(f : \mathbb{R} \rightarrow\) \(\mathbb{R}\) given by \(f(x) = [ {x + {( x^{2} + 1) }^{1/2}}] /2\) is a shrinking map that is not a contraction and has no fixed point.
+\item\index{Limit point compactness!vscountablecompactness@vs. countable compactness} A space \(X\) is said to be \textbf{\textsl{countably compact}} if every countable open covering of \(X\) contains a finite subcollection that covers \(X\). Show that for a \(T_{1}\) space \(X\), \idx[countable compactness]{Countable compactness} is equivalent to limit point compactness. [\textit{Hint}: If no finite subcollection of \(U_{n}\) covers \(X\), choose \(x_{n} \notin {U}_{1} \cup \cdots \cup {U}_{n}\), for each \(n\).]
+\item Show that \(X\) is countably compact if and only if every nested sequence \(C_{1} \supset\) \(C_{2} \supset \cdots\) of closed nonempty sets of \(X\) has a nonempty intersection.
+\item Let \((X, d)\) be a metric space. If \(f : X \rightarrow X\) satisfies the condition \[ d( {f(x),f( y) }) = d( {x,y}) \] for all \(x,y \in X\), then \(f\) is called an \idx[isometry]{Isometry} of \(X\). Show that if \(f\) is an isometry and \(X\) is compact, then \(f\) is bijective and hence a homeomorphism. [\textit{Hint}: If \(a \notin f( X)\), choose \(\epsilon\) so that the \(\epsilon\)-neighborhood of \(a\) is disjoint from \(f( X)\). Set \(x_{1} = a\), and \(x_{n + 1} = f( x_{n})\) in general. Show that \(d( {x_{n},x_{m}}) \geq \epsilon\) for \(n \neq m\).]
+\item Let \((X, d)\) be a metric space. If \(f\) satisfies the condition \[ d( {f(x),f( y) }) < d( {x,y}) \] for all \(x,y \in X\) with \(x \neq y\), then \(f\) is called a \idx[shrinking map]{Shrinking map}. If there is a number \(\alpha < 1\) such that \[ d( {f(x),f( y) }) \leq {\alpha d}( {x,y}) \] for all \(x,y \in X\), then \(f\) is called a \idx[contraction]{Contraction}. A \index{Fixed point}\textbf{\textsl{fixed point}} of \(f\) is a point \(x\) such that \(f(x) = x\).
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \item\index{Contraction!fixedpoints@and fixed points}\index{Contraction!vsshrinkingmap@vs. shrinking map}\index{Contraction} If \(f\) is a contraction and \(X\) is compact, show \(f\) has a unique fixed point. [\textit{Hint}: Define \(f^{1} = f\) and \(f^{n + 1} = f \circ {f}^{n}\). Consider the intersection \(A\) of the sets \(A_{n} = f^{n}( X)\).]
+ \item\index{Shrinking map!vscontraction@vs. contraction}\index{Shrinking map}\index{Shrinking map!fixedpoints@and fixed points} Show more generally that if \(f\) is a shrinking map and \(X\) is compact, then \(f\) has a unique fixed point. [\textit{Hint}: Let \(A\) be as before. Given \(x \in A\), choose \(x_{n}\) so that \(x = f^{n + 1}( x_{n})\). If \(a\) is the limit of some subsequence of the sequence \(y_{n} = f^{n}( x_{n})\), show that \(a \in A\) and \(f( a) = x\). Conclude that \(A = f( A)\), so that diam \(A = 0\).]
+ \item Let \(X = [ {0,1}]\). Show that \(f(x) = x - x^{2}/2\) maps \(X\) into \(X\) and is a shrinking map that is not a contraction. [\textit{Hint} Use the mean-value theorem of calculus.]
+ \item The result in (a) holds if \(X\) is a complete metric space, such as \(\mathbb{R}\); see the exercises of \(\S\ {43}\). The result in (b) does not. Show that the map \(f : \mathbb{R} \rightarrow\) \(\mathbb{R}\) given by \(f(x) = [ {x + {( x^{2} + 1) }^{1/2}}] /2\) is a shrinking map that is not a contraction and has no fixed point.
  \end{enumerate}
 \end{enumerate}
-\booksection{29}{Local Compactness}
+\index{romega in product topology@$R^{\omega}$ in product topology:!localcompactness@local compactness}\index{R (reals)!localcompactness@local compactness}\index{Topological group!closednessofab@closedness of $A \cdot B$}\booksection{29}{Local Compactness}
 
-In this section we study the notion of local compactness, and we prove the basic theorem that any locally compact Hausdorff space can be imbedded in a certain compact Hausdorff space that is called its one-point \idx[compactification]{Compactification}.
+\index{One-point compactification!uniqueness@uniqueness}\index{Local compactness!leastupperboundproperty@and least upper bound property}\index{Local compactness}In this section we study the notion of local compactness, and we prove the basic theorem that any locally compact Hausdorff space can be imbedded in a certain compact Hausdorff space that is called its \idxit[one-point compactification]{Compactification}.
 
-\begin{definition}
- A space \(X\) is said to be locally compact at \(x\) if there is some compact subspace \(C\) of \(X\) that contains a neighborhood of \(x\). If \(X\) is locally compact at each of its points, \(X\) is said simply to be locally compact.
+\index{Local compactness!randrnandromega@of $R$ and $R^{n}$ and $R^{\omega}$}\index{Fixed point theorem:!shrinkingmap@for a shrinking map}\index{Fixed point theorem:!contraction@for a contraction}\begin{definition}
+ A space \(X\) is said to be \textbf{\textsl{locally compact at \(x\)}} if there is some compact subspace \(C\) of \(X\) that contains a neighborhood of \(x\). If \(X\) is locally compact at each of its points, \(X\) is said simply to be \textbf{\textsl{locally compact}}.
 \end{definition}
 
 Note that a compact space is automatically locally compact.
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
  The real line \(\mathbb{R}\) is locally compact. The point \(x\) lies in some interval \((a, b)\), which in turn is contained in the compact subspace \([ {a,b}]\) The subspace \(\mathbb{Q}\) of rational numbers is not locally compact, as you can check.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-\begin{centeredblock*}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- The space \(\mathbb{R}^{n}\) is locally compact, the point \(x\) lies in some basis element \(( {a_{1},b_{1}}) \times \cdots \times ( {a_{n},b_{n}})\), which in turn lies in the compact subspace \([ {a_{1},b_{1}}] \times \cdots \times [ {a_{n},b_{n}}]\). The space \(\mathbb{R}^{\omega }\) is not locally compact, none of its basis elements are contained in compact subspaces For if
+\index{rn@$R^{n}$!localcompactness@local compactness} The space \(\mathbb{R}^{n}\) is locally compact, the point \(x\) lies in some basis element \(( {a_{1},b_{1}}) \times \cdots \times ( {a_{n},b_{n}})\), which in turn lies in the compact subspace \([ {a_{1},b_{1}}] \times \cdots \times [ {a_{n},b_{n}}]\). The space \(\mathbb{R}^{\omega }\) is not locally compact, \textit{none} of its basis elements are contained in compact subspaces For if
 
 \[
 B = ( {a_{1},b_{1}}) \times \cdots \times ( {a_{n},b_{n}}) \times \mathbb{R} \times \cdots \times \mathbb{R} \times \cdots
@@ -1288,20 +1288,20 @@ were contained in a compact subspace, then its closure
 \]
 would be compact, which it is not.
 \end{example}
-\end{centeredblock*}
+\end{exampleblock}
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Every simply ordered set \(X\) having the least upper bound property is locally compact: Given a basis element for \(X\), it is contained in a closed interval in \(X\), which is compact.
+\index{Local compactness!leastupperboundproperty@and least upper bound property}\index{Least upper bound property!localcompactness@and local compactness} Every simply ordered set \(X\) having the least upper bound property is locally compact: Given a basis element for \(X\), it is contained in a closed interval in \(X\), which is compact.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
 Two of the most well-behaved classes of spaces to deal with in mathematics are the metrizable spaces and the compact Hausdorff spaces. Such spaces have many useful properties, which one can use in proving theorems and making constructions and the like. If a given space is not of one of these types, the next best thing one can hope for is that it is a subspace of one of these spaces. Of course, a subspace of a metrizable space is itself metrizable, so one does not get any new spaces in this way. But a subspace of a compact Hausdorff space need not be compact. Thus arises the question: Under what conditions is a space homeomorphic with a subspace of a compact Hausdorff space? We give one answer here. We shall return to this question in Chapter 5 when we study compactifications in general.
 
 \begin{theorem}
 \label{thm:\thetheorem}
- Let \(X\) be a space. Then \(X\) is locally compact Hausdorff if and only if there exists a space \(Y\) satisfying the following conditions:
+ Let \(X\) be a space. Then \(X\) is locally compact \textnormal{Hausdorff} if and only if there exists a space \(Y\) satisfying the following conditions:
 
  \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\arabic*), align=left]
  \item \(X\) is a subspace of \(Y\).
@@ -1313,7 +1313,7 @@ If \(Y\) and \(Y^{\prime }\) are two spaces satisfying these conditions, then th
 
 \end{theorem}
 \begin{proof}
-Step 1. We first verify uniqueness. Let \(Y\) and \(Y^{\prime }\) be two spaces satisfying these conditions. Define \(h : Y \rightarrow {Y}^{\prime }\) by letting \(h\) map the single point \(p\) of \(Y - X\) to the point \(q\) of \(Y^{\prime } - X\), and letting \(h\) equal the identity on \(X\). We show that if \(U\) is open in \(Y\), then \(h( U)\) is open in \(Y^{\prime }\). Symmetry then implies that \(h\) is a homeomorphism.
+\index{One-point compactification!uniqueness@uniqueness}Step 1. We first verify uniqueness. Let \(Y\) and \(Y^{\prime }\) be two spaces satisfying these conditions. Define \(h : Y \rightarrow {Y}^{\prime }\) by letting \(h\) map the single point \(p\) of \(Y - X\) to the point \(q\) of \(Y^{\prime } - X\), and letting \(h\) equal the identity on \(X\). We show that if \(U\) is open in \(Y\), then \(h( U)\) is open in \(Y^{\prime }\). Symmetry then implies that \(h\) is a homeomorphism.
 
 First, consider the case where \(U\) does not contain \(p\). Then \(h( U) = U\). Since \(U\) is open in \(Y\) and is contained in \(X\), it is open in \(X\). Because \(X\) is open in \(Y^{\prime }\), the set \(U\) is also open in \(Y^{\prime }\), as desired.
 
@@ -1332,7 +1332,7 @@ U_{1} \cap {U}_{2}\;\text{ is of type (1). }
 \]
 
 \[
-U_{1} \cap ( {Y - C_{1}}) = U_{1} \cap ( {X - C_{1}}) \;\text{ is of type }( l),
+U_{1} \cap ( {Y - C_{1}}) = U_{1} \cap ( {X - C_{1}}) \;\text{ is of type }( 1),
 \]
 because \(C_{1}\) is closed in \(X\). Similarly, one checks that the union of any collection of open sets is open.
 
@@ -1350,44 +1350,44 @@ because \(C_{1}\) is closed in \(X\). Similarly, one checks that the union of an
 \]
 which is of type (2) because \(C - U\) is a closed subspace of \(C\) and therefore compact.
 
-Now we show that \(X\) is a subspace of \(Y\). Given any open set of \(Y\), we show its intersection with \(X\) is open in \(X\). If \(U\) is of type (1), then \(U \cap X = U\) ; if \(Y - C\) is of type (2), then \(( {Y - C}) \cap X = X - C\) ; both of these sets are open in \(X\). Conversely, any set open in \(X\) is a set of type (1) and therefore open in \(Y\) by definition.
+Now we show that \(X\) is a subspace of \(Y\). Given any open set of \(Y\), we show its intersection with \(X\) is open in \(X\). If \(U\) is of type (1), then \(U \cap X = U\); if \(Y - C\) is of type (2), then \(( {Y - C}) \cap X = X - C\); both of these sets are open in \(X\). Conversely, any set open in \(X\) is a set of type (1) and therefore open in \(Y\) by definition.
 
-To show that \(Y\) is compact, let \(\mathcal{A}\) be an open covering of \(Y\). The collection \(\mathcal{A}\) must contain an open set of type (2), say \(Y - C\), since none of the open sets of type (1) contain the point \(\infty\). Take all the members of \(\mathcal{A}\) different from \(Y - C\) and intersect them with \(X\) ; they form a collection of open sets of \(X\) covering \(C\). Because \(C\) is compact, finitely many of them cover \(C\) ; the corresponding finite collection of elements of \(\mathcal{A}\) will, along with the element \(Y - C\), cover all of \(Y\).
+To show that \(Y\) is compact, let \(\mathcal{A}\) be an open covering of \(Y\). The collection \(\mathcal{A}\) must contain an open set of type (2), say \(Y - C\), since none of the open sets of type (1) contain the point \(\infty\). Take all the members of \(\mathcal{A}\) different from \(Y - C\) and intersect them with \(X\); they form a collection of open sets of \(X\) covering \(C\). Because \(C\) is compact, finitely many of them cover \(C\); the corresponding finite collection of elements of \(\mathcal{A}\) will, along with the element \(Y - C\), cover all of \(Y\).
 
 To show that \(Y\) is Hausdorff, let \(x\) and \(y\) be two points of \(Y\). If both of them lie in \(X\), there are disjoint sets \(U\) and \(V\) open in \(X\) containing them, respectively. On the other hand, if \(x \in X\) and \(y = \infty\), we can choose a compact set \(C\) in \(X\) containing a neighborhood \(U\) of \(x\). Then \(U\) and \(Y - C\) are disjoint neighborhoods of \(x\) and \(\infty\), respectively, in \(Y\).
 
-Step 3. Finally, we prove the converse. Suppose a space \(Y\) satisfying conditions (1)-(3) exists. Then \(X\) is Hausdorff because it is a subspace of the Hausdorff space \(Y\). Given \(x \in X\), we show \(X\) is locally compact at \(x\). Choose disjoint open sets \(U\) and \(V\) of \(Y\) containing \(x\) and the single point of \(Y - X\), respectively. Then the set \(C = Y - V\) is closed in \(Y\), so it is a compact subspace of \(Y\). Since \(C\) lies in \(X\), it is also compact as a subspace of \(X\) ; it contains the neighborhood \(U\) of \(x\).
+\index{Subspace topology!localcompactness@local compactness}\textit{Step 3.} Finally, we prove the converse. Suppose a space \(Y\) satisfying conditions (1)-(3) exists. Then \(X\) is Hausdorff because it is a subspace of the Hausdorff space \(Y\). Given \(x \in X\), we show \(X\) is locally compact at \(x\). Choose disjoint open sets \(U\) and \(V\) of \(Y\) containing \(x\) and the single point of \(Y - X\), respectively. Then the set \(C = Y - V\) is closed in \(Y\), so it is a compact subspace of \(Y\). Since \(C\) lies in \(X\), it is also compact as a subspace of \(X\); it contains the neighborhood \(U\) of \(x\).
 
 If \(X\) itself should happen to be compact, then the space \(Y\) of the preceding theorem is not very interesting, for it is obtained from \(X\) by adjoining a single isolated point. However, if \(X\) is not compact, then the point of \(Y - X\) is a limit point of \(X\), so that \(\bar{X} = Y\).
 \end{proof}
 
 \begin{definition}
- If \(Y\) is a compact Hausdorff space and \(X\) is a proper subspace of \(Y\) whose closure equals \(Y\), then \(Y\) is said to be a compactification of \(X\). If \(Y - X\) equals a single point, then \(Y\) is called the one-point compactification of \(X\).
+\index{One-point compactification}\index{Compactification!onepoint@one-point}\index{Compactification} If \(Y\) is a compact Hausdorff space and \(X\) is a proper subspace of \(Y\) whose closure equals \(Y\), then \(Y\) is said to be a \textbf{\textsl{compactification}} of \(X\). If \(Y - X\) equals a single point, then \(Y\) is called the \textbf{\textsl{one-point compactification}} of \(X\).
 \end{definition}
 
 We have shown that \(X\) has a one-point compactification \(Y\) if and only if \(X\) is a locally compact Hausdorff space that is not itself compact. We speak of \(Y\) as ``the'' one-point compactification because \(Y\) is uniquely determined up to a homeomorphism.
 
-\begin{centeredblock}
+\begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- The one-point compactification of the real line \(\mathbb{R}\) is homeomorphic with the circle, as you may readily check. Similarly, the one-point compactification of \(\mathbb{R}^{2}\) is homeomorphic to the sphere \(S^{2}\). If \(\mathbb{R}^{2}\) is looked at as the space \(\mathbb{C}\) of complex numbers, then \(\mathbb{C} \cup \{ \infty \}\) is called the Riemann sphere, or the extended complex plane.
+ The one-point compactification of the real line \(\mathbb{R}\) is homeomorphic with the circle, as you may readily check. Similarly, the one-point compactification of \(\mathbb{R}^{2}\) is homeomorphic to the sphere \(S^{2}\). If \(\mathbb{R}^{2}\) is looked at as the space \(\mathbb{C}\) of complex numbers, then \(\mathbb{C} \cup \{ \infty \}\) is called the \textit{Riemann sphere}, or the \textit{extended complex plane}.
 \end{example}
-\end{centeredblock}
+\end{exampleblock}
 
-In some ways our definition of local compactness is not very satisfying. Usually one says that a space \(X\) satisfies a given property ``locally'' if every \(x \in X\) has ``arbitrarily small'' neighborhoods having the given property. Our definition of local compactness has nothing to do with ``arbitrarily small'' neighborhoods, so there is some question whether we should call it local compactness at all.
+\index{Local compactness!subspace@of subspace}\index{Local compactness!products@of products}In some ways our definition of local compactness is not very satisfying. Usually one says that a space \(X\) satisfies a given property ``locally'' if every \(x \in X\) has ``arbitrarily small'' neighborhoods having the given property. Our definition of local compactness has nothing to do with ``arbitrarily small'' neighborhoods, so there is some question whether we should call it local compactness at all.
 
 Here is another formulation of local compactness, one more truly ``local'' in nature; it is equivalent to our definition when \(X\) is Hausdorff.
 
 \begin{theorem}
 \label{thm:\thetheorem}
- Let \(X\) be a Hausdorff space. Then \(X\) is locally compact if and only if given \(x\) in \(X\), and given a neighborhood \(U\) of \(x\), there is a neighborhood \(V\) of \(x\) such that \(\bar{V}\) is compact and \(\bar{V} \subset U\).
+ Let \(X\) be a \textnormal{Hausdorff} space. Then \(X\) is locally compact if and only if given \(x\) in \(X\), and given a neighborhood \(U\) of \(x\), there is a neighborhood \(V\) of \(x\) such that \(\bar{V}\) is compact and \(\bar{V} \subset U\).
 
 \end{theorem}
 \begin{proof}
-Clearly this new formulation implies local compactness; the set \(C = \bar{V}\) is the desired compact set containing a neighborhood of \(x\). To prove the converse, suppose \(X\) is locally compact, let \(x\) be a point of \(X\) and let \(U\) be a neighborhood of \(x\). Take the one-point compactification \(Y\) of \(X\), and let \(C\) be the set \(Y - U\). Then \(C\) is closed in \(Y\), so that \(C\) is a compact subspace of \(Y\). Apply \hyperref[lem:26.4]{Lemma 26.4} to choose disjoint open sets \(V\) and \(W\) containing \(x\) and \(C\), respectively. Then the closure \(\bar{V}\) of \(V\) in \(Y\) is compact, furthermore, \(\bar{V}\) is disjoint from \(C\), so that \(\bar{V} \subset U\), as desired.
+\index{Quotient map!products@products}\index{Product topology!localcompactness@local compactness}\index{Product:!quotientmaps@of quotient maps}\index{Local compactness!products@of products}Clearly this new formulation implies local compactness; the set \(C = \bar{V}\) is the desired compact set containing a neighborhood of \(x\). To prove the converse, suppose \(X\) is locally compact, let \(x\) be a point of \(X\) and let \(U\) be a neighborhood of \(x\). Take the one-point compactification \(Y\) of \(X\), and let \(C\) be the set \(Y - U\). Then \(C\) is closed in \(Y\), so that \(C\) is a compact subspace of \(Y\). Apply \hyperref[lem:26.4]{Lemma 26.4} to choose disjoint open sets \(V\) and \(W\) containing \(x\) and \(C\), respectively. Then the closure \(\bar{V}\) of \(V\) in \(Y\) is compact, furthermore, \(\bar{V}\) is disjoint from \(C\), so that \(\bar{V} \subset U\), as desired.
 \end{proof}
 
-\begin{corollary}
+\index{Quotient topology!vsproducttopology@vs. product topology}\index{Quotient topology!vsproducttopology@vs. product topology}\index{Quotient topology!vsproducttopology@vs. product topology}\index{Quotient topology!vsproducttopology@vs. product topology}\index{Quotient topology!vsproducttopology@vs. product topology}\index{Product topology!vsquotienttopology@vs. quotient topology}\begin{corollary}
 \label{cor:\thetheorem}
  Let \(X\) be locally compact Hausdorff, let \(A\) be a subspace of \(X\). If \(A\) is closed in \(X\) or open in \(X\), then \(A\) is locally compact.
 \end{corollary}
@@ -1408,10 +1408,10 @@ This follows from \hyperref[thm:29.1]{Theorem 29.1} and \hyperref[cor:29.3]{Coro
 \end{proof}
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\arabic*., ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Show that the rationals \(\mathbb{Q}\) are not locally compact.
-\item Let \(\{ X_{\alpha }\}\) be an indexed family of nonempty spaces.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
+\item\index{Closure!vianets@via nets} Let \(\{ X_{\alpha }\}\) be an indexed family of nonempty spaces.
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
  \item Show that if \(\prod {X}_{\alpha }\) is locally compact, then each \(X_{\alpha }\) is locally compact and \(X_{\alpha }\) is compact for all but finitely many values of \(\alpha\).
  \item Prove the converse, assuming the Tychonoff theorem.
  \end{enumerate}
@@ -1425,43 +1425,43 @@ This follows from \hyperref[thm:29.1]{Theorem 29.1} and \hyperref[cor:29.3]{Coro
 \item Show that if \(X\) is a Hausdorff space that is locally compact at the point \(x\), then for each neighborhood \(U\) of \(x\), there is a neighborhood \(V\) of \(x\) such that \(\bar{V}\) is compact and \(\bar{V} \subset U\).
 
 \item[*11.] Prove the following:
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\alph*), align=left]
- \item \textsl{Lemma.} If \(p : X \rightarrow Y\) is a quotient map and if \(Z\) is a locally compact Hausdorff space, then the map \[ \pi = p \times {i}_{Z} : X \times Z \rightarrow Y \times Z \] is a quotient map. [Hint: If \({\pi }^{-1}( A)\) is open and contains \(x \times y\), choose open sets \(U_{1}\) and \(V\) with \(\bar{V}\) compact, such that \(x \times y \in {U}_{1} \times V\) and \(U_{1} \times \bar{V} \subset {\pi }^{-1}( A)\). Given \(U_{i} \times \bar{V} \subset {\pi }^{-1}( A)\), use the tube lemma to choose an open set \(U_{i + 1}\) containing \(p^{-1}( {p( U_{i}) })\) such that \(U_{i + 1} \times \bar{V} \subset {\pi }^{-1}( A)\). Let \(U = \bigcup {U}_{i}\) ; show that \(U \times V\) is a saturated neighborhood of \(x \times y\) that is contained in \({\pi }^{-1}( A)\). An entirely different proof of this result will be outlined in the exercises of \S\ 46.]
- \item \textsl{Theorem.} Let \(p : A \rightarrow B\) and \(q : C \rightarrow D\) be quotient maps. If \(B\) and \(C\) are locally compact Hausdorff spaces, then \(p \times q : A \times C \rightarrow B \times D\) is a quotient map.
+ \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \item\index{Product:!quotientmaps@of quotient maps}\index{Quotient map!products@products} {\ThmBody Lemma.} {\ThmBody If \(p : X \rightarrow Y\) is a quotient map and if \(Z\) is a locally compact Hausdorff space, then the map \[ \pi = p \times {i}_{Z} : X \times Z \rightarrow Y \times Z \] is a quotient map.} [Hint: If \({\pi }^{-1}( A)\) is open and contains \(x \times y\), choose open sets \(U_{1}\) and \(V\) with \(\bar{V}\) compact, such that \(x \times y \in {U}_{1} \times V\) and \(U_{1} \times \bar{V} \subset {\pi }^{-1}( A)\). Given \(U_{i} \times \bar{V} \subset {\pi }^{-1}( A)\), use the tube lemma to choose an open set \(U_{i + 1}\) containing \(p\mkern1.5mu^{-1}( {p( U_{i}) })\) such that \(U_{i + 1} \times \bar{V} \subset {\pi }^{-1}( A)\). Let \(U = \bigcup {U}_{i}\); show that \(U \times V\) is a saturated neighborhood of \(x \times y\) that is contained in \({\pi }^{-1}( A)\). An entirely different proof of this result will be outlined in the exercises of \S\ 46.]
+ \item {\ThmBody Theorem.} {\ThmBody Let \(p : A \rightarrow B\) and \(q : C \rightarrow D\) be quotient maps. If \(B\) and \(C\) are locally compact Hausdorff spaces, then \(p \times q : A \times C \rightarrow B \times D\) is a quotient map.}
  \end{enumerate}
 \end{enumerate}
-\suppsection{Supplementary Exercises: Nets}
+\index{Closure!vianets@via nets}\suppsection{Supplementary Exercises: Nets}
 
-We have already seen that sequences are ``adequate'' to detect limit points, continuous functions, and compact sets in metrizable spaces. There is a generalization of the notion of sequence, called a net, that will do the same thing for an arbitrary topological space. We give the relevant definitions here, and leave the proofs as exercises. Recall that a relation \(\preccurlyeq\) on a set \(A\) is called a partial order relation if the following conditions hold:
+\index{Partial order!axioms@axioms}We have already seen that sequences are ``adequate'' to detect limit points, continuous functions, and compact sets in metrizable spaces. There is a generalization of the notion of sequence, called a \textit{net}, that will do the same thing for an arbitrary topological space. We give the relevant definitions here, and leave the proofs as exercises. Recall that a relation \(\le\) on a set \(A\) is called a \textit{partial order} relation if the following conditions hold:
 
-\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\arabic*), align=left]
-\item \(\alpha \preccurlyeq \alpha\) for all \(\alpha\).
-\item If \(\alpha \preccurlyeq \beta\) and \(\beta \preccurlyeq \alpha\), then \(\alpha = \beta\).
-\item If \(\alpha \preccurlyeq \beta\) and \(\beta \preccurlyeq \gamma\), then \(\alpha \preccurlyeq \gamma\).
+\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\arabic*)}, align=left]
+\item \(\alpha \le \alpha\) for all \(\alpha\).
+\item If \(\alpha \le \beta\) and \(\beta \le \alpha\), then \(\alpha = \beta\).
+\item If \(\alpha \le \beta\) and \(\beta \le \gamma\), then \(\alpha \le \gamma\).
 \end{enumerate}
 
 Now we make the following definition:
 
-A directed set \(J\) is a set with a partial order \(\preccurlyeq\) such that for each pair \(\alpha ,\beta\) of elements of \(J\), there exists an element \(\gamma\) of \(J\) having the property that \(\alpha \preccurlyeq \gamma\) and \(\beta \preccurlyeq \gamma\).
+A \textbf{\textsl{directed set}} \(J\) is a set with a partial order \(\le\) such that for each pair \(\alpha ,\beta\) of elements of \(J\), there exists an element \(\gamma\) of \(J\) having the property that \(\alpha \le \gamma\) and \(\beta \le \gamma\).
 
 1. Show that the following are directed sets:
 
 (a) Any simply ordered set, under the relation \(\leq\).
 
-(b) The collection of all subsets of a set \(S\), partially ordered by inclusion (that is, \(A \preccurlyeq B\) if \(A \subset B\) ).
+(b) The collection of all subsets of a set \(S\), partially ordered by inclusion (that is, \(A \le B\) if \(A \subset B\) ).
 
-(c) A collection \(\mathcal{A}\) of subsets of \(S\) that is closed under finite intersections, partially ordered by reverse inclusion (that is \(A \preccurlyeq B\) if \(A \supset B\) ).
+(c) A collection \(\mathcal{A}\) of subsets of \(S\) that is closed under finite intersections, partially ordered by reverse inclusion (that is \(A \le B\) if \(A \supset B\) ).
 
 (d) The collection of all closed subsets of a space \(X\), partially ordered by inclusion.
 
-2. A subset \(K\) of \(J\) is said to be cofinal in \(J\) if for each \(\alpha \in J\), there exists \(\beta \in K\) such that \(\alpha \preccurlyeq \beta\). Show that if \(J\) is a directed set and \(K\) is cofinal in \(J\), then \(K\) is a directed set.
+2. A subset \(K\) of \(J\) is said to be \textbf{\textsl{cofinal}} in \(J\) if for each \(\alpha \in J\), there exists \(\beta \in K\) such that \(\alpha \le \beta\). Show that if \(J\) is a directed set and \(K\) is cofinal in \(J\), then \(K\) is a directed set.
 
-3. Let \(X\) be a topological space. A net in \(X\) is a function \(f\) from a directed set \(J\) into \(X\). If \(\alpha \in J\), we usually denote \(f( \alpha )\) by \(x_{\alpha }\). We denote the net \(f\) itself by the symbol \({( x_{\alpha }) }_{\alpha \in J}\), or merely by \(( x_{\alpha })\) if the index set is understood.
+3. Let \(X\) be a topological space. A \textbf{\textsl{net}} in \(X\) is a function \(f\) from a directed set \(J\) into \(X\). If \(\alpha \in J\), we usually denote \(f( \alpha )\) by \(x_{\alpha }\). We denote the net \(f\) itself by the symbol \({( x_{\alpha }) }_{\alpha \in J}\), or merely by \(( x_{\alpha })\) if the index set is understood.
 
-The net \(( x_{\alpha })\) is said to converge to the point \(x\) of \(X\) (written \(x_{\alpha } \rightarrow x\) ) if for each neighborhood \(U\) of \(x\), there exists \(\alpha \in J\) such that
+The net \(( x_{\alpha })\) is said to \textbf{\textsl{converge}} to the point \(x\) of \(X\) (written \(x_{\alpha } \rightarrow x\) ) if for each neighborhood \(U\) of \(x\), there exists \(\alpha \in J\) such that
 
 \[
-\alpha \preccurlyeq \beta \Rightarrow {x}_{\beta } \in U
+\alpha \le \beta \Rightarrow {x}_{\beta } \in U
 \]
 Show that these definitions reduce to familiar ones when \(J = \mathbb{Z}_{ + }\).
 
@@ -1475,29 +1475,37 @@ Show that \(( {x_{\alpha } \times {y}_{\alpha }}) \rightarrow x \times y\) in \(
 
 5. Show that if \(X\) is Hausdorff, a net in \(X\) converges to at most one point.
 
-6. Theorem. Let \(A \subset X\). Then \(x \in \bar{A}\) if and only if there is a net of points of \(A\) converging to \(x\).
+6. Theorem. Let \(A\) be a subset of \(X\). Then \(x \in \bar{A}\) if and only if there is a net of points of \(A\) converging to \(x\).
 
 [Hint: To prove the implication \(\Rightarrow\), take as index set the collection of all neighborhoods of \(x\), partially ordered by reverse inclusion.]
 
-7. Theorem. Let \(f : X \rightarrow Y\). Then \(f\) is continuous if and only if for every convergent net \(( x_{\alpha })\) in \(X\), converging to \(x\), say, the net \(( {f( x_{\alpha }) })\) converges to \(f(x)\).
+\index{Convergent net}7. Theorem. Let \(f : X \rightarrow Y\). Then \(f\) is continuous if and only if for every convergent net \(( x_{\alpha })\) in \(X\), converging to \(x\), say, the net \(( {f( x_{\alpha }) })\) converges to \(f(x)\).
 
-8. Let \(f : J \rightarrow X\) be a net in \(X\) ; let \(f( \alpha ) = x_{\alpha }\). If \(K\) is a directed set and \(g : K \rightarrow J\) is a function such that
+8. Let \(f : J \rightarrow X\) be a net in \(X\); let \(f( \alpha ) = x_{\alpha }\). If \(K\) is a directed set and \(g : K \rightarrow J\) is a function such that
 
-(i) \(i \preccurlyeq j \Rightarrow g( i) \preccurlyeq g( j)\),
+(i) \(i \le j \Rightarrow g( i) \le g( j)\),
 
 (ii) \(g( K)\) is cofinal in \(J\),
 
-then the composite function \(f \circ g : K \rightarrow X\) is called a subnet of \(( x_{\alpha })\). Show that if the net \(( x_{\alpha })\) converges to \(x\), so does any subnet.
+then the composite function \(f \circ g : K \rightarrow X\) is called a \textbf{\textsl{subnet}} of \(( x_{\alpha })\). Show that if the net \(( x_{\alpha })\) converges to \(x\), so does any subnet.
 
-9. Let \({( x_{\alpha }) }_{\alpha \in J}\) be a net in \(X\). We say that \(x\) is an accumulation point of the net \(( x_{\alpha })\) if for each neighborhood \(U\) of \(x\), the set of those \(\alpha\) for which \(x_{\alpha } \in U\) is cofinal in \(J\).
+\index{Net}\index{Cofinal}9. Let \({( x_{\alpha }) }_{\alpha \in J}\) be a net in \(X\). We say that \(x\) is an \textbf{\textsl{accumulation point}} of the net \(( x_{\alpha })\) if for each neighborhood \(U\) of \(x\), the set of those \(\alpha\) for which \(x_{\alpha } \in U\) is cofinal in \(J\).
 
-\textsl{Lemma.}
+{\ThmBody Lemma.}
  The net \(( x_{\alpha })\) has the point \(x\) as an accumulation point if and only if some subnet of \(( x_{\alpha })\) converges to \(x\).
 
-[Hint: To prove the implication \(\Rightarrow\), let \(K\) be the set of all pairs \(( {\alpha, U})\) where \(\alpha \in J\) and \(U\) is a neighborhood of \(x\) containing \(x_{\alpha }\). Define \(( {\alpha, U}) \preccurlyeq ( {\beta, V})\) if \(\alpha \preccurlyeq \beta\) and \(V \subset U\). Show that \(K\) is a directed set and use it to define the subnet.]
+\index{Directed set}[Hint: To prove the implication \(\Rightarrow\), let \(K\) be the set of all pairs \(( {\alpha, U})\) where \(\alpha \in J\) and \(U\) is a neighborhood of \(x\) containing \(x_{\alpha }\). Define \(( {\alpha, U}) \le ( {\beta, V})\) if \(\alpha \le \beta\) and \(V \subset U\). Show that \(K\) is a directed set and use it to define the subnet.]
 
-10. Theorem. X is compact if and only if every net in \(X\) has a convergent subnet. [Hint: To prove the implication \(\Rightarrow\), let \(B_{\alpha } = \{ {x_{\beta } \mid \alpha \preccurlyeq \beta }\}\) and show that \(\{ B_{\alpha }\}\) has the finite intersection property. To prove \(\Leftarrow\), let \(\mathcal{A}\) be a collection of closed sets having the finite intersection property, and let \(\mathcal{B}\) be the collection of all finite intersections of elements of \(\mathcal{A}\), partially ordered by reverse inclusion.]
+\index{Subnet}10. {\ThmBody Theorem.} {\ThmBody X is compact if and only if every net in \(X\) has a convergent subnet.} [\textit{Hint}: To prove the implication \(\Rightarrow\), let \(B_{\alpha } = \{ {x_{\beta } \mid \alpha \le \beta }\}\) and show that \(\{ B_{\alpha }\}\) has the finite intersection property. To prove \(\Leftarrow\), let \(\mathcal{A}\) be a collection of closed sets having the finite intersection property, and let \(\mathcal{B}\) be the collection of all finite intersections of elements of \(\mathcal{A}\), partially ordered by reverse inclusion.]
 
-11. Corollary. Let \(G\) be a topological group; let \(A\) and \(B\) be subsets of \(G\). If \(A\) is closed in \(G\) and \(B\) is compact, then \(A \cdot B\) is closed in \(G\). [Hint: First give a proof using sequences, assuming that \(G\) is metrizable.]
+11. {\ThmBody Corollary.} {\ThmBody Let \(G\) be a topological group; let \(A\) and \(B\) be subsets of \(G\). If \(A\) is closed in \(G\) and \(B\) is compact, then \(A \cdot B\) is closed in \(G\).} [\textit{Hint}: First give a proof using sequences, assuming that \(G\) is metrizable.]
 
-12. Check that the preceding exercises remain correct if condition (2) is omitted from the definition of directed set. Many mathematicians use the term ``directed set'' in this more general sense.
+\index{Compactness!vianets@via nets}\index{Directed set}\index{Continuity:!vianets@via nets}\index{Accumulation point of a net}12. Check that the preceding exercises remain correct if condition (2) is omitted from the definition of \textit{directed set}. Many mathematicians use the term ``directed set'' in this more general sense.
+
+% see / see-also entries (index pass)
+\index{Ball, unit|seealso{$B^{n}$}}
+\index{Compact|seealso{Compact Hausdorff space, Compactness}}
+\index{Compactness|seealso{Compact Hausdorff space}}
+\index{Connected space|seealso{Connectedness}}
+\index{Punctured euclidean space|seealso{$R^{n}-0$}}
+\index{Unit sphere|seealso{$S^{n}$}}

@@ -40,24 +40,24 @@
 % ---------- 章节标题 ----------
 \titleformat{\chapter}[display]
   {\normalfont\bfseries\raggedright}
-  {\fontsize{36}{42}\selectfont\chaptertitlename\ \thechapter}
+  {\fontsize{34}{40}\selectfont\chaptertitlename\ \thechapter}
   {2ex}
-  {\fontsize{32}{40}\selectfont}
+  {\fontsize{34}{40}\selectfont}
 \titlespacing*{\chapter}{0pt}{2em}{4em}
 \titleformat{name=\chapter,numberless}[display]
   {\normalfont\bfseries\raggedright}
   {}
   {0pt}
-  {\fontsize{32}{40}\selectfont}
+  {\fontsize{34}{40}\selectfont}
 \titlespacing*{name=\chapter,numberless}{0pt}{2em}{4em}
 \titleformat{\section}
-  {\normalfont\Large\bfseries}
+  {\normalfont\fontsize{19.76}{24}\selectfont\bfseries}
   {\S\thesection}
   {1em}
   {}
 \titlespacing*{\section}{0pt}{2em}{1em}
 \titleformat{name=\section,numberless}
-  {\normalfont\Large\bfseries}
+  {\normalfont\fontsize{14.4}{17.5}\selectfont\bfseries}
   {}
   {0pt}
   {}
@@ -70,8 +70,8 @@
 \NewDocumentCommand{\booksection}{s m m o}{%
   \stepcounter{section}%
   \IfBooleanTF{#1}
-    {\section*{\raisebox{0.15ex}{\small *}\S\ #2\ #3\IfValueT{#4}{ #4}}}
-    {\section*{\S\ #2\ #3\IfValueT{#4}{ #4}}}%
+    {\section*{\fontsize{19.76}{24}\selectfont\bfseries\raisebox{0.15ex}{\large *}\S#2\quad#3\IfValueT{#4}{#4}}}
+    {\section*{\fontsize{19.76}{24}\selectfont\bfseries\S#2\quad#3\IfValueT{#4}{#4}}}%
   \phantomsection
   \IfBooleanTF{#1}
     {\addcontentsline{toc}{section}{\makebox[1.6em][r]{\raisebox{0.15ex}{\small *}#2}\quad#3}}
@@ -179,9 +179,9 @@
   \pagestyle{fancy}
   \fancyhead{}
   \fancyhead[LO]{\fontsize{14}{18}\selectfont\S\ \thesection}
-  \fancyhead[RO]{\fontsize{14}{18}\selectfont\textsl{\rightmark}\hspace{4em}\textbf{\thepage}}
-  \fancyhead[LE]{\fontsize{14}{18}\selectfont\textbf{\thepage}\hspace{2em}\textsl{\leftmark}}
-  \fancyhead[RE]{\fontsize{14}{18}\selectfont Ch.\,\thechapter}
+  \fancyhead[RO]{\fontsize{14}{18}\selectfont\hdr{\rightmark}\hspace{4em}\textbf{\fontsize{13}{18}\selectfont\thepage}}
+  \fancyhead[LE]{\fontsize{14}{18}\selectfont\textbf{\fontsize{13}{18}\selectfont\thepage}\hspace{2em}\hdr{\leftmark}}
+  \fancyhead[RE]{\fontsize{14}{18}\selectfont\hdr{Ch.\,\thechapter}}
   \fancyfoot[C]{}
   \typeout{>>> MAINMATTER: pagestyle=fancy, thechapter=\thechapter}%
   \fancypagestyle{plain}{
@@ -192,6 +192,10 @@
 \makeatother
 
 % ---------- 页眉 ----------
+% 书上的页眉不是 Times-Italic，而是 Times-Roman 的合成斜体（FakeSlant）。
+% 只给页眉单独定义，不改全局 \textsl 的映射。
+\newfontfamily\HeaderSlanted{AdobeTimes}[Path=./fonts/,Extension=.otf,UprightFont=Times-Roman]
+\newcommand{\hdr}[1]{{\HeaderSlanted\addfontfeatures{FakeSlant=0.20}#1}}
 \RequirePackage{fancyhdr}
 \setlength{\headheight}{18pt}
 \pagestyle{fancy}
@@ -203,8 +207,8 @@
   \fancyfoot[C]{\thepage}
 }
 \fancypagestyle{frontmatter}{%
-  \fancyhead[LE]{\fontsize{14}{18}\selectfont\textbf{\thepage}\hspace{2em}\textsl{\leftmark}}%
-  \fancyhead[RO]{\fontsize{14}{18}\selectfont\textsl{\leftmark}\hspace{4em}\textbf{\thepage}}%
+  \fancyhead[LE]{\fontsize{14}{18}\selectfont\textbf{\fontsize{13}{18}\selectfont\thepage}\hspace{2em}\hdr{\leftmark}}%
+  \fancyhead[RO]{\fontsize{14}{18}\selectfont\hdr{\leftmark}\hspace{4em}\textbf{\fontsize{13}{18}\selectfont\thepage}}%
   \fancyhead[RE,LO]{}%
   \fancyfoot[C]{}%
 }
@@ -338,42 +342,62 @@
 
 % ---------- 定理环境 ----------
 \RequirePackage{amsthm}
+\newcommand{\thmtitle}[1]{\if\relax\detokenize{#1}\relax\else\ (#1)\fi}
+% 书上的定理正文是 Times-Roman 的合成斜体（\sl 形状，斜切约 0.167），
+% 不是 Times-Italic；标签仍是粗体正体。定义/例子的正文不套这个。
+\newfontfamily\ThmSlanted{AdobeTimes}[Path=./fonts/,Extension=.otf,UprightFont=Times-Roman]
+\newcommand{\ThmBody}{\ThmSlanted\addfontfeatures{FakeSlant=0.167}}
 \newtheoremstyle{CustomBookMath}%
-  {8pt}{8pt}{\itshape}{0pt}%
-  {\bfseries}{}{.25em}%
-  {\thmname{#1} \thmnumber{#2}. \thmnote{(#3)}}%  数字后句点(对齐原书 Theorem 75.5.)
+  {8pt}{8pt}{\ThmBody}{0pt}%
+  {\bfseries}{}{0.85em}%
+  {\thmname{#1} \thmnumber{#2}\thmtitle{#3}.}%  标题在括号内、句点收尾(对齐原书)
 \theoremstyle{CustomBookMath}
 \newtheorem{question}{Question}[chapter]
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+% 选读结果：与原书一致，在定理名前加星号；共享同一计数器
+\newtheorem{theoremstar}[theorem]{*Theorem}
+\newtheorem{lemmastar}[theorem]{*Lemma}
+\newtheorem{corollarstar}[theorem]{*Corollary}
+\newtheoremstyle{UnnumberedBookMath}%
+  {8pt}{8pt}{\ThmBody}{0pt}%
+  {\bfseries}{}{0.85em}%
+  {\thmname{#1}\thmtitle{#3}.}
+\theoremstyle{UnnumberedBookMath}
 \newtheorem*{ucorollary}{Corollary}
 \newtheorem*{utheorem}{Theorem}
 
-\IfFontExistsTF{AlegreyaSC-Bold.otf}
-  {\newfontfamily{\ExampleSC}{AlegreyaSC-Bold.otf}}%  小型大写(原书 EXAMPLE 1.)
-  {\newfontfamily{\ExampleSC}{TeX Gyre Termes}}%      TeX Live 缺该字体时的回退
+\newfontfamily{\ExampleSC}{AdobeTimes}[Path=./fonts/,Extension=.otf,UprightFont=Times-Roman]
+% 书上的 EXAMPLE 1. 是 Times 小型大写、常规字重、加字距；
+% Adobe Times 无真小型大写，用首字母大写字 + 0.82 缩放的其余大写字模拟。
+\newcommand{\ExampleLabel}{{\ExampleSC\addfontfeatures{LetterSpace=10}E\raisebox{0.10em}{\scalebox{0.82}{XAMPLE}}}}
 \newtheoremstyle{ExampleStyle}%
   {8pt}{8pt}{\normalfont}{0pt}%
-  {}{}{.25em}%
-  {{\ExampleSC\thmname{#1}} \thmnumber{#2}. \thmnote{(#3)}}
+  {\fontsize{13}{16}\selectfont}{}{0.85em}%
+  {\ExampleLabel\ \thmnumber{#2}\thmtitle{#3}.}
 \theoremstyle{ExampleStyle}
 \newtheorem{example}{Example}
 \newtheoremstyle{DefinitionStyle}%
   {8pt}{8pt}{\normalfont}{0pt}%
-  {\bfseries}{}{.25em}%
-  {\thmname{#1} \thmnumber{#2}. \thmnote{(#3)}}
+  {\bfseries}{}{0.85em}%
+  {\thmname{#1} \thmnumber{#2}\thmtitle{#3}.}
 \theoremstyle{DefinitionStyle}
 \makeatletter
 \@addtoreset{example}{section}
 \makeatother
 \newtheorem{remark}[question]{Remark}
-\newtheorem*{definition}{Definition}
 \newtheorem{proposition}[question]{Proposition}
 \newtheorem{addendum}[question]{Addendum}
 \newtheorem{property}[question]{Property}
+\newtheoremstyle{UnnumberedDefinition}%
+  {8pt}{8pt}{\normalfont}{0pt}%
+  {\bfseries}{}{0.85em}%
+  {\thmname{#1}\thmtitle{#3}.}
+\theoremstyle{UnnumberedDefinition}
+\newtheorem*{definition}{Definition}
 \let\oldproofname\proofname
-\renewcommand{\proofname}{\textsl{\oldproofname}}
+\renewcommand{\proofname}{\textit{\oldproofname}}
 \renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}%  QED 记号=实心 ■(对齐原书)
 
 % ---------- 目录格式 ----------
@@ -435,18 +459,15 @@
   font          .choice:,
   font / times  .code:n = {
     \ifxetex
-      \setmainfont{Times New Roman}[
-        BoldFont       = Times New Roman Bold,
-        ItalicFont     = Times New Roman Italic,
-        BoldItalicFont = Times New Roman Bold Italic
+      % 书的原字体：Adobe Times 四字形（Type1 转 OTF）
+      \setmainfont{AdobeTimes}[
+        Path           = ./fonts/,
+        Extension      = .otf,
+        UprightFont    = Times-Roman,
+        ItalicFont     = Times-Italic,
+        BoldFont       = Times-Bold,
+        BoldItalicFont = Times-BoldItalic
       ]
-      % 若系统无 Times New Roman，可改用 TeX Gyre Termes
-      % \setmainfont{TeX Gyre Termes}[
-      %   UprightFont    = *-Regular,
-      %   BoldFont       = *-Bold,
-      %   ItalicFont     = *-Italic,
-      %   BoldItalicFont = *-BoldItalic
-      % ]
     \else
       \PackageWarning{TopologyBook}{Times font requires XeLaTeX; falling back to default}
     \fi
@@ -505,6 +526,22 @@
 
 % ---------- 居中文本块 ----------
 % 标准版：minipage，不可分页，所有环境兼容
+% 书上的 Example 是左缩进一个 \parindent 的整宽块（不是居中 85% 盒子）；
+% 首段顶点在缩进线上，段内后续段落再缩进一个 \parindent。
+\newenvironment{exampleblock}{%
+  \par\addvspace{8pt}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\parindent}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+  }\item\relax
+}{%
+  \end{list}\addvspace{8pt}%
+}
 \newenvironment{centeredblock}{%
   \par\addvspace{8pt}%
   \begin{center}%
@@ -550,11 +587,10 @@
 % 编译命令: makeindex -s Topology_by_Munkres.ist Topology_by_Munkres.idx
 % ---------- 索引自定义格式 ----------
 \newcommand{\idxfmt}[1]{\textbf{\textsl{#1}}}       % 索引条目正文字体格式
-\NewDocumentCommand{\idx}{om}{%
-  \IfNoValueTF{#1}
-    {\index{#2}\idxfmt{#2}}      % \idx{key} — display = key
-    {\index{#2}\idxfmt{#1}}      % \idx[display]{key} — separate display
-}
+\NewDocumentCommand{\idx}{om}{\IfNoValueTF{#1}{\index{#2}\idxfmt{#2}}{\index{#2}\idxfmt{#1}}}
+% 索引三档：粗斜体（定义）/ 斜体（部分提及）/ 正体（多数提及）
+\NewDocumentCommand{\idxit}{om}{\IfNoValueTF{#1}{\index{#2}\textsl{#2}}{\index{#2}\textsl{#1}}}
+\NewDocumentCommand{\idxrm}{om}{\IfNoValueTF{#1}{\index{#2}#2}{\index{#2}#1}}
 \newcommand{\idxmath}[2]{\index{#1@#2}\idxfmt{#2}} % 数学符号索引条目（#1=排序键,#2=显示）
 \newcommand{\idxsub}[2]{\index{#1!#2}}             % L2子条目
 % 索引页面plain格式由Topology_by_Munkres.tex中\pagestyle{plain}控制
