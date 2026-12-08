@@ -2,7 +2,7 @@
 
 There are several difficult questions concerning the topology of the plane that arise quite naturally in the study of analysis. The answers to these questions seem geometrically quite obvious but turn out to be surprisingly hard to prove. They include the Jordan curve theorem, the Brouwer theorem on invariance of domain, and the classical theorem that the winding number of a simple closed curve is zero or \(\pm 1\). We prove them in this chapter as consequences of our study of covering spaces and the fundamental group.
 
-\index{End points of arc}\booksection{61}{The Jordan Separation Theorem}
+\booksection{61}{The Jordan Separation Theorem}
 
 We consider first one of the classical theorems of mathematics, the Jordan curve theorem. It states a fact that is geometrically quite believable, the fact that a simple closed curve in the plane always separates the plane into two pieces, its ``inside'' and its ``outside.'' It was originally conjectured in 1892 by Camille Jordan, and several incorrect proofs were published, including one by Jordan himself. Eventually, a correct proof was provided by Oswald Veblen, in 1905. The early proofs were complicated, but over the years, simpler proofs have been found. If one uses the tools of modern algebraic topology, singular homology theory in particular, the proof is quite straightforward. The proof we give here is the simplest one we know that uses only results from the theory of covering spaces and the fundamental group.
 
@@ -21,6 +21,7 @@ In particular, if \(S^{2} - C\) has \(n\) components, then \(\mathbb{R}^{2} - h(
 
 \begin{proof}
 We show first that if \(U\) is a component of \(S^{2} - C\), then \(U - b\) is connected. This result is trivial if \(b \notin U\), so suppose that \(b \in U\) and suppose the sets \(A\) and \(B\) form a separation of \(U - b\). Choose a neighborhood \(W\) of \(b\) disjoint from \(C\) such that \(W\) is homeomorphic to an open ball of \(\mathbb{R}^{2}\). Since \(W\) is connected, it is contained in \(U\); since \(W - b\) is connected, it is contained entirely in \(A\) or in \(B\). Say \(W - b \subset A\). Then \(b\) is not a limit point of \(B\), for \(W\) is a neighborhood of \(b\) disjoint from \(B\). It follows that the sets \(A \cup \{ b\}\) and \(B\) form a separation of \(U\), contrary to hypothesis.
+
 Let \(\{ U_{\alpha }\}\) be the set of components of \(S^{2} - C\); let \(V_{\alpha } = h( {U_{\alpha } - b})\). Because \(S^{2} - C\) is locally connected, the sets \(U_{\alpha }\) are connected, disjoint, open subsets of \(S^{2}\). Therefore, the sets \(V_{\alpha }\) are connected, disjoint, open subsets of \(\mathbb{R}^{2} - h( C)\), so the sets \(V_{\alpha }\) are the components of \(\mathbb{R}^{2} - h( C)\).
 
 Now the homeomorphism \(h\) of \(S^{2} - b\) with \(\mathbb{R}^{2}\) can be extended to a homeomorphism \(H\) of \(S^{2}\) with the one-point compactification \(\mathbb{R}^{2} \cup \{ \infty \}\) of \(\mathbb{R}^{2}\), merely by setting \(H( b) = \infty\). If \(U_{\beta }\) is the component of \(S^{2} - C\) containing \(b\), then \(H( U_{\beta })\) is a neighborhood of \(\infty\) in \(\mathbb{R}^{2} \cup \{ \infty \}\). Therefore \(V_{\beta }\) is unbounded; since its complement \(\mathbb{R}^{2} - V_{\beta }\) is compact, all the other components of \(\mathbb{R}^{2} - h( C)\) are bounded. See \hyperref[fig:61.1]{Figure 61.1}.
@@ -32,7 +33,7 @@ Let \(a\) and \(b\) be points of \(S^{2}\). Let \(A\) be a compact space, and le
 \[
 f : A \rightarrow {S}^{2} - a - b
 \]
-be a continuous map. If \(a\) and \(b\) lie in the same component of \(S^{2} - f( A)\), then \(f\) is nulhomotopic.
+be a continuous map. If \(a\) and \(b\) lie in the same component of \(S^{2} - f\mkern3.7mu( A)\), then \(f\) is nulhomotopic.
 
 \munkresfig[1.0]{61.1}[Figure 61.1]
 \end{lemma}
@@ -53,7 +54,6 @@ Now we define a homotopy \(H : A \times I \rightarrow {\mathbb{R}}^{2} - 0\) by 
 \[
 H( {x,t}) = {tg}(x) - p.
 \]
-
 It is a homotopy between the map \(k\) and a constant map. Note that \(H( {x,t}) \neq 0\) because \({tg}(x)\) lies inside the ball \(B\) and \(p\) does not.
 
 Thus we have proved that \(g\) is nulhomotopic.
@@ -73,7 +73,7 @@ Thus we have proved that \(g\) is nulhomotopic.
 
 \begin{proof}
 Because \(S^{2} - C\) is locally path connected, its components and path components are the same. We assume that \(S^{2} - C\) is path connected and derive a contradiction.
-Let us write \(C\) as the union of two arcs \(A_{1}\) and \(A_{2}\) that intersect only in their end points \(a\) and \(b\). Let \(X\) denote the space \(S^{2} - a - b\). Let \(U\) be the open set \(S^{2} - A_{1}\) of \(X\), and let \(V\) be the open set \(S^{2} - A_{2}\). Then \(X\) is the union of the sets \(U\) and \(V\), and
+\index{End points of arc}Let us write \(C\) as the union of two arcs \(A_{1}\) and \(A_{2}\) that intersect only in their end points \(a\) and \(b\). Let \(X\) denote the space \(S^{2} - a - b\). Let \(U\) be the open set \(S^{2} - A_{1}\) of \(X\), and let \(V\) be the open set \(S^{2} - A_{2}\). Then \(X\) is the union of the sets \(U\) and \(V\), and
 
 \[
 U \cap V = S^{2} - ( {A_{1} \cup {A}_{2}}) = S^{2} - C,
@@ -89,12 +89,11 @@ induce trivial homomorphisms of the fundamental groups involved. It then follows
 
 Let us prove that \(i_{ * }\) is the trivial homomorphism; given a loop \(f : I \rightarrow U\) based at \(x_{0}\), we show that \(i_{ * }( [ f] )\) is trivial. For this purpose, let \(p : I \rightarrow {S}^{1}\) be the standard loop generating \({\pi }_{1}( {S^{1},b_{0}})\). The map \(f : I \rightarrow U\) induces a continuous map \(h : S^{1} \rightarrow\) \(U\) such that \(h \circ p = f\). See \hyperref[fig:61.3]{Figure 61.3}.
 
-Consider the map \(i \circ h : S^{1} \rightarrow {S}^{2} - a - b\). By hypothesis, the set \(i( {h( S^{1}) }) = h( S^{1})\) does not intersect the connected set \(A_{1}\) containing \(a\) and \(b\). Therefore, \(a\) and \(b\) lie in the same component of \(S^{2} - i( {h( S^{1}) })\). By the preceding lemma, the map \(i \circ h\) is nulhomotopic. It follows from \hyperref[lem:55.3]{Lemma 55.3} that \({( i \circ h) }_{ * }\) is the trivial homomorphism of fundamental groups. But
+Consider the map \(i \circ h : S^{1} \rightarrow {S}^{2} - a - b\). By hypothesis, the set \(i\mkern1.65mu( {h( S^{1}) }) = h( S^{1})\) does not intersect the connected set \(A_{1}\) containing \(a\) and \(b\). Therefore, \(a\) and \(b\) lie in the same component of \(S^{2} - i\mkern1.65mu( {h( S^{1}) })\). By the preceding lemma, the map \(i \circ h\) is nulhomotopic. It follows from \hyperref[lem:55.3]{Lemma 55.3} that \({( i \circ h) }_{ * }\) is the trivial homomorphism of fundamental groups. But
 
 \[
 {( i \circ h) }_{ * }( [ p] ) = [ {i \circ h \circ p}] = [ {i \circ f}] = i_{ * }( [ f] ).
 \]
-
 Therefore, \(i_{ * }( [ f] )\) is trivial, as desired.
 \end{proof}
 
@@ -110,13 +109,13 @@ We must show first that \(C\) cannot equal all of \(S^{2}\). That fact was obvio
 The remainder of the proof is a copy of the proof of the preceding theorem.
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Give examples to show that a simple closed curve in the torus may or may not separate the torus.
 \item\index{Closed topologist's sine curve} Let \(A\) be the subset of \(\mathbb{R}^{2}\) consisting of the union of the topologist's sine curve and the broken-line path from \(( {0, - 1})\) to \(( {0, - 2})\) to \(( {1, - 2})\) to \(( {1,\sin 1})\). See \hyperref[fig:61.4]{Figure 61.4}. We call \(A\) the \textbf{\textsl{closed topologist's sine curve}}. Show that if \(C\) is a subspace of \(S^{2}\) homeomorphic to the closed topologist's sine curve, then \(C\) separates \(S^{2}\). \munkresfig[0.5]{61.4}[Figure 61.4]
 \end{enumerate}
 \booksection*{62}{Invariance of Domain}[\protect\sectionDagger]
 
-One of the theorems of topology that is truly fundamental, because it expresses an intrinsic property of euclidean space, is the theorem on ``invariance of domain,'' proved by L. E. J. Brouwer in 1912. It states that for any open set \(U\) of \(\mathbb{R}^{n}\) and any continuous injective mapping \(f : U \rightarrow {\mathbb{R}}^{n}\), the image set \(f( U)\) is open in \(\mathbb{R}^{n}\) and the inverse function is continuous. (The Inverse Function Theorem of analysis derives this result under the additional hypothesis that the map \(f\) is continuously differentiable with nonsingular Jacobian matrix.) We shall prove this theorem in the case \(n = 2\).
+One of the theorems of topology that is truly fundamental, because it expresses an intrinsic property of euclidean space, is the theorem on ``invariance of domain,'' proved by L. E. J. Brouwer in 1912. It states that for any open set \(U\) of \(\mathbb{R}^{n}\) and any continuous injective mapping \(f : U \rightarrow {\mathbb{R}}^{n}\), the image set \(f\mkern3.7mu( U)\) is open in \(\mathbb{R}^{n}\) and the inverse function is continuous. (The Inverse Function Theorem of analysis derives this result under the additional hypothesis that the map \(f\) is continuously differentiable with nonsingular Jacobian matrix.) We shall prove this theorem in the case \(n = 2\).
 
 \index{Closed topologist's sine curve!separatesszz2@separates $S^{2}$}\index{Homotopy extension lemma}\begin{lemma}[Homotopy extension lemma]
 \label{lem:\thetheorem}
@@ -124,10 +123,10 @@ Let \(X\) be a space such that \(X \times I\) is normal. Let \(A\) be a closed s
 \end{lemma}
 
 \begin{proof}
-Let \(F : A \times I \rightarrow Y\) be a homotopy between \(f\) and a constant map. Then \(F( {a,0}) = f( a)\) and \(F( {a,1}) = y_{0}\) for all \(a\). Extend \(F\) to the space \(X \times 1\) by setting \(F( {x,1}) = y_{0}\) for \(x \in X\). Then \(F\) is a continuous map of the closed subspace \((A \times I) \cup ( {X \times 1})\) of \(X \times I\) into \(\mathbb{R}^{n}\); by the Tietze extension theorem, it may be extended to a continuous map \(G : X \times I \rightarrow {\mathbb{R}}^{n}\).
-\customfootnote{${}^{\dagger}$In this section, we use the Tietze extension theorem (\S35).}
+Let \(F : A \times I \rightarrow Y\) be a homotopy between \(f\) and a constant map. Then \(F\mkern1.55mu( {a,0}) = f\mkern3.7mu( a)\) and \(F\mkern1.55mu( {a,1}) = y_{0}\) for all \(a\). Extend \(F\) to the space \(X \times 1\) by setting \(F\mkern1.55mu( {x,1}) = y_{0}\) for \(x \in X\). Then \(F\) is a continuous map of the closed subspace \((\mkern1.05muA \times I) \cup ( {X \times 1})\) of \(X \times I\) into \(\mathbb{R}^{n}\); by the Tietze extension theorem, it may be extended to a continuous map \(G : X \times I \rightarrow {\mathbb{R}}^{n}\).
+\customfootnote{${}^{\dagger}$ In this section, we use the Tietze extension theorem (\S35).}
 
-Now the map \(x \rightarrow G( {x,0})\) is an extension of \(f\), but it maps \(X\) into \(\mathbb{R}^{n}\) rather than into the subspace \(Y\). To obtain our desired map, we proceed as follows: Let \(U\) be the open subset \(U = G\mkern1.5mu^{-1}( Y)\) of \(X \times I\). Then \(U\) contains \(( {A \times I}) \cup ( {X \times 1})\). See \hyperref[fig:62.1]{Figure 62.1}. Since \(I\) is compact, the tube lemma implies that there is an open set \(W\) of \(X\) containing \(A\) such that \(W \times I \subset U\). Now the space \(X\) is itself normal, being homeomorphic to the closed subspace \(X \times 0\) of \(X \times I\). Therefore, we may choose a continuous function \(\phi : X \rightarrow [ {0,1}]\) such that \(\phi (x) = 0\) for \(x \in A\) and \(\phi (x) = 1\) for \(x \in X - W\). The map \(x \rightarrow x \times \phi (x)\) carries \(X\) into the subspace \(( {W \times I}) \cup ( {X \times 1})\) of \(X \times I\), which lies in \(U\). Then the continuous map \(g(x) = G( {x,\phi (x) })\) carries \(X\) into \(Y\). And for \(x \in A\), we have \(\phi (x) = 0\), so that \(g(x) = G( {x,0}) = f(x)\). Thus \(g\) is the desired extension of \(f\). The map \(H : X \times I \rightarrow Y\) given by
+Now the map \(x \rightarrow G( {x,0})\) is an extension of \(f\), but it maps \(X\) into \(\mathbb{R}^{n}\) rather than into the subspace \(Y\). To obtain our desired map, we proceed as follows: Let \(U\) be the open subset \(U = G\mkern1.5mu^{-1}( Y)\) of \(X \times I\). Then \(U\) contains \(( {A \times I}) \cup ( {X \times 1})\). See \hyperref[fig:62.1]{Figure 62.1}. Since \(I\) is compact, the tube lemma implies that there is an open set \(W\) of \(X\) containing \(A\) such that \(W \times I \subset U\). Now the space \(X\) is itself normal, being homeomorphic to the closed subspace \(X \times 0\) of \(X \times I\). Therefore, we may choose a continuous function \(\phi : X \rightarrow [ {0,1}]\) such that \(\phi (x) = 0\) for \(x \in A\) and \(\phi (x) = 1\) for \(x \in X - W\). The map \(x \rightarrow x \times \phi (x)\) carries \(X\) into the subspace \(( {W \times I}) \cup ( {X \times 1})\) of \(X \times I\), which lies in \(U\). Then the continuous map \(g(x) = G( {x,\phi (x) })\) carries \(X\) into \(Y\). And for \(x \in A\), we have \(\phi (x) = 0\), so that \(g(x) = G( {x,0}) = f\mkern3.7mu(x)\). Thus \(g\) is the desired extension of \(f\). The map \(H : X \times I \rightarrow Y\) given by
 
 \[
 H( {x,t}) = G( {x,( {1 - t}) \phi (x) + t})
@@ -139,11 +138,11 @@ is a homotopy between \(g\) and a constant map.
 The following lemma is a partial converse to the nulhomotopy lemma of the preceding section.
 \index{Borsuk lemma}\begin{lemma}[Borsuk lemma]
 \label{lem:\thetheorem}
-Let \(a\) and \(b\) be points of \(S^{2}\). Let \(A\) be a compact space, and let \(f : A \rightarrow {S}^{2} - a - b\) be a continuous injective map. If \(f\) is nulhomotopic, then \(a\) and \(b\) lie in the same component of \(S^{2} - f( A)\).
+Let \(a\) and \(b\) be points of \(S^{2}\). Let \(A\) be a compact space, and let \(f : A \rightarrow {S}^{2} - a - b\) be a continuous injective map. If \(f\) is nulhomotopic, then \(a\) and \(b\) lie in the same component of \(S^{2} - f\mkern3.7mu( A)\).
 \end{lemma}
 
 \begin{proof}
-Because \(A\) is compact and \(S^{2}\) is Hausdorff, \(f( A)\) is a compact subspace of \(S^{2}\) that is homeomorphic to \(A\). Because \(f\) is nulhomotopic, so is the inclusion mapping of \(f( A)\) into \(S^{2} - a - b\). Hence it suffices to prove the lemma in the special case where \(f\) is simply an inclusion map. Furthermore, we can replace \(S^{2}\) by \(\mathbb{R}^{2} \cup \{ \infty \}\), letting \(a\) correspond to 0, and \(b\) to \(\infty\). Then our lemma reduces to the following statement:
+Because \(A\) is compact and \(S^{2}\) is Hausdorff, \(f\mkern3.7mu( A)\) is a compact subspace of \(S^{2}\) that is homeomorphic to \(A\). Because \(f\) is nulhomotopic, so is the inclusion mapping of \(f\mkern3.7mu( A)\) into \(S^{2} - a - b\). Hence it suffices to prove the lemma in the special case where \(f\) is simply an inclusion map. Furthermore, we can replace \(S^{2}\) by \(\mathbb{R}^{2} \cup \{ \infty \}\), letting \(a\) correspond to 0, and \(b\) to \(\infty\). Then our lemma reduces to the following statement:
 Let \(A\) be a compact subspace of \(\mathbb{R}^{2} - \mathbf{0}\). If the inclusion \(j : A \rightarrow {\mathbb{R}}^{2} - \mathbf{0}\) is nulhomotopic, then 0 lies in the unbounded component of \(\mathbb{R}^{2} - A\).
 
 This we now prove. Let \(C\) be the component of \(\mathbb{R}^{2} - A\) containing 0; we suppose \(C\) is bounded and derive a contradiction. Let \(D\) be the union of the other components of \(\mathbb{R}^{2} - A\), including the unbounded component. Then \(C\) and \(D\) are disjoint open sets of \(\mathbb{R}^{2}\), and \(\mathbb{R}^{2} - A = C \cup D\). See \hyperref[fig:62.2]{Figure 62.2}.
@@ -158,33 +157,34 @@ Now we derive a contradiction. Let \(B\) be the closed ball in \(\mathbb{R}^{2}\
 \end{proof}
 \begin{theorem}[Invariance of domain]
 \index{Invariance of domain}\label{thm:\thetheorem}
-If \(U\) is an open subset of \(\mathbb{R}^{2}\) and \(f : U \rightarrow\) \(\mathbb{R}^{2}\) is continuous and injective, then \(f( U)\) is open in \(\mathbb{R}^{2}\) and the inverse function \(f\mkern1.5mu^{-1} : f( U) \rightarrow U\) is continuous.
+If \(U\) is an open subset of \(\mathbb{R}^{2}\) and \(f : U \rightarrow\) \(\mathbb{R}^{2}\) is continuous and injective, then \(f\mkern3.7mu( U)\) is open in \(\mathbb{R}^{2}\) and the inverse function \(f\mkern1.5mu^{-1} : f\mkern3.7mu( U) \rightarrow U\) is continuous.
 \end{theorem}
 
 \begin{proof}
-As usual, we can replace \(\mathbb{R}^{2}\) by \(S^{2}\). We show that if \(U\) is an open subset of \(\mathbb{R}^{2}\) and \(f : U \rightarrow {S}^{2}\) is continuous and injective, then \(f( U)\) is open in \(S^{2}\) and the inverse function is continuous.
-\textit{Step 1.} We show that if \(B\) is any closed ball in \(\mathbb{R}^{2}\) contained in \(U\), then \(f( B)\) does not separate \(S^{2}\).
+As usual, we can replace \(\mathbb{R}^{2}\) by \(S^{2}\). We show that if \(U\) is an open subset of \(\mathbb{R}^{2}\) and \(f : U \rightarrow {S}^{2}\) is continuous and injective, then \(f\mkern3.7mu( U)\) is open in \(S^{2}\) and the inverse function is continuous.
 
-Let \(a\) and \(b\) be two points of \(S^{2} - f( B)\). Because the identity map \(i : B \rightarrow B\) is nulhomotopic, the map \(h : B \rightarrow {S}^{2} - a - b\) obtained by restricting \(f\) is nulhomotopic. The Borsuk lemma then implies that \(a\) and \(b\) lie in the same component of \(S^{2} - h( B) =\) \(S^{2} - f( B)\).
+\textit{Step 1.} We show that if \(B\) is any closed ball in \(\mathbb{R}^{2}\) contained in \(U\), then \(f\mkern3.7mu( B)\) does not separate \(S^{2}\).
 
-\textit{Step 2.} We show that if \(B\) is any closed ball of \(\mathbb{R}^{2}\) lying in \(U\), then \(f( {\operatorname{Int}B})\) is open in \(S^{2}\).
+Let \(a\) and \(b\) be two points of \(S^{2} - f\mkern3.7mu( B)\). Because the identity map \(i : B \rightarrow B\) is nulhomotopic, the map \(h : B \rightarrow {S}^{2} - a - b\) obtained by restricting \(f\) is nulhomotopic. The Borsuk lemma then implies that \(a\) and \(b\) lie in the same component of \(S^{2} - h( B) =\) \(S^{2} - f\mkern3.7mu( B)\).
 
-The space \(C = f( {\operatorname{Bd}B})\) is a simple closed curve in \(S^{2}\), so it separates \(S^{2}\). Let \(V\) be the component of \(S^{2} - C\) that contains the connected set \(f( {\operatorname{Int}B})\), and let \(W\) be the union of the others. Because \(S^{2}\) is locally connected, \(V\) and \(W\) are open in \(S^{2}\). We show \(V = f( {\operatorname{Int}B})\), and we are through.
+\textit{Step 2.} We show that if \(B\) is any closed ball of \(\mathbb{R}^{2}\) lying in \(U\), then \(f\mkern3.7mu( {\operatorname{Int}B})\) is open in \(S^{2}\).
 
-We suppose \(a\) is a point of \(V\) that is not in \(f( {\operatorname{Int}B})\) and derive a contradiction. Let \(b\) be a point of \(W\). Since the set \(D = f( B)\) does not separate \(S^{2}\), the set \(S^{2} - D\) is a connected set containing \(a\) and \(b\). This set is contained in \(S^{2} - C\) (since \(D \supset C\) ); it follows that \(a\) and \(b\) lie in the same component of \(S^{2} - C\), contrary to construction. See \hyperref[fig:62.3]{Figure 62.3}.
+The space \(C = f\mkern3.7mu( {\operatorname{Bd}B})\) is a simple closed curve in \(S^{2}\), so it separates \(S^{2}\). Let \(V\) be the component of \(S^{2} - C\) that contains the connected set \(f\mkern3.7mu( {\operatorname{Int}B})\), and let \(W\) be the union of the others. Because \(S^{2}\) is locally connected, \(V\) and \(W\) are open in \(S^{2}\). We show \(V = f\mkern3.7mu( {\operatorname{Int}B})\), and we are through.
+
+We suppose \(a\) is a point of \(V\) that is not in \(f\mkern3.7mu( {\operatorname{Int}B})\) and derive a contradiction. Let \(b\) be a point of \(W\). Since the set \(D = f\mkern3.7mu( B)\) does not separate \(S^{2}\), the set \(S^{2} - D\) is a connected set containing \(a\) and \(b\). This set is contained in \(S^{2} - C\) (since \(D \supset C\) ); it follows that \(a\) and \(b\) lie in the same component of \(S^{2} - C\), contrary to construction. See \hyperref[fig:62.3]{Figure 62.3}.
 
 \munkresfig[0.8]{62.3}[Figure 62.3]
-\textit{Step 3.} We prove the theorem. Since, for any ball \(B\) contained in \(U\), the set \(f( {\text{Int }B})\) is open in \(S^{2}\), the map \(f : U \rightarrow {S}^{2}\) is an open map. It follows that \(f( U)\) is open in \(S^{2}\) and \(f\mkern1.5mu^{-1}\) is continuous.
+\textit{Step 3.} We prove the theorem. Since, for any ball \(B\) contained in \(U\), the set \(f\mkern3.7mu( {\text{Int }B})\) is open in \(S^{2}\), the map \(f : U \rightarrow {S}^{2}\) is an open map. It follows that \(f\mkern3.7mu( U)\) is open in \(S^{2}\) and \(f\mkern1.5mu^{-1}\) is continuous.
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Give an example to show that the conclusion of the Borsuk lemma need not hold if \(f\) is not injective.
 \item Let \(A\) be a compact contractible subspace of \(S^{2}\). Show that \(A\) does not separate \(S^{2}\).
 \item Let \(X\) be a space such that \(X \times I\) is normal. Let \(A\) be a closed subspace of \(X\); let \(f : A \rightarrow Y\) be a continuous map, where \(Y\) is an open subspace of \(\mathbb{R}^{n}\). If \(f\) is homotopic to a map that is extendable to a continuous map \(h : X \rightarrow Y\), then \(f\) itself is extendable to a continuous map \(g : X \rightarrow Y\), such that \(g \simeq h\).
-\item Let \(C\) be a simple closed curve in \(\mathbb{R}^{2} - 0\); let \(j : C \rightarrow {\mathbb{R}}^{2} - 0\) be the inclusion mapping. Show that \(j_{ * }\) is trivial if 0 lies in the unbounded component of \(\mathbb{R}^{2} - C\), and is nontrivial otherwise. (In fact, \(j_{ * }\) is an isomorphism in the latter case, as we shall prove in \S\ 65.)
-\item {\ThmBody Theorem.} {\ThmBody Let \(U\) be a simply connected open set in \(\mathbb{R}^{2}\). If \(C\) is a simple closed curve lying in \(U\), then each bounded component of \(\mathbb{R}^{2} - C\) also lies in \(U\).} (This condition actually characterizes the simply connected open sets of \(\mathbb{R}^{2}\). See \cite{Rudin1987}. The space \(\mathbb{R}^{2} - C\) has, of course, only one bounded component, as we shall prove in the next section.)
+\item Let \(C\) be a simple closed curve in \(\mathbb{R}^{2} - 0\); let \(j : C \rightarrow {\mathbb{R}}^{2} - 0\) be the inclusion mapping. Show that \(j_{ * }\) is trivial if 0 lies in the unbounded component of \(\mathbb{R}^{2} - C\), and is nontrivial otherwise. (In fact, \(j_{ * }\) is an isomorphism in the latter case, as we shall prove in \S65.)
+\item {\ThmHead Theorem.} {\ThmBody Let \(U\) be a simply connected open set in \(\mathbb{R}^{2}\). If \(C\) is a simple closed curve lying in \(U\), then each bounded component of \(\mathbb{R}^{2} - C\) also lies in \(U\).} (This condition actually characterizes the simply connected open sets of \(\mathbb{R}^{2}\). See \cite{Rudin1987}. The space \(\mathbb{R}^{2} - C\) has, of course, only one bounded component, as we shall prove in the next section.)
 \item Suppose you are given that there is no retraction of \(B^{n}\) onto \(S^{n - 1}\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item\index{Borsuk lemma} Show the Borsuk lemma holds for \(S^{n}\).
  \item Show that no compact contractible subspace of \(S^{n}\) separates \(S^{n}\).
  \item\index{Invariance of domain} Suppose you are given also that any subspace of \(S^{n}\) homeomorphic to \(S^{n - 1}\) separates \(S^{n}\). Prove the invariance of domain theorem in dimension \(n\).
@@ -206,7 +206,8 @@ Let \(X\) be the union of two open sets \(U\) and \(V\), such that \(U \cap V\) 
 \end{theorem}
 
 \begin{proof}
-The proof is in many ways an imitation of the proof in \S\ 54 that the fundamental group of the circle is infinite cyclic. As in that proof, the crucial step is to find an appropriate covering space \(E\) for the space \(X\).
+The proof is in many ways an imitation of the proof in \S54 that the fundamental group of the circle is infinite cyclic. As in that proof, the crucial step is to find an appropriate covering space \(E\) for the space \(X\).
+
 \textit{Step 1. (Construction of \(E\) ).} We construct \(E\) by pasting together copies of the subspaces \(U\) and \(V\). Let us take countably many copies of \(U\) and countably many copies of \(V\), all disjoint, say
 
 \[
@@ -217,14 +218,13 @@ for all \(n \in \mathbb{Z}\), where \(\mathbb{Z}\) denotes the integers. Let \(Y
 \[
 x \times ( {2n}) \;\text{ and }\;x \times ( {{2n} - 1}) \;\text{ for }x \in A
 \]
-\customfootnote{${}^{\dagger}$ This result uses \hyperref[thm:54.6]{Theorem 54.6}, and will be used only when we deal with winding numbers in \S\ 65.}
+\customfootnote{${}^{\dagger}$ This result uses \hyperref[thm:54.6]{Theorem 54.6}, and will be used only when we deal with winding numbers in \S65.}
 
 and by identifying the points
 
 \[
 x \times ( {2n}) \;\text{ and }\;x \times ( {{2n} + 1}) \;\text{ for }x \in B.
 \]
-
 Let \(\pi : Y \rightarrow E\) be the quotient map.
 
 Now the map \(\rho : Y \rightarrow X\) defined by \(\rho ( {x \times m}) = x\) induces a map \(p : E \rightarrow X\); the map \(p\) is continuous because \(E\) has the quotient topology. The map \(p\) is also surjective. We shall show that \(p\) is a covering map. See \hyperref[fig:63.1]{Figure 63.1}.
@@ -269,7 +269,6 @@ is defined and is a lifting of the \(m\)-fold product
 \[
 h = f * ( {f * ( {\cdots * f}) }).
 \]
-
 Because \(\tilde{h}\) begins at \(e_{0}\) and ends at \(e_{m}\), the class \([ h] = {[ f] }^{m}\) cannot be trivial.
 
 *\textit{Step 4.} Now we show that if \({\pi }_{1}( {X,a})\) is infinite cyclic, it is generated by \([ f]\). Consider the lifting correspondence \(\phi : {\pi }_{1}( {X,a}) \rightarrow {p}^{-1}( a)\). We showed in Step 3 that for each positive integer \(m\), the correspondence \(\phi\) carries \({[ f] }^{m}\) to the point \(e_{m}\) of \(p\mkern1.5mu^{-1}( a)\). A similar argument shows that it carries \({[ f] }^{-m}\) to \(e_{-m}\). Thus \(\phi\) is surjective. Now by \hyperref[thm:54.6]{Theorem 54.6}, \(\phi\) induces an injective map
@@ -292,7 +291,6 @@ since \(\delta\) is a path in \(V\), we can define
 \[
 \tilde{\delta }( s) = \pi ( {\delta ( s) \times ( {-1}) }).
 \]
-
 Then \(\tilde{\gamma }\) and \(\tilde{\delta }\) are liftings of \(\gamma\) and \(\delta\). The product \(\tilde{g} = \tilde{\gamma } * \tilde{\delta }\) is defined, since \(\tilde{\gamma }\) ends at \(\pi ( {a^{\prime } \times 0})\) and \(\tilde{\delta }\) begins at \(\pi ( {a^{\prime } \times ( {-1}) })\); and it is a lifting of \(g\). Note that \(\tilde{g}\) is a loop in \(E\), for it begins and ends at \(\pi ( {a \times 0}) = \pi ( {a \times ( {-1}) }) = e_{0}\).
 
 It follows that the subgroups generated by \([ f]\) and \([ g]\) have only the identity element in common. For the \(m\)-fold product of \(f\) with itself lifts to a path that begins at \(e_{0}\) and ends at \(e_{m}\), while every product of \(g\) with itself lifts to a path beginning and ending at \(e_{0}\). Hence \({[ f] }^{m} \neq {[ g] }^{k}\) for every nonzero \(m\) and \(k\).
@@ -304,6 +302,7 @@ Let \(D\) be an arc in \(S^{2}\). Then \(D\) does not separate \(S^{2}\).
 
 \begin{proof}
 We give two proofs of this theorem. The first uses the results of the preceding section, and the second does not.
+
 \textit{First proof.} Because \(D\) is contractible, the identity map \(i : D \rightarrow D\) is nulhomotopic. Hence if \(a\) and \(b\) are any two points of \(S^{2}\) not in \(D\), the inclusion \(j : D \rightarrow\) \(S^{2} - a - b\) is nulhomotopic. The Borsuk lemma then implies that \(a\) and \(b\) lie in the same component of \(S^{2} - D\).
 
 \textit{Second Proof.} Let us write \(D\) as the union of two arcs \(D_{1}\) and \(D_{2}\) that intersect in a single point \(d\). Let \(a\) and \(b\) be points not in \(D\). We show that if \(a\) and \(b\) can be joined by paths in \(S^{2} - D_{1}\) and in \(S^{2} - D_{2}\), then they can be joined by a path in \(S^{2} - D\). \hyperref[fig:63.3]{Figure 63.3} illustrates the fact that this assertion is not entirely trivial.
@@ -314,7 +313,6 @@ We suppose that \(a\) and \(b\) cannot be joined by a path in \(S^{2} - D\) and 
 \[
 U = S^{2} - D_{1}\;\text{ and }\;V = S^{2} - D_{2}.
 \]
-
 Then \(X = U \cup V\), and \(U \cap V = S^{2} - D\). By hypothesis, \(a\) and \(b\) are points of \(S^{2} - D\) that cannot be joined by a path in \(S^{2} - D\). Therefore, \(U \cap V\) is not path connected. Let \(A\) be the path component of \(U \cap V\) containing \(a\); let \(B\) be the union of the other path components of \(U \cap V\). Since \(U \cap V\) is locally path connected (being open in \(S^{2}\) ), the path components of \(U \cap V\) are open; hence \(A\) and \(B\) are open in \(X\). We are given that \(a\) and \(b\) can be joined by paths in \(U = S^{2} - D_{1}\) and \(V = S^{2} - D_{2}\). We conclude from \hyperref[thm:63.1]{Theorem 63.1} that \({\pi }_{1}( {X,a})\) is not trivial. But \(X = S^{2} - d\), so its fundamental group is trivial.
 
 Now we prove the theorem. Given the arc \(D\) and the points \(a\) and \(b\) of \(S^{2} - D\), we suppose that \(a\) and \(b\) cannot be joined by a path in \(S^{2} - D\) and derive a contradiction. Choose a homeomorphism \(h : [ {0,1}] \rightarrow D\); let \(D_{1} = h( [ {0,1/2}] )\) and \(D_{2} = h( [ {1/2,1}] )\). The result of the preceding paragraph shows that since \(a\) and \(b\) cannot be joined by a path in \(S^{2} - D\), they cannot be joined by paths in both \(S^{2} - D_{1}\) and \(S^{2} - D_{2}\). To be definite, suppose that \(a\) and \(b\) cannot be joined by a path in \(S^{2} - D_{1}\).
@@ -331,7 +329,7 @@ I \supset {I}_{1} \supset {I}_{2} \supset \cdots
 Consider the space \(S^{2} - h(x)\). Since this space is homeomorphic to \(\mathbb{R}^{2}\), the points \(a\) and \(b\) can be joined by a path \(\alpha\) in \(S^{2} - h(x)\). Because \(\alpha ( I)\) is compact, it is closed, so some \(\epsilon\)-neighborhood of \(h(x)\) is disjoint from \(\alpha ( I)\). Then because \(h\) is continuous, there is some \(m\) such that \(h( I_{m})\) lies in this \(\epsilon\)-neighborhood. It follows that \(\alpha\) is a path in \(S^{2} - h( I_{m})\) joining \(a\) and \(b\), contrary to hypothesis.
 \end{proof}
 
-\index{Simple closed curve!separatesszz2@separates $S^{2}$}Both proofs of this theorem are interesting. As we noted in \S\ 62, the first generalizes to show that no compact contractible subspace of \(S^{2}\) separates \(S^{2}\). The second generalizes in another direction. Let us examine this second proof, and ask ourselves what properties of the sets \(D_{1}\) and \(D_{2}\) made it work? One readily sees that all that was needed was the fact that \(D_{1}\) and \(D_{2}\) were closed subsets of \(S^{2}\) and that \(S^{2} - ( {D_{1} \cap {D}_{2}})\) was simply connected. Hence we have the following result, which we shall use later:
+\index{Simple closed curve!separatesszz2@separates $S^{2}$}Both proofs of this theorem are interesting. As we noted in \S62, the first generalizes to show that no compact contractible subspace of \(S^{2}\) separates \(S^{2}\). The second generalizes in another direction. Let us examine this second proof, and ask ourselves what properties of the sets \(D_{1}\) and \(D_{2}\) made it work? One readily sees that all that was needed was the fact that \(D_{1}\) and \(D_{2}\) were closed subsets of \(S^{2}\) and that \(S^{2} - ( {D_{1} \cap {D}_{2}})\) was simply connected. Hence we have the following result, which we shall use later:
 \begin{theorem}[A general nonseparation theorem]
 \index{Nonseparation theorem:!general@general}\index{General nonseparation theorem}\label{thm:\thetheorem}
 Let \(D_{1}\) and \(D_{2}\) be closed subsets of \(S^{2}\) such that \(S^{2} - D_{1} \cap {D}_{2}\) is simply connected. If neither \(D_{1}\) nor \(D_{2}\) separates \(S^{2}\), then \(D_{1} \cup {D}_{2}\) does not separate \(S^{2}\).
@@ -349,7 +347,6 @@ Step 1. We first prove that \(S^{2} - C\) has precisely two components. Write \(
 \[
 U = S^{2} - C_{1}\;\text{ and }\;V = S^{2} - C_{2}.
 \]
-
 Then \(X = U \cup V\), and \(U \cap V = S^{2} - C\). The space \(U \cap V\) has at least two components, by the Jordan separation theorem.
 
 We suppose that \(U \cap V\) has more than two components and derive a contradiction. Let \(A_{1}\) and \(A_{2}\) be two of the components of \(U \cap V\), and let \(B\) be the union of the others. Because \(S^{2} - C\) is locally connected, each of these sets is open. Let \(a \in {A}_{1}\) and \(a^{\prime } \in {A}_{2}\) and \(b \in B\). Because the arcs \(C_{1}\) and \(C_{2}\) do not separate \(S^{2}\), there are paths \(\alpha\) and \(\gamma\) in \(U\) from \(a\) to \(b\) and from \(a\) to \(a^{\prime }\), respectively, and there are paths \(\beta\) and \(\delta\) in \(V\) from \(b\) to \(a\) and from \(a^{\prime }\) to \(a\), respectively. Consider the loops \(f = \alpha * \beta\) and \(g = \gamma * \delta\). Writing \(U \cap V\) as the union of the open sets \(A_{1} \cup {A}_{2}\) and \(B\), we see that \hyperref[thm:63.1]{Theorem 63.1} implies that \([ f]\) is a nontrivial element of \({\pi }_{1}( {X,a})\). Writing \(U \cap V\) as the union of the disjoint open sets \(A_{1}\) and \(A_{2} \cup B\), we see that \([ g]\) is also a nontrivial element of \({\pi }_{1}( {X,a})\). Since \({\pi }_{1}( {X,a})\) is infinite cyclic, we must have \({[ f] }^{m} = {[ g] }^{k}\) for some nonzero integers \(m\) and \(k\). This result contradicts (c) of \hyperref[thm:63.1]{Theorem 63.1}.
@@ -366,7 +363,7 @@ So let \(U\) be a neighborhood of \(x\). Because \(C\) is homeomorphic to the ci
 Let \(a\) and \(b\) be points of \(W_{1}\) and \(W_{2}\), respectively. Because \(C_{2}\) does not separate \(S^{2}\), we can find a path \(\alpha\) in \(S^{2} - C_{2}\) joining \(a\) and \(b\). The set \(\alpha ( I)\) must contain a point \(y\) of the set \(\bar{W}_{1} - W_{1}\), because otherwise \(\alpha ( I)\) would be a connected set lying in the union of the disjoint open sets \(W_{1}\) and \(S^{2} - \bar{W}_{1}\), and intersecting each of them. The point \(y\) belongs to the closed curve \(C\), since \(( {\bar{W}_{1} - W_{1}}) \subset C\). Because the path \(\alpha\) does not intersect the arc \(C_{2}\), the point \(y\) must therefore lie in the arc \(C_{1}\), which in turn lies in the open set \(U\). Thus, \(U\) intersects \(\bar{W}_{1} - W_{1}\) in the point \(y\), as desired.
 \end{proof}
 
-Just as with the earlier theorems, we now ask ourselves what made the proof of this theorem work. Examining Step 1 of the proof, we see that all we used were the facts that \(C_{1}\) and \(C_{2}\) were closed connected sets, that \(C_{1} \cap {C}_{2}\) consisted of two points, and that neither \(C_{1}\) nor \(C_{2}\) separated \(S^{2}\). The first two facts implied that \(C_{1} \cup {C}_{2}\) separated \(S^{2}\) into at least two components; the third implied that there were \textit{only} two components. Hence one has, with no further effort, the following result:
+\index{General separation theorem}Just as with the earlier theorems, we now ask ourselves what made the proof of this theorem work. Examining Step 1 of the proof, we see that all we used were the facts that \(C_{1}\) and \(C_{2}\) were closed connected sets, that \(C_{1} \cap {C}_{2}\) consisted of two points, and that neither \(C_{1}\) nor \(C_{2}\) separated \(S^{2}\). The first two facts implied that \(C_{1} \cup {C}_{2}\) separated \(S^{2}\) into at least two components; the third implied that there were \textit{only} two components. Hence one has, with no further effort, the following result:
 \begin{theorem}
 \label{thm:\thetheorem}
 Let \(C_{1}\) and \(C_{2}\) be closed connected subsets of \(S^{2}\) whose intersection consists of two points. If neither \(C_{1}\) nor \(C_{2}\) separates \(S^{2}\), then \(C_{1} \cup {C}_{2}\) separates \(S^{2}\) into precisely two components.
@@ -382,7 +379,7 @@ For instance, consider the space indicated in \hyperref[fig:63.5]{Figure 63.5}. 
 \index{Separation theorem:!general@general}\index{Schoenflies theorem}There is a fourth theorem that is often considered along with these three separation theorems. It is called the \textit{Schoenflies theorem}, and it states that if \(C\) is a simple closed curve in \(S^{2}\) and \(U\) and \(V\) are the components of \(S^{2} - C\), then \(\bar{U}\) and \(\bar{V}\) are each homeomorphic to the closed unit ball \(B^{2}\). A proof may be found in \cite{HallSpencer1955}.
 
 The separation theorems can be generalized to higher dimensions as follows:
-\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\arabic*), align=left]
+\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\arabic*)]
 \item Any subspace \(C\) of \(S^{n}\) homeomorphic to \(S^{n - 1}\) separates \(S^{n}\).
 \item\index{Closed topologist's sine curve!separatesszz2@separates $S^{2}$} No subspace \(A\) of \(S^{n}\) homeomorphic to \([ {0,1}]\) or to some ball \(B^{m}\) separates \(S^{n}\).
 \item Any subspace \(C\) of \(S^{n}\) homeomorphic to \(S^{n - 1}\) separates \(S^{n}\) into two components, of which \(C\) is the common boundary.
@@ -392,24 +389,24 @@ These theorems can be proved quite readily once one has studied singular homolog
 
 \index{Alexander horned sphere}The Schoenflies theorem, however, does not generalize to higher dimensions without some restrictions on the way the space \(C\) is imbedded in \(S^{n}\). This is shown by the famous example of the ``Alexander horned sphere,'' a homeomorphic image of \(S^{2}\) in \(S^{3}\), one of whose complementary domains is not simply connected! (See \cite{HockingYoung1961}, p. 176.)
 
-The separation theorems can be generalized even further than this. The definitive theorem along these lines is the famous \textit{Alexander-Pontryagin duality theorem}, a rather deep theorem of algebraic topology, which we shall not attempt to state here. (See \cite{Munkres1993}.) It implies that if the closed subspace \(C\) separates \(S^{n}\) into \(k\) components, so does any subspace of \(S^{n}\) that is homeomorphic to \(C\) (or even homotopy equivalent to \(C\) ). The separation theorems (1)-(3) are immediate corollaries.
+The separation theorems can be generalized even further than this. The definitive theorem along these lines is the famous \textit{Alexander-Pontryagin duality theorem}, a rather deep theorem of algebraic topology, which we shall not attempt to state here. (See \cite{Munkres1993}.) It implies that if the closed subspace \(C\) separates \(S^{n}\) into \(k\) components, so does any subspace of \(S^{n}\) that is homeomorphic to \(C\) (or even homotopy equivalent to \(C\) ). The separation theorems (1)--(3) are immediate corollaries.
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item\index{Topologist's sine curve!doesnotseparateszz2@does not separate $S^{2}$}\index{Separation theorem:!closedtopologistssinecurveinszz2@closed topologist's sine curve in $S^{2}$}\index{Nonseparation theorem:!topologistssinecurveinszz2@topologist's sine curve in $S^{2}$} Let \(C_{1}\) and \(C_{2}\) be disjoint simple closed curves in \(S^{2}\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that \(S^{2} - C_{1} - C_{2}\) has precisely three components. [Hint: If \(W_{1}\) is the component of \(S^{2} - C_{1}\) disjoint from \(C_{2}\), and if \(W_{2}\) is the component of \(S^{2} - C_{2}\) disjoint from \(C_{1}\), show that \(\bar{W}_{1} \cup {\bar{W}}_{2}\) does not separate \(S^{2}\).]
  \item Show that these three components have boundaries \(C_{1}\) and \(C_{2}\) and \(C_{1} \cup {C}_{2}\), respectively.
  \end{enumerate}
 \item Let \(D\) be a closed connected subspace of \(S^{2}\) that separates \(S^{2}\) into \(n\) components.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item If \(A\) is an arc in \(S^{2}\) whose intersection with \(D\) consists of one of its end points, show that \(D \cup A\) separates \(S^{2}\) into \(n\) components.
  \item If \(A\) is an arc in \(S^{2}\) whose intersection with \(D\) consists of its end points, show that \(D \cup A\) separates \(S^{2}\) into \(n + 1\) components.
  \item If \(C\) is a simple closed curve in \(S^{2}\) that intersects \(D\) in a single point, show \(D \cup C\) separates \(S^{2}\) into \(n + 1\) components.
  \end{enumerate}
 \item[*3.]
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
- \item Let \(D\) be a subspace of \(S^{2}\) homeomorphic to the topologist's sine curve \(\bar{S}\). (See \S\ 24.) Show that \(D\) does not separate \(S^{2}\). [Hint: Let \(h : \bar{S} \rightarrow D\) be the homeomorphism. Given \(0 < c < 1\), let \(\bar{S}_{c}\) equal the intersection of \(\bar{S}\) with the set \(\{ ( {x,y}) \mid x \leq c\}\). Show that given \(a,b \in {S}^{2} - D\), there is, for some value of \(c\), a path in \(S^{2} - h( \bar{S}_{c})\) from \(a\) to \(b\). Conclude that there is a path in \(S^{2} - D\) from \(a\) to \(b\).]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \item Let \(D\) be a subspace of \(S^{2}\) homeomorphic to the topologist's sine curve \(\bar{S}\). (See \S24.) Show that \(D\) does not separate \(S^{2}\). [Hint: Let \(h : \bar{S} \rightarrow D\) be the homeomorphism. Given \(0 < c < 1\), let \(\bar{S}_{c}\) equal the intersection of \(\bar{S}\) with the set \(\{ ( {x,y}) \mid x \leq c\}\). Show that given \(a,b \in {S}^{2} - D\), there is, for some value of \(c\), a path in \(S^{2} - h( \bar{S}_{c})\) from \(a\) to \(b\). Conclude that there is a path in \(S^{2} - D\) from \(a\) to \(b\).]
  \item Let \(C\) be a subspace of \(S^{2}\) homeomorphic to the closed topologist's sine curve. Show that \(C\) separates \(S^{2}\) into precisely two components, of which \(C\) is the common boundary. [Hint: Let \(h\) be the homeomorphism of the closed topologist's sine curve with \(C\). Let \(C_{0} = h( {0\times \lbrack - 1,1\rbrack })\). Show first, using the argument of \hyperref[thm:63.4]{Theorem 63.4}, that each point of \(C - C_{0}\) lies in the boundary of each component of \(S^{2} - C\).]
  \end{enumerate}
  \end{enumerate}
@@ -463,13 +460,15 @@ The space \(C - a - b\) is connected, so it is contained in one of these compone
 
 \begin{proof}
 If \(X\) can be imbedded in the plane, then it can be imbedded in \(S^{2}\). So suppose \(X\) is a subspace of \(S^{2}\). We derive a contradiction.
+
 We use the notation of \exref{2}, where \(g,w,e,h_{1},h_{2}\), and \(h_{3}\) are the vertices of \(X\). Let \(A,B\), and \(C\) be the following arcs contained in \(X\) :
 
 \[
 \index{Utilities graph!nonembeddability@nonembeddability}\begin{aligned} & A = gh_{1}w, \\ & B = gh_{2}w \\ & C = gh_{3}w. \end{aligned}
 \]
+Each pair of these arcs intersect in their end points \(g\) and \(w\) alone; hence \(Y = A \cup B \cup C\) is a theta space.
 
-Each pair of these arcs intersect in their end points \(g\) and \(w\) alone; hence \(Y = A \cup B \cup C\) is a theta space. The space \(Y\) separates \(S^{2}\) into three components \(U,V\), and \(W\), whose boundaries are \(A \cup B,B \cup C\), and \(A \cup C\), respectively. See \hyperref[fig:64.4]{Figure 64.4}.
+The space \(Y\) separates \(S^{2}\) into three components \(U,V\), and \(W\), whose boundaries are \(A \cup B,B \cup C\), and \(A \cup C\), respectively. See \hyperref[fig:64.4]{Figure 64.4}.
 
 Now the vertex \(e\) of \(X\) lies in one of these three components, so that the arcs \(eh_{1}\) and \(eh_{2}\) and \(eh_{3}\) of \(X\) lie in the closure of that component. That component cannot be \(U\), for \(\bar{U}\) is contained in \(U \cup A \cup B\), a set that does not contain the point \(h_{3}\). Similarly, the component containing \(e\) cannot be \(V\) or \(W\), because \(\bar{V}\) does not contain \(h_{1}\), and \(\bar{W}\) does not contain \(h_{2}\). Thus, we have reached a contradiction.
 
@@ -485,7 +484,6 @@ Let \(Y\) be the union of all the arcs of \(X\) different from the arc \(a_{2}a_
 \[
 \begin{aligned} & A = a_{1}a_{2}a_{3}, \\ & B = a_{1}a_{3}, \\ & C = a_{1}a_{4}a_{3}. \end{aligned}
 \]
-
 See \hyperref[fig:64.5]{Figure 64.5}. The arcs \(A,B\), and \(C\) intersect in their end points \(a_{1}\) and \(a_{3}\) alone, and their union is \(Y\).
 
 \munkresfig[0.5]{64.5}[Figure 64.5]
@@ -512,11 +510,15 @@ It follows from these theorems that if a graph \(G\) contains a subgraph that is
 \end{proof}
 \section*{Exercise}
 
-1. Let \(X\) be a space that is written as the union of finitely many arcs \(A_{1},\ldots ,A_{n}\), each pair of which intersect in at most a common end point.
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
+\item[\textbf{1.}] Let \(X\) be a space that is written as the union of finitely many arcs \(A_{1},\ldots ,A_{n}\), each pair of which intersect in at most a common end point.
 
-(a) Show that \(X\) is Hausdorff if and only if each arc \(A_{i}\) is closed in \(X\).
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(a)}] Show that \(X\) is Hausdorff if and only if each arc \(A_{i}\) is closed in \(X\).
 
-(b) Give an example to show that \(X\) need not be Hausdorff. [Hint: See Exercise 5 of \S\ 36.]
+\item[\textbf{(b)}] Give an example to show that \(X\) need not be Hausdorff. [Hint: See Exercise 5 of \S36.]
+\end{enumerate}
+\end{enumerate}
 
 \booksection{65}{The Winding Number of a Simple Closed Curve}
 
@@ -548,7 +550,6 @@ Let \(G\) be a subspace of \(S^{2}\) that is a complete graph on four vertices \
 \[
 \alpha = xa_{1}a_{4}y\;\text{ and }\;\beta = ya_{3}a_{2}x.
 \]
-
 Then \(\alpha * \beta\) is a loop lying in the simple closed curve \(C\). We shall prove that \(\alpha * \beta\) represents a generator of the fundamental group of \(X\). It follows that the homomorphism \(j_{ * } : {\pi }_{1}( {C,x}) \rightarrow {\pi }_{1}( {X,x})\) is surjective, so that \(j_{ * }\) must be an isomorphism (since the groups involved are infinite cyclic). See \hyperref[fig:65.3]{Figure 65.3}.
 
 \munkresfig[0.5]{65.3}[Figure 65.3]
@@ -571,9 +572,10 @@ Let \(C\) be a \textbf{\textsl{simple closed curve}} in \(S^{2}\); let \(p\) and
 
 \begin{proof}
 The proof involves constructing a complete graph on four vertices that contains \(C\) as a subgraph.
+
 Step 1. Let \(a,b\), and \(c\) be three distinct points of \(\mathbb{R}^{2}\). If \(A\) is an arc with end points \(a\) and \(b\), and if \(B\) is an arc with end points \(b\) and \(c\), then there exists an arc contained in \(A \cup B\) with end points \(a\) and \(c\).
 
-Choose paths \(f : I \rightarrow A\) from \(a\) to \(b\), and \(g : I \rightarrow B\) from \(b\) to \(c\), such that \(f\) and \(g\) are homeomorphisms. Let \(t_{0}\) be a smallest point of \(I\) such that \(f( t_{0}) \in B\); and let \(t_{1}\) be the point of \(I\) such that \(g( t_{1}) = f( t_{0})\). Then the set \(f( [ {0,t_{0}}] ) \cup g( [ {t_{1},1}] )\) is the required arc. (If \(t_{0} = 0\) or \(t_{1} = 1\), one of these sets consists of a single point.) See \hyperref[fig:65.5]{Figure 65.5}.
+Choose paths \(f : I \rightarrow A\) from \(a\) to \(b\), and \(g : I \rightarrow B\) from \(b\) to \(c\), such that \(f\) and \(g\) are homeomorphisms. Let \(t_{0}\) be a smallest point of \(I\) such that \(f\mkern3.7mu( t_{0}) \in B\); and let \(t_{1}\) be the point of \(I\) such that \(g( t_{1}) = f\mkern3.7mu( t_{0})\). Then the set \(f\mkern3.7mu( [ {0,t_{0}}] ) \cup g( [ {t_{1},1}] )\) is the required arc. (If \(t_{0} = 0\) or \(t_{1} = 1\), one of these sets consists of a single point.) See \hyperref[fig:65.5]{Figure 65.5}.
 
 \munkresfig[0.4]{65.5}[Figure 65.5]
 \index{Simple closed curve!generatespizz1ofrzz2zz0@generates $\pi_{1}$ of $R^{2}-0$}\textit{Step 2.} We show that if \(U\) is an open set of \(\mathbb{R}^{2}\), any two points of \(U\) that can be connected by a path in \(U\) are the end points of an arc lying in \(U\).
@@ -591,12 +593,12 @@ Let us write \(C\) as the union of two arcs \(C_{1}\) and \(C_{2}\) with end poi
 
 Let \(D\) be a simple closed curve in \(\mathbb{R}^{2}\); suppose 0 lies in the bounded component of \(\mathbb{R}^{2} - D\). Let \(p\) be another point of this component. If inclusion \(j : D \rightarrow {\mathbb{R}}^{2} - 0\) induces an isomorphism of fundamental groups, then so does the inclusion \(k : D \rightarrow {\mathbb{R}}^{2} - p\).
 
-Let \(f : \mathbb{R}^{2} - p \rightarrow {\mathbb{R}}^{2} - 0\) be the homeomorphism \(f(x) = x - p\). It suffices to show that the map
+Let \(f : \mathbb{R}^{2} - p \rightarrow {\mathbb{R}}^{2} - 0\) be the homeomorphism \(f\mkern3.7mu(x) = x - p\). It suffices to show that the map
 
 \[
 D\overset{k}{ \rightarrow }\mathbb{R}^{2} - p\overset{f}{ \rightarrow }\mathbb{R}^{2} - 0
 \]
-induces an isomorphism of fundamental groups. Let \(\alpha\) be a path in \(\mathbb{R}^{2} - D\) from 0 to \(p\), and let \(F : D \times I \rightarrow {\mathbb{R}}^{2} - 0\) be the map \(F( {x,t}) = x - \alpha ( t)\). Then \(F\) is a homotopy between \(j\) and \(f \circ k\); since \(j\) induces an isomorphism, so does \(f \circ k\). (See \hyperref[cor:58.5]{Corollary 58.5}).
+induces an isomorphism of fundamental groups. Let \(\alpha\) be a path in \(\mathbb{R}^{2} - D\) from 0 to \(p\), and let \(F : D \times I \rightarrow {\mathbb{R}}^{2} - 0\) be the map \(F\mkern1.55mu( {x,t}) = x - \alpha ( t)\). Then \(F\) is a homotopy between \(j\) and \(f \circ k\); since \(j\) induces an isomorphism, so does \(f \circ k\). (See \hyperref[cor:58.5]{Corollary 58.5}).
 
 This theorem is a special case of a rather deep theorem of algebraic topology, concerning the ``linking number'' of two disjoint subspaces of \(S^{m + n + 1}\), one homeomorphic to an \(m\)-sphere and the other homeomorphic to an \(n\)-sphere; it is related to the Alexander duality theorem. (See \cite{Munkres1993}, p. 433.) The special case of our theorem is that of a 0-sphere (i.e., a two-point space) and a 1-sphere (i.e., a simple closed curve) in \(S^{2}\).
 \end{proof}
@@ -612,7 +614,7 @@ We begin by introducing the notion of ``winding number'' more formally.
 Let \(f\) be a loop in \(\mathbb{R}^{2}\), and let \(a\) be a point not in the image of \(f\). Set
 
 \[
-g( s) = [ {f( s) - a}] /\Vert f( s) - a\Vert;
+g( s) = [ {f\mkern3.7mu( s) - a}] /\Vert f\mkern3.7mu( s) - a\Vert;
 \]
 then \(g\) is a loop in \(S^{1}\). Let \(p : \mathbb{R} \rightarrow {S}^{1}\) be the standard covering map, and let \(\tilde{g}\) be a lifting of \(g\) to \(\mathbb{R}\). Because \(g\) is a loop, the difference \(\tilde{g}(1) - \tilde{g}( 0)\) is an integer. This integer is called the \textbf{\textsl{winding number of \(f\) with respect to \(a\)}}, and is denoted \( n( {f,a})\).
 \end{definition}
@@ -620,7 +622,7 @@ then \(g\) is a loop in \(S^{1}\). Let \(p : \mathbb{R} \rightarrow {S}^{1}\) be
 Note that \(n( {f,a})\) is independent of the choice of the lifting of \(g\). For if \(\tilde{g}\) is one lifting of \(g\), then uniqueness of liftings implies that any other lifting of \(g\) has the form \(\tilde{g}( s) + m\) for some integer \(m\).
 
 \begin{definition}
-Let \(F : I \times I \rightarrow X\) be a continuous map such that \(F( {0,t}) = F( {1,t})\) for all \(t\). Then for each \(t\), the map \(f_{t}( s) = F( {s,t})\) is a loop in \(X\). The map \(F\) is called a \textbf{\textsl{free homotopy}} between the loops \(f_{0}\) and \(f_{1}\). It is a homotopy of loops in which the base point of the loop is allowed to move during the homotopy.
+Let \(F : I \times I \rightarrow X\) be a continuous map such that \(F\mkern1.55mu( {0,t}) = F\mkern1.55mu( {1,t})\) for all \(t\). Then for each \(t\), the map \(f_{t}( s) = F\mkern1.55mu( {s,t})\) is a loop in \(X\). The map \(F\) is called a \textbf{\textsl{free homotopy}} between the loops \(f_{0}\) and \(f_{1}\). It is a homotopy of loops in which the base point of the loop is allowed to move during the homotopy.
 \end{definition}
 
 \index{Free homotopy of loops}\begin{lemma}
@@ -631,40 +633,40 @@ Let \(f\) be a loop in \(\mathbb{R}^{2} - a\).
 
 (b) If \(f\) is freely homotopic to \(f^{\prime }\), through loops lying in \(\mathbb{R}^{2} - a\), then \(n( {f,a}) =\) \(n( {f^{\prime },a})\).
 
-(c) If \(a\) and \(b\) lie in the same component of \(\mathbb{R}^{2} - f( I)\), then \(n( {f,a}) = n( {f,b})\).
+(c) If \(a\) and \(b\) lie in the same component of \(\mathbb{R}^{2} - f\mkern3.7mu( I)\), then \(n( {f,a}) = n( {f,b})\).
 \end{lemma}
 
 \begin{proof}
 (a) To compute \(n( {\bar{f},a})\), one replaces \(s\) by \(1 - s\) throughout the definition. This has the effect of changing \(\tilde{g}(1) - \tilde{g}( 0)\) by a sign.
+
 (b) Let \(F\) be a free homotopy between \(f\) and \(f^{\prime }\). Define \(G : I \times I \rightarrow {S}^{1}\) by the equation
 
 \[
-G( {s,t}) = [ {F( {s,t}) - a}] /\Vert F( {s,t}) - a\Vert .
+G( {s,t}) = [ {F\mkern1.55mu( {s,t}) - a}] /\Vert F\mkern1.55mu( {s,t}) - a\Vert .
 \]
-
 Let \(\tilde{G}\) be a lifting of \(G\) to \(\mathbb{R}\). Then \(\tilde{G}( {1,t}) - \tilde{G}( {0,t})\) is an integer for each \(t\); being continuous, it is constant.
 
-(c) Let \(\alpha\) be a path in \(\mathbb{R}^{2} - f( I)\) from \(a\) to \(b\). Note that by definition, \(n( {f,a}) =\) \(n( {f - a,0})\). Since \(f( s) - \alpha ( t)\) is a free homotopy in \(\mathbb{R}^{2} - 0\) between \(f - a\) and \(f - b\), our result follows.
+(c) Let \(\alpha\) be a path in \(\mathbb{R}^{2} - f\mkern3.7mu( I)\) from \(a\) to \(b\). Note that by definition, \(n( {f,a}) =\) \(n( {f - a,0})\). Since \(f\mkern3.7mu( s) - \alpha ( t)\) is a free homotopy in \(\mathbb{R}^{2} - 0\) between \(f - a\) and \(f - b\), our result follows.
 \end{proof}
 \begin{definition}
-\index{Winding number!simpleclosedcurve@for simple closed curve}\index{Simple closed curve!windingnumber@winding number}Let \(f\) be a loop in \(X\). We call \(f\) a \textbf{\textsl{simple loop}} provided \(f( s) = f( s^{\prime })\) only if \(s = s^{\prime }\) or if one of the points \(s,s^{\prime }\) is 0 and the other is 1. If \(f\) is a simple loop, its image set is a simple closed curve in \(X\).
+\index{Winding number!simpleclosedcurve@for simple closed curve}\index{Simple closed curve!windingnumber@winding number}Let \(f\) be a loop in \(X\). We call \(f\) a \textbf{\textsl{simple loop}} provided \(f\mkern3.7mu( s) = f\mkern3.7mu( s^{\prime })\) only if \(s = s^{\prime }\) or if one of the points \(s,s^{\prime }\) is 0 and the other is 1. If \(f\) is a simple loop, its image set is a simple closed curve in \(X\).
 \end{definition}
 
 \begin{theorem}
 \label{thm:\thetheorem}
-\index{Simple loop}Let \(f\) be a \textbf{\textsl{simple loop}} in \(\mathbb{R}^{2}\). If \(a\) lies in the unbounded component of \(\mathbb{R}^{2} - f( I)\), then \(n( {f,a}) = 0\); while if \(a\) lies in the bounded component, \(n( {f,a}) = \pm 1\).
+\index{Simple loop}Let \(f\) be a \textbf{\textsl{simple loop}} in \(\mathbb{R}^{2}\). If \(a\) lies in the unbounded component of \(\mathbb{R}^{2} - f\mkern3.7mu( I)\), then \(n( {f,a}) = 0\); while if \(a\) lies in the bounded component, \(n( {f,a}) = \pm 1\).
 \end{theorem}
 
 \begin{proof}
 Since \(n( {f,a}) = n( {f - a,0})\), we may restrict ourselves to the case \(a = 0\). Furthermore, we may assume that the base point of \(f\) lies on the positive \(x\)-axis. For one can gradually rotate \(\mathbb{R}^{2} - 0\) until the base point of \(f\) is such a point; this modifies \(f\) by a free homotopy, so it does not affect the conclusion of the theorem.
-So let \(f\) be a simple loop in \(X = \mathbb{R}^{2} - 0\) based at a point \(x_{0}\) of the positive \(x\)-axis. Let \(C\) be the simple closed curve \(f( I)\). We show that if 0 lies in the bounded component of \(\mathbb{R}^{2} - C\), then \([ f]\) generates \({\pi }_{1}( {X,x_{0}})\), while if 0 lies in the unbounded component, \([ f]\) is trivial.
+So let \(f\) be a simple loop in \(X = \mathbb{R}^{2} - 0\) based at a point \(x_{0}\) of the positive \(x\)-axis. Let \(C\) be the simple closed curve \(f\mkern3.7mu( I)\). We show that if 0 lies in the bounded component of \(\mathbb{R}^{2} - C\), then \([ f]\) generates \({\pi }_{1}( {X,x_{0}})\), while if 0 lies in the unbounded component, \([ f]\) is trivial.
 
 The map \(f\) induces, \({via}\) the standard quotient map \(p : I \rightarrow {S}^{1}\), a homeomorphism \(h : S^{1} \rightarrow C\). The element \([ p]\) generates the fundamental group of \(S^{1}\), so \(h_{ * }[ p]\) generates the fundamental group of \(C\). If 0 lies in the bounded component of \(\mathbb{R}^{2} - C\), \hyperref[thm:65.2]{Theorem 65.2} tells us that \(j_{ * }h_{ * }[ p] = [ f]\) generates the fundamental group of \(\mathbb{R}^{2} - \mathbf{0}\), where \(j : C \rightarrow {\mathbb{R}}^{2} - 0\) is the inclusion. On the other hand, if 0 lies in the unbounded component of \(\mathbb{R}^{2} - C\), then \(j \circ h\) is nulhomotopic by \hyperref[lem:61.2]{Lemma 61.2}, so that \([ f]\) is trivial.
 
-Now we show that if \([ f]\) generates \({\pi }_{1}( {X,x_{0}})\), then \(n( {f,\mathbf{0}}) = \pm 1\), while if \([ f]\) is trivial, \(n( {f,\mathbf{0}}) = 0\). Since the retraction \(x \rightarrow x/\Vert x\Vert\) of \(\mathbb{R}^{2} - \mathbf{0}\) onto \(S^{1}\) induces an isomorphism of fundamental groups, the loop \(g( s) = f( s) /\Vert f( s) \Vert\) represents a generator of \({\pi }_{1}( {S^{1},b_{0}})\) in the first case, and the identity element in the second case. If we examine the isomorphism \(\phi : {\pi }_{1}( {S^{1},b_{0}}) \rightarrow \mathbb{Z}\) constructed in the proof of \hyperref[thm:54.5]{Theorem 54.5}, we see this means that when we lift \(g\) to a path \(\tilde{g}\) in \(\mathbb{R}\) beginning at 0, the path \(\tilde{g}\) ends at \(\pm 1\) in the first case, and at 0 in the second.
+Now we show that if \([ f]\) generates \({\pi }_{1}( {X,x_{0}})\), then \(n( {f,\mathbf{0}}) = \pm 1\), while if \([ f]\) is trivial, \(n( {f,\mathbf{0}}) = 0\). Since the retraction \(x \rightarrow x/\Vert x\Vert\) of \(\mathbb{R}^{2} - \mathbf{0}\) onto \(S^{1}\) induces an isomorphism of fundamental groups, the loop \(g( s) = f\mkern3.7mu( s) /\Vert f\mkern3.7mu( s) \Vert\) represents a generator of \({\pi }_{1}( {S^{1},b_{0}})\) in the first case, and the identity element in the second case. If we examine the isomorphism \(\phi : {\pi }_{1}( {S^{1},b_{0}}) \rightarrow \mathbb{Z}\) constructed in the proof of \hyperref[thm:54.5]{Theorem 54.5}, we see this means that when we lift \(g\) to a path \(\tilde{g}\) in \(\mathbb{R}\) beginning at 0, the path \(\tilde{g}\) ends at \(\pm 1\) in the first case, and at 0 in the second.
 \end{proof}
 \begin{definition}
-\index{Counterclockwise loop}\index{Clockwise loop}Let \(f\) be a simple loop in \(\mathbb{R}^{2}\). We say \(f\) is a \textbf{\textit{counterclockwise}} loop if \(n( {f,a}) = + 1\) for some \(a\) (and hence for every \(a\) ) in the bounded component of \(\mathbb{R}^{2} - f( I)\). We say it is a \textbf{\textsl{clockwise}} loop if \(n( {f,a}) = - 1\). The standard loop \(p( s) =\) \(( {\cos {2\pi s},\sin {2\pi s}})\) is thus a counterclockwise loop.
+\index{Counterclockwise loop}\index{Clockwise loop}Let \(f\) be a simple loop in \(\mathbb{R}^{2}\). We say \(f\) is a \textbf{\textit{counterclockwise}} loop if \(n( {f,a}) = + 1\) for some \(a\) (and hence for every \(a\) ) in the bounded component of \(\mathbb{R}^{2} - f\mkern3.7mu( I)\). We say it is a \textbf{\textsl{clockwise}} loop if \(n( {f,a}) = - 1\). The standard loop \(p( s) =\) \(( {\cos {2\pi s},\sin {2\pi s}})\) is thus a counterclockwise loop.
 \end{definition}
 
 \section*{Application to complex variables}
@@ -683,7 +685,7 @@ This equation is often used as the definition of the winding number of \(f\).
 \end{lemma}
 
 \begin{proof}
-The proof is a simple exercise in computation. Let \(p : \mathbb{R} \rightarrow {S}^{1}\) be the standard covering map. Let \(r( s) = \Vert f( s) - a\Vert\) and \(g( s) = [ {f( s) - a}] /r( s)\). Let \(\tilde{g}\) be a lifting of \(g\) to \(\mathbb{R}\). Set \(\theta ( s) = {2\pi }\tilde{g}( s)\). Then \(f( s) - a = r( s) \exp ( {{i\theta }( s) })\), so that
+The proof is a simple exercise in computation. Let \(p : \mathbb{R} \rightarrow {S}^{1}\) be the standard covering map. Let \(r( s) = \Vert f\mkern3.7mu( s) - a\Vert\) and \(g( s) = [ {f\mkern3.7mu( s) - a}] /r( s)\). Let \(\tilde{g}\) be a lifting of \(g\) to \(\mathbb{R}\). Set \(\theta ( s) = {2\pi }\tilde{g}( s)\). Then \(f\mkern3.7mu( s) - a = r( s) \exp ( {{i\theta }( s) })\), so that
 \[
 {\int }_{f}\frac{dz}{z - a} = {\int }_0^{1}[ {( {r^{\prime }e^{i\theta } + {ir}{\theta }^{\prime }e^{i\theta }}) /re^{i\theta }}] {ds}
 \]
@@ -702,21 +704,21 @@ The proof is a simple exercise in computation. Let \(p : \mathbb{R} \rightarrow 
 \end{proof}
 \begin{theorem}[Cauchy integral formula-classical version]
 \index{Cauchy integral formula}\label{thm:\thetheorem}
-Let \(C\) be a simple closed piecewise-differentiable curve in the complex plane. Let \(B\) be the bounded component of \(\mathbb{R}^{2} - C\). If \(F( z)\) is analytic in an open set \(\Omega\) that contains \(B\) and \(C\), then for each point \(a\) of \(B\),
+Let \(C\) be a simple closed piecewise-differentiable curve in the complex plane. Let \(B\) be the bounded component of \(\mathbb{R}^{2} - C\). If \(F\mkern1.55mu( z)\) is analytic in an open set \(\Omega\) that contains \(B\) and \(C\), then for each point \(a\) of \(B\),
 
 \[
-F( a) = \pm \frac{1}{2\pi i}{\int }_{C}\frac{F( z) }{z - a}{dz}.
+F\mkern1.55mu( a) = \pm \frac{1}{2\pi i}{\int }_{C}\frac{F\mkern1.55mu( z) }{z - a}{dz}.
 \]
-
 \textit{The sign is + if \(C\) is oriented counterclockwise, and \(-\) otherwise.}
 \end{theorem}
 
 \begin{proof}
 We derive this formula from the version of it proved in Ahlfors \cite{Ahlfors1979}, which is the following:
+
 Let \(F\) be analytic in a region \(\Omega\). Let \(f\) be a piecewise-differentiable loop in \(\Omega\). Assume that \(n( {f,b}) = 0\) for each \(b\) not in \(\Omega\). If \(a \in \Omega\) and \(a\) is not in the image of \(f\), then
 
 \[
-n( {f,a}) \cdot F( a) = \frac{1}{2\pi i}{\int }_{f}\frac{F( z) }{z - a}{dz}.
+n( {f,a}) \cdot F\mkern1.55mu( a) = \frac{1}{2\pi i}{\int }_{f}\frac{F\mkern1.55mu( z) }{z - a}{dz}.
 \]
 
 \index{Simple closed curve!windingnumber@winding number}We apply this result to a piecewise-differentiable parametrization \(f\) of our simple closed curve \(C\). The condition \(n( {f,b}) = 0\) holds for each \(b\) not in \(\Omega\), since any such \(b\) lies in the unbounded component of \(\mathbb{R}^{2} - C\). Furthermore, \(n( {f,a}) = \pm 1\) whenever \(a\) is in \(B\), the sign depending on the orientation of \(C\), by \hyperref[thm:66.2]{Theorem 66.2}. The theorem follows.
@@ -724,12 +726,12 @@ n( {f,a}) \cdot F( a) = \frac{1}{2\pi i}{\int }_{f}\frac{F( z) }{z - a}{dz}.
 \index{Winding number!simpleclosedcurve@for simple closed curve}Note that one cannot even state the classical version of the Cauchy integral theorem without knowing the Jordan curve theorem. To prove it requires even more, namely, knowledge of the winding number of a simple closed curve. It is of interest to note that this latter result can be proved (at least in the differentiable case) by an entirely different method, using the general version of \textit{Green's Theorem}, proved in analysis. This proof is outlined in Exercise 2.
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
-\item Let \(f\) be a loop in \(\mathbb{R}^{2} - a\); let \(g( s) = [ {f( s) - a}] /\Vert f( s) - a\Vert\). The map \(g\) induces, \textit{via} the standard quotient map \(p : I \rightarrow {S}^{1}\), a continuous map \(h : S^{1} \rightarrow {S}^{1}\). Show that \(n( {f,a})\) equals the \textit{degree} of \(h\), as defined in Exercise 9 of \S\ 58.
-\item This exercise assumes some familiarity with analysis on manifolds. {\ThmBody Theorem.} {\ThmBody Let \(C\) be a simple closed curve in \(\mathbb{R}^{2}\) that is a smooth submanifold of \(\mathbb{R}^{2}\); let \(f : I \rightarrow C\) be a simple loop smoothly parameterizing \(C\). If 0 is a point of the bounded component of \(\mathbb{R}^{2} - C\), then \(n( {f,\mathbf{0}}) = \pm 1\).} \textsl{Proof.} Let \(U\) be the bounded component of \(\mathbb{R}^{2} - C\). Let \(B\) be a closed \(\epsilon\)-ball centered at 0 that lies in \(U\); let \(S = \operatorname{Bd}B\). Let \(M\) equal the closure of \(U - B\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
+\item Let \(f\) be a loop in \(\mathbb{R}^{2} - a\); let \(g( s) = [ {f\mkern3.7mu( s) - a}] /\Vert f\mkern3.7mu( s) - a\Vert\). The map \(g\) induces, \textit{via} the standard quotient map \(p : I \rightarrow {S}^{1}\), a continuous map \(h : S^{1} \rightarrow {S}^{1}\). Show that \(n( {f,a})\) equals the \textit{degree} of \(h\), as defined in Exercise 9 of \S58.
+\item This exercise assumes some familiarity with analysis on manifolds. {\ThmHead Theorem.} {\ThmBody Let \(C\) be a simple closed curve in \(\mathbb{R}^{2}\) that is a smooth submanifold of \(\mathbb{R}^{2}\); let \(f : I \rightarrow C\) be a simple loop smoothly parameterizing \(C\). If 0 is a point of the bounded component of \(\mathbb{R}^{2} - C\), then \(n( {f,\mathbf{0}}) = \pm 1\).} \textsl{Proof.} Let \(U\) be the bounded component of \(\mathbb{R}^{2} - C\). Let \(B\) be a closed \(\epsilon\)-ball centered at 0 that lies in \(U\); let \(S = \operatorname{Bd}B\). Let \(M\) equal the closure of \(U - B\).
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show \(M\) is a smooth 2-manifold with boundary \(C \cup S\).
- \item Apply Green's theorem to show that \({\int }_{C}{dz}/z = \pm {\int }_{S}{dz}/z\), the sign depending on the orientations of \(S\) and \(C\). [\textit{Hint}: Set \(P = - y/( {x^{2} + y^{2}})\) and \(Q = x/( {x^{2} + y^{2}})\).]
+ \item Apply Green's theorem to show that \({\int }_{C}{dz}/z = \pm {\int }_{S}{dz}/z\), the sign depending on the orientations of \(S\) and \(C\). [{\ThmHead Hint}: Set \(P = - y/( {x^{2} + y^{2}})\) and \(Q = x/( {x^{2} + y^{2}})\).]
  \item Show that the second integral equals \(\pm {2\pi i}\).
  \end{enumerate}
 \end{enumerate}

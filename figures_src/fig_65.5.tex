@@ -1,84 +1,91 @@
-% 图 65.5 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 65.5` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 1 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
+% 图 65.5 — Munkres §65 定理 65.2 Step 1：弧 A(a→b) 与 B(b→c) 在 f(t0) 横截相交
+% 矢量级重建：f(a→b) 与 g(b→c) 两条自由弧，4 个交点 + 共享端点 b；箭头 5 个。
+% 坐标 = canvas 454×303（1pt=1px，y 向下）。一条视觉元素一条命令；一个标签一个节点。
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=6.0pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line width=5pt, line cap=round, line join=round]
 
-  %% ════ 直线段（prims2 的 strokes）════
-  % （略）线段 (300.0,166.0)-(295.0,163.0) 线宽6.0 —— 是箭头头那一坨，已由箭头头代替
-  \draw[line width=8.0pt] (366.0,270.0) -- (303.0,263.0);
-  \draw[line width=6.0pt] (163.0,139.0) -- (153.0,136.0);
-  \draw[line width=7.0pt] (295.0,255.0) -- (302.0,262.0);
-  \draw[line width=7.0pt] (164.0,140.0) -- (172.0,158.0);
-  \draw[line width=4.0pt] (349.5,20.0) -- (331.8,28.2);
-  \draw[line width=6.5pt] (107.0,170.0) -- (103.0,180.0);
-  \draw[line width=6.0pt] (165.0,128.0) -- (164.0,138.0);
-  \draw[line width=9.0pt] (252.0,239.0) -- (242.0,238.0);
-  \draw[line width=7.0pt] (216.0,58.0) -- (220.0,51.0);
-  \draw[line width=4.0pt] (103.0,181.0) -- (102.0,187.0);
-  \draw[line width=8.0pt] (253.0,240.0) -- (289.0,257.0);
-  \draw[line width=8.0pt] (95.0,180.0) -- (44.0,240.0);
-  \draw[line width=6.0pt] (96.0,179.0) -- (96.0,173.0);
-  \draw[line width=5.7pt] (221.0,64.0) -- (218.0,60.0);
-  \draw[line width=6.0pt] (106.0,169.0) -- (97.0,172.0);
-  \draw[line width=3.8pt] (294.0,255.0) -- (291.0,257.0);
-  \draw[line width=5.0pt] (102.0,180.0) -- (97.0,180.0);
-  \draw[line width=7.0pt] (408.0,84.0) -- (411.0,75.0);
-  \draw[line width=8.0pt] (152.0,136.0) -- (107.0,169.0);
-  \draw[line width=5.0pt] (303.0,91.0) -- (295.0,163.0);
-  \fill (300.0,163.6) -- (290.0,162.4) -- (296.7,148.1) -- cycle;
-  \draw[line width=7.0pt] (43.0,241.0) -- (34.3,248.3);
-  \draw[line width=6.0pt] (153.0,135.0) -- (158.0,127.0);
-  \draw[line width=7.0pt] (290.0,258.0) -- (293.0,264.0);
-  \draw[line width=4.0pt] (160.0,127.0) -- (164.0,127.0);
-  \draw[line width=7.0pt] (302.0,263.0) -- (294.0,265.0);
-  \draw[line width=4.5pt] (287.0,269.0) -- (293.0,266.0);
+%% ════════════ 曲线 f：a → b ════════════
+% f1  a→P(156,127)
+\draw (32,247) .. controls (74,200) and (120,146) .. (156,127);
+% f2  上环 S9：P→顶→右→底→腰→N3
+\draw (156,127) .. controls (168,102) and (200,93) .. (232,96);
+\draw (232,96) .. controls (260,98) and (268,120) .. (268,148);
+\draw (268,148) .. controls (267,172) and (252,186) .. (228,188);
+\draw (228,188) .. controls (208,189) and (196,175) .. (194,160);
+\draw (194,160) .. controls (188,157) and (177,155) .. (167,155);
+% f3  下左环外 S15：N3 起相切于斜线 g4，先贴斜线走细缝（f3a1），再放开成外环（f3a2）→Cbot
+\draw (167,155) .. controls (177,166) and (184,172) .. (183,179);
+\draw (183,179) .. controls (168,193) and (151,212) .. (206,234);
+\draw (206,234) .. controls (220,238) and (235,238) .. (247,237);
+% f4  S19 上行：Cbot→N4(292,160)
+\draw (247,237) .. controls (272,224) and (288,196) .. (292,160);
+% f5  S8 竖：N4→N1(302,83)
+\draw (292,160) .. controls (295,135) and (299,108) .. (302,83);
+% f6  泪滴 f 侧：N1→顶→b(413,74)
+\draw (302,83) .. controls (308,50) and (330,22) .. (360,14);
+\draw (360,14) .. controls (392,14) and (412,42) .. (413,74);
 
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=7.0pt] (409.0,85.0) .. controls (417.1,88.0) and (420.8,75.2) .. (412.0,75.0);
-  \draw[line width=4.0pt] (411.0,74.0) .. controls (403.9,47.1) and (382.2,15.1) .. (349.5,20.0);
-  \draw[line width=4.0pt] (331.8,28.2) .. controls (319.6,46.3) and (308.6,65.9) .. (304.0,87.0);
-  \draw[line width=5.0pt] (166.0,127.0) .. controls (190.6,109.0) and (231.5,88.9) .. (258.0,115.2);
-  \draw[line width=5.0pt] (258.0,115.2) .. controls (268.9,137.7) and (269.8,172.3) .. (247.1,187.9);
-  \draw[line width=4.0pt] (247.1,187.9) .. controls (222.2,195.2) and (220.3,161.3) .. (203.3,151.3);
-  \draw[line width=5.0pt] (203.3,151.3) .. controls (193.3,145.7) and (180.5,150.1) .. (173.0,158.0);
-  \draw[line width=5.0pt] (240.0,238.0) .. controls (202.9,253.9) and (152.7,222.1) .. (155.0,180.3);
-  \draw[line width=5.0pt] (155.0,180.3) .. controls (157.6,171.9) and (162.9,164.1) .. (171.0,160.0);
-  \draw[line width=8.0pt] (241.0,237.0) .. controls (214.7,216.0) and (188.3,190.4) .. (173.0,160.0);
-  \draw[line width=4.0pt] (304.0,90.0) .. controls (334.4,105.9) and (380.8,114.8) .. (407.0,86.0);
-  \draw[line width=5.0pt] (219.0,59.0) .. controls (249.8,59.3) and (275.7,75.6) .. (303.0,87.0);
-  \draw[line width=8.0pt] (367.0,270.0) .. controls (368.8,275.2) and (378.3,276.3) .. (378.9,269.9);
-  \draw[line width=7.0pt] (378.9,269.9) .. controls (377.2,263.9) and (370.0,263.9) .. (367.0,269.0);
-  \draw[line width=5.0pt] (253.0,239.0) .. controls (282.6,226.3) and (291.0,193.7) .. (294.0,165.0);
-  \draw[line width=7.0pt] (34.3,248.3) .. controls (38.5,255.0) and (46.6,248.3) .. (44.0,242.0);
-  \draw[line width=5.0pt] (159.0,126.0) .. controls (151.2,92.6) and (178.8,54.2) .. (215.0,59.0);
+%% ════════════ 曲线 g：b → c ════════════
+% g1  泪滴底：b→N1
+\draw (413,74) .. controls (390,98) and (345,102) .. (302,83);
+% g2  g 弧：N1→箭头(212,51)→P
+\draw (302,83) .. controls (272,64) and (243,55) .. (212,51);
+\draw (212,51) .. controls (184,57) and (160,85) .. (156,127);
+% g3  S13 短弦：P→N3
+\draw (156,127) .. controls (160,136) and (163,146) .. (167,155);
+% g4  下左环内 S16 对角：N3→Cbot
+\draw (167,155) .. controls (185,172) and (215,205) .. (247,237);
+% g5  S24：Cbot→箭头(293,259)
+\draw (247,237) .. controls (263,246) and (279,254) .. (293,259);
+% g6  c 段：箭头→c(374,270)
+\draw (293,259) .. controls (320,265) and (348,269) .. (374,270);
 
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.8}{38.5}\selectfont] at (239.1,30.0) {\textsf{\textbf{\textit{g}}}};   % box(228,17,18,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.0}{37.5}\selectfont] at (438.8,92.2) {\textsf{\textbf{\textit{b}}}};   % box(429,80,17,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{35.6}{44.5}\selectfont] at (65.6,115.2) {\textsf{\textbf{f(t\textsubscript{0})}}};   % box(34,97,59,34)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{61.9}{77.4}\selectfont] at (137.5,123.8) {{\mfallback\textbf{−}}};   % box(102,106,41,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{27.8}{34.7}\selectfont] at (321.0,170.0) {\textsf{\textbf{\textit{f}}}};   % box(316,158,10,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31.0}{38.7}\selectfont] at (23.5,274.0) {\textsf{\textbf{\textit{a}}}};   % box(15,264,15,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.4}{40.5}\selectfont] at (398.8,286.6) {\textsf{\textbf{\textit{c}}}};   % box(390,276,16,18)
+%% ════════════ 端点（实心圆点 r7）════════════
+\fill (32,247) circle (7);
+\fill (413,74) circle (7);
+\fill (374,270) circle (7);
 
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
-  \pgfresetboundingbox
-  \path[use as bounding box] (0,0) rectangle (454,303);
+%% ════════════ 箭头（显式实心三角，头长 16、半宽 8）════════════
+% a 线：指向 NE（a→P）
+\fill (94,174) -- (86.1,190.0) -- (76.4,177.3) -- cycle;
+% g 顶：指向 W（b→c 沿顶向左）
+\fill (212,51) -- (228,59) -- (228,43) -- cycle;
+% f 竖：指向 N（上行至 b）
+\fill (292,160) -- (300,176) -- (284,176) -- cycle;
+% c 段：指向 E（至 c）
+\fill (293,259) -- (276.0,264.7) -- (278.2,248.9) -- cycle;
+% 注释箭头 f(t0)→P（较小，头长 11、半宽 5.5）
+\draw[line width=2.2pt] (106,113) .. controls (118,114) and (127,117) .. (132,119);
+\fill (143,123) -- (130.7,124.7) -- (134.2,114.3) -- cycle;
+
+%% ════════════ 标签（整条一个节点，白底）════════════
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (239,30) {$\textsf{\textbf{\textit{g}}}$};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (438,92) {$\textsf{\textbf{\textit{b}}}$};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{34}\selectfont] at (64,114) {$\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{t}}}_{\textsf{\textbf{0}}}\textsf{\textbf{)}}$};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (321,170) {$\textsf{\textbf{\textit{f}}}$};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (23,273) {$\textsf{\textbf{\textit{a}}}$};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (399,286) {$\textsf{\textbf{\textit{c}}}$};
+
+%% ════════════ 箭头语义声明 ════════════
+% arrow f_a_dir  from=La to=Lb solid
+% arrow f_up_dir from=La to=Lb solid
+% arrow g_top_dir from=Lb to=Lc solid
+% arrow g_c_dir  from=Lb to=Lc solid
+% arrow ann      from=Lf0 to=- solid
+%% ════════════ 元素计数声明 ════════════
+% arrowhead_count 5
+% curve_f_count 1
+% curve_g_count 1
+% dot_count 3
+
+% 画布钉死 454×303
+\pgfresetboundingbox
+\path[use as bounding box] (0,0) rectangle (454,303);
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 未识别/跳过：⑤ 跳过/未识别的字形

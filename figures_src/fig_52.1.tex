@@ -1,83 +1,60 @@
-% 图 52.1 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 52.1` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 1 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=4.0pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
-  %% ════ 填充区（prims2 的 fills）════
+%% ════ 箭头语义声明 ════
+% arrow a_alpha from=x0 to=x1 solid
+% arrow a_alphabar from=x1 to=x0 solid
+% arrow a_f from=x0 to=x0 solid
+%% ════ 元素计数声明 ════
+% region_count 1
+% path_count 2
+% loop_count 1
+% arrow_count 3
+% dot_count 2
 
-  %% ════ 直线段（prims2 的 strokes）════
-  \draw[line width=4.0pt] (269.0,334.1) -- (254.0,306.2);
-  \draw[line width=7.4pt] (358.0,135.0) -- (352.0,133.0);
-  \draw[line width=6.3pt] (351.0,131.0) -- (352.0,125.0);
-  \draw[line width=5.0pt] (353.0,132.0) -- (363.0,127.0);
-  \draw[line width=5.0pt] (241.0,252.0) -- (246.0,245.0);
-  \draw[line width=6.0pt] (526.0,159.0) -- (527.0,153.0);
-  \draw[line width=8.0pt] (380.0,137.0) -- (376.0,131.0);
-  \draw[line width=5.7pt] (245.0,257.0) -- (241.0,253.0);
-  \draw[line width=7.1pt] (449.0,374.0) -- (452.0,380.0);
-  \draw[line width=5.3pt] (244.0,264.0) -- (245.0,259.0);
-  \draw[line width=4.0pt] (244.0,264.0) -- (273.2,283.2);
-  \draw[line width=4.5pt] (405.5,299.0) -- (418.1,298.1);
-  \draw[line width=5.0pt] (257.0,426.0) -- (176.1,421.0);
-  \draw[line width=5.0pt] (176.1,421.0) -- (158.9,423.1);
-  \draw[line width=5.0pt] (75.0,175.9) -- (89.0,150.7);
-  \draw[line width=5.0pt] (185.8,41.2) -- (258.3,18.0);
-  \draw[line width=5.0pt] (258.3,18.0) -- (323.2,13.0);
-  \draw[line width=5.0pt] (323.2,13.0) -- (385.5,17.0);
-  \draw[line width=5.0pt] (385.5,17.0) -- (626.4,44.0);
-  \draw[line width=4.0pt] (739.9,420.0) -- (693.6,441.0);
-  \draw[line width=5.0pt] (317.1,433.1) -- (257.0,426.0);
+  %% region X: closed blob, split at the 4 cardinal extrema
+  \draw[line width=4.8pt] (827.2,244.4) .. controls (830.5,301.6) and (779.6,385.7) .. (733.6,421.8) .. controls (687.6,457.9) and (602.7,455.3) .. (551.5,461.0) .. controls (500.3,466.7) and (465.4,460.6) .. (426.4,455.9);
+  \draw[line width=4.8pt] (426.4,455.9) .. controls (387.4,451.2) and (370.1,437.8) .. (317.7,432.8) .. controls (265.3,427.8) and (159.4,457.3) .. (112.0,425.9) .. controls (64.6,394.5) and (29.2,302.6) .. (33.1,244.4);
+  \draw[line width=4.8pt] (33.1,244.4) .. controls (37.0,186.2) and (92.0,114.8) .. (135.4,76.4) .. controls (178.8,38.0) and (244.9,22.9) .. (293.4,14.0) .. controls (341.9,5.1) and (384.1,19.7) .. (426.4,23.2);
+  \draw[line width=4.8pt] (426.4,23.2) .. controls (468.7,26.7) and (499.5,25.8) .. (547.4,35.0) .. controls (595.3,44.2) and (667.1,43.6) .. (713.7,78.5) .. controls (760.3,113.4) and (823.9,187.2) .. (827.2,244.4);
 
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=5.0pt] (525.0,160.0) .. controls (479.0,147.5) and (431.0,131.2) .. (381.0,138.0);
-  \draw[line width=5.0pt] (448.0,374.0) .. controls (396.0,425.4) and (301.6,396.3) .. (269.0,334.1);
-  \draw[line width=4.0pt] (254.0,306.2) .. controls (247.6,293.2) and (242.9,279.7) .. (242.0,265.0);
-  \draw[line width=5.0pt] (363.0,127.0) .. controls (419.0,116.3) and (476.5,131.8) .. (527.0,151.0);
-  \draw[line width=5.0pt] (246.0,245.0) .. controls (295.0,218.6) and (294.7,148.0) .. (350.0,133.0);
-  \draw[line width=7.0pt] (240.0,253.0) .. controls (234.3,254.2) and (235.0,263.8) .. (241.0,264.0);
-  \draw[line width=7.0pt] (528.0,152.0) .. controls (539.2,149.6) and (535.1,166.5) .. (526.0,160.0);
-  \draw[line width=4.0pt] (273.2,283.2) .. controls (309.6,313.4) and (362.2,312.0) .. (405.5,299.0);
-  \draw[line width=5.0pt] (418.1,298.1) .. controls (450.3,304.7) and (468.5,345.6) .. (449.0,373.0);
-  \draw[line width=4.0pt] (379.0,138.0) .. controls (357.8,141.7) and (336.2,149.1) .. (320.3,165.7);
-  \draw[line width=4.0pt] (320.3,165.7) .. controls (300.9,199.9) and (282.8,238.8) .. (246.0,258.0);
-  \draw[line width=5.0pt] (158.9,423.1) .. controls (116.3,435.7) and (66.7,423.0) .. (39.0,385.9);
-  \draw[line width=5.0pt] (39.0,385.9) .. controls (18.2,357.8) and (11.9,320.8) .. (18.0,285.3);
-  \draw[line width=4.0pt] (18.0,285.3) .. controls (28.3,245.2) and (51.6,210.2) .. (75.0,175.9);
-  \draw[line width=5.0pt] (89.0,150.7) .. controls (102.4,103.0) and (141.3,63.5) .. (185.8,41.2);
-  \draw[line width=4.0pt] (626.4,44.0) .. controls (685.0,60.3) and (742.8,86.8) .. (784.5,136.5);
-  \draw[line width=5.0pt] (784.5,136.5) .. controls (859.7,219.8) and (832.6,360.8) .. (739.9,420.0);
-  \draw[line width=5.0pt] (693.6,441.0) .. controls (573.8,473.3) and (434.6,468.5) .. (317.1,433.1);
+  %% path alpha (lower branch), split at its peak
+  \draw[line width=4.8pt] (240.0,258.0) .. controls (249.7,249.1) and (278.3,223.6) .. (298.0,204.3) .. controls (317.7,185.0) and (340.8,153.6) .. (358.2,142.2) .. controls (375.6,130.8) and (386.2,136.0) .. (402.5,136.0);
+  \draw[line width=4.8pt] (402.5,136.0) .. controls (418.8,136.0) and (439.8,138.7) .. (456.0,141.4) .. controls (472.2,144.2) and (487.3,149.9) .. (499.6,152.5) .. controls (511.9,155.1) and (524.9,156.2) .. (530.0,157.0);
+  %% path alphabar (upper branch), split at its peak
+  \draw[line width=4.8pt] (240.0,258.0) .. controls (248.9,246.3) and (275.5,209.0) .. (293.6,188.1) .. controls (311.7,167.2) and (330.8,143.5) .. (348.7,132.6) .. controls (366.6,121.7) and (383.5,122.5) .. (401.1,122.5);
+  \draw[line width=4.8pt] (401.1,122.5) .. controls (418.8,122.5) and (438.4,126.0) .. (454.6,128.9) .. controls (470.8,131.8) and (485.5,135.5) .. (498.1,140.2) .. controls (510.7,144.9) and (524.7,154.2) .. (530.0,157.0);
 
-  %% ════ 实心点 ════
-  \fill (382.0,143.0) circle (5.4);
+  %% loop f based at x0
+  \draw[line width=4.8pt] (240.0,258.0) .. controls (241.0,262.7) and (242.7,279.2) .. (246.8,290.2) .. controls (250.9,301.2) and (258.8,320.5) .. (267.9,333.2) .. controls (277.0,345.9) and (294.6,367.2) .. (308.7,376.7);
+  \draw[line width=4.8pt] (308.7,376.7) .. controls (322.8,386.2) and (350.6,395.3) .. (363.9,398.3) .. controls (377.2,401.3) and (388.2,400.3) .. (399.7,397.3) .. controls (411.2,394.3) and (434.4,383.6) .. (442.4,377.7);
+  \draw[line width=4.8pt] (442.4,377.7) .. controls (450.4,371.8) and (454.1,366.6) .. (454.2,357.1) .. controls (454.3,347.6) and (447.3,321.3) .. (442.8,312.8) .. controls (438.3,304.3) and (427.9,301.4) .. (423.3,299.1);
+  \draw[line width=4.8pt] (423.3,299.1) .. controls (418.7,296.8) and (416.8,296.9) .. (411.6,297.4) .. controls (406.4,297.9) and (396.8,300.9) .. (388.1,302.3) .. controls (379.4,303.7) and (364.5,307.0) .. (352.4,306.7);
+  \draw[line width=4.8pt] (352.4,306.7) .. controls (340.3,306.4) and (316.9,303.6) .. (305.3,300.2) .. controls (293.7,296.8) and (283.0,289.8) .. (273.4,283.6) .. controls (263.8,277.4) and (244.9,261.8) .. (240.0,258.0);
 
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.5}{35.6}\selectfont] at (340.4,100.3) {{\mfallback\textbf{−}}};   % box(326,94,15,4)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33.5}{41.9}\selectfont] at (333.4,110.6) {\textsf{\textbf{\textit{α}}}};   % box(324,101,20,18)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.1}{37.6}\selectfont] at (559.5,156.5) {\textsf{\textbf{\textit{x}}}};   % box(550,146,17,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33.5}{41.9}\selectfont] at (391.4,164.6) {\textsf{\textbf{\textit{α}}}};   % box(382,155,20,18)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{23.7}{29.7}\selectfont] at (575.8,165.4) {\textsf{\textbf{1}}};   % box(569,157,8,16)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.2}{36.5}\selectfont] at (206.0,256.4) {\textsf{\textbf{\textit{x}}}};   % box(197,246,16,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{24.1}{30.2}\selectfont] at (222.0,267.2) {\textsf{\textbf{0}}};   % box(214,259,12,16)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.5}{35.6}\selectfont] at (468.0,373.5) {\textsf{\textbf{\textit{f}}}};   % box(462,362,11,22)
+  %% base points
+  \fill (240.0,258.0) circle (7.8);
+  \fill (530.0,157.0) circle (7.8);
 
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
+  %% arrowheads (solid triangles)
+  \fill (391.0,137.0) -- (376.7,144.1) -- (375.5,133.2) --cycle;
+  \fill (341.0,133.0) -- (350.8,120.4) -- (356.6,129.7) --cycle;
+  \fill (453.0,361.0) -- (453.7,377.0) -- (443.2,373.6) --cycle;
+
+  %% labels (white background keeps the strokes clear)
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (210.0,258.5) {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{0}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (562.0,158.0) {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{1}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (390.5,162.5) {$\textsf{\textbf{\textit{α}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (466.0,371.5) {$\textsf{\textbf{\textit{f}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (331.5,99.0) {$\overline{\textsf{\textbf{\textit{α}}}}$};
+
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (844,474);
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 未识别/跳过：⑤ 跳过/未识别的字形

@@ -2,19 +2,19 @@
 
 The concepts we are going to introduce now, unlike compactness and connectedness, do not arise naturally from the study of calculus and analysis. They arise instead from a deeper study of topology itself. Such problems as imbedding a given space in a metric space or in a compact Hausdorff space are basically problems of topology rather than analysis. These particular problems have solutions that involve the countability and separation axioms.
 
-We have already introduced the first countability axiom; it arose in connection with our study of convergent sequences in \S\ 21. We have also studied one of the separation axioms-the Hausdorff axiom, and mentioned another-the \(T_{1}\) axiom. In this chapter we shall introduce other, and stronger, axioms like these and explore some of their consequences. Our basic goal is to prove the \idxit[Urysohn metrization theorem]{Urysohn metrization theorem}. It says that if a topological space \(X\) satisfies a certain countability axiom (the second) and a certain separation axiom (the \idxrm[regularity]{Regularity} axiom), then \(X\) can be imbedded in a metric space and is thus metrizable.
+We have already introduced the first countability axiom; it arose in connection with our study of convergent sequences in \S21. We have also studied one of the separation axioms---the Hausdorff axiom, and mentioned another---the \(T_{1}\) axiom. In this chapter we shall introduce other, and stronger, axioms like these and explore some of their consequences. Our basic goal is to prove the \idxit[Urysohn metrization theorem]{Urysohn metrization theorem}. It says that if a topological space \(X\) satisfies a certain countability axiom (the second) and a certain separation axiom (the \idxrm[regularity]{Regularity} axiom), then \(X\) can be imbedded in a metric space and is thus metrizable.
 
 Another imbedding theorem, important to geometers, appears in the last section of the chapter. Given a space that is a compact \idxrm[manifold]{Manifold} (the higher-dimensional analogue of a \idxrm[surface]{Surface}), we show that it can be imbedded in some finite-dimensional euclidean space.
 
-\index{lindelof condition@Lindel\"of condition}\index{gdelta set@$G_{\delta}$ set}\index{Countable basis at a point}\booksection{30}{The Countability Axioms}
+\index{lindelof condition@Lindel\"of condition}\index{Countable basis at a point}\booksection{30}{The Countability Axioms}
 
-Recall the definition we gave in \S\ 21.
+Recall the definition we gave in \S21.
 
 \begin{definition}
  A space \(X\) is said to have a \idx[countable basis at \(x\)]{Countable basis} if there is a countable collection \(\mathcal{B}\) of neighborhoods of \(x\) such that each neighborhood of \(x\) contains at least one of the elements of \(\mathcal{B}\). A space that has a countable basis at each of its points is said to satisfy the \textbf{\textsl{first countability axiom}}, or to be \textbf{\textsl{first-countable}}.
 \end{definition}
 
-We have already noted that every metrizable space satisfies this axiom; see \S\ 21.
+We have already noted that every metrizable space satisfies this axiom; see \S21.
 
 \index{Closure!viasequences@via sequences}\index{Sequences!continuity@and continuity}\index{Sequences!closure@and closure}\index{Continuity:!viasequences@via sequences}The most useful fact concerning spaces that satisfy this axiom is the fact that in such a space, convergent sequences are adequate to detect limit points of sets and to check continuity of functions. We have noted this before; now we state it formally as a theorem:
 
@@ -24,11 +24,11 @@ We have already noted that every metrizable space satisfies this axiom; see \S\ 
 
 (a) Let \(A\) be a subset of \(X\). If there is a sequence of points of \(A\) converging to \(x\), then \(x \in \bar{A}\); the converse holds if \(X\) is first-countable.
 
-(b) Let \(f : X \rightarrow Y\). If \(f\) is continuous, then for every convergent sequence \(x_{n} \rightarrow x\) in \(X\), the sequence \(f( x_{n})\) converges to \(f(x)\). The converse holds if \(X\) is first-countable.
+(b) Let \(f : X \rightarrow Y\). If \(f\) is continuous, then for every convergent sequence \(x_{n} \rightarrow x\) in \(X\), the sequence \(f\mkern3.7mu( x_{n})\) converges to \(f\mkern3.7mu(x)\). The converse holds if \(X\) is first-countable.
 
 \end{theorem}
 
-The proof is a direct generalization of the proof given in \S\ 21 under the hypothesis of metrizability, so it will not be repeated here.
+The proof is a direct generalization of the proof given in \S21 under the hypothesis of metrizability, so it will not be repeated here.
 
 \index{First-countability}Of much greater importance than the first countability axiom is the following:
 
@@ -167,50 +167,43 @@ Each of these open sets intersects \(L\) in at most one point. Since \(L\) is un
 
 \section*{Exercises}
 
-1. (a) A \(G_{\delta }\) \textit{set} in a space \(X\) is a set \(A\) that equals a countable intersection of open sets of \(X\). Show that in a first-countable \(T_{1}\) space, every one-point set is a \(G_{\delta }\) set.
-
-(b) There is a familiar space in which every one-point set is a \(G_{\delta }\) set, which nevertheless does not satisfy the first countability axiom. What is it?
-
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
+\item[\textbf{1.}]
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(a)}] \index{gdelta set@$G_{\delta}$ set}A \(G_{\delta }\) \textit{set} in a space \(X\) is a set \(A\) that equals a countable intersection of open sets of \(X\). Show that in a first-countable \(T_{1}\) space, every one-point set is a \(G_{\delta }\) set.
+\item[\textbf{(b)}] There is a familiar space in which every one-point set is a \(G_{\delta }\) set, which nevertheless does not satisfy the first countability axiom. What is it?
 The terminology here comes from the German. The ``\(G\)'' stands for ``Gebiet,'' which means ``open set,'' and the ``\(\delta\)'' for ``Durchschnitt,'' which means ``intersection.''
-
-2. Show that if \(X\) has a countable basis \(\{ B_{n}\}\), then every basis \(\mathcal{C}\) for \(X\) contains a countable basis for \(X\). [\textit{Hint}: For every pair of indices \(n,m\) for which it is possible, choose \(C_{n,m} \in \mathcal{C}\) such that \(B_{n} \subset {C}_{n,m} \subset {B}_{m}\).]
-
-3. Let \(X\) have a countable basis; let \(A\) be an uncountable subset of \(X\). Show that uncountably many points of \(A\) are limit points of \(A\).
-
-\index{Subspace topology!lindelofcondition@Lindel\"of condition}\index{rl@$R_{l}$!metrizability@metrizability}\index{Ordered square!metrizability@metrizability}\index{Metrizability:!rl@of $R_{l}$}\index{Metrizability:!orderedsquare@of ordered square}\index{Countable dense subset!effectofcontinuousfunction@effect of continuous function}\index{Second-countability!vslindelofcondition@vs. Lindel\"of condition}\index{lindelof condition@Lindel\"of condition!closedsubspace@for closed subspace}\index{lindelof condition@Lindel\"of condition!effectofcontinuousfunction@effect of continuous function}\index{Continuous image:!lindelofspace@of a Lindel\"of space}\index{Continuous image:!spacewithacountabledensesubset@of a space with a countable dense subset}4. Show that every compact metrizable space \(X\) has a countable basis. [\textit{Hint}: Let \(\mathcal{A}_{n}\) be a finite covering of \(X\) by \(1/n\)-balls.]
-
-\index{Countable dense subset!subspace@in subspace}5. (a) Show that every metrizable space with a countable dense subset has a countable basis.
-
-(b) Show that every metrizable Lindelöf space has a countable basis.
-
-6. Show that \(\mathbb{R}_{\ell }\) and \(I_o^{2}\) are not metrizable.
-
-7. Which of our four countability axioms does \(S_{\Omega }\) satisfy? What about \(\bar{S}_{\Omega }\)?
-
-8. Which of our four countability axioms does \(\mathbb{R}^{\omega }\) in the uniform topology satisfy?
-
-9. Let \(A\) be a closed subspace of \(X\). Show that if \(X\) is Lindelóf, then \(A\) is Lindelóf. Show by example that if \(X\) has a countable dense subset, \(A\) need not have a countable dense subset.
-
-10. Show that if \(X\) is a countable product of spaces having countable dense subsets, then \(X\) has a countable dense subset.
-
-11. Let \(f : X \rightarrow Y\) be continuous. Show that if \(X\) is Lindelöf, or if \(X\) has a countable dense subset, then \(f( X)\) satisfies the same condition.
-
-\index{Second-countability!vscountabledensesubset@vs. countable dense subset}\index{Second-countability!topologicalgroup@of topological group}\index{Second-countability!cir@of C(I, R)}\index{Second-countability!compactmetricspace@of compact metric space}12. Let \(f : X \rightarrow Y\) be a continuous open map. Show that if \(X\) satisfies the first or the second countability axiom, then \(f( X)\) satisfies the same axiom.
-
-13. Show that if \(X\) has a countable dense subset, every collection of disjoint open sets in \(X\) is countable.
-
-14. Show that if \(X\) is Lindelöf and \(Y\) is compact, then \(X \times Y\) is Lindelöf.
-
-15. Give \(\mathbb{R}^{I}\) the uniform metric, where \(I = [ {0,1}]\). Let \(\mathcal{C}( {I,\mathbb{R}})\) be the subspace consisting of continuous functions. Show that \(\mathcal{C}( {I,\mathbb{R}})\) has a countable dense subset, and therefore a countable basis. [\textit{Hint}: Consider those continuous functions whose graphs consist of finitely many line segments with rational end points.]
-
-16. (a) Show that the product space \(\mathbb{R}^{I}\), where \(I = [ {0,1}]\), has a countable dense subset.
-
-(b) Show that if \(J\) has cardinality greater than \(\mathcal{P}( \mathbb{Z}_{ + })\), then the product space \(\mathbb{R}^{J}\) does not have a countable dense subset. [Hint: If \(D\) is dense in \(\mathbb{R}^{J}\), define \(f : J \rightarrow \mathcal{P}( D)\) by the equation \(f( \alpha ) = D \cap {\pi }_{\alpha }^{-1}( ( {a,b}) )\), where \((a, b)\) is a fixed interval in \(\mathbb{R}\).]
-
-*17. Give \(\mathbb{R}^{\omega }\) the box topology. Let \( \mathbb{Q}^{\infty }\) denote the subspace consisting of sequences of rationals that end in an infinite string of 0 's. Which of our four countability axioms does this space satisfy?
-
-\index{Second-countability!topologicalgroup@of topological group}\index{rj in product topology@$R^{J}$ in product topology:!countabledensesubset@countable dense subset}\index{Topological group!secondcountability@second-countability}\index{Subspace topology!countabledensesubset@countable dense subset}*18. Let \(G\) be a first-countable topological group. Show that if \(G\) has a countable dense subset, or is Lindelóf, then \(G\) has a countable basis. [Hint: Let \(\{ B_{n}\}\) be a countable basis at \(e\). If \(D\) is a countable dense subset of \(G\), show the sets \(dB_{n}\), for \(d \in D\), form a basis for \(G\). If \(G\) is Lindelöf, choose for each \(n\) a countable set \(C_{n}\) such that the sets \(cB_{n}\), for \(c \in {C}_{n}\), cover \(G\). Show that as \(n\) ranges over \(\mathbb{Z}_{ + }\), these sets form a basis for \(G\).]
-
+\end{enumerate}
+\item[\textbf{2.}] Show that if \(X\) has a countable basis \(\{ B_{n}\}\), then every basis \(\mathcal{C}\) for \(X\) contains a countable basis for \(X\). [{\ThmHead Hint}: For every pair of indices \(n,m\) for which it is possible, choose \(C_{n,m} \in \mathcal{C}\) such that \(B_{n} \subset {C}_{n,m} \subset {B}_{m}\).]
+\item[\textbf{3.}] Let \(X\) have a countable basis; let \(A\) be an uncountable subset of \(X\). Show that uncountably many points of \(A\) are limit points of \(A\).
+\index{Subspace topology!lindelofcondition@Lindel\"of condition}\index{rl@$R_{l}$!metrizability@metrizability}\index{Ordered square!metrizability@metrizability}\index{Metrizability:!rl@of $R_{l}$}\index{Metrizability:!orderedsquare@of ordered square}\index{Countable dense subset!effectofcontinuousfunction@effect of continuous function}\index{Second-countability!vslindelofcondition@vs. Lindel\"of condition}\index{lindelof condition@Lindel\"of condition!closedsubspace@for closed subspace}\index{lindelof condition@Lindel\"of condition!effectofcontinuousfunction@effect of continuous function}\index{Continuous image:!lindelofspace@of a Lindel\"of space}\index{Continuous image:!spacewithacountabledensesubset@of a space with a countable dense subset}
+\item[\textbf{4.}] Show that every compact metrizable space \(X\) has a countable basis. [{\ThmHead Hint}: Let \(\mathcal{A}_{n}\) be a finite covering of \(X\) by \(1/n\)-balls.]
+\index{Countable dense subset!subspace@in subspace}
+\item[\textbf{5.}]
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(a)}] Show that every metrizable space with a countable dense subset has a countable basis.
+\item[\textbf{(b)}] Show that every metrizable Lindelöf space has a countable basis.
+\end{enumerate}
+\item[\textbf{6.}] Show that \(\mathbb{R}_{\ell }\) and \(I_o^{2}\) are not metrizable.
+\item[\textbf{7.}] Which of our four countability axioms does \(S_{\Omega }\) satisfy? What about \(\bar{S}_{\Omega }\)?
+\item[\textbf{8.}] Which of our four countability axioms does \(\mathbb{R}^{\omega }\) in the uniform topology satisfy?
+\item[\textbf{9.}] Let \(A\) be a closed subspace of \(X\). Show that if \(X\) is Lindelóf, then \(A\) is Lindelóf. Show by example that if \(X\) has a countable dense subset, \(A\) need not have a countable dense subset.
+\item[\textbf{10.}] Show that if \(X\) is a countable product of spaces having countable dense subsets, then \(X\) has a countable dense subset.
+\item[\textbf{11.}] Let \(f : X \rightarrow Y\) be continuous. Show that if \(X\) is Lindelöf, or if \(X\) has a countable dense subset, then \(f\mkern3.7mu( X)\) satisfies the same condition.
+\index{Second-countability!vscountabledensesubset@vs. countable dense subset}\index{Second-countability!topologicalgroup@of topological group}\index{Second-countability!cir@of C(I, R)}\index{Second-countability!compactmetricspace@of compact metric space}
+\item[\textbf{12.}] Let \(f : X \rightarrow Y\) be a continuous open map. Show that if \(X\) satisfies the first or the second countability axiom, then \(f\mkern3.7mu( X)\) satisfies the same axiom.
+\item[\textbf{13.}] Show that if \(X\) has a countable dense subset, every collection of disjoint open sets in \(X\) is countable.
+\item[\textbf{14.}] Show that if \(X\) is Lindelöf and \(Y\) is compact, then \(X \times Y\) is Lindelöf.
+\item[\textbf{15.}] Give \(\mathbb{R}^{I}\) the uniform metric, where \(I = [ {0,1}]\). Let \(\mathcal{C}( {I,\mathbb{R}})\) be the subspace consisting of continuous functions. Show that \(\mathcal{C}( {I,\mathbb{R}})\) has a countable dense subset, and therefore a countable basis. [{\ThmHead Hint}: Consider those continuous functions whose graphs consist of finitely many line segments with rational end points.]
+\item[\textbf{16.}]
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(a)}] Show that the product space \(\mathbb{R}^{I}\), where \(I = [ {0,1}]\), has a countable dense subset.
+\item[\textbf{(b)}] Show that if \(J\) has cardinality greater than \(\mathcal{P}( \mathbb{Z}_{ + })\), then the product space \(\mathbb{R}^{J}\) does not have a countable dense subset. [Hint: If \(D\) is dense in \(\mathbb{R}^{J}\), define \(f : J \rightarrow \mathcal{P}( D)\) by the equation \(f\mkern3.7mu( \alpha ) = D \cap {\pi }_{\alpha }^{-1}( ( {a,b}) )\), where \((a, b)\) is a fixed interval in \(\mathbb{R}\).]
+\end{enumerate}
+\item[\textbf{*17.}] Give \(\mathbb{R}^{\omega }\) the box topology. Let \( \mathbb{Q}^{\infty }\) denote the subspace consisting of sequences of rationals that end in an infinite string of 0 's. Which of our four countability axioms does this space satisfy?
+\index{Second-countability!topologicalgroup@of topological group}\index{rj in product topology@$R^{J}$ in product topology:!countabledensesubset@countable dense subset}\index{Topological group!secondcountability@second-countability}\index{Subspace topology!countabledensesubset@countable dense subset}
+\item[\textbf{*18.}] Let \(G\) be a first-countable topological group. Show that if \(G\) has a countable dense subset, or is Lindelóf, then \(G\) has a countable basis. [Hint: Let \(\{ B_{n}\}\) be a countable basis at \(e\). If \(D\) is a countable dense subset of \(G\), show the sets \(dB_{n}\), for \(d \in D\), form a basis for \(G\). If \(G\) is Lindelöf, choose for each \(n\) a countable set \(C_{n}\) such that the sets \(cB_{n}\), for \(c \in {C}_{n}\), cover \(G\). Show that as \(n\) ranges over \(\mathbb{Z}_{ + }\), these sets form a basis for \(G\).]
+\end{enumerate}
 \index{Subspace topology!regularity@regularity}\index{Subspace topology!hausdorffcondition@Hausdorff condition}\index{Product topology!regularity@regularity}\index{Product topology!hausdorffcondition@Hausdorff condition}\index{Hausdorff condition!vsregularity@vs. regularity}\index{Hausdorff condition!subspace@for subspace}\index{Hausdorff condition!productspace@for product space}\booksection{31}{The Separation Axioms}
 
 In this section, we introduce three separation axioms and explore some of their properties. One you have already seen-the Hausdorff axiom. The others are similar but stronger. As always when we introduce new concepts, we shall examine the relationship between these axioms and the concepts introduced earlier in the book.
@@ -258,7 +251,7 @@ Now we relate the separation axioms with the concepts previously introduced.
 (b) A subspace of a \textbf{\textsl{regular}} space is regular; a product of regular spaces is regular.
 \end{theorem}
 \begin{proof}
- (a) This result was an exercise in \S\ 17. We provide a proof here. Let \(X\) be Hausdorff. Let \(x\) and \(y\) be two points of the subspace \(Y\) of \(X\). If \(U\) and \(V\) are disjoint neighborhoods in \(X\) of \(x\) and \(y\), respectively, then \(U \cap Y\) and \(V \cap Y\) are disjoint neighborhoods of \(x\) and \(y\) in \(Y\).
+ (a) This result was an exercise in \S17. We provide a proof here. Let \(X\) be Hausdorff. Let \(x\) and \(y\) be two points of the subspace \(Y\) of \(X\). If \(U\) and \(V\) are disjoint neighborhoods in \(X\) of \(x\) and \(y\), respectively, then \(U \cap Y\) and \(V \cap Y\) are disjoint neighborhoods of \(x\) and \(y\) in \(Y\).
 
 Let \(\{ X_{\alpha }\}\) be a family of Hausdorff spaces. Let \(\mathbf{x} = ( x_{\alpha })\) and \(\mathbf{y} = ( y_{\alpha })\) be distinct points of the product space \(\prod {X}_{\alpha }\). Because \(\mathbf{x} \neq \mathbf{y}\), there is some index \(\beta\) such that \(x_{\beta } \neq {y}_{\beta }\). Choose disjoint open sets \(U\) and \(V\) in \(X_{\beta }\) containing \(x_{\beta }\) and \(y_{\beta }\), respectively. Then the sets \({\pi }_{\beta }^{-1}( U)\) and \({\pi }_{\beta }^{-1}( V)\) are disjoint open sets in \(\prod {X}_{\alpha }\) containing \(\mathbf{x}\) and \(\mathbf{y}\), respectively.
 
@@ -314,7 +307,6 @@ Let \(D\) denote the set of points of \(\mathbb{R}_{\ell }^{2}\) having rational
 \[
 \theta ( L) = D\text{.}
 \]
-
 We show that \(\theta : \mathcal{P}( L) \rightarrow \mathcal{P}( D)\) is injective.
 
 Let \(A\) be a proper nonempty subset of \(L\). Then \(\theta ( A) = D \cap {U}_{A}\) is neither empty (since \(U_{A}\) is open and \(D\) is dense in \(\mathbb{R}_{\ell }^{2}\) ) nor all of \(D\) (since \(D \cap {V}_{A}\) is nonempty). It remains to show that if \(B\) is another proper nonempty subset of \(L\), then \(\theta ( A) \neq \theta ( B)\).
@@ -338,25 +330,25 @@ This proof that \(\mathbb{R}_{\ell }^{2}\) is not normal is in some ways not ver
 \end{exampleblock}
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item\index{Regularity!orbitspace@of orbit space}\index{Normality!quotientspace@of quotient space}\index{Normality!orbitspace@of orbit space}\index{Hausdorff condition!orbitspace@for orbit space}\index{Quotient topology!secondcountability@second-countability}\index{Quotient topology!localcompactness@local compactness}\index{Local compactness!perfectmaps@and perfect maps}\index{Second-countability!orbitspace@of orbit space}\index{Second-countability!perfectmaps@and perfect maps}\index{Local compactness!orbitspace@for orbit space}\index{Action of a group on a space} Show that if \(X\) is regular, every pair of points of \(X\) have neighborhoods whose closures are disjoint.
 \item Show that if \(X\) is normal, every pair of disjoint closed sets have neighborhoods whose closures are disjoint.
 \item Show that every order topology is regular.
 \item\index{Quotient topology!hausdorffcondition@Hausdorff condition} Let \(X\) and \(X^{\prime }\) denote a single set under two topologies \(\mathcal{T}\) and \(\mathcal{T}^{\prime }\), respectively: assume that \(\mathcal{T}^{\prime } \supset \mathcal{T}\). If one of the spaces is Hausdorff (or regular, or normal), what does that imply about the other?
-\item Let \(f,g : X \rightarrow Y\) be continuous; assume that \(Y\) is Hausdorff. Show that \(\{ x \mid\) \(f(x) = g(x) \}\) is closed in \(X\).
-\item\index{Quotient topology!normality@normality} Let \(p : X \rightarrow Y\) be a closed continuous surjective map. Show that if \(X\) is normal, then so is \(Y\). [\textit{Hint}: If \(U\) is an open set containing \(p\mkern1.5mu^{-1}( {\{ y\} })\), show there is a neighborhood \(W\) of \(y\) such that \(p\mkern1.5mu^{-1}( W) \subset U\).]
+\item Let \(f,g : X \rightarrow Y\) be continuous; assume that \(Y\) is Hausdorff. Show that \(\{ x \mid\) \(f\mkern3.7mu(x) = g(x) \}\) is closed in \(X\).
+\item\index{Quotient topology!normality@normality} Let \(p : X \rightarrow Y\) be a closed continuous surjective map. Show that if \(X\) is normal, then so is \(Y\). [{\ThmHead Hint}: If \(U\) is an open set containing \(p\mkern1.5mu^{-1}( {\{ y\} })\), show there is a neighborhood \(W\) of \(y\) such that \(p\mkern1.5mu^{-1}( W) \subset U\).]
 \item\index{Regularity!perfectmaps@and perfect maps}\index{Hausdorff condition!perfectmaps@and perfect maps}\index{Perfect map} Let \(p : X \rightarrow Y\) be a closed continuous surjective map such that \(p\mkern1.5mu^{-1}( {\{ y\} })\) is compact for each \(y \in Y\). (Such a map is called a \textit{perfect map}.)
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that if \(X\) is Hausdorff, then so is \(Y\).
  \item\index{Quotient topology!regularity@regularity} Show that if \(X\) is regular, then so is \(Y\).
  \item Show that if \(X\) is locally compact, then so is \(Y\).
- \item Show that if \(X\) is second-countable, then so is \(Y\). [\textit{Hint}: Let \(\mathcal{B}\) be a countable basis for \(X\). For each finite subset \(J\) of \(\mathcal{B}\), let \(U_{J}\) be the union of all sets of the form \(p\mkern1.5mu^{-1}( W)\), for \(W\) open in \(Y\), that are contained in the union of the elements of \(J\).]
+ \item Show that if \(X\) is second-countable, then so is \(Y\). [{\ThmHead Hint}: Let \(\mathcal{B}\) be a countable basis for \(X\). For each finite subset \(J\) of \(\mathcal{B}\), let \(U_{J}\) be the union of all sets of the form \(p\mkern1.5mu^{-1}( W)\), for \(W\) open in \(Y\), that are contained in the union of the elements of \(J\).]
  \end{enumerate}
-\item\index{Regularity!perfectmaps@and perfect maps}\index{Regularity!orbitspace@of orbit space}\index{Hausdorff condition!perfectmaps@and perfect maps}\index{Hausdorff condition!orbitspace@for orbit space} Let \(X\) be a space; let \(G\) be a topological group. An \textbf{\textsl{action}} of \(G\) on \(X\) is a continuous map \(\alpha : G \times X \rightarrow X\) such that, denoting \(\alpha ( {g \times x})\) by \(g \cdot x\), one has: (i) \(e \cdot x = x\) for all \(x \in X\). (ii) \(g_{1} \cdot ( {g_{2} \cdot x}) = ( {g_{1} \cdot {g}_{2}}) \cdot x\) for all \(x \in X\) and \(g_{1},g_{2} \in G\). Define \(x \sim g \cdot x\) for all \(x\) and \(g\); the resulting quotient space is denoted \(X/G\) and called the \idx[orbit space]{Orbit space} of the action \(\alpha\). {\ThmBody Theorem.} {\ThmBody Let \(G\) be a compact topological group; let \(X\) be a topological space; let \(\alpha\) be an action of \(G\) on \(X\). If \(X\) is Hausdorff, or regular, or normal, or locally compact, or second-countable, so is \(X/G\).} [\textit{Hint}: See Exercise 13 of \S\ 26.]
+\item\index{Regularity!perfectmaps@and perfect maps}\index{Regularity!orbitspace@of orbit space}\index{Hausdorff condition!perfectmaps@and perfect maps}\index{Hausdorff condition!orbitspace@for orbit space} Let \(X\) be a space; let \(G\) be a topological group. An \textbf{\textsl{action}} of \(G\) on \(X\) is a continuous map \(\alpha : G \times X \rightarrow X\) such that, denoting \(\alpha ( {g \times x})\) by \(g \cdot x\), one has: (i) \(e \cdot x = x\) for all \(x \in X\). (ii) \(g_{1} \cdot ( {g_{2} \cdot x}) = ( {g_{1} \cdot {g}_{2}}) \cdot x\) for all \(x \in X\) and \(g_{1},g_{2} \in G\). Define \(x \sim g \cdot x\) for all \(x\) and \(g\); the resulting quotient space is denoted \(X/G\) and called the \idx[orbit space]{Orbit space} of the action \(\alpha\). {\ThmHead Theorem.} {\ThmBody Let \(G\) be a compact topological group; let \(X\) be a topological space; let \(\alpha\) be an action of \(G\) on \(X\). If \(X\) is Hausdorff, or regular, or normal, or locally compact, or second-countable, so is \(X/G\).} [{\ThmHead Hint}: See Exercise 13 of \S26.]
 \item[*9.] Let \(A\) be the set of all points of \(\mathbb{R}_{\ell }^{2}\) of the form \(x \times ( {-x})\), for \(x\) rational; let \(B\) be the set of all points of this form for \(x\) irrational. If \(V\) is an open set of \(\mathbb{R}_{\ell }^{2}\) containing \(B\), show there exists no open set \(U\) containing \(A\) that is disjoint from \(V\), as follows:
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Let \(K_{n}\) consist of all irrational numbers \(x\) in \([ {0,1}]\) such that \(\lbrack x,x + 1/n) \times\) \(\lbrack - x, - x + 1/n)\) is contained in \(V\). Show \([ {0,1}]\) is the union of the sets \(K_{n}\) and countably many one-point sets.
- \item Use Exercise 5 of \S\ 27 to show that some set \(\bar{K}_{n}\) contains an open interval \((a, b)\) of \(\mathbb{R}\).
+ \item Use Exercise 5 of \S27 to show that some set \(\bar{K}_{n}\) contains an open interval \((a, b)\) of \(\mathbb{R}\).
  \item Show that \(V\) contains the open parallelogram consisting of all points of the form \(x \times ( {-x + \epsilon })\) for which \(a < x < b\) and \(0 < \epsilon < 1/n\).
  \item Conclude that if \(q\) is a rational number with \(a < q < b\), then the point \(q \times ( {-q})\) of \(\mathbb{R}_{\ell }^{2}\) is a limit point of \(V\). 
  \end{enumerate}
@@ -381,7 +373,6 @@ Similarly, choose a countable collection \(\{ V_{n}\}\) of open sets covering \(
 \[
 U_n^{\prime } = U_{n} - \mathop{\bigcup }\limits_{{i = 1}}^{n}\bar{V}_{i}\;\text{ and }\;V_n^{\prime } = V_{n} - \mathop{\bigcup }\limits_{{i = 1}}^{n}\bar{U}_{i}.
 \]
-
 Note that each set \(U_n^{\prime }\) is open, being the difference of an open set \(U_{n}\) and a closed set \(\mathop{\bigcup }\limits_{{i = 1}}^{n}\bar{V}_{i}\). Similarly, each set \(V_n^{\prime }\) is open. The collection \(\{ U_n^{\prime }\}\) covers \(A\), because each \(x\) in \(A\) belongs to \(U_{n}\) for some \(n\), and \(x\) belongs to \textit{none} of the sets \(\bar{V}_{i}\). Similarly, the collection \(\{ V_n^{\prime }\}\) covers \(B\). See \hyperref[fig:32.1]{Figure 32.1}.
 
 \munkresfig[0.7]{32.1}[Figure 32.1]
@@ -405,13 +396,12 @@ Let \(X\) be a metrizable space with metric \(d\). Let \(A\) and \(B\) be disjoi
 \[
 U = \mathop{\bigcup }\limits_{{a \in A}}B( {a,{\epsilon }_{a}/2}) \;\text{ and }\;V = \mathop{\bigcup }\limits_{{b \in B}}B( {b,{\epsilon }_{b}/2}).
 \]
-
 Then \(U\) and \(V\) are open sets containing \(A\) and \(B\), respectively; we assert they are disjoint. For if \(z \in U \cap V\), then
 
 \[
 z \in B( {a,{\epsilon }_{a}/2}) \cap B( {b,{\epsilon }_{b}/2})
 \]
-for some \(a \in A\) and some \(b \in B\). The triangle inequality applies to show that \(d( {a,b}) < ( {{\epsilon }_{a} + {\epsilon }_{b}}) /2\). If \({\epsilon }_{a} \leq {\epsilon }_{b}\), then \(d( {a,b}) < {\epsilon }_{b}\), so that the ball \(B( {b,{\epsilon }_{b}})\) contains the point \(a\). If \({\epsilon }_{b} \leq {\epsilon }_{a}\), then \(d( {a,b}) < {\epsilon }_{a}\), so that the ball \(B( {a,{\epsilon }_{a}})\) contains the point \(b\). Neither situation is possible.
+for some \(a \in A\) and some \(b \in B\). The triangle inequality applies to show that \(d\mkern1.25mu( {a,b}) < ( {{\epsilon }_{a} + {\epsilon }_{b}}) /2\). If \({\epsilon }_{a} \leq {\epsilon }_{b}\), then \(d\mkern1.25mu( {a,b}) < {\epsilon }_{b}\), so that the ball \(B( {b,{\epsilon }_{b}})\) contains the point \(a\). If \({\epsilon }_{b} \leq {\epsilon }_{a}\), then \(d\mkern1.25mu( {a,b}) < {\epsilon }_{a}\), so that the ball \(B( {a,{\epsilon }_{a}})\) contains the point \(b\). Neither situation is possible.
 \end{proof}
 
 \begin{theorem}
@@ -510,7 +500,7 @@ in the product space. See \hyperref[fig:32.3]{Figure 32.3}. Now we have a contra
 
 \munkresfig[0.9]{32.3}[Figure 32.3]
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item\index{Normality!regularlindelofspace@of regular Lindel\"of space}\index{Locally compact Hausdorff space:!regularity@regularity}\index{Regularity!locallycompacthausdorffspace@of locally compact Hausdorff space} Show that a closed subspace of a normal space is normal.
 \item Show that if \(\prod {X}_{\alpha }\) is Hausdorff, or regular, or normal, then so is \(X_{\alpha }\). (Assume that each \(X_{\alpha }\) is nonempty.)
 \item Show that every locally compact Hausdorff space is regular.
@@ -518,7 +508,7 @@ in the product space. See \hyperref[fig:32.3]{Figure 32.3}. Now we have a contra
 \item\index{romega in box topology@$R^{\omega}$ in box topology:!paracompactness@paracompactness}\index{Continuum hypothesis} Is \(\mathbb{R}^{\omega }\) normal in the product topology? In the uniform topology? It is not known whether \(\mathbb{R}^{\omega }\) is normal in the box topology. Mary-Ellen Rudin has shown that the answer is affirmative if one assumes the continuum hypothesis \cite{Rudin1972}. In fact, she shows it satisfies a stronger condition called \textit{paracompactness}.
 \item A space \(X\) is said to be \textbf{\textsl{completely normal}} if every subspace of \(X\) is normal. Show that \(X\) is completely normal if and only if \(X\) is \(T_{1}\) and for every pair \(A,B\) of separated sets in \(X\) (that is, sets such that \(\bar{A} \cap B = \varnothing\) and \(A \cap \bar{B} = \varnothing\) ), there exist disjoint open sets containing them. [Hint: If \(X\) is completely normal, consider \(X - ( {\bar{A} \cap \bar{B}})\).]
 \item Which of the following spaces are completely normal? Justify your answers.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item A subspace of a \idxrm[completely normal space]{Completely normal space}.
  \item The product of two completely normal spaces.
  \item\index{Order topology!normality@normality}\index{Normality!closedsubspace@of closed subspace} A well-ordered set in the order topology.
@@ -527,19 +517,19 @@ in the product space. See \hyperref[fig:32.3]{Figure 32.3}. Now we have a contra
  \item A regular space with a countable basis.
  \item The space \(\mathbb{R}_{\ell }\).
  \end{enumerate}
-\item[*8.]\index{Linear continuum!normality@normality}Prove the following: {\ThmBody Theorem.} {\ThmBody Every linear continuum \(X\) is normal.}
-  \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+\item[*8.]\index{Linear continuum!normality@normality}Prove the following: {\ThmHead Theorem.} {\ThmBody Every linear continuum \(X\) is normal.}
+  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
   \item Let \(C\) be a nonempty closed subset of \(X\). If \(U\) is a component of \(X - C\), show that \(U\) is a set of the form \(( {c,c^{\prime }})\) or \(( {c,\infty })\) or \(( {-\infty, c})\), where \(c,c^{\prime } \in C\).
   \item Let \(A\) and \(B\) be closed disjoint subsets of \(X\). For each component \(W\) of \(X - A \cup B\) that is an open interval with one end point in \(A\) and the other in \(B\), choose a point \(c_{W}\) of \(W\). Show that the set \(C\) of the points \(c_{W}\) is closed.
   \item Show that if \(V\) is a component of \(X - C\), then \(V\) does not intersect both \(A\) and \(B\).
   \end{enumerate}
 \addtocounter{enumi}{1}%  *8 显式标签不递增计数器, 补1
-\item[*9.]\index{Normality!linearcontinuum@of linear continuum}Prove the following: {\ThmBody Theorem.} If \(J\) is uncountable, then \(\mathbb{R}^{J}\) is not normal. \textit{Proof.} (This proof is due to A. H. Stone, as adapted in \cite{SteenSeebach1970}.) Let \(X = {( \mathbb{Z}_{ + }) }^{J}\); it will suffice to show that \(X\) is not normal, since \(X\) is a closed subspace of \(\mathbb{R}^{J}\). We use functional notation for the elements of \(X\), so that the typical element of \(X\) is a function \(\mathbf{x} : J \rightarrow {\mathbb{Z}}_{ + }\)
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
- \item If \(\mathbf{x} \in X\) and if \(B\) is a finite subset of \(J\), let \(U( {\mathbf{x},B})\) denote the set consisting of all those elements \(\mathbf{y}\) of \(X\) such that \(\mathbf{y}( \alpha ) = \mathbf{x}( \alpha )\) for \(\alpha \in B\). Show the sets \(U( {\mathbf{x},B})\) are a basis for \(X\).
+\item[*9.]\index{Normality!linearcontinuum@of linear continuum}Prove the following: {\ThmHead Theorem.} If \(J\) is uncountable, then \(\mathbb{R}^{J}\) is not normal. \textit{Proof.} (This proof is due to A. H. Stone, as adapted in \cite{SteenSeebach1970}.) Let \(X = {( \mathbb{Z}_{ + }) }^{J}\); it will suffice to show that \(X\) is not normal, since \(X\) is a closed subspace of \(\mathbb{R}^{J}\). We use functional notation for the elements of \(X\), so that the typical element of \(X\) is a function \(\mathbf{x} : J \rightarrow {\mathbb{Z}}_{ + }\)
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \item If \(\mathbf{x} \in X\) and if \(B\) is a finite subset of \(J\), let \(U\mkern1.95mu( {\mathbf{x},B})\) denote the set consisting of all those elements \(\mathbf{y}\) of \(X\) such that \(\mathbf{y}( \alpha ) = \mathbf{x}( \alpha )\) for \(\alpha \in B\). Show the sets \(U\mkern1.95mu( {\mathbf{x},B})\) are a basis for \(X\).
  \item Define \(P_{n}\) to be the subset of \(X\) consisting of those \(\mathbf{x}\) such that on the set \(J - \mathbf{x}^{-1}(n)\), the map \(\mathbf{x}\) is injective. Show that \(P_{1}\) and \(P_{2}\) are closed and disjoint.
- \item Suppose \(U\) and \(V\) are open sets containing \(P_{1}\) and \(P_{2}\), respectively. Given a sequence \({\alpha }_{1},{\alpha }_{2},\ldots\) of distinct elements of \(J\), and a sequence \[ 0 = n_{0} < n_{1} < n_{2} < \cdots \] of integers, for each \(i \geq 1\) let us set \[ B_{i} = \{ {{\alpha }_{1},\ldots ,{\alpha }_{n_{i}}}\} \] and define \(\mathbf{x}_{i} \in X\) by the equations \[ \mathbf{x}_{i}( {\alpha }_{j}) = j\;\text{ for }1 \leq j \leq {n}_{i - 1}, \] \[ \mathbf{x}_{i}( \alpha ) = 1\;\text{ for all other values of }\alpha \text{.} \] Show that one can choose the sequences \({\alpha }_{j}\) and \(n_{j}\) so that for each \(i\), one has the inclusion \[ U( {\mathbf{x}_{i},B_{i}}) \subset U \] [Hint: To begin, note that \(\mathbf{x}_{1}( \alpha ) = 1\) for all \(\alpha\); now choose \(B_{1}\) so that \(U( {\mathbf{x}_{1},B_{1}}) \subset U\).]
- \item Let \(A\) be the set \(\{ {{\alpha }_{1},{\alpha }_{2},\ldots }\}\) constructed in (c) Define \(y : J \rightarrow {\mathbb{Z}}_{ + }\) by the equations \[ y( {\alpha }_{j}) = j\;\text{ for }{\alpha }_{j} \in A, \] \[ y( \alpha ) = 2\;\text{ for all other values of }\alpha \text{.} \] Choose \(B\) so that \(U( {y,B}) \subset V\). Then choose \(i\) so that \(B \cap A\) is contained in the set \(B_{i}\). Show that \[ U( {\mathbf{x}_{i + 1},B_{i + 1}}) \cap U( {\mathbf{y},B}) \] is not empty.
+ \item Suppose \(U\) and \(V\) are open sets containing \(P_{1}\) and \(P_{2}\), respectively. Given a sequence \({\alpha }_{1},{\alpha }_{2},\ldots\) of distinct elements of \(J\), and a sequence \[ 0 = n_{0} < n_{1} < n_{2} < \cdots \] of integers, for each \(i \geq 1\) let us set \[ B_{i} = \{ {{\alpha }_{1},\ldots ,{\alpha }_{n_{i}}}\} \] and define \(\mathbf{x}_{i} \in X\) by the equations \[ \mathbf{x}_{i}( {\alpha }_{j}) = j\;\text{ for }1 \leq j \leq {n}_{i - 1}, \] \[ \mathbf{x}_{i}( \alpha ) = 1\;\text{ for all other values of }\alpha \text{.} \] Show that one can choose the sequences \({\alpha }_{j}\) and \(n_{j}\) so that for each \(i\), one has the inclusion \[ U\mkern1.95mu( {\mathbf{x}_{i},B_{i}}) \subset U \] [Hint: To begin, note that \(\mathbf{x}_{1}( \alpha ) = 1\) for all \(\alpha\); now choose \(B_{1}\) so that \(U\mkern1.95mu( {\mathbf{x}_{1},B_{1}}) \subset U\).]
+ \item Let \(A\) be the set \(\{ {{\alpha }_{1},{\alpha }_{2},\ldots }\}\) constructed in (c) Define \(y : J \rightarrow {\mathbb{Z}}_{ + }\) by the equations \[ y( {\alpha }_{j}) = j\;\text{ for }{\alpha }_{j} \in A, \] \[ y( \alpha ) = 2\;\text{ for all other values of }\alpha \text{.} \] Choose \(B\) so that \(U\mkern1.95mu( {y,B}) \subset V\). Then choose \(i\) so that \(B \cap A\) is contained in the set \(B_{i}\). Show that \[ U\mkern1.95mu( {\mathbf{x}_{i + 1},B_{i + 1}}) \cap U\mkern1.95mu( {\mathbf{y},B}) \] is not empty.
  \end{enumerate}
 \addtocounter{enumi}{1}%  *9 显式标签不递增计数器, 补1(使末项=10)
 \item\index{Normality!topologicalgroup@of topological group}\index{Topological group!normality@normality} Is every topological group normal?
@@ -557,7 +547,7 @@ Why do we call the Urysohn lemma a ``deep'' theorem? Because its proof involves 
 \[
 f : X \rightarrow [ {a,b}]
 \]
-such that \(f(x) = a\) for every \(x\) in \(A\), and \(f(x) = b\) for every \(x\) in \(B\).
+such that \(f\mkern3.7mu(x) = a\) for every \(x\) in \(A\), and \(f\mkern3.7mu(x) = b\) for every \(x\) in \(B\).
 
 \end{theorem}
 \begin{proof}
@@ -590,7 +580,6 @@ Consider the set \(P_{n + 1} = P_{n} \cup \{ r\}\). It is a finite subset of the
 \[
 \bar{U}_{p} \subset {U}_{r}\;\text{ and }\;\bar{U}_{r} \subset {U}_{q}.
 \]
-
 We assert that \(( *)\) now holds for every pair of elements of \(P_{n + 1}\). If both elements lie in \(P_{n},( *)\) holds by the induction hypothesis. If one of them is \(r\) and the other is a point \(s\) of \(P_{n}\), then either \(s \leq p\), in which case
 
 \[
@@ -638,38 +627,36 @@ p < q \Rightarrow {\bar{U}}_{p} \subset {U}_{q}
 \[
 \mathbb{Q}(x) = \{ {p \mid x \in {U}_{p}}\}.
 \]
-
 This set contains no number less than 0, since no \(x\) is in \(U_{p}\) for \(p < 0\). And it contains every number greater than 1, since every \(x\) is in \(U_{p}\) for \(p > 1\). Therefore, \(\mathbb{Q}(x)\) is bounded below, and its greatest lower bound is a point of the interval \([ {0,1}]\). Define
 
 \[
-f(x) = \inf \mathbb{Q}(x) = \inf \{ {p \mid x \in {U}_{p}}\}.
+f\mkern3.7mu(x) = \inf \mathbb{Q}(x) = \inf \{ {p \mid x \in {U}_{p}}\}.
 \]
 
-\textit{Step 4.} We show that \(f\) is the desired function. If \(x \in A\), then \(x \in {U}_{p}\) for every \(p \geq 0\), so that \(\mathbb{Q}(x)\) equals the set of all nonnegative rationals, and \(f(x) = \inf \mathbb{Q}(x) =\) 0 . Similarly, if \(x \in B\), then \(x \in {U}_{p}\) for no \(p \leq 1\), so that \(\mathbb{Q}(x)\) consists of all rational numbers greater than 1, and \(f(x) = 1\).
+\textit{Step 4.} We show that \(f\) is the desired function. If \(x \in A\), then \(x \in {U}_{p}\) for every \(p \geq 0\), so that \(\mathbb{Q}(x)\) equals the set of all nonnegative rationals, and \(f\mkern3.7mu(x) = \inf \mathbb{Q}(x) =\) 0 . Similarly, if \(x \in B\), then \(x \in {U}_{p}\) for no \(p \leq 1\), so that \(\mathbb{Q}(x)\) consists of all rational numbers greater than 1, and \(f\mkern3.7mu(x) = 1\).
 
 All this is easy. The only hard part is to show that \(f\) is continuous. For this purpose, we first prove the following elementary facts:
 
-\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\arabic*), align=left]
-\item \(x \in {\bar{U}}_{r} \Rightarrow f(x) \leq r\)
-\item \(x \notin {U}_{r} \Rightarrow f(x) \geq r\).
+\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\arabic*)]
+\item \(x \in {\bar{U}}_{r} \Rightarrow f\mkern3.7mu(x) \leq r\)
+\item \(x \notin {U}_{r} \Rightarrow f\mkern3.7mu(x) \geq r\).
 \end{enumerate}
 
 To prove (1), note that if \(x \in {\bar{U}}_{r}\), then \(x \in {U}_{s}\) for every \(s > r\). Therefore, \(\mathbb{Q}(x)\) contains all rational numbers greater than \(r\), so that by definition we have
 
 \[
-f(x) = \inf \mathbb{Q}(x) \leq r
+f\mkern3.7mu(x) = \inf \mathbb{Q}(x) \leq r
 \]
 To prove (2), note that if \(x \notin {U}_{r}\), then \(x\) is not in \(U_{s}\) for any \(s < r\). Therefore, \(\mathbb{Q}(x)\) contains no rational numbers less than \(r\), so that
 
 \[
-f(x) = \inf \mathbb{Q}(x) \geq r
+f\mkern3.7mu(x) = \inf \mathbb{Q}(x) \geq r
 \]
-Now we prove continuity of \(f\). Given a point \(x_{0}\) of \(X\) and an open interval \((c, d)\) in \(\mathbb{R}\) containing the point \(f( x_{0})\), we wish to find a neighborhood \(U\) of \(x_{0}\) such that \(f( U) \subset ( {c,d})\). Choose rational numbers \(p\) and \(q\) such that
+Now we prove continuity of \(f\). Given a point \(x_{0}\) of \(X\) and an open interval \((c, d)\) in \(\mathbb{R}\) containing the point \(f\mkern3.7mu( x_{0})\), we wish to find a neighborhood \(U\) of \(x_{0}\) such that \(f\mkern3.7mu( U) \subset ( {c,d})\). Choose rational numbers \(p\) and \(q\) such that
 
 \[
-c < p < f( x_{0}) < q < d\text{.}
+c < p < f\mkern3.7mu( x_{0}) < q < d\text{.}
 \]
-
 We assert that the open set
 
 \[
@@ -678,13 +665,13 @@ U = U_{q} - \bar{U}_{p}
 is the desired neighborhood of \(x_{0}\). See \hyperref[fig:33.2]{Figure 33.2}.
 
 \munkresfig[1.0]{33.2}[Figure 33.2]
-First, we note that \(x_{0} \in U\). For the fact that \(f( x_{0}) < q\) implies by condition (2) that \(x_{0} \in {U}_{q}\), while the fact that \(f( x_{0}) > p\) implies by (1) that \(x_{0} \notin {\bar{U}}_{p}\).
+First, we note that \(x_{0} \in U\). For the fact that \(f\mkern3.7mu( x_{0}) < q\) implies by condition (2) that \(x_{0} \in {U}_{q}\), while the fact that \(f\mkern3.7mu( x_{0}) > p\) implies by (1) that \(x_{0} \notin {\bar{U}}_{p}\).
 
-Second, we show that \(f( U) \subset ( {c,d})\). Let \(x \in U\). Then \(x \in {U}_{q} \subset {\bar{U}}_{q}\), so that \(f(x) \leq q\), by (1). And \(x \notin {\bar{U}}_{p}\), so that \(x \notin {U}_{p}\) and \(f(x) \geq p\), by (2). Thus, \(f(x) \in [ {p,q}] \subset ( {c,d})\), as desired.
+Second, we show that \(f\mkern3.7mu( U) \subset ( {c,d})\). Let \(x \in U\). Then \(x \in {U}_{q} \subset {\bar{U}}_{q}\), so that \(f\mkern3.7mu(x) \leq q\), by (1). And \(x \notin {\bar{U}}_{p}\), so that \(x \notin {U}_{p}\) and \(f\mkern3.7mu(x) \geq p\), by (2). Thus, \(f\mkern3.7mu(x) \in [ {p,q}] \subset ( {c,d})\), as desired.
 \end{proof}
 
 \index{ti axioms@$T_{i}$ axioms}\begin{definition}
- If \(A\) and \(B\) are two subsets of the topological space \(X\), and if there is a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f( A) = \{ 0\}\) and \(f( B) = \{ 1\}\), we say that \(A\) and \(B\) \textbf{\textsl{can be separated by a continuous function.}}
+ If \(A\) and \(B\) are two subsets of the topological space \(X\), and if there is a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f\mkern3.7mu( A) = \{ 0\}\) and \(f\mkern3.7mu( B) = \{ 1\}\), we say that \(A\) and \(B\) \textbf{\textsl{can be separated by a continuous function.}}
 \end{definition}
 
 The Urysohn lemma says that if every pair of disjoint closed sets in \(X\) can be separated by disjoint open sets, then each such pair can be separated by a continuous function. The converse is trivial, for if \(f : X \rightarrow [ {0,1}]\) is the function, then \(f\mkern1.5mu^{-1}( [ 0,\frac{1}{2}) )\) and \(f\mkern1.5mu^{-1}( ( {\frac{1}{2},1}] )\) are disjoint open sets containing \(A\) and \(B\), respectively.
@@ -696,10 +683,10 @@ This fact leads to a question that may already have occurred to you. Why cannot 
 \index{Separation!continuousfunctions@by continuous functions}Requiring that one be able to separate a point from a closed set by a continuous function is, in fact, a stronger condition than requiring that one can separate them by disjoint open sets. We make this requirement into a new separation axiom:
 
 \begin{definition}
- A space \(X\) is \textbf{\textsl{completely regular}} if one-point sets are closed in \(X\) and if for each point \(x_{0}\) and each closed set \(A\) not containing \(x_{0}\), there is a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f( x_{0}) = 1\) and \(f( A) = \{ 0\}\).
+ A space \(X\) is \textbf{\textsl{completely regular}} if one-point sets are closed in \(X\) and if for each point \(x_{0}\) and each closed set \(A\) not containing \(x_{0}\), there is a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f\mkern3.7mu( x_{0}) = 1\) and \(f\mkern3.7mu( A) = \{ 0\}\).
 \end{definition}
 
-A normal space is completely regular, by the Urysohn lemma, and a \idxrm[completely regular space]{Completely regular space} is regular, since given \(f\), the sets \(f\mkern1.5mu^{-1}( [ {0,\frac{1}{2}}) )\) and \(f\mkern1.5mu^{-1}( ( {\frac{1}{2},1}] )\) are disjoint open sets about \(A\) and \(x_{0}\), respectively. As a result, this new axiom fits in between regularity and normality in the list of separation axioms. Note that in the definition one could just as well require the function to map \(x_{0}\) to 0, and \(A\) to \(\{ 1\}\), for \(g(x) = 1 - f(x)\) satisfies this condition. But our definition is at times a bit more convenient.
+A normal space is completely regular, by the Urysohn lemma, and a \idxrm[completely regular space]{Completely regular space} is regular, since given \(f\), the sets \(f\mkern1.5mu^{-1}( [ {0,\frac{1}{2}}) )\) and \(f\mkern1.5mu^{-1}( ( {\frac{1}{2},1}] )\) are disjoint open sets about \(A\) and \(x_{0}\), respectively. As a result, this new axiom fits in between regularity and normality in the list of separation axioms. Note that in the definition one could just as well require the function to map \(x_{0}\) to 0, and \(A\) to \(\{ 1\}\), for \(g(x) = 1 - f\mkern3.7mu(x)\) satisfies this condition. But our definition is at times a bit more convenient.
 
 \index{Complete regularity!vsnormality@vs. normality}\index{Complete regularity!productspace@of product space}In the early years of topology, the separation axioms, listed in order of increasing strength, were labelled \(T_{1},T_{2}\) (Hausdorff), \(T_{3}\) (regular), \(T_{4}\) (normal), and \(T_{5}\) (completely normal), respectively. The letter ``T'' comes from the German ``Trennungsax-iom,'' which means ``separation axiom.'' Later, when the notion of \idxrm[complete regularity]{Complete regularity} was introduced, someone suggested facetiously that it should be called the ``\(T - 3\frac{1}{2}\) axiom,'' since it lies between regularity and normality. This terminology is in fact sometimes used in the literature \({}^{1}\)
 
@@ -710,7 +697,7 @@ A normal space is completely regular, by the Urysohn lemma, and a \idxrm[complet
  A subspace of a completely regular space is completely regular. A product of completely regular spaces is completely regular.
 \end{theorem}
 \begin{proof}
-\index{rl2@$R_{l}^{2}$!completeregularity@complete regularity} Let \(X\) be completely regular; let \(Y\) be a subspace of \(X\). Let \(x_{0}\) be a point of \(Y\), and let \(A\) be a closed set of \(Y\) disjoint from \(x_{0}\). Now \(A = \bar{A} \cap Y\), where \(\bar{A}\) denotes the closure of \(A\) in \(X\). Therefore, \(x_{0} \notin \bar{A}\). Since \(X\) is completely regular, we can choose a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f( x_{0}) = 1\) and \(f( \bar{A}) = \{ 0\}\). The restriction of \(f\) to \(Y\) is the desired continuous function on \(Y\).
+\index{rl2@$R_{l}^{2}$!completeregularity@complete regularity} Let \(X\) be completely regular; let \(Y\) be a subspace of \(X\). Let \(x_{0}\) be a point of \(Y\), and let \(A\) be a closed set of \(Y\) disjoint from \(x_{0}\). Now \(A = \bar{A} \cap Y\), where \(\bar{A}\) denotes the closure of \(A\) in \(X\). Therefore, \(x_{0} \notin \bar{A}\). Since \(X\) is completely regular, we can choose a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f\mkern3.7mu( x_{0}) = 1\) and \(f\mkern3.7mu( \bar{A}) = \{ 0\}\). The restriction of \(f\) to \(Y\) is the desired continuous function on \(Y\).
 
 Let \(X = \prod {X}_{\alpha }\) be a product of completely regular spaces. Let \(\mathbf{b} = ( b_{\alpha })\) be a point of \(X\) and let \(A\) be a closed set of \(X\) disjoint from \(\mathbf{b}\). Choose a basis element \(\prod {U}_{\alpha }\) containing \(\mathbf{b}\) that does not intersect \(A\); then \(U_{\alpha } = X_{\alpha }\) except for finitely many \(\alpha\), say \(\alpha = {\alpha }_{1},\ldots ,{\alpha }_{n}\). Given \(i = 1,\ldots, n\), choose a continuous function
 
@@ -720,7 +707,7 @@ f_{i} : X_{{\alpha }_{i}} \rightarrow [ {0,1}]
 such that \(f_{i}( b_{{\alpha }_{i}}) = 1\) and \(f_{i}( {X - U_{{\alpha }_{i}}}) = \{ 0\}\). Let \({\phi }_{i}( \mathbf{x}) = f_{i}( {{\pi }_{{\alpha }_{i}}( \mathbf{x}) })\); then \({\phi }_{i}\) maps \(X\) continuously into \(\mathbb{R}\) and vanishes outside \({\pi }_{{\alpha }_{i}}^{-1}( U_{{\alpha }_{i}})\). The product
 
 \[
-f( \mathbf{x}) = {\phi }_{1}( \mathbf{x}) \;{\phi }_{2}( \mathbf{x}) \cdot \cdots \;{\phi }_{n}( \mathbf{x})
+f\mkern3.7mu( \mathbf{x}) = {\phi }_{1}( \mathbf{x}) \;{\phi }_{2}( \mathbf{x}) \cdot \cdots \;{\phi }_{n}( \mathbf{x})
 \]
 is the desired continuous function on \(X\), for it equals 1 at \(\mathbf{b}\) and vanishes outside \(\prod {U}_{\alpha }\).
 \end{proof}
@@ -734,43 +721,43 @@ is the desired continuous function on \(X\), for it equals 1 at \(\mathbf{b}\) a
 
 A space that is regular but not completely regular is much harder to find. Most of the examples that have been constructed for this purpose are difficult, and require considerable familiarity with cardinal numbers. Fairly recently, however, John Thomas \cite{Thomas1969} has constructed a much more elementary example, which we outline in Exercise 11.
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Examine the proof of the Urysohn lemma, and show that for given \(r\), \[ f\mkern1.5mu^{-1}( r) = \mathop{\bigcap }\limits_{{p > r}}U_{p} - \mathop{\bigcup }\limits_{{q < r}}U_{q} \] \(p,q\) rational.
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that a connected normal space having more than one point is uncountable.
 
  \item Show that a connected regular space having more than one point is uncountable. ${}^{\dagger}$ \{Hint: Any countable space is Lindelöf.]
  \end{enumerate}
-\item\index{Topological group!completeregularity@complete regularity}\index{rj in box topology@$R^{J}$ in box topology:!completeregularity@complete regularity}\index{Locally compact Hausdorff space:!completeregularity@complete regularity}\index{Complete regularity!topologicalgroup@of topological group}\index{Complete regularity!locallycompacthausdorffspace@of locally compact Hausdorff space}\index{Complete regularity!rjinboxtopology@of $R^{J}$ in box topology} Give a direct proof of the Urysohn lemma for a metric space \((X, d)\) by setting \[ f(x) = \frac{d( {x,A}) }{d( {x,A}) + d( {x,B}) }. \] \customfootnote{ ${}^{\dagger}$ Surprisingly enough, there does exist a connected \textit{Hausdorff} space that is countably infinite. See Example 75 of \cite{SteenSeebach1970}. }
-\item Recall that \(A\) is a ``\(G_{\delta }\) set'' in \(X\) if \(A\) is the intersection of a countable collection of open sets of \(X\). {\ThmBody Theorem.} {\ThmBody Let \(X\) be normal. There exists a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f(x) = 0\) for \(x \in A\), and \(f(x) > 0\) for \(x \notin A\), if and only if \(A\) is a closed \(G_{\delta }\) set in \(X\).} A function satisfying the requirements of this theorem is said to \idx[vanish precisely on \(A\)]{Vanish precisely on \(A\)}.
-\item\index{Urysohn lemma!strongform@strong form} Prove: {\ThmBody Theorem (Strong form of the Urysohn lemma).} {\ThmBody Let \(X\) be a normal space. There is a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f(x) = 0\) for \(x \in A\), and \(f(x) = 1\) for \(x \in B\), and \(0 < f(x) < 1\) otherwise, if and only if \(A\) and \(B\) are disjoint closed \(G_{\delta }\) sets in \(X\).}
+\item\index{Topological group!completeregularity@complete regularity}\index{rj in box topology@$R^{J}$ in box topology:!completeregularity@complete regularity}\index{Locally compact Hausdorff space:!completeregularity@complete regularity}\index{Complete regularity!topologicalgroup@of topological group}\index{Complete regularity!locallycompacthausdorffspace@of locally compact Hausdorff space}\index{Complete regularity!rjinboxtopology@of $R^{J}$ in box topology} Give a direct proof of the Urysohn lemma for a metric space \((\mkern0.65muX, d)\) by setting \[ f\mkern3.7mu(x) = \frac{d\mkern1.25mu( {x,A}) }{d\mkern1.25mu( {x,A}) + d\mkern1.25mu( {x,B}) }. \] \customfootnote{ ${}^{\dagger}$ Surprisingly enough, there does exist a connected \textit{Hausdorff} space that is countably infinite. See Example 75 of \cite{SteenSeebach1970}. }
+\item Recall that \(A\) is a ``\(G_{\delta }\) set'' in \(X\) if \(A\) is the intersection of a countable collection of open sets of \(X\). {\ThmHead Theorem.} {\ThmBody Let \(X\) be normal. There exists a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f\mkern3.7mu(x) = 0\) for \(x \in A\), and \(f\mkern3.7mu(x) > 0\) for \(x \notin A\), if and only if \(A\) is a closed \(G_{\delta }\) set in \(X\).} A function satisfying the requirements of this theorem is said to \idx[vanish precisely on \(A\)]{Vanish precisely on \(A\)}.
+\item\index{Urysohn lemma!strongform@strong form} Prove: {\ThmHead Theorem (Strong form of the Urysohn lemma).} {\ThmBody Let \(X\) be a normal space. There is a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f\mkern3.7mu(x) = 0\) for \(x \in A\), and \(f\mkern3.7mu(x) = 1\) for \(x \in B\), and \(0 < f\mkern3.7mu(x) < 1\) otherwise, if and only if \(A\) and \(B\) are disjoint closed \(G_{\delta }\) sets in \(X\).}
 \item A space \(X\) is said to be \textbf{\textsl{perfectly normal}} if \(X\) is normal and if every closed set in \(X\) is a \(G_{\delta }\) set in \(X\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that every metrizable space is perfectly normal.
  \item Show that a \idxrm[perfectly normal space]{Perfectly normal space} is completely normal. For this reason the condition of perfect normality is sometimes called the ``\(T_{6}\) axiom.'' [Hint: Let \(A\) and \(B\) be separated sets in \(X\). Choose continuous functions \(f,g\) : \(X \rightarrow [ {0,1}]\) that vanish precisely on \(\bar{A}\) and \(\bar{B}\), respectively. Consider the function \(f - g\).]
  \item There is a familiar space that is completely normal but not perfectly normal. What is it?
  \end{enumerate}
 \item Show that every locally compact Hausdorff space is completely regular.
-\item Let \(X\) be completely regular, let \(A\) and \(B\) be disjoint closed subsets of \(X\). Show that if \(A\) is compact, there is a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f( A) = \{ 0\}\) and \(f( B) = \{ 1\}\).
+\item Let \(X\) be completely regular, let \(A\) and \(B\) be disjoint closed subsets of \(X\). Show that if \(A\) is compact, there is a continuous function \(f : X \rightarrow [ {0,1}]\) such that \(f\mkern3.7mu( A) = \{ 0\}\) and \(f\mkern3.7mu( B) = \{ 1\}\).
 \item Show that \(\mathbb{R}^{J}\) in the box topology is completely regular. [Hint: Show that it suffices to consider the case where the box neighborhood \({( -1,1) }^{J}\) is disjoint from \(A\) and the point is the origin. Then use the fact that a function continuous in the uniform topology is also continuous in the box topology.]
 
-\item[*10.]\index{Complete regularity!vsregularity@vs. regularity}\index{Regularity!vscompleteregularity@vs. complete regularity}\index{Topological group!completeregularity@complete regularity} Prove the following: {\ThmBody Theorem.} {\ThmBody Every topological group is completely regular.} \textsl{Proof.} Let \(V_{0}\) be a neighborhood of the identity element \(e\), in the topological group \(G\). In general, choose \(V_{n}\) to be a neighborhood of \(e\) such that \(V_{n} \cdot {V}_{n} \subset\) \(V_{n - 1}\). Consider the set of all dyadic rationals \(p\), that is, all rational numbers of the form \(k/2^{n}\), with \(k\) and \(n\) integers. For each dyadic rational \(p\) in \((0,1\rbrack\), define an open set \(U( p)\) inductively as follows: \(U(1) = V_{0}\) and \(U( \frac{1}{2}) = V_{1}\) Given \(n\), if \(U( {k/2^{n}})\) is defined for \(0 < k/2^{n} \leq 1\), define \[ U( {1/2^{n + 1}}) = V_{n + 1} \] \[ U( {( {{2k} + 1}) /2^{n + 1}}) = V_{n + 1} \cdot U( {k/2^{n}}) \] for \(0 < k < 2^{n}\). For \(p \leq 0\), let \(U( p) = \varnothing\), and for \(p > 1\), let \(U( p) = G\). Show that \[ V_{n}\;U( {k/2^{n}}) \subset U( {( {k + 1}) /2^{n}}) \] for all \(k\) and \(n\). Proceed as in the Urysohn lemma. This exercise is adapted from \cite{MontgomeryZippin1955}, to which the reader is referred for further results on topological groups.
+\item[*10.]\index{Complete regularity!vsregularity@vs. regularity}\index{Regularity!vscompleteregularity@vs. complete regularity}\index{Topological group!completeregularity@complete regularity} Prove the following: {\ThmHead Theorem.} {\ThmBody Every topological group is completely regular.} \textsl{Proof.} Let \(V_{0}\) be a neighborhood of the identity element \(e\), in the topological group \(G\). In general, choose \(V_{n}\) to be a neighborhood of \(e\) such that \(V_{n} \cdot {V}_{n} \subset\) \(V_{n - 1}\). Consider the set of all dyadic rationals \(p\), that is, all rational numbers of the form \(k/2^{n}\), with \(k\) and \(n\) integers. For each dyadic rational \(p\) in \((0,1\rbrack\), define an open set \(U\mkern1.95mu( p)\) inductively as follows: \(U\mkern1.95mu(1) = V_{0}\) and \(U\mkern1.95mu( \frac{1}{2}) = V_{1}\) Given \(n\), if \(U\mkern1.95mu( {k/2^{n}})\) is defined for \(0 < k/2^{n} \leq 1\), define \[ U\mkern1.95mu( {1/2^{n + 1}}) = V_{n + 1} \] \[ U\mkern1.95mu( {( {{2k} + 1}) /2^{n + 1}}) = V_{n + 1} \cdot U\mkern1.95mu( {k/2^{n}}) \] for \(0 < k < 2^{n}\). For \(p \leq 0\), let \(U\mkern1.95mu( p) = \varnothing\), and for \(p > 1\), let \(U\mkern1.95mu( p) = G\). Show that \[ V_{n}\;U\mkern1.95mu( {k/2^{n}}) \subset U\mkern1.95mu( {( {k + 1}) /2^{n}}) \] for all \(k\) and \(n\). Proceed as in the Urysohn lemma. This exercise is adapted from \cite{MontgomeryZippin1955}, to which the reader is referred for further results on topological groups.
 
 \item[*11.] Define a set \(X\) as follows: For each even integer \(m\), let \(L_{m}\) denote the line segment \(m \times [ {-1,0}]\) in the plane. For each odd integer \(n\) and each integer \(k \geq 2\), let \(C_{n,k}\) denote the union of the line segments \(( {n + 1 - 1/k}) \times [ {-1,0}]\) and \(( {n - 1 + 1/k}) \times [ {-1,0}]\) and the semicircle \[ \{ x \times y \mid {( x - n) }^{2} + y^{2} = {( 1 - 1/k) }^{2}\text{ and }y \geq 0\} \] in the plane. Let \(p_{n,k}\) denote the topmost point \(n \times ( {1 - 1/k})\) of this semicircle. Let \(X\) be the union of all the sets \(L_{m}\) and \(C_{n,k}\), along with two extra points \(a\) and \(b\). Topologize \(X\) by taking sets of the following four types as basis elements:
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\roman*), align=left]
+ \begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\roman*), leftmargin=2.33em, labelwidth=2em, labelsep=0.25em, align=right, listparindent=1em]
    \item The intersection of \(X\) with a horizontal open line segment that contains none of the points \(p_{n,k}\).
    \item A set formed from one of the sets \(C_{n,k}\) by deleting finitely many points.
    \item For each even integer \(m\), the union of \(\{ a\}\) and the set of points \(x \times y\) of \(X\) for which \(x < m\).
    \item For each even integer \(m\), the union of \(\{ b\}\) and the set of points \(x \times y\) of \(X\) for which \(x > m\).
    \end{enumerate}
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Sketch \(X\); show that these sets form a basis for a topology on \(X\).
- \item Let \(f\) be a continuous real-valued function on \(X\). Show that for any \(c\), the set \(f\mkern1.5mu^{-1}( c)\) is a \(G_{\delta }\) set in \(X\). (This is true for any space \(X\).) Conclude that the set \(S_{n,k}\) consisting of those points \(p\) of \(C_{n,k}\) for which \(f( p) \neq f( p_{n,k})\) is countable. Choose \(d \in [ {-1,0}]\) so that the line \(y = d\) intersects none of the sets \(S_{n,k}\). Show that for \(n\) odd, \[ f( {( {n - 1}) \times d}) = \mathop{\lim }\limits_{{k \rightarrow \infty }}f( p_{n,k}) = f( {( {n + 1}) \times d}). \] Conclude that \(f( a) = f( b)\).
+ \item Let \(f\) be a continuous real-valued function on \(X\). Show that for any \(c\), the set \(f\mkern1.5mu^{-1}( c)\) is a \(G_{\delta }\) set in \(X\). (This is true for any space \(X\).) Conclude that the set \(S_{n,k}\) consisting of those points \(p\) of \(C_{n,k}\) for which \(f\mkern3.7mu( p) \neq f\mkern3.7mu( p_{n,k})\) is countable. Choose \(d \in [ {-1,0}]\) so that the line \(y = d\) intersects none of the sets \(S_{n,k}\). Show that for \(n\) odd, \[ f\mkern3.7mu( {( {n - 1}) \times d}) = \mathop{\lim }\limits_{{k \rightarrow \infty }}f\mkern3.7mu( p_{n,k}) = f\mkern3.7mu( {( {n + 1}) \times d}). \] Conclude that \(f\mkern3.7mu( a) = f\mkern3.7mu( b)\).
  \item Show that \(X\) is regular but not completely regular. 
  \end{enumerate}
 \end{enumerate}
-\index{Local metrizability}\booksection{34}{The Urysohn Metrization Theorem}
+\booksection{34}{The Urysohn Metrization Theorem}
 
 Now we come to the major goal of this chapter, a theorem that gives us conditions under which a topological space is metrizable. The proof weaves together a number of strands from previous parts of the book; it uses results on metric topologies from Chapter 2 as well as facts concerning the countability and separation axioms proved in the present chapter. The basic construction used in the proof is a simple one, but very useful. You will see it several times more in this book, in various guises.
 
@@ -782,7 +769,7 @@ There are two versions of the proof, and since each has useful generalizations t
 
 \end{theorem}
 \begin{proof}
- We shall prove that \(X\) is metrizable by imbedding \(X\) in a metrizable space \(Y\), that is, by showing \(X\) homeomorphic with a subspace of \(Y\). The two versions of the proof differ in the choice of the metrizable space \(Y\). In the first version, \(Y\) is the space \(\mathbb{R}^{\omega }\) in the product topology, a space that we have previously proved to be metrizable (\hyperref[thm:20.5]{Theorem 20.5}). In the second version, the space \(Y\) is also \(\mathbb{R}^{\omega }\), but this time in the topology given by the uniform metric \(\bar{\rho }\) (see \S\ 20). In each case, it turns out that our construction actually imbeds \(X\) in the subspace \({[ 0,1] }^{\omega }\) of \(\mathbb{R}^{\omega }\).
+ We shall prove that \(X\) is metrizable by imbedding \(X\) in a metrizable space \(Y\), that is, by showing \(X\) homeomorphic with a subspace of \(Y\). The two versions of the proof differ in the choice of the metrizable space \(Y\). In the first version, \(Y\) is the space \(\mathbb{R}^{\omega }\) in the product topology, a space that we have previously proved to be metrizable (\hyperref[thm:20.5]{Theorem 20.5}). In the second version, the space \(Y\) is also \(\mathbb{R}^{\omega }\), but this time in the topology given by the uniform metric \(\bar{\rho }\) (see \S20). In each case, it turns out that our construction actually imbeds \(X\) in the subspace \({[ 0,1] }^{\omega }\) of \(\mathbb{R}^{\omega }\).
 
 \textit{Step 1.} We prove the following: \textit{There exists a countable collection of continuous functions \(f_{n} : X \rightarrow [ {0,1}]\) having the property that given any point \(x_{0}\) of \(X\) and any neighborhood \(U\) of \(x_{0}\), there exists an index \(n\) such that \(f_{n}\) is positive at \(x_{0}\) and vanishes outside \(U\).}
 
@@ -793,31 +780,29 @@ It is a consequence of the Urysohn lemma that, given \(x_{0}\) and \(U\), there 
 Step 2 (First version of the proof) Given the functions \(f_{n}\) of Step 1, take \(\mathbb{R}^{\omega }\) in the product topology and define a map \(F : X \rightarrow {\mathbb{R}}^{\omega }\) by the rule
 
 \[
-F(x) = ( {f_{1}(x),f_{2}(x),\ldots }).
+F\mkern1.55mu(x) = ( {f_{1}(x),f_{2}(x),\ldots }).
 \]
-
 We assert that \(F\) is an imbedding.
 
-First, \(F\) is continuous because \(\mathbb{R}^{\omega }\) has the product topology and each \(f_{n}\) is continuous. Second, \(F\) is injective because given \(x \neq y\), we know there is an index \(n\) such that \(f_{n}(x) > 0\) and \(f_{n}( y) = 0\); therefore, \(F(x) \neq F( y)\).
+First, \(F\) is continuous because \(\mathbb{R}^{\omega }\) has the product topology and each \(f_{n}\) is continuous. Second, \(F\) is injective because given \(x \neq y\), we know there is an index \(n\) such that \(f_{n}(x) > 0\) and \(f_{n}( y) = 0\); therefore, \(F\mkern1.55mu(x) \neq F\mkern1.55mu( y)\).
 
-Finally, we must prove that \(F\) is a homeomorphism of \(X\) onto its image, the subspace \(Z = F( X)\) of \(\mathbb{R}^{\omega }\). We know that \(F\) defines a continuous bijection of \(X\) with \(Z\), so we need only show that for each open set \(U\) in \(X\), the set \(F( U)\) is open in \(Z\). Let \(z_{0}\) be a point of \(F( U)\). We shall find an open set \(W\) of \(Z\) such that
+Finally, we must prove that \(F\) is a homeomorphism of \(X\) onto its image, the subspace \(Z = F\mkern1.55mu( X)\) of \(\mathbb{R}^{\omega }\). We know that \(F\) defines a continuous bijection of \(X\) with \(Z\), so we need only show that for each open set \(U\) in \(X\), the set \(F\mkern1.55mu( U)\) is open in \(Z\). Let \(z_{0}\) be a point of \(F\mkern1.55mu( U)\). We shall find an open set \(W\) of \(Z\) such that
 
 \[
-z_{0} \in W \subset F( U) \text{.}
+z_{0} \in W \subset F\mkern1.55mu( U) \text{.}
 \]
 
-Let \(x_{0}\) be the point of \(U\) such that \(F( x_{0}) = z_{0}\). Choose an index \(N\) for which \(f_{N}( x_{0}) > 0\) and \(f_{N}( {X - U}) = \{ 0\}\). Take the open ray \(( {0, + \infty })\) in \(\mathbb{R}\), and let \(V\) be the open set
+Let \(x_{0}\) be the point of \(U\) such that \(F\mkern1.55mu( x_{0}) = z_{0}\). Choose an index \(N\) for which \(f_{N}( x_{0}) > 0\) and \(f_{N}( {X - U}) = \{ 0\}\). Take the open ray \(( {0, + \infty })\) in \(\mathbb{R}\), and let \(V\) be the open set
 
 \[
 V = {\pi }_N\mkern1.5mu^{-1}( ( {0, + \infty }) )
 \]
-of \(\mathbb{R}^{\omega }\). Let \(W = V \cap Z\); then \(W\) is open in \(Z\), by definition of the subspace topology. See \hyperref[fig:34.1]{Figure 34.1}. We assert that \(z_{0} \in W \subset F( U)\). First, \(z_{0} \in W\) because
+of \(\mathbb{R}^{\omega }\). Let \(W = V \cap Z\); then \(W\) is open in \(Z\), by definition of the subspace topology. See \hyperref[fig:34.1]{Figure 34.1}. We assert that \(z_{0} \in W \subset F\mkern1.55mu( U)\). First, \(z_{0} \in W\) because
 
 \[
-{\pi }_{N}( z_{0}) = {\pi }_{N}( {F( x_{0}) }) = f_{N}( x_{0}) > 0.
+{\pi }_{N}( z_{0}) = {\pi }_{N}( {F\mkern1.55mu( x_{0}) }) = f_{N}( x_{0}) > 0.
 \]
-
-Second, \(W \subset F( U)\). For if \(z \in W\), then \(z = F(x)\) for some \(x \in X\), and \({\pi }_{N}( z) \in\) \(( {0, + \infty })\). Since \({\pi }_{N}( z) = {\pi }_{N}( {F(x) }) = f_{N}(x)\), and \(f_{N}\) vanishes outside \(U\), the point \(x\) must be in \(U\). Then \(z = F(x)\) is in \(F( U)\), as desired.
+Second, \(W \subset F\mkern1.55mu( U)\). For if \(z \in W\), then \(z = F\mkern1.55mu(x)\) for some \(x \in X\), and \({\pi }_{N}( z) \in\) \(( {0, + \infty })\). Since \({\pi }_{N}( z) = {\pi }_{N}( {F\mkern1.55mu(x) }) = f_{N}(x)\), and \(f_{N}\) vanishes outside \(U\), the point \(x\) must be in \(U\). Then \(z = F\mkern1.55mu(x)\) is in \(F\mkern1.55mu( U)\), as desired.
 
 Thus \(F\) is an imbedding of \(X\) in \(\mathbb{R}^{\omega }\).
 
@@ -827,24 +812,22 @@ Thus \(F\) is an imbedding of \(X\) in \(\mathbb{R}^{\omega }\).
 \[
 \rho ( {\mathbf{x},\mathbf{y}}) = \sup \{ | {x_{i} - y_{i}}| \}.
 \]
-
 We use the countable collection of functions \(f_{n} : X \rightarrow [ {0,1}]\) constructed in Step 1. But now we impose the additional condition that \(f_{n}(x) \leq 1/n\) for all \(x\). (This condition is easy to satisfy; we can just divide each function \(f_{n}\) by \(n\).)
 
 Define \(F : X \rightarrow {[ 0,1] }^{\omega }\) by the equation
 
 \[
-F(x) = ( {f_{1}(x),f_{2}(x),\ldots })
+F\mkern1.55mu(x) = ( {f_{1}(x),f_{2}(x),\ldots })
 \]
-as before. We assert that \(F\) is now an imbedding relative to the metric \(\rho\) on \({[ 0,1] }^{\omega }\). We know from Step 2 that \(F\) is injective. Furthermore, we know that if we use the \textit{product} topology on \({[ 0,1] }^{\omega }\), the map \(F\) carries open sets of \(X\) onto open sets of the subspace \(Z = F( X)\). This statement remains true if one passes to the finer (larger) topology on \({[ 0,1] }^{\omega }\) induced by the metric \(\rho\).
+as before. We assert that \(F\) is now an imbedding relative to the metric \(\rho\) on \({[ 0,1] }^{\omega }\). We know from Step 2 that \(F\) is injective. Furthermore, we know that if we use the \textit{product} topology on \({[ 0,1] }^{\omega }\), the map \(F\) carries open sets of \(X\) onto open sets of the subspace \(Z = F\mkern1.55mu( X)\). This statement remains true if one passes to the finer (larger) topology on \({[ 0,1] }^{\omega }\) induced by the metric \(\rho\).
 
 The one thing left to do is to prove that \(F\) is continuous. This does not follow from the fact that each component function is continuous, for we are not using the product topology on \(\mathbb{R}^{\omega }\) now. Here is where the assumption \(f_{n}(x) \leq 1/n\) comes in.
 
 Let \(x_{0}\) be a point of \(X\), and let \(\epsilon > 0\). To prove continuity, we need to find a neighborhood \(U\) of \(x_{0}\) such that
 
 \[
-x \in U \Rightarrow \rho ( {F(x),F( x_{0}) }) < \epsilon .
+x \in U \Rightarrow \rho ( {F\mkern1.55mu(x),F\mkern1.55mu( x_{0}) }) < \epsilon .
 \]
-
 First choose \(N\) large enough that \(1/N \leq \epsilon /2\). Then for each \(n = 1,\ldots, N\) use the continuity of \(f_{n}\) to choose a neighborhood \(U_{n}\) of \(x_{0}\) such that
 
 \[
@@ -863,7 +846,7 @@ by choice of \(U\). And if \(n > N\), then
 because \(f_{n}\) maps \(X\) into \([ {0,1/n}]\). Therefore for all \(x \in U\),
 
 \[
-\rho ( {F(x),F( x_{0}) }) \leq \epsilon /2 < \epsilon ,
+\rho ( {F\mkern1.55mu(x),F\mkern1.55mu( x_{0}) }) \leq \epsilon /2 < \epsilon ,
 \]
 as desired.
 \end{proof}
@@ -875,7 +858,7 @@ In Step 2 of the preceding proof, we actually proved something stronger than the
  Let \(X\) be a space in which one-point sets are closed. Suppose that \({\{ f_{\alpha }\} }_{\alpha \in J}\) is an indexed family of continuous functions \(f_{\alpha } : X \rightarrow\) \(\mathbb{R}\) satisfying the requirement that for each point \(x_{0}\) of \(X\) and each neighborhood \(U\) of \(x_{0}\), there is an index \(\alpha\) such that \(f_{\alpha }\) is positive at \(x_{0}\) and vanishes outside \(U\). Then the function \(F : X \rightarrow {\mathbb{R}}^{J}\) defined by
 
 \[
-F(x) = {( f_{\alpha }(x) ) }_{\alpha \in J}
+F\mkern1.55mu(x) = {( f_{\alpha }(x) ) }_{\alpha \in J}
 \]
 is an imbedding of \(X\) in \(\mathbb{R}^{J}\) If \(f_{\alpha }\) maps \(X\) into \([ {0,1}]\) for each \(\alpha\), then \(F\) imbeds \(X\) in \({[ 0,1] }^{J}\).
 \end{theorem}
@@ -890,19 +873,19 @@ A family of continuous functions that satisfies the hypotheses of this theorem i
 
 \end{theorem}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Give an example showing that a Hausdorff space with a countable basis need not be metrizable.
 \item Give an example showing that a space can be completely normal, and satisfy the first countability axiom, the Lindelöf condition, and have a countable dense subset, and still not be metrizable.
 \item\index{Compact Hausdorff space:!metrizability@metrizability} Let \(X\) be a compact Hausdorff space. Show that \(X\) is metrizable if and only if \(X\) has a countable basis.
 \item Let \(X\) be a locally compact Hausdorff space. Is it true that if \(X\) has a countable basis, then \(X\) is metrizable? Is it true that if \(X\) is metrizable, then \(X\) has a countable basis?
 \item Let \(X\) be a locally compact Hausdorff space. Let \(Y\) be the one-point compactification of \(X\). Is it true that if \(X\) has a countable basis, then \(Y\) is metrizable? Is it true that if \(Y\) is metrizable, then \(X\) has a countable basis?
 \item Check the details of the proof of \hyperref[thm:34.2]{Theorem 34.2}.
-\item A space \(X\) is \textbf{\textsl{locally metrizable}} if each point \(x\) of \(X\) has a neighborhood that is metrizable in the subspace topology. Show that a compact Hausdorff space \(X\) is metrizable if it is locally metrizable. [Hint. Show that \(X\) is a finite union of open subspaces, each of which has a countable basis.]
+\item\index{Local metrizability} A space \(X\) is \textbf{\textsl{locally metrizable}} if each point \(x\) of \(X\) has a neighborhood that is metrizable in the subspace topology. Show that a compact Hausdorff space \(X\) is metrizable if it is locally metrizable. [Hint. Show that \(X\) is a finite union of open subspaces, each of which has a countable basis.]
 \item\index{regular lindelof space@Regular Lindel\"of space:!metrizability@metrizability} Show that a regular Lindelöf space is metrizable if it is locally metrizable. [Hint: A closed subspace of a Lindelöf space is Lindelöf.] Regularity is essential; where do you use it in the proof?
 \item Let \(X\) be a compact Hausdorff space that is the union of the closed subspaces \(X_{1}\) and \(X_{2}\). If \(X_{1}\) and \(X_{2}\) are metrizable, show that \(X\) is metrizable. [Hint: Construct a countable collection \(\mathcal{A}\) of open sets of \(X\) whose intersections with \(X_{i}\) form a basis for \(X_{i}\), for \(i = 1,2\). Assume \(X_{1} - X_{2}\) and \(X_{2} - X_{1}\) belong to \(\mathcal{A}\). Let \(\mathcal{B}\) consist of finite intersections of elements of \(\mathcal{A}\) ]
 \end{enumerate}
 \booksection*{35}{The Tietze Extension Theorem}[\protect\sectionDagger]
-\customfootnote{${}^{\dagger}$ This section will be assumed in \S\ 62. It is also used in a number of exercises.}
+\customfootnote{${}^{\dagger}$ This section will be assumed in \S62. It is also used in a number of exercises.}
 
 One immediate consequence of the Urysohn lemma is the useful theorem called the Tietze extension theorem. It deals with the problem of extending a continuous real-valued function that is defined on a subspace of a space \(X\) to a continuous function defined on all of \(X\). This theorem is important in many of the applications of topology.
 
@@ -925,9 +908,8 @@ One immediate consequence of the Urysohn lemma is the useful theorem called the 
 \]
 
 \[
-| {g( a) - f( a) }| \leq \frac{2}{3}r\;\text{ for all }a \in A.
+| {g( a) - f\mkern3.7mu( a) }| \leq \frac{2}{3}r\;\text{ for all }a \in A.
 \]
-
 The function \(g\) is constructed as follows:
 
 Divide the interval \([ {-r,r}]\) into three equal intervals of length \(\frac{2}{3}r\).
@@ -935,7 +917,6 @@ Divide the interval \([ {-r,r}]\) into three equal intervals of length \(\frac{2
 \[
 I_{1} = [ {-r, - \frac{1}{3}r}] ,\;I_{2} = [ {-\frac{1}{3}r,\frac{1}{3}r}] ,\;I_{3} = [ {\frac{1}{3}r,r}] .
 \]
-
 Let \(B\) and \(C\) be the subsets
 
 \[
@@ -951,12 +932,12 @@ having the property that \(g(x) = - \frac{1}{3}r\) for each \(x\) in \(B\), and 
 Then \(| {g(x) }| \leq \frac{1}{3}r\) for all \(x\). We assert that for each \(a\) in \(A\),
 
 \[
-| {g( a) - f( a) }| \leq \frac{2}{3}r
+| {g( a) - f\mkern3.7mu( a) }| \leq \frac{2}{3}r
 \]
 
 
 \munkresfig[0.9]{35.1}[Figure 35.1]
-There are three cases. If \(a \in B\), then both \(f( a)\) and \(g( a)\) belong to \(I_{1}\). If \(a \in C\), then \(f( a)\) and \(g( a)\) are in \(I_{3}\). And if \(a \notin B \cup C\), then \(f( a)\) and \(g( a)\) are in \(I_{2}\). In each case, \(| {g( a) - f( a) }| \leq \frac{2}{3}r\). See \hyperref[fig:35.1]{Figure 35.1}.
+There are three cases. If \(a \in B\), then both \(f\mkern3.7mu( a)\) and \(g( a)\) belong to \(I_{1}\). If \(a \in C\), then \(f\mkern3.7mu( a)\) and \(g( a)\) are in \(I_{3}\). And if \(a \notin B \cup C\), then \(f\mkern3.7mu( a)\) and \(g( a)\) are in \(I_{2}\). In each case, \(| {g( a) - f\mkern3.7mu( a) }| \leq \frac{2}{3}r\). See \hyperref[fig:35.1]{Figure 35.1}.
 
 \textit{Step 2.} We now prove part (a) of the Tietze theorem. Without loss of generality, we can replace the arbitrary closed interval \([ {a,b}]\) of \(\mathbb{R}\) by the interval \([ {-1,1}]\).
 
@@ -967,9 +948,8 @@ Let \(f : X \rightarrow [ {-1,1}]\) be a continuous map. Then \(f\) satisfies th
 \]
 
 \[
-| {f( a) - g_{1}( a) }| \leq 2/3\;\text{ for }a \in A.
+| {f\mkern3.7mu( a) - g_{1}( a) }| \leq 2/3\;\text{ for }a \in A.
 \]
-
 Now consider the function \(f - g_{1}\). This function maps \(A\) into the interval \([ {-2/3,2/3}]\), so we can apply Step 1 again, letting \(r = 2/3\). We obtain a real-valued function \(g_{2}\) defined on all of \(X\) such that
 
 \[
@@ -977,14 +957,14 @@ Now consider the function \(f - g_{1}\). This function maps \(A\) into the inter
 \]
 
 \[
-| {f( a) - g_{1}( a) - g_{2}( a) }| \leq {( \frac{2}{3}) }^{2}\;\text{ for }a \in A
+| {f\mkern3.7mu( a) - g_{1}( a) - g_{2}( a) }| \leq {( \frac{2}{3}) }^{2}\;\text{ for }a \in A
 \]
 Then we apply Step 1 to the function \(f - g_{1} - g_{2}\). And so on.
 
 At the general step, we have real-valued functions \(g_{1},\ldots ,g_{n}\) defined on all of \(X\) such that
 
 \[
-| {f( a) - g_{1}( a) - \cdots - g_{n}( a) }| \leq {( \frac{2}{3}) }^{n}
+| {f\mkern3.7mu( a) - g_{1}( a) - \cdots - g_{n}( a) }| \leq {( \frac{2}{3}) }^{n}
 \]
 for \(a \in A\). Applying Step 1 to the function \(f - g_{1} - \cdots - g_{n}\), with \(r = {( \frac{2}{3}) }^{n}\), we obtain a real-valued function \(g_{n + 1}\) defined on all of \(X\) such that
 
@@ -993,9 +973,8 @@ for \(a \in A\). Applying Step 1 to the function \(f - g_{1} - \cdots - g_{n}\),
 \]
 
 \[
-| {f( a) - g_{1}( a) - \cdots - {g}_{n + 1}( a) }| \leq {( \frac{2}{3}) }^{n + 1}\;\text{ for }a \in A.
+| {f\mkern3.7mu( a) - g_{1}( a) - \cdots - {g}_{n + 1}( a) }| \leq {( \frac{2}{3}) }^{n + 1}\;\text{ for }a \in A.
 \]
-
 By induction, the functions \(g_{n}\) are defined for all \(n\).
 
 We now define
@@ -1021,7 +1000,6 @@ To show that \(g\) is continuous, we must show that the sequence \(s_{n}\) conve
 \[
 < \frac{1}{3}\mathop{\sum }\limits_{{i = n + 1}}^{\infty }{( \frac{2}{3}) }^{i - 1} = {( \frac{2}{3}) }^{n}.
 \]
-
 Holding \(n\) fixed and letting \(k \rightarrow \infty\), we see that
 
 \[
@@ -1029,12 +1007,12 @@ Holding \(n\) fixed and letting \(k \rightarrow \infty\), we see that
 \]
 for all \(x \in X\). Therefore, \(s_{n}\) converges to \(g\) uniformly.
 
-We show that \(g( a) = f( a)\) for \(a \in A\). Let \(s_{n}(x) = \mathop{\sum }\limits_{{i = 1}}^{n}g_{i}(x)\), the \(n\) th partial sum of the series. Then \(g(x)\) is by definition the limit of the infinite sequence \(s_{n}(x)\) of partial sums. Since
+We show that \(g( a) = f\mkern3.7mu( a)\) for \(a \in A\). Let \(s_{n}(x) = \mathop{\sum }\limits_{{i = 1}}^{n}g_{i}(x)\), the \(n\) th partial sum of the series. Then \(g(x)\) is by definition the limit of the infinite sequence \(s_{n}(x)\) of partial sums. Since
 
 \[
-| {f( a) - \mathop{\sum }\limits_{{i = 1}}^{n}g_{i}( a) }| = | {f( a) - s_{n}( a) }| \leq {( \frac{2}{3}) }^{n}
+| {f\mkern3.7mu( a) - \mathop{\sum }\limits_{{i = 1}}^{n}g_{i}( a) }| = | {f\mkern3.7mu( a) - s_{n}( a) }| \leq {( \frac{2}{3}) }^{n}
 \]
-for all \(a\) in \(A\), it follows that \(s_{n}( a) \rightarrow f( a)\) for all \(a \in A\). Therefore, we have \(f( a) = g( a)\) for \(a \in A\).
+for all \(a\) in \(A\), it follows that \(s_{n}( a) \rightarrow f\mkern3.7mu( a)\) for all \(a \in A\). Therefore, we have \(f\mkern3.7mu( a) = g( a)\) for \(a \in A\).
 
 Finally, we show that \(g\) maps \(X\) into the interval \([ {-1,1}]\). This condition is in fact satisfied automatically, since the series \(( {1/3}) \sum {( 2/3) }^{n}\) converges to 1 . However, this is just a lucky accident rather than an essential part of the proof. If all we knew was that \(g\) mapped \(X\) into \(\mathbb{R}\), then the map \(r \circ g\), where \(r : \mathbb{R} \rightarrow [ {-1,1}]\) is the map
 
@@ -1056,56 +1034,53 @@ Given \(g\), let us define a subset \(D\) of \(X\) by the equation
 \[
 D = g\mkern1.5mu^{-1}( {\{ - 1\} }) \cup {g}^{-1}( {\{ 1\} }).
 \]
-
-Since \(g\) is continuous, \(D\) is a closed subset of \(X\). Because \(g( A) = f( A)\), which is contained in \((-1,1)\), the set \(A\) is disjoint from \(D\). By the Urysohn lemma, there is a continuous function \(\phi : X \rightarrow [ {0,1}]\) such that \(\phi ( D) = \{ 0\}\) and \(\phi ( A) = \{ 1\}\). Define
+Since \(g\) is continuous, \(D\) is a closed subset of \(X\). Because \(g( A) = f\mkern3.7mu( A)\), which is contained in \((-1,1)\), the set \(A\) is disjoint from \(D\). By the Urysohn lemma, there is a continuous function \(\phi : X \rightarrow [ {0,1}]\) such that \(\phi ( D) = \{ 0\}\) and \(\phi ( A) = \{ 1\}\). Define
 
 \[
 h(x) = \phi (x) g(x).
 \]
-
 \index{Absolute retract!vsuniversalextensionproperty@vs. universal extension property}Then \(h\) is continuous, being the product of two continuous functions. Also, \(h\) is an extension of \(f\), since for \(a\) in \(A\),
 
 \[
-h( a) = \phi ( a) g( a) = 1 \cdot g( a) = f( a).
+h( a) = \phi ( a) g( a) = 1 \cdot g( a) = f\mkern3.7mu( a).
 \]
-
 Finally, \(h\) maps all of \(X\) into the open interval \((-1,1)\). For if \(x \in D\), then \(h(x) =\) \(0 \cdot g(x) = 0\). And if \(x \notin D\), then \(| {g(x) }| < 1\); it follows that \(| {h(x) }| \leq 1 \cdot | {g(x) }| < 1\).
 \end{proof}
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Show that the Tietze extension theorem implies the Urysohn lemma.
 \item In the proof of the Tietze theorem, how essential was the clever decision in Step 1 to divide the interval \([ {-r,r}]\) into three equal pieces? Suppose instead that one divides this interval into the three intervals \[ I_{1} = [ {-r, - {ar}}] ,\;I_{2} = [ {-{ar},{ar}}] ,\;I_{3} = [ {{ar},r}] , \] for some \(a\) with \(0 < a < 1\). For what values of \(a\) other than \(a = 1/3\) (if any) does the proof go through?
 \item Let \(X\) be metrizable. Show that the following are equivalent:
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
- \item (i) \(X\) is bounded under every metric that gives the topology of \(X\). (ii) Every continuous function \(\phi : X \rightarrow \mathbb{R}\) is bounded. (iii) \(X\) is limit point compact. [Hint: If \(\phi : X \rightarrow \mathbb{R}\) is a continuous function, then \(F(x) = x \times \phi (x)\) is an imbedding of \(X\) in \(X \times \mathbb{R}\). If \(A\) is an infinite subset of \(X\) having no limit point, let \(\phi\) be a surjection of \(A\) onto \(\mathbb{Z}_{ + }\) ]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \item (i) \(X\) is bounded under every metric that gives the topology of \(X\). (ii) Every continuous function \(\phi : X \rightarrow \mathbb{R}\) is bounded. (iii) \(X\) is limit point compact. [Hint: If \(\phi : X \rightarrow \mathbb{R}\) is a continuous function, then \(F\mkern1.55mu(x) = x \times \phi (x)\) is an imbedding of \(X\) in \(X \times \mathbb{R}\). If \(A\) is an infinite subset of \(X\) having no limit point, let \(\phi\) be a surjection of \(A\) onto \(\mathbb{Z}_{ + }\) ]
  \end{enumerate}
 \item Let \(Z\) be a topological space. If \(Y\) is a subspace of \(Z\), we say that \(Y\) is a \idx[retract]{Retract} of \(Z\) if there is a continuous map \(r : Z \rightarrow Y\) such that \(r( y) = y\) for each \(y \in Y\)
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that if \(Z\) is Hausdorff and \(Y\) is a retract of \(Z\), then \(Y\) is closed in \(Z\).
  \item Let \(A\) be a two-point set in \(\mathbb{R}^{2}\). Show that \(A\) is not a retract of \(\mathbb{R}^{2}\).
  \item Let \(S^{1}\) be the unit circle in \(\mathbb{R}^{2}\); show that \(S^{1}\) is a retract of \(\mathbb{R}^{2} - \{ \mathbf{0}\}\), where 0 is the origin. Can you conjecture whether or not \(S^{1}\) is a retract of \(\mathbb{R}^{2}\)?
  \end{enumerate}
 \item A space \(Y\) is said to have the \idx[universal extension property]{Universal extension property} if for each triple consisting of a normal space \(X\), a closed subset \(A\) of \(X\), and a continuous function \(f : A \rightarrow Y\), there exists an extension of \(f\) to a continuous map of \(X\) into \(Y\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that \(\mathbb{R}^{J}\) has the universal extension property.
  \item Show that if \(Y\) is homeomorphic to a retract of \(\mathbb{R}^{J}\), then \(Y\) has the universal extension property
  \end{enumerate}
 \item\index{Absolute retract!vsuniversalextensionproperty@vs. universal extension property} Let \(Y\) be a normal space. Then \(Y\) is said to be an \idx[absolute retract]{Absolute retract} if for every pair of spaces \(( {Y_{0},Z})\) such that \(Z\) is normal and \(Y_{0}\) is a closed subspace of \(Z\) homeomorphic to \(Y\), the space \(Y_{0}\) is a retract of \(Z\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that if \(Y\) has the universal extension property, then \(Y\) is an absolute retract.
  \item Show that if \(Y\) is an absolute retract and \(Y\) is compact, then \(Y\) has the universal extension property. [Hint. Assume the Tychonoff theorem, so you know \({[ 0,1] }^{J}\) is normal. Imbed \(Y\) in \({[ 0,1] }^{J}\).]
  \end{enumerate}
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show the logarithmic spiral \[ C = \{ 0 \times 0\} \cup \{ {e^{t}\cos t \times {e}^{t}\sin t \mid t \in \mathbb{R}}\} \] is a retract of \(\mathbb{R}^{2}\). Can you define a specific retraction \(r : \mathbb{R}^{2} \rightarrow C\)? \munkresfig[0.8]{35.2}[Figure 35.2]
 
  \item Show that the ``knotted x-axis'' \(K\) of \hyperref[fig:35.2]{Figure 35.2} is a retract of \(\mathbb{R}^{3}\).
  \end{enumerate}
-\item[*8.]\index{Adjunction space} Prove the following. {\ThmBody Theorem.} {\ThmBody Let \(Y\) be a normal space. Then \(Y\) is an absolute retract if and only if \(Y\) has the universal extension property.} [Hint: If \(X\) and \(Y\) are disjoint normal spaces, \(A\) is closed in \(X\), and \(f : A \rightarrow Y\) is a continuous map, define the \textbf{\textsl{adjunction space}} \(Z_{f}\) to be the quotient space obtained from \(X \cup Y\) by identifying each point \(a\) of \(A\) with the point \(f( a)\) and with all the points of \(f\mkern1.5mu^{-1}( {\{ f( a) \} })\). Using the Tietze theorem, show that \(Z_{f}\) is normal. If \(p : X \cup Y \rightarrow {Z}_{f}\) is the quotient map, show that \(p \mid Y\) is a homeomorphism of \(Y\) with a closed subspace of \(Z_{f}\).]
+\item[*8.]\index{Adjunction space} Prove the following. {\ThmHead Theorem.} {\ThmBody Let \(Y\) be a normal space. Then \(Y\) is an absolute retract if and only if \(Y\) has the universal extension property.} [Hint: If \(X\) and \(Y\) are disjoint normal spaces, \(A\) is closed in \(X\), and \(f : A \rightarrow Y\) is a continuous map, define the \textbf{\textsl{adjunction space}} \(Z_{f}\) to be the quotient space obtained from \(X \cup Y\) by identifying each point \(a\) of \(A\) with the point \(f\mkern3.7mu( a)\) and with all the points of \(f\mkern1.5mu^{-1}( {\{ f\mkern3.7mu( a) \} })\). Using the Tietze theorem, show that \(Z_{f}\) is normal. If \(p : X \cup Y \rightarrow {Z}_{f}\) is the quotient map, show that \(p \mid Y\) is a homeomorphism of \(Y\) with a closed subspace of \(Z_{f}\).]
 \addtocounter{enumi}{1}%  *8 显式标签不递增计数器, 补1(使末项=9)
 \item\index{Normality!adjunctionspace@of adjunction space} Let \(X_{1} \subset {X}_{2} \subset \cdots\) be a sequence of spaces, where \(X_{i}\) is a closed subspace of \(X_{i + 1}\) for each \(i\). Let \(X\) be the union of the \(X_{i}\); let us topologize \(X\) by declaring a set \(U\) to be open in \(X\) if \(U \cap {X}_{i}\) is open in \(X_{i}\) for each \(i\).
-\index{Partition of unity!existence@existence}\index{Absolute retract!vsuniversalextensionproperty@vs. universal extension property} \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+\index{Partition of unity!existence@existence}\index{Absolute retract!vsuniversalextensionproperty@vs. universal extension property} \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item\index{Normality!coherenttopology@of coherent topology} Show that this is a topology on \(X\) and that each space \(X_{i}\) is a subspace (in fact, a closed subspace) of \(X\) in this topology. This topology is called the topology \textbf{\textit{coherent}} with the subspaces \(X_{i}\).
  \item Show that \(f : X \rightarrow Y\) is continuous if \(f \mid {X}_{i}\) is continuous for each \(i\).
  \item Show that if each space \(X_{i}\) is normal, then \(X\) is normal. [Hint: Given disjoint closed sets \(A\) and \(B\) in \(X\), set \(f\) equal to 0 on \(A\) and 1 on \(B\), and extend \(f\) successively to \(A \cup B \cup {X}_{i}\) for \(i = 1,2,\ldots\) ] 
@@ -1121,7 +1096,7 @@ We have shown that every regular space with a countable basis can be imbedded in
 
 \customfootnote{
 
-${}^{\dagger}$ This section will be assumed when we study paracompactness in \S\ 41 and when we study dimension theory in \S\ 50.
+${}^{\dagger}$ This section will be assumed when we study paracompactness in \S41 and when we study dimension theory in \S50.
 
 }
 
@@ -1141,7 +1116,7 @@ If \(\phi : X \rightarrow \mathbb{R}\), then the \idx[support]{Support} of \(\ph
 \]
 is said to be a \idx[partition of unity]{Partition of unity} dominated by \(\{ U_{i}\}\) if
 
-\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\arabic*)}, align=left]
+\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\arabic*)}]
 \item (support \({\phi }_{i}\) ) \(\subset {U}_{i}\) for each \(i\).
 \item \(\mathop{\sum }\limits_{{i = 1}}^{n}{\phi }_{i}(x) = 1\) for each \(x\).
 \end{enumerate}
@@ -1172,7 +1147,6 @@ covers \(X\), let
 \[
 A = X - ( {V_{1} \cup \cdots \cup {V}_{k - 1}}) - ( {U_{k + 1} \cup \cdots \cup {U}_{n}}).
 \]
-
 Then \(A\) is a closed subset of \(X\) which is contained in the open set \(U_{k}\). Choose \(V_{k}\) to be an open set containing \(A\) such that \(\bar{V}_{k} \subset {U}_{k}\). Then \(\{ {V_{1},\ldots ,V_{k - 1},V_{k},U_{k + 1},\ldots ,U_{n}}\}\) covers \(X\). At the \(n\) th step of the induction, our result is proved.
 
 Step 2. Now we prove the theorem. Given the open covering \(\{ {U_{1},\ldots ,U_{n}}\}\) of \(X\), choose an open covering \(\{ {V_{1},\ldots ,V_{n}}\}\) of \(X\) such that \(\bar{V}_{i} \subset {U}_{i}\) for each \(i\). Then choose an open covering \(\{ {W_{1},\ldots ,W_{n}}\}\) of \(X\) such that \(\bar{W}_{i} \subset {V}_{i}\) for each \(i\). Using the Urysohn lemma, choose for each \(i\) a continuous function
@@ -1185,13 +1159,11 @@ such that \({\psi }_{i}( \bar{W}_{i}) = \{ 1\}\) and \({\psi }_{i}( {X - V_{i}})
 \[
 \index{Support}( {\text{ support }{\psi }_{i}}) \subset {\bar{V}}_{i} \subset {U}_{i}\text{.}
 \]
-
 Because the collection \(\{ W_{i}\}\) covers \(X\), the sum \(\Psi (x) = \mathop{\sum }\limits_{{i = 1}}^{n}{\psi }_{i}(x)\) is positive for each \(x\). Therefore, we may define, for each \(j\),
 
 \[
 {\phi }_{j}(x) = \frac{{\psi }_{j}(x) }{\Psi (x) }.
 \]
-
 It is easy to check that the functions \({\phi }_{1},\ldots ,{\phi }_{n}\) form the desired partition of unity.
 
 \index{Imbedding theorem:!compactmanifold@for a compact manifold}There is a comparable notion of \textit{partition of unity} when the open covering and the collection of functions are not finite, nor even countable. We shall consider this matter in Chapter 6, when we study paracompactness.
@@ -1208,7 +1180,6 @@ It is easy to check that the functions \({\phi }_{1},\ldots ,{\phi }_{n}\) form 
 \[
 h_{i}(x) = \left\{ \begin{array}{ll} {\phi }_{i}(x) g_{i}(x) & \text{ for }x \in {U}_{i}, \\ \mathbf{0} = ( {0,\ldots, 0}) & \text{ for }x \in X - A_{i}. \end{array}\right.
 \]
-
 [Here \({\phi }_{i}(x)\) is a real number \(c\) and \(g_{i}(x)\) is a point \(\mathbf{y} = ( {y_{1},\ldots ,y_{m}})\) of \(\mathbb{R}^{m}\); the product \(c\mathbf{y}\) denotes, of course, the point \(( {cy_{1},\ldots, cy_{m}})\) of \(\mathbb{R}^{m}\).] The function \(h_{i}\) is well defined because the two definitions of \(h_{i}\) agree on the intersection of their domains, and \(h_{i}\) is continuous because its restrictions to the open sets \(U_{i}\) and \(X - A_{i}\) are continuous.
 
 Now define
@@ -1219,27 +1190,27 @@ F : X \rightarrow ( {\underset{n\text{ times }}{\underbrace{\mathbb{R} \times \c
 by the rule
 
 \[
-F(x) = ( {{\phi }_{1}(x),\ldots ,{\phi }_{n}(x),h_{1}(x),\ldots ,h_{n}(x) })
+F\mkern1.55mu(x) = ( {{\phi }_{1}(x),\ldots ,{\phi }_{n}(x),h_{1}(x),\ldots ,h_{n}(x) })
 \]
-Clearly, \(F\) is continuous. To prove that \(F\) is an imbedding we need only to show that \(F\) is injective (because \(X\) is compact). Suppose that \(F(x) = F( y)\). Then \({\phi }_{i}(x) =\) \({\phi }_{i}( y)\) and \(h_{i}(x) = h_{i}( y)\) for all \(i\). Now \({\phi }_{i}(x) > 0\) for some \(i[ {\text{ since }\sum {\phi }_{i}(x) = 1}]\). Therefore, \({\phi }_{i}( y) > 0\) also, so that \(x,y \in {U}_{i}\). Then
+Clearly, \(F\) is continuous. To prove that \(F\) is an imbedding we need only to show that \(F\) is injective (because \(X\) is compact). Suppose that \(F\mkern1.55mu(x) = F\mkern1.55mu( y)\). Then \({\phi }_{i}(x) =\) \({\phi }_{i}( y)\) and \(h_{i}(x) = h_{i}( y)\) for all \(i\). Now \({\phi }_{i}(x) > 0\) for some \(i[ {\text{ since }\sum {\phi }_{i}(x) = 1}]\). Therefore, \({\phi }_{i}( y) > 0\) also, so that \(x,y \in {U}_{i}\). Then
 
 \[
 {\phi }_{i}(x) \cdot {g}_{i}(x) = h_{i}(x) = h_{i}( y) = {\phi }_{i}( y) \cdot {g}_{i}( y)
 \]
 Because \({\phi }_{i}(x) = {\phi }_{i}( y) > 0\), we conclude that \(g_{i}(x) = g_{i}( y)\). But \(g_{i} : U_{i} \rightarrow {\mathbb{R}}^{m}\) is injective, so that \(x = y\), as desired.
 
-In many applications of partitions of unity, such as the one just given, all one needs to know is that the sum \(\sum {\phi }_{i}(x)\) is positive for each \(x\). In others, however, one needs the stronger condition that \(\sum {\phi }_{i}(x) = 1\). See \S\ 50.
+In many applications of partitions of unity, such as the one just given, all one needs to know is that the sum \(\sum {\phi }_{i}(x)\) is positive for each \(x\). In others, however, one needs the stronger condition that \(\sum {\phi }_{i}(x) = 1\). See \S50.
 \end{proof}
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item\index{Regularity!manifold@of manifold}\index{Manifold!regularity@regularity}\index{Manifold!metrizability@metrizability}\index{Manifold!necessityofhausdorffcondition@necessity of Hausdorff condition}\index{Hausdorff condition!manifold@for manifold} Prove that every manifold is regular and hence metrizable. Where do you use the Hausdorff condition?
 \item Let \(X\) be a compact Hausdorff space. Suppose that for each \(x \in X\), there is a neighborhood \(U\) of \(x\) and a positive integer \(k\) such that \(U\) can be imbedded in \(\mathbb{R}^{k}\). Show that \(X\) can be imbedded in \(\mathbb{R}^{N}\) for some positive integer \(N\).
 \item Let \(X\) be a Hausdorff space such that each point of \(X\) has a neighborhood that is homeomorphic with an open subset of \(\mathbb{R}^{m}\). Show that if \(X\) is compact, then \(X\) is an \(m\)-manifold.
-\item\index{Shrinking lemma} An indexed family \(\{ A_{\alpha }\}\) of subsets of \(X\) is said to be a \index{Point-finite family}\textbf{\textsl{point-finite indexed family}} if each \(x \in X\) belongs to \(A_{\alpha }\) for only finitely many values of \(\alpha\). {\ThmBody Lemma (The shrinking lemma).} {\ThmBody Let \(X\) be a normal space, let \(\{ {U_{1},U_{2}\ldots }\}\) be a point-finite indexed open covering of \(X\). Then there exists an indexed open covering \(\{ {V_{1},V_{2},\ldots }\}\) of \(X\) such that \(\bar{V}_{n} \subset {U}_{n}\) for each \(n\).}
+\item\index{Shrinking lemma} An indexed family \(\{ A_{\alpha }\}\) of subsets of \(X\) is said to be a \index{Point-finite family}\textbf{\textsl{point-finite indexed family}} if each \(x \in X\) belongs to \(A_{\alpha }\) for only finitely many values of \(\alpha\). {\ThmHead Lemma (The shrinking lemma).} {\ThmBody Let \(X\) be a normal space, let \(\{ {U_{1},U_{2}\ldots }\}\) be a point-finite indexed open covering of \(X\). Then there exists an indexed open covering \(\{ {V_{1},V_{2},\ldots }\}\) of \(X\) such that \(\bar{V}_{n} \subset {U}_{n}\) for each \(n\).}
 \item The Hausdorff condition is an essential part of the definition of a manifold; it is not implied by the other parts of the definition. Consider the following space: Let \(X\) be the union of the set \(\mathbb{R} - \{ 0\}\) and the two-point set \(\{ p,q\}\). Topologize \(X\) by taking as basis the collection of all open intervals in \(\mathbb{R}\) that do not contain 0, along with all sets of the form \(( {-a,0}) \cup \{ p\} \cup ( {0,a})\) and all sets of the form \(( {-a,0}) \cup \{ q\} \cup ( {0,a})\), for \(a > 0\). The space \(X\) is called the \idx[line with two origins]{Line with two origins}.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
- \item Check that this is a basis for a topology.
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \item Check that this is a basis for a topology
  \item Show that each of the spaces \(X - \{ p\}\) and \(X - \{ q\}\) is homeomorphic to \(\mathbb{R}\).
  \item Show that \(X\) satisfies the \(T_{1}\) axiom, but is not Hausdorff.
  \item Show that \(X\) satisfies all the conditions for a 1-manifold except for the Hausdorff condition.
@@ -1249,7 +1220,7 @@ In many applications of partitions of unity, such as the one just given, all one
 
 Consider the following properties a space may satisfy:
 
-\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\arabic*)}, align=left]
+\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\arabic*)}]
 \item connected
 \item path connected
 \item locally connected
@@ -1269,52 +1240,58 @@ Consider the following properties a space may satisfy:
 \item metrizable
 \end{enumerate}
 
-1. For each of the following spaces, determine (if you can) which of these properties it satisfies. (Assume the Tychonoff theorem if you need it.)
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
+\item[\textbf{1.}] For each of the following spaces, determine (if you can) which of these properties it satisfies. (Assume the Tychonoff theorem if you need it.)
 
-(a) \(S_{\Omega }\)
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(a)}] \(S_{\Omega }\)
 
-(b) \(\bar{S}_{\Omega }\)
+\item[\textbf{(b)}] \(\bar{S}_{\Omega }\)
 
-(c) \(S_{\Omega } \times {\bar{S}}_{\Omega }\)
+\item[\textbf{(c)}] \(S_{\Omega } \times {\bar{S}}_{\Omega }\)
 
-(d) The ordered square
+\item[\textbf{(d)}] The ordered square
 
-(e) \(\mathbb{R}_{\ell }\)
+\item[\textbf{(e)}] \(\mathbb{R}_{\ell }\)
 
-(f) \(\mathbb{R}_{\ell }^{2}\)
+\item[\textbf{(f)}] \(\mathbb{R}_{\ell }^{2}\)
 
-(g) \(\mathbb{R}^{\omega }\) in the product topology
+\item[\textbf{(g)}] \(\mathbb{R}^{\omega }\) in the product topology
 
-(h) \(\mathbb{R}^{\omega }\) in the uniform topology
+\item[\textbf{(h)}] \(\mathbb{R}^{\omega }\) in the uniform topology
 
-(i) \(\mathbb{R}^{\omega }\) in the box topology
+\item[\textbf{(i)}] \(\mathbb{R}^{\omega }\) in the box topology
 
-(j) \(\mathbb{R}^{I}\) in the product topology, where \(I = [ {0,1}]\)
+\item[\textbf{(j)}] \(\mathbb{R}^{I}\) in the product topology, where \(I = [ {0,1}]\)
 
-(k) \(\mathbb{R}_{K}\)
+\item[\textbf{(k)}] \(\mathbb{R}_{K}\)
+\end{enumerate}
 
-2. Which of these properties does a metric space necessarily have?
+\item[\textbf{2.}] Which of these properties does a metric space necessarily have?
 
-3. Which of these properties does a compact Hausdorff space have?
+\item[\textbf{3.}] Which of these properties does a compact Hausdorff space have?
 
-4. Which of these properties are preserved when one passes to a subspace? To a closed subspace? To an open subspace?
+\item[\textbf{4.}] Which of these properties are preserved when one passes to a subspace? To a closed subspace? To an open subspace?
 
-5. Which of these properties are preserved under finite products? Countable products? Arbitrary products?
+\item[\textbf{5.}] Which of these properties are preserved under finite products? Countable products? Arbitrary products?
 
-6. Which of these properties are preserved by continuous maps?
+\item[\textbf{6.}] Which of these properties are preserved by continuous maps?
 
-7. After studying Chapters 6 and 7, repeat Exercises 1-6 for the following properties:
+\item[\textbf{7.}] After studying Chapters 6 and 7, repeat Exercises 1--6 for the following properties:
 
-(18) paracompact
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(18)}] paracompact
 
-(19) topologically complete
+\item[\textbf{(19)}] topologically complete
+\end{enumerate}
+\end{enumerate}
 
-You should be able to answer all but one of the 340 questions involved in Exercises 1-6, and all but one of the 40 questions involved in Exercise 7. These two are unsolved; see the remark in Exercise 5 of \S\ 32.
+You should be able to answer all but one of the 340 questions involved in Exercises 1--6, and all but one of the 40 questions involved in Exercise 7. These two are unsolved; see the remark in Exercise 5 of \S32.
 
 % see / see-also entries (index pass)
 \index{Completely regular space|seealso{Complete regularity}}
 \index{Countable basis|seealso{Second-countability}}
-\index{lindelof condition@Lindel\"of condition|seealso{$Regular Lindelöf space$}}
+\index{lindelof condition@Lindel\"of condition|seealso{\textit{Regular Lindelöf space}}}
 \index{Normal space|seealso{Normality}}
 \index{Regular space|seealso{Regularity}}
 \index{Second-countable space|seealso{Second-countability}}

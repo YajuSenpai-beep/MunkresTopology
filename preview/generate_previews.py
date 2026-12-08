@@ -106,7 +106,7 @@ def main() -> None:
             "\\setcounter{page}{\\PREVIEWPAGE}\n"
             "\\large\n"
             "\\setlength{\\parskip}{0.3\\baselineskip}\n"
-            "\\setlength{\\parindent}{2em}\n"
+            "\\setlength{\\parindent}{1.62em}\n"
         )
 
         fast = OUT / f"preview-ch{i:02d}.tex"

@@ -12,7 +12,9 @@
 
 % ── 尺寸参数 ──
 \newlength{\spinewidth}
-\setlength{\spinewidth}{3cm}                 % 书脊宽
+\setlength{\spinewidth}{3.173cm}             % 661 面 × 80 g/m²：0.0006×80×661 = 31.73 mm
+\newlength{\coverbleed}
+\setlength{\coverbleed}{3mm}                 % 印刷出血：四周各 3 mm
 \newlength{\patternwidth}
 \setlength{\patternwidth}{14.4cm}            % 图案/副标题基准宽
 
@@ -125,8 +127,15 @@
 \thispagestyle{empty}
 
 \newdimen\savepagewidth
+\newdimen\savepageheight
 \savepagewidth=\pdfpagewidth
-\pdfpagewidth=\dimexpr 2\savepagewidth + \spinewidth\relax
+\savepageheight=\pdfpageheight
+% 成品 45.173×29.7cm，四周各加 3mm 出血
+\pdfpagewidth=\dimexpr 2\savepagewidth + \spinewidth + 2\coverbleed\relax
+\pdfpageheight=\dimexpr \savepageheight + 2\coverbleed\relax
+% 文本流整体内移 3mm，使成品区落在出血框内
+\hoffset=\dimexpr \hoffset + \coverbleed\relax
+\voffset=\dimexpr \voffset + \coverbleed\relax
 
 % 前封距面板左缘的偏移 = 后封 + 书脊
 \newdimen\frontshift
@@ -157,21 +166,21 @@
 \newcommand{\spineplace}[1]{%
     \addtolength{\spiney}{-0.5\wd#1}%
     \node[rotate=-90, anchor=center, inner sep=0pt]
-        at ([xshift=\spinecx, yshift=\spiney]current page.south west) {\usebox{#1}};%
+        at ([xshift=\spinecx, yshift=\dimexpr\spiney+\coverbleed\relax]current page.south west) {\usebox{#1}};%
     \addtolength{\spiney}{-0.5\wd#1}%
     \addtolength{\spiney}{-\spinegap}%
 }
 
 % ── 书脊（TikZ overlay：分界线 + 内容）──
 \begin{tikzpicture}[remember picture,overlay]
-    \draw[linecolor,line width=0.8pt]     % 后封/脊
-        ([xshift=\savepagewidth]current page.north west) --
-        ([xshift=\savepagewidth]current page.south west);
-    \draw[linecolor,line width=0.8pt]     % 脊/前封
-        ([xshift=\frontshift]current page.north west) --
-        ([xshift=\frontshift]current page.south west);
+    \draw[linecolor,line width=0.8pt]     % 后封/脊（贯穿出血）
+        ([xshift=\dimexpr\savepagewidth+\coverbleed\relax]current page.north west) --
+        ([xshift=\dimexpr\savepagewidth+\coverbleed\relax]current page.south west);
+    \draw[linecolor,line width=0.8pt]     % 脊/前封（贯穿出血）
+        ([xshift=\dimexpr\frontshift+\coverbleed\relax]current page.north west) --
+        ([xshift=\dimexpr\frontshift+\coverbleed\relax]current page.south west);
 
-    \setlength{\spinecx}{\dimexpr\savepagewidth+0.5\spinewidth\relax}
+    \setlength{\spinecx}{\dimexpr\savepagewidth+0.5\spinewidth+\coverbleed\relax}
     % 自顶向下依序放置（顺序 = 书脊上从上到下的顺序）
     \setlength{\spiney}{\spinetop}
     \spineplace{\spineMunkres}
@@ -182,10 +191,10 @@
     % 书脊底：PRENTICE / HALL（横排，不随书脊旋转）
     % 注意：须用 .south west（角点）；.south 是页面水平中点，xshift 会重复叠加
     \node[anchor=south, text=white, inner sep=0pt]
-        at ([xshift=\spinecx, yshift=1.9cm]current page.south west)
+        at ([xshift=\spinecx, yshift=\dimexpr 1.9cm+\coverbleed\relax]current page.south west)
         {\Trajan\fontsize{10}{12}\selectfont PRENTICE};
     \node[anchor=south, text=white, inner sep=0pt]
-        at ([xshift=\spinecx, yshift=1.3cm]current page.south west)
+        at ([xshift=\spinecx, yshift=\dimexpr 1.3cm+\coverbleed\relax]current page.south west)
         {\Trajan\fontsize{10}{12}\selectfont HALL};
 \end{tikzpicture}
 
@@ -279,4 +288,7 @@
 
 \clearpage
 \pdfpagewidth=\savepagewidth
+\pdfpageheight=\savepageheight
+\hoffset=\dimexpr \hoffset - \coverbleed\relax
+\voffset=\dimexpr \voffset - \coverbleed\relax
 \nopagecolor

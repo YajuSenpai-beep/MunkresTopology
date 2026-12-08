@@ -1,126 +1,88 @@
-% 图 51.3 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 51.3` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 1 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
+% 图 51.3 —— §51 straight-line homotopy（f,g: x_0 -> x_1）
+% 画布 532x599，1pt=1px，y 向下。坐标量自 canvas.png（measure.json）。
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=3.0pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
-  %% ════ 填充区（prims2 的 fills）════
+  %% ════ 元素计数声明（语义元素，不是命令数）════
+  % outline_count 1
+  % path_count 2
+  % chord_count 5
+  % marker_count 4
+  % axis_count 2
+  %% ════ 箭头语义声明 ════
+  % arrow S1 from=f(x) to=g(x) solid
+  % arrow S2 from=- to=- solid
+  % arrow S3 from=- to=- solid
+  % arrow S4 from=- to=- solid
+  % arrow S5 from=- to=- solid
 
-  %% ════ 直线段（prims2 的 strokes）════
-  \draw[line width=3.0pt] (440.0,254.0) -- (461.0,300.0);
-  \draw[line width=5.0pt] (251.0,401.0) -- (251.0,388.0);
-  \draw[line width=4.0pt] (208.0,300.0) -- (210.0,305.0);
-  \draw[line width=5.0pt] (296.0,267.0) -- (290.0,269.0);
-  \draw[line width=4.0pt] (165.0,394.0) -- (167.0,381.0);
-  \draw[line width=4.0pt] (363.0,370.0) -- (365.0,379.0);
-  \draw[line width=3.0pt] (370.0,323.0) -- (299.0,268.0);
-  \draw[line width=4.0pt] (199.0,398.0) -- (166.0,395.0);
-  \draw[line width=4.3pt] (252.0,386.0) -- (251.0,382.0);
-  \draw[line width=5.0pt] (205.0,312.0) -- (210.0,309.0);
-  \draw[line width=5.0pt] (205.0,195.0) -- (250.0,195.0);
-  \draw[line width=5.0pt] (411.0,185.0) -- (414.0,173.2);
-  \draw[line width=4.5pt] (341.1,140.9) -- (323.0,155.0);
-  \draw[line width=4.0pt] (252.0,403.0) -- (270.0,403.0);
-  \draw[line width=5.0pt] (251.0,404.0) -- (249.0,590.0);
-  \draw[line width=4.0pt] (171.0,380.0) -- (240.8,380.0);
-  \draw[line width=3.0pt] (240.8,380.0) -- (243.0,382.0);
-  \draw[line width=4.0pt] (412.0,186.0) -- (422.0,207.0);
-  \draw[line width=5.0pt] (363.0,380.0) -- (252.0,381.0);
-  \draw[line width=6.0pt] (353.0,233.0) -- (359.0,233.0);
-  \draw[line width=4.5pt] (202.0,399.0) -- (222.0,402.0);
-  \draw[line width=4.0pt] (211.0,309.0) -- (250.0,323.0);
-  \fill (209.3,313.7) -- (212.7,304.3) -- (225.1,314.1) -- cycle;
-  \draw[line width=7.4pt] (201.0,400.0) -- (196.0,405.0);
-  \draw[line width=3.0pt] (96.0,262.0) -- (94.0,259.8);
-  \draw[line width=4.0pt] (252.0,327.0) -- (362.0,370.0);
-  \draw[line width=4.0pt] (440.0,253.0) -- (440.0,249.0);
-  \draw[line width=5.0pt] (15.0,381.0) -- (167.0,381.0);
-  \draw[line width=5.5pt] (364.0,226.0) -- (362.0,232.0);
-  \draw[line width=4.0pt] (521.0,379.0) -- (366.0,380.0);
-  \draw[line width=5.3pt] (244.0,383.0) -- (249.0,382.0);
-  \draw[line width=5.0pt] (251.0,228.0) -- (250.0,195.0);
-  \draw[line width=4.0pt] (250.0,229.0) -- (246.0,229.0);
-  \draw[line width=4.0pt] (246.0,229.0) -- (205.0,196.0);
-  \draw[line width=6.0pt] (299.0,266.0) -- (299.0,258.0);
-  \draw[line width=4.0pt] (253.0,387.0) -- (270.0,402.0);
-  \draw[line width=5.0pt] (251.0,230.0) -- (251.0,235.0);
-  \draw[line width=6.0pt] (223.0,402.0) -- (229.0,400.0);
-  \draw[line width=5.0pt] (250.0,380.0) -- (251.0,328.0);
-  \draw[line width=4.0pt] (250.0,402.0) -- (229.0,400.0);
-  \draw[line width=3.0pt] (209.0,306.0) -- (97.0,262.0);
-  \draw[line width=3.0pt] (360.0,232.0) -- (323.0,155.0);
-  \draw[line width=3.0pt] (401.0,319.0) -- (362.0,234.0);
-  \draw[line width=4.0pt] (466.1,252.9) -- (466.0,288.2);
-  \draw[line width=5.0pt] (466.0,288.2) -- (463.0,300.0);
-  \draw[line width=5.0pt] (402.0,320.0) -- (442.0,330.0);
-  \draw[line width=3.8pt] (332.8,416.0) -- (335.0,413.0);
-  \draw[line width=4.0pt] (423.0,210.0) -- (440.0,248.0);
-  \fill (418.4,212.0) -- (427.6,208.0) -- (429.1,223.7) -- cycle;
-  \draw[line width=5.0pt] (251.0,237.0) -- (251.0,322.0);
-  \draw[line width=4.0pt] (296.0,266.0) -- (252.0,236.0);
-  \draw[line width=5.0pt] (243.0,383.0) -- (229.0,400.0);
-  \draw[line width=5.0pt] (251.0,16.0) -- (251.0,192.0);
-  % （略）线段 (422.0,209.0)-(416.0,208.0) 线宽6.3 —— 是箭头头那一坨，已由箭头头代替
-  \draw[line width=6.0pt] (294.0,409.0) -- (271.0,403.0);
-  \draw[line width=4.0pt] (176.6,340.6) -- (168.7,333.0);
+  % ---- 坐标轴 ----
+  \draw[line width=3.6pt] (13,379) -- (522,379);
+  \draw[line width=3.6pt] (250,15) -- (250,590);
 
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=5.0pt] (370.0,323.0) .. controls (378.7,317.9) and (390.2,318.3) .. (400.0,320.0);
-  \draw[line width=4.0pt] (370.0,323.0) .. controls (351.4,332.1) and (357.2,354.1) .. (363.0,369.0);
-  \draw[line width=5.0pt] (165.0,396.0) .. controls (162.0,405.0) and (160.6,418.1) .. (169.6,424.6);
-  \draw[line width=4.0pt] (169.6,424.6) .. controls (189.7,429.4) and (208.3,417.4) .. (222.0,403.0);
-  \draw[line width=4.0pt] (335.0,412.0) .. controls (324.2,408.0) and (307.6,407.5) .. (295.0,409.0);
-  \draw[line width=4.0pt] (410.0,186.0) .. controls (397.8,197.0) and (386.9,214.3) .. (391.0,231.8);
-  \draw[line width=4.0pt] (391.0,231.8) .. controls (398.4,249.8) and (420.4,263.8) .. (439.0,254.0);
-  \draw[line width=5.0pt] (414.0,173.2) .. controls (431.4,130.3) and (366.0,116.8) .. (341.1,140.9);
-  \draw[line width=4.0pt] (94.0,259.8) .. controls (91.1,204.8) and (158.9,176.6) .. (204.0,195.0);
-  \draw[line width=5.0pt] (336.0,413.0) .. controls (352.1,412.4) and (363.6,396.2) .. (364.0,381.0);
-  \draw[line width=5.0pt] (252.0,193.0) .. controls (280.7,193.1) and (300.0,168.8) .. (323.0,155.0);
-  \draw[line width=5.0pt] (441.0,248.0) .. controls (453.7,234.8) and (454.1,214.3) .. (455.6,196.4);
-  \draw[line width=5.0pt] (455.6,196.4) .. controls (482.8,202.7) and (481.0,234.9) .. (466.1,252.9);
-  \draw[line width=4.0pt] (442.0,330.0) .. controls (455.0,327.3) and (462.4,313.5) .. (462.0,301.0);
-  \draw[line width=4.0pt] (295.0,410.0) .. controls (305.7,417.1) and (319.6,416.0) .. (332.8,416.0);
-  \draw[line width=5.0pt] (170.0,379.0) .. controls (170.0,365.8) and (182.2,354.4) .. (176.6,340.6);
-  \draw[line width=4.0pt] (168.7,333.0) .. controls (136.9,321.8) and (104.1,297.9) .. (96.0,263.0);
+  % ---- 区域外轮廓（f∪g，闭合有机曲线；按 <=6 控制点拆段，C1 连续）----
+  \draw[line width=5.4pt] (199,192) .. controls (209.7,193.2) and (229.8,195.7) .. (245,193) .. controls (260.2,190.3) and (277,182.3) .. (290,176) .. controls (303,169.7) and (311.3,163) .. (323,155);
+  \draw[line width=5.4pt] (323,155) .. controls (334.7,147) and (348.5,133) .. (360,128) .. controls (371.5,123) and (383.5,122.5) .. (392,125) .. controls (400.5,127.5) and (407.3,135) .. (411,143);
+  \draw[line width=5.4pt] (411,143) .. controls (414.7,151) and (414.8,164.8) .. (414,173) .. controls (413.2,181.2) and (409,186.2) .. (406,192) .. controls (403,197.8) and (398.5,201.3) .. (396,208);
+  \draw[line width=5.4pt] (396,208) .. controls (393.5,214.7) and (390.5,225.5) .. (391,232) .. controls (391.5,238.5) and (395.5,243.2) .. (399,247) .. controls (402.5,250.8) and (407.5,253.3) .. (412,255);
+  \draw[line width=5.4pt] (412,255) .. controls (416.5,256.7) and (421.7,257.5) .. (426,257) .. controls (430.3,256.5) and (435,254.3) .. (438,252) .. controls (441,249.7) and (442.2,247) .. (444,243);
+  \draw[line width=5.4pt] (444,243) .. controls (445.8,239) and (447.7,233.2) .. (449,228) .. controls (450.3,222.8) and (450.9,217.3) .. (452,212) .. controls (453.1,206.7) and (452.8,197) .. (455.5,196);
+  \draw[line width=5.4pt] (455.5,196) .. controls (458.2,195) and (464.6,202) .. (468,206) .. controls (471.4,210) and (474.3,215) .. (476,220) .. controls (477.7,225) and (478.5,230.7) .. (478,236);
+  \draw[line width=5.4pt] (478,236) .. controls (477.5,241.3) and (474.8,246.7) .. (473,252) .. controls (471.2,257.3) and (468.7,262.5) .. (467,268) .. controls (465.3,273.5) and (464.2,279.7) .. (463,285);
+  \draw[line width=5.4pt] (463,285) .. controls (461.8,290.3) and (461.8,295.2) .. (460,300) .. controls (458.2,304.8) and (455,309) .. (452,314) .. controls (449,319) and (446.5,327.7) .. (442,330);
+  \draw[line width=5.4pt] (442,330) .. controls (437.5,332.3) and (430.7,329.3) .. (425,328) .. controls (419.3,326.7) and (414,323.7) .. (408,322) .. controls (402,320.3) and (395.3,317.8) .. (389,318);
+  \draw[line width=5.4pt] (389,318) .. controls (382.7,318.2) and (374.5,319.7) .. (370,323) .. controls (365.5,326.3) and (363.7,332.7) .. (362,338) .. controls (360.3,343.3) and (359.7,347.8) .. (360,355);
+  \draw[line width=5.4pt] (360,355) .. controls (360.3,362.2) and (365,373.3) .. (364,381) .. controls (363,388.7) and (357.3,396.2) .. (354,401) .. controls (350.7,405.8) and (347.3,407.5) .. (344,410);
+  \draw[line width=5.4pt] (344,410) .. controls (340.7,412.5) and (337.7,414.7) .. (334,416) .. controls (330.3,417.3) and (326.3,418.5) .. (322,418) .. controls (317.7,417.5) and (312,414.7) .. (308,413);
+  \draw[line width=5.4pt] (308,413) .. controls (304,411.3) and (302.7,409.2) .. (298,408) .. controls (293.3,406.8) and (285.8,406.8) .. (280,406) .. controls (274.2,405.2) and (268,403.7) .. (263,403);
+  \draw[line width=5.4pt] (263,403) .. controls (258,402.3) and (254.7,402.3) .. (250,402) .. controls (245.3,401.7) and (239.7,400.5) .. (235,401) .. controls (230.3,401.5) and (226.2,403) .. (222,405);
+  \draw[line width=5.4pt] (222,405) .. controls (217.8,407) and (213.7,410.5) .. (210,413) .. controls (206.3,415.5) and (203.7,418) .. (200,420) .. controls (196.3,422) and (192,424.2) .. (188,425);
+  \draw[line width=5.4pt] (188,425) .. controls (184,425.8) and (179.5,426) .. (176,425) .. controls (172.5,424) and (169.2,421.8) .. (167,419) .. controls (164.8,416.2) and (163.2,412.5) .. (163,408);
+  \draw[line width=5.4pt] (163,408) .. controls (162.8,403.5) and (164.3,398.3) .. (166,392) .. controls (167.7,385.7) and (171.2,377.3) .. (173,370) .. controls (174.8,362.7) and (177.8,354.3) .. (177,348);
+  \draw[line width=5.4pt] (177,348) .. controls (176.2,341.7) and (172.5,336.8) .. (168,332) .. controls (163.5,327.2) and (156.7,323.8) .. (150,319) .. controls (143.3,314.2) and (135,308.2) .. (128,303);
+  \draw[line width=5.4pt] (128,303) .. controls (121,297.8) and (113.5,293.5) .. (108,288) .. controls (102.5,282.5) and (97.8,276.3) .. (95,270) .. controls (92.2,263.7) and (90.8,256.5) .. (91,250);
+  \draw[line width=5.4pt] (91,250) .. controls (91.2,243.5) and (93.3,237) .. (96,231) .. controls (98.7,225) and (102.5,218.8) .. (107,214) .. controls (111.5,209.2) and (117.2,205.8) .. (123,202);
+  \draw[line width=5.4pt] (123,202) .. controls (128.8,198.2) and (135.5,194.2) .. (142,191) .. controls (148.5,187.8) and (155.5,183.8) .. (162,183) .. controls (168.5,182.2) and (174.8,184.5) .. (181,186);
+  \draw[line width=5.4pt] (181,186) .. controls (187.2,187.5) and (188.3,190.8) .. (199,192);
 
-  %% ════ 实心点 ════
-  \fill (199.5,190.0) circle (6.6);
-  \fill (452.0,194.5) circle (5.6);
-  \fill (371.5,326.5) circle (7.0);
+  % ---- f,g 从 x_0 出发的两条短肢 ----
+  \draw[line width=5.4pt] (250,380) .. controls (232,400) and (214,413) .. (200,420);
+  \draw[line width=5.4pt] (250,380) .. controls (262,393) and (276,403) .. (280,406);
 
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.1}{36.4}\selectfont] at (368.0,108.0) {\textsf{\textbf{\textit{f}}}};   % box(362,96,11,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.4}{38.0}\selectfont] at (183.5,162.0) {\textsf{\textbf{\textit{f}}}};   % box(177,150,12,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.6}{40.7}\selectfont] at (225.1,164.5) {\textsf{\textbf{)}}};   % box(219,150,9,28)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.2}{37.7}\selectfont] at (195.5,165.0) {\textsf{\textbf{(}}};   % box(191,151,8,27)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.2}{36.5}\selectfont] at (211.0,166.4) {\textsf{\textbf{\textit{x}}}};   % box(202,156,16,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.2}{36.5}\selectfont] at (466.0,174.4) {\textsf{\textbf{\textit{x}}}};   % box(457,164,16,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{23.7}{29.7}\selectfont] at (480.8,183.4) {\textsf{\textbf{1}}};   % box(474,175,8,16)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{34.0}{42.5}\selectfont] at (479.0,328.9) {\textsf{\textbf{9}}};   % box(468,317,18,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.6}{40.7}\selectfont] at (400.0,351.5) {\textsf{\textbf{(}}};   % box(395,337,9,28)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.2}{37.7}\selectfont] at (430.5,351.0) {\textsf{\textbf{)}}};   % box(425,337,8,27)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{34.8}{43.5}\selectfont] at (385.0,355.4) {\textsf{\textbf{9}}};   % box(374,343,18,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.1}{37.6}\selectfont] at (415.5,353.5) {\textsf{\textbf{\textit{x}}}};   % box(406,343,17,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.2}{36.5}\selectfont] at (273.0,428.4) {\textsf{\textbf{\textit{x}}}};   % box(264,418,16,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{24.1}{30.2}\selectfont] at (287.0,438.2) {\textsf{\textbf{0}}};   % box(279,430,12,16)
+  % ---- 5 条直线同伦段 + 实心箭头头（方向 f->g）----
+  \draw[line width=4.8pt] (199,192) -- (370.5,323);
+  \fill (305,271.6) -- (292,270.4) -- (300.5,259.3) -- cycle;
+  \draw[line width=4.8pt] (92,260) -- (366.6,372);
+  \fill (217.9,310.8) -- (205.1,313.2) -- (210.4,300.2) -- cycle;
+  \draw[line width=4.8pt] (321,151) -- (403,323);
+  \fill (364.2,240.8) -- (353.2,233.9) -- (365.8,227.8) -- cycle;
+  \draw[line width=4.8pt] (409,180) -- (462,301);
+  \fill (426,216.9) -- (415.2,209.6) -- (428,204) -- cycle;
+  \draw[line width=4.8pt] (171,398) -- (231,401);
+  \fill (208.5,398.4) -- (197.2,404.8) -- (197.9,390.8) -- cycle;
 
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
+  % ---- 标记点 ----
+  \fill (199,192) circle (6.8);
+  \fill (370.5,323) circle (6.8);
+  \fill (455.5,195) circle (6.8);
+  \fill (250,380) circle (6.8);
+
+  % ---- 标签（一个标签一个 node；字母斜体，数字/括号直立）----
+  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (368,107) {\textit{f}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (477,328) {\textit{g}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (202.5,163) {\textit{f}(\textit{x})};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (402.5,350.5) {\textit{g}(\textit{x})};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (468.5,177) {\textit{x}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\sffamily\bfseries 1}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (277,431) {\textit{x}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\sffamily\bfseries 0}};
+
+  % 画布钉死
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (532,599);
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 未识别/跳过：⑤ 跳过/未识别的字形

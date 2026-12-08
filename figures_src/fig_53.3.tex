@@ -1,89 +1,68 @@
-% 图 53.3 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 53.3` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 1 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
+% 图 53.3 —— S^1 与实轴 R 上的邻域 V_0,V_1,V_2，映射 p（Munkres §53 Example 2）
+% 画布 441 x 452，1pt = 1px，y 向下；坐标全部由 canvas.png 实测（measure.json）
+%% ════ 箭头语义声明 ════
+% arrow axis_left  from=-  to=-  solid
+% arrow axis_right from=-  to=-  solid
+% arrow p          from=-  to=-  solid
+%% ════ 元素计数声明 ════
+% circle_count 1
+% arc_count 9          (U 弧 1 + 括号记号 6 + 端部小钩 2)
+% arrow_count 3
+% dot_count 1
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=4.0pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
-  %% ════ 填充区（prims2 的 fills）════
+  %% ── 实轴 R（一条视觉元素）+ 两端实心箭头 ──
+  \draw[line width=5pt] (160,76) -- (431,76);
+  \fill (156,76) -- (167,68) -- (167,84) --cycle;
+  \fill (435,76) -- (419,68) -- (419,84) --cycle;
 
-  %% ════ 直线段（prims2 的 strokes）════
-  \draw[line width=6.3pt] (280.0,75.0) -- (281.0,69.0);
-  \draw[line width=5.0pt] (426.0,77.0) -- (432.0,76.0);
-  \draw[line width=8.0pt] (406.0,76.0) -- (423.0,76.0);
-  \draw[line width=4.0pt] (180.0,89.0) -- (186.0,78.0);
-  \draw[line width=5.0pt] (164.0,65.0) -- (160.0,76.0);
-  \draw[line width=5.5pt] (391.0,64.0) -- (386.0,75.0);
-  \draw[line width=7.0pt] (277.0,307.0) -- (277.0,317.0);
-  \draw[line width=5.5pt] (198.0,146.0) -- (204.0,150.0);
-  \draw[line width=5.0pt] (205.0,123.0) -- (205.0,149.0);
-  \draw[line width=4.0pt] (302.0,77.0) -- (295.0,89.0);
-  \draw[line width=8.0pt] (269.0,257.0) -- (277.0,306.0);
-  \draw[line width=5.0pt] (303.0,76.0) -- (384.0,77.0);
-  \draw[line width=7.6pt] (405.0,77.0) -- (405.0,84.0);
-  \draw[line width=6.0pt] (405.0,75.0) -- (405.0,67.0);
-  \draw[line width=5.0pt] (385.0,78.0) -- (389.0,87.0);
-  \draw[line width=5.5pt] (296.0,65.0) -- (299.0,75.0);
-  \draw[line width=6.0pt] (205.0,168.0) -- (206.0,151.0);
-  \draw[line width=8.0pt] (278.0,318.0) -- (262.0,373.0);
-  \draw[line width=5.0pt] (259.0,76.0) -- (187.0,77.0);
-  \draw[line width=8.0pt] (387.0,76.0) -- (404.0,76.0);
-  \draw[line width=5.0pt] (264.0,87.0) -- (260.0,77.0);
-  \draw[line width=5.0pt] (280.0,119.0) -- (280.0,107.0);
-  \draw[line width=6.0pt] (419.0,65.0) -- (424.0,75.0);
-  \draw[line width=6.0pt] (181.0,67.0) -- (184.0,75.0);
-  \draw[line width=8.0pt] (183.0,76.0) -- (161.0,77.0);
-  \draw[line width=5.0pt] (266.0,64.0) -- (260.0,75.0);
-  \draw[line width=8.0pt] (261.0,76.0) -- (279.0,76.0);
-  \draw[line width=7.0pt] (299.0,75.0) -- (281.0,76.0);
-  \draw[line width=7.3pt] (280.0,77.0) -- (281.0,84.0);
-  \draw[line width=5.0pt] (425.0,78.0) -- (420.0,89.0);
+  %% ── 整数刻度 0?（0 由左括号兼作）/ 1 / 2 ──
+  \draw[line width=5pt] (280,67) -- (280,85);
+  \draw[line width=5pt] (405,67) -- (405,85);
 
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=5.0pt] (255.0,269.0) .. controls (257.7,263.2) and (260.8,257.0) .. (268.0,257.0);
-  \draw[line width=7.0pt] (279.0,317.0) .. controls (284.6,315.1) and (282.9,308.6) .. (278.0,307.0);
-  \draw[line width=5.0pt] (270.0,256.0) .. controls (276.3,253.3) and (284.2,255.0) .. (289.0,260.0);
-  \draw[line width=5.0pt] (262.0,374.0) .. controls (266.9,378.6) and (275.1,375.1) .. (279.0,371.0);
-  \draw[line width=4.0pt] (246.0,359.0) .. controls (247.6,365.7) and (252.2,371.9) .. (259.0,374.0);
-  \draw[line width=5.0pt] (160.0,77.0) .. controls (156.9,80.1) and (160.7,89.7) .. (165.0,87.0);
-  \draw[line width=5.0pt] (416.0,46.0) .. controls (419.5,41.5) and (419.5,31.5) .. (412.0,38.0);
-  \draw[line width=5.0pt] (152.0,121.0) .. controls (145.8,118.5) and (147.1,108.5) .. (150.1,104.0);
-  \draw[line width=5.0pt] (150.1,104.0) .. controls (159.5,102.6) and (159.9,119.5) .. (152.0,121.0);
+  %% ── V_0,V_1,V_2 的开区间括号记号（半径 30，高 26）──
+  \draw[line width=5pt] (165.03,89.13) arc[start angle=154, end angle=206, radius=30]; % V_0 左端 (
+  \draw[line width=5pt] (178.97,62.87) arc[start angle=-26, end angle=26, radius=30];  % V_0 右端 )
+  \draw[line width=5pt] (265.03,89.13) arc[start angle=154, end angle=206, radius=30]; % V_1 左端 (
+  \draw[line width=5pt] (294.97,62.87) arc[start angle=-26, end angle=26, radius=30];  % V_1 右端 )
+  \draw[line width=5pt] (391.03,89.13) arc[start angle=154, end angle=206, radius=30]; % V_2 左端 (
+  \draw[line width=5pt] (418.97,62.87) arc[start angle=-26, end angle=26, radius=30];  % V_2 右端 )
 
-  %% ════ 圆 / 椭圆（probe 精测）════
-  \draw (146.4,307.6) circle (134.0);
+  %% ── 映射箭头 p：实轴下方指向 S^1 ──
+  \draw[line width=5pt] (205,121) -- (205,151);
+  \fill (205,169) -- (197.5,147) -- (212.5,147) --cycle;
 
-  %% ════ 实心点 ════
-  \fill (278.5,105.0) circle (4.6);
-  \fill (211.0,150.5) circle (4.6);
+  %% ── S^1：解析圆 ──
+  \draw[line width=5pt] (146.5,308.3) circle (134.0);
 
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.8}{36.0}\selectfont] at (281.8,29.0) {\textsf{\textbf{\textit{V}}}};   % box(273,17,18,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.0}{35.0}\selectfont] at (404.3,28.9) {\textsf{\textbf{\textit{V}}}};   % box(396,17,17,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.0}{35.0}\selectfont] at (164.3,29.9) {\textsf{\textbf{\textit{V}}}};   % box(156,18,17,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{24.5}{30.6}\selectfont] at (296.9,42.9) {\textsf{\textbf{1}}};   % box(290,34,8,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{24.9}{31.1}\selectfont] at (179.1,43.7) {\textsf{\textbf{0}}};   % box(171,35,12,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31.4}{39.3}\selectfont] at (405.3,112.5) {\textsf{\textbf{2}}};   % box(397,101,15,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.8}{37.3}\selectfont] at (227.0,150.5) {\textsf{\textbf{\textit{P}}}};   % box(216,138,18,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.9}{36.1}\selectfont] at (329.5,281.2) {\textsf{\textbf{\textit{U}}}};   % box(320,269,19,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.3}\selectfont] at (303.8,311.8) {\textsf{\textbf{\textit{b}}}};   % box(294,299,17,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{24.9}{31.1}\selectfont] at (320.1,324.7) {\textsf{\textbf{0}}};   % box(312,316,12,17)
+  %% ── U：圆上的加粗开弧 + 两端向内的小钩（穿越粗弧，非闭合）──
+  \draw[line width=7.5pt] (267.94,251.67) arc[start angle=-25, end angle=32, radius=134];
+  \draw[line width=5pt] (256.02,232.39) arc[start angle=-69, end angle=86, radius=21];   % 上端小钩
+  \draw[line width=5pt] (283.85,371.78) arc[start angle=41, end angle=180, radius=21];   % 下端小钩
 
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
+  %% ── b_0 点 ──
+  \fill (280.5,308.3) circle (7.5);
+
+  %% ── 标签（一个标签一个节点；白底置于最上层）──
+  \node[anchor=center,inner sep=0pt,fill=white] at (168.5,33) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{V}}}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (285,33)   {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{V}}}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (408.5,32.5) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{V}}}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (152,112.5) {\fontsize{30}{36}\selectfont\textsf{\textbf{0}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (278,111)   {\fontsize{30}{36}\selectfont\textsf{\textbf{1}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (403.5,111.5) {\fontsize{30}{36}\selectfont\textsf{\textbf{2}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (329,279.5) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{U}}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (308,315.5) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{b}}}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (224,148.5) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{p}}}};
+
+  % 钉死画布
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (441,452);
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 未识别/跳过：⑤ 跳过/未识别的字形

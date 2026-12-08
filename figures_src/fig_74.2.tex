@@ -1,92 +1,63 @@
-% 图 74.2 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 74.2` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 2 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
+% 图 74.2 —— 三角形（边 a,a,b）对粘成锥，再展成单位圆盘（ball）
+% arrow a_tri_left  from=- to=- solid
+% arrow a_tri_right from=- to=- solid
+% arrow b_tri       from=- to=- solid
+% arrow a_cone      from=- to=- solid
+% arrow b_cone      from=- to=- solid
+% arrow a_disk      from=- to=- solid
+% arrow b_disk      from=- to=- solid
+% arrow_count 7
+% label_count 7
+% region_count 3
+% relation_count 2
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=4.2pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
-  %% ════ 填充区（prims2 的 fills）════
+  % ════ 面板 1：多边形区域（三角形），边 a / a / b ════
+  \draw[line width=5.5pt] (158,14) -- (17,266) -- (307,266) --cycle;
 
-  %% ════ 直线段（prims2 的 strokes）════
-  \draw[line width=6.7pt] (225.0,130.0) -- (223.0,136.0);
-  \draw[line width=4.9pt] (158.0,15.0) -- (154.2,17.8);
-  \draw[line width=5.0pt] (154.2,17.8) -- (93.0,130.0);
-  \fill (97.4,132.4) -- (88.6,127.6) -- (100.2,116.8) -- cycle;
-  \draw[line width=5.0pt] (158.0,15.0) -- (226.0,128.0);
-  \draw[line width=4.0pt] (22.0,265.0) -- (22.0,261.0);
-  \draw[line width=5.0pt] (22.0,261.0) -- (92.0,133.0);
-  \draw[line width=5.0pt] (973.0,226.0) -- (984.0,292.0);
-  \draw[line width=5.0pt] (227.0,128.0) -- (232.0,128.0);
-  \draw[line width=5.0pt] (602.0,192.0) -- (598.0,137.0);
-  \draw[line width=5.0pt] (23.0,266.0) -- (170.0,268.0);
-  \draw[line width=5.0pt] (591.0,50.0) -- (597.0,135.0);
-  \draw[line width=5.0pt] (227.0,130.0) -- (304.0,265.0);
-  \draw[line width=5.0pt] (963.0,173.0) -- (970.0,223.0);
-  \draw[line width=5.3pt] (92.0,130.0) -- (87.0,131.0);
-  \draw[line width=4.0pt] (676.0,208.0) -- (659.0,202.0);
-  \draw[line width=4.0pt] (749.0,153.0) -- (767.0,151.0);
-  \draw[line width=6.5pt] (669.0,246.0) -- (674.0,248.0);
-  \draw[line width=5.7pt] (1084.0,162.0) -- (1089.0,164.0);
-  \draw[line width=7.3pt] (590.0,45.0) -- (591.0,38.0);
-  \draw[line width=6.3pt] (675.0,250.0) -- (674.0,256.0);
-  \draw[line width=4.0pt] (749.0,159.0) -- (768.0,157.0);
-  \draw[line width=5.0pt] (304.0,266.0) -- (173.0,267.0);
-  \draw[line width=4.0pt] (540.0,199.0) -- (557.0,194.0);
-  \draw[line width=4.0pt] (617.0,194.0) -- (603.0,192.0);
-  \draw[line width=6.0pt] (969.0,224.0) -- (965.0,229.0);
-  \draw[line width=4.0pt] (397.0,159.0) -- (379.0,160.0);
-  \draw[line width=6.1pt] (596.0,136.0) -- (591.0,139.0);
-  \draw[line width=5.0pt] (602.0,193.0) -- (607.0,269.0);
-  \draw[line width=4.0pt] (510.0,209.0) -- (528.0,202.0);
-  \draw[line width=4.0pt] (498.0,213.0) -- (490.0,217.0);
-  \draw[line width=7.0pt] (488.0,217.0) -- (484.3,223.3);
-  \draw[line width=5.0pt] (693.0,214.0) -- (597.8,51.8);
-  \draw[line width=5.9pt] (597.8,51.8) -- (593.0,49.0);
-  \draw[line width=3.0pt] (380.0,153.0) -- (397.0,152.0);
-  \draw[line width=4.0pt] (629.0,193.0) -- (647.0,198.0);
-  \draw[line width=4.0pt] (587.0,192.0) -- (570.0,194.0);
-  \draw[line width=4.0pt] (489.0,216.0) -- (489.0,212.0);
-  \draw[line width=5.0pt] (489.0,212.0) -- (583.1,50.9);
-  \draw[line width=7.0pt] (583.1,50.9) -- (590.0,46.0);
+  % ════ 面板 2：两 a 边对粘后的锥 ════
+  % 底面：先整椭圆作虚线（后半可见为虚），再用实线弧覆盖前半
+  \draw[line width=5.5pt, dash pattern=on 20pt off 9pt] (592,229) ellipse [x radius=111, y radius=40];
+  \draw[line width=5.5pt] (703,229) arc[start angle=0, end angle=180, x radius=111, y radius=40];
+  % 两条母线（锥的轮廓）
+  \draw[line width=5.5pt] (589,38) -- (481,229);
+  \draw[line width=5.5pt] (589,38) -- (703,229);
+  % 缝合母线：a 边的像（顶点到前底弧）
+  \draw[line width=5.5pt] (589,38) -- (611,268.4);
 
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=5.0pt] (675.0,248.0) .. controls (684.1,240.3) and (709.7,227.6) .. (693.0,215.0);
-  \draw[line width=5.0pt] (484.3,223.3) .. controls (512.4,261.7) and (560.0,271.6) .. (606.0,270.0);
-  \draw[line width=5.0pt] (673.0,249.0) .. controls (654.4,263.4) and (630.9,267.4) .. (608.0,270.0);
+  % ════ 面板 3：单位圆盘（ball），b 为边界、a 为半径缝 ════
+  \draw[line width=5.5pt] (962,173) circle (122.5);
+  \draw[line width=5.5pt] (962,173) -- (984.4,293.4);
 
-  %% ════ 圆 / 椭圆（probe 精测）════
-  \draw (961.9,172.8) circle (122.4);
+  % ════ 箭头：显式实心三角，尖端沿路径前进方向 ════
+  \fill (96.4,121.9) -- (95.7,137.5) -- (83.5,130.7) --cycle;      % 三角左边 a，指顶点
+  \fill (222.8,120.3) -- (236.0,128.7) -- (224.0,135.9) --cycle;   % 三角右边 a，指顶点
+  \fill (179.6,266) -- (165.6,259) -- (165.6,273) --cycle;         % 三角底边 b，指右
+  \fill (597.6,128.1) -- (605.8,139.2) -- (591.8,140.6) --cycle;   % 锥缝合母线 a，指顶点
+  \fill (698,240.8) -- (672.8,264.3) -- (665.2,251.3) --cycle;     % 锥底 b，沿前弧指右端
+  \fill (1082.6,151.7) -- (1091.2,164.8) -- (1077.2,166.4) --cycle;% 圆盘边界 b，指上
+  \fill (970.2,216.1) -- (979.7,228.6) -- (965.9,231.2) --cycle;   % 圆盘半径 a，指圆心
 
-  %% ════ 实心点 ════
-  \fill (602.0,135.0) circle (5.1);
-  \fill (173.4,262.0) circle (5.7);
+  % ════ 标签（一个标签 = 一个节点）════
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (58.4,136.3) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (256.5,136.4) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (616.2,149.6) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (995.0,222.9) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.5}{36.6}\selectfont] at (175.4,299.6) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.5}{36.6}\selectfont] at (693.7,269.1) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.5}{36.6}\selectfont] at (1108.7,183.1) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (388.5,155.2) {{\mfallback ≈}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (758.5,154.5) {{\mfallback ≈}};
 
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.0}{40.0}\selectfont] at (61.1,139.1) {\textsf{\textbf{\textit{a}}}};   % box(52,129,16,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.0}{40.0}\selectfont] at (259.1,139.1) {\textsf{\textbf{\textit{a}}}};   % box(250,129,16,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33.0}{41.2}\selectfont] at (617.6,152.1) {\textsf{\textbf{\textit{a}}}};   % box(608,142,17,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.3}\selectfont] at (1110.8,184.8) {\textsf{\textbf{\textit{b}}}};   % box(1101,172,17,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.0}{40.0}\selectfont] at (996.1,225.1) {\textsf{\textbf{\textit{a}}}};   % box(987,215,16,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.1}{36.4}\selectfont] at (696.2,270.2) {\textsf{\textbf{\textit{b}}}};   % box(687,258,16,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.0}{37.5}\selectfont] at (178.8,301.2) {\textsf{\textbf{\textit{b}}}};   % box(169,289,17,22)
-
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
+  % 钉死画布
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1132,321);
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 未识别/跳过：⑤ 跳过/未识别的字形
-%   · 未识别/跳过：box(659,201,20,10)

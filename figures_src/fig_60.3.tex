@@ -1,76 +1,67 @@
-% 图 60.3 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 60.3` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 1 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=4.4pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line width=4.5pt, line cap=round, line join=round]
 
-  %% ════ 填充区（prims2 的 fills）════
+  %% ════ 语义元素声明 ════
+  % circle_count 6
+  % arrowhead_count 9
+  % dot_count 4
+  % arrow b1_top from=- to=- solid
+  % arrow b1_low from=- to=- solid
+  % arrow a1_top from=- to=- solid
+  % arrow a1_low from=- to=- solid
+  % arrow a0 from=- to=- solid
+  % arrow b0 from=- to=- solid
+  % arrow b from=- to=- solid
+  % arrow a from=- to=- solid
+  % arrow p from=e_0 to=x_0 solid
 
-  %% ════ 直线段（prims2 的 strokes）════
-  \draw[line width=6.3pt] (297.0,289.0) -- (298.0,295.0);
-  \draw[line width=6.0pt] (298.0,286.0) -- (303.0,282.0);
-  \draw[line width=6.7pt] (166.0,172.0) -- (166.0,166.0);
-  \draw[line width=9.7pt] (372.0,25.0) -- (372.0,16.0);
-  \draw[line width=7.1pt] (290.0,42.0) -- (296.0,39.0);
-  \draw[line width=6.7pt] (374.0,25.0) -- (380.0,27.0);
-  \draw[line width=6.0pt] (315.0,249.0) -- (316.0,265.0);
-  \draw[line width=4.0pt] (383.0,285.0) -- (388.0,282.0);
-  \draw[line width=6.0pt] (159.0,176.0) -- (166.0,175.0);
-  \draw[line width=4.0pt] (316.0,246.0) -- (315.0,171.0);
-  \draw[line width=5.0pt] (317.0,247.0) -- (322.0,244.0);
+  %% ════ 六个正圆（视觉元素 = 一条命令）════
+  \draw (227.3,108.0) circle (89.0);   % B1
+  \draw (405.3,108.0) circle (89.0);   % A1
+  \draw (95.5,108.0) circle (42.8);    % A0
+  \draw (537.1,108.0) circle (42.8);   % B0
+  \draw (272.05,321.5) circle (42.8);  % B
+  \draw (357.65,321.5) circle (42.8);  % A
 
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=5.0pt] (344.0,109.0) .. controls (333.3,103.4) and (332.7,122.1) .. (344.0,115.0);
+  %% ════ 四个切点实心点 ════
+  \fill (138.3,108.0) circle (5.5);
+  \fill (316.3,108.0) circle (5.5);
+  \fill (494.3,108.0) circle (5.5);
+  \fill (314.85,321.5) circle (5.5);
 
-  %% ════ 圆 / 椭圆（probe 精测）════
-  \draw (227.6,108.0) circle (90.2);
-  \draw (405.4,108.1) circle (89.9);
-  \draw (357.3,322.1) circle (43.3);
-  \draw (97.8,108.5) circle (42.6);
-  \draw (536.3,108.0) circle (43.1);
-  \draw (273.1,322.0) circle (43.5);
+  %% ════ 覆盖映射 p（竖线 + 实心三角头）════
+  \draw (315.0,170.0) -- (315.0,251.0);
+  \fill (315.0,267.0) -- (308.0,249.0) -- (322.0,249.0) -- cycle;
 
-  %% ════ 实心点 ════
-  \fill (555.7,66.5) circle (5.0);
-  \fill (134.5,108.0) circle (6.0);
-  \fill (321.0,107.0) circle (5.0);
-  \fill (490.0,108.0) circle (5.0);
-  \fill (498.0,108.0) circle (6.0);
-  \fill (310.1,248.0) circle (4.1);
-  \fill (310.5,322.0) circle (5.0);
+  %% ════ 圆周定向箭头（逆时针，头长 13.5 / 头宽 10.5）════
+  \fill (281.78,37.27) -- (295.33,42.38) -- (288.31,50.20) -- cycle;   % B1 上
+  \fill (172.08,178.14) -- (158.59,172.87) -- (165.69,165.13) -- cycle; % B1 左下
+  \fill (364.83,28.44) -- (375.27,18.39) -- (379.31,28.09) -- cycle;   % A1 上
+  \fill (445.88,187.50) -- (435.45,197.56) -- (431.39,187.88) -- cycle; % A1 右下
+  \fill (91.52,151.15) -- (77.15,152.92) -- (79.73,142.74) -- cycle;   % A0
+  \fill (546.60,65.72) -- (561.09,65.82) -- (557.21,75.58) -- cycle;   % B0
+  \fill (289.67,281.90) -- (303.87,284.83) -- (298.15,293.65) -- cycle; % B 下
+  \fill (374.05,281.40) -- (388.31,283.91) -- (382.87,292.89) -- cycle; % A 下
 
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31.0}{38.8}\selectfont] at (226.8,45.0) {\textsf{\textbf{\textit{B}}}};   % box(215,33,20,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.3}{37.9}\selectfont] at (404.8,45.5) {\textsf{\textbf{\textit{A}}}};   % box(392,34,20,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{23.7}{29.7}\selectfont] at (242.8,58.4) {\textsf{\textbf{1}}};   % box(236,50,8,16)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{23.7}{29.7}\selectfont] at (421.8,59.4) {\textsf{\textbf{1}}};   % box(415,51,8,16)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.3}{37.9}\selectfont] at (604.8,98.5) {\textsf{\textbf{\textit{B}}}};   % box(593,87,20,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.3}{37.9}\selectfont] at (25.8,100.5) {\textsf{\textbf{\textit{A}}}};   % box(13,89,20,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{23.8}{29.8}\selectfont] at (620.5,112.7) {\textsf{\textbf{0}}};   % box(613,104,11,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{24.4}{30.5}\selectfont] at (41.6,115.1) {\textsf{\textbf{6}}};   % box(35,106,12,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{26.9}{33.6}\selectfont] at (355.9,123.3) {\textsf{\textbf{\textit{a}}}};   % box(349,114,12,16)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.8}{37.3}\selectfont] at (337.0,217.5) {\textsf{\textbf{\textit{P}}}};   % box(326,205,18,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (425.2,321.5) {\textsf{\textbf{\textit{A}}}};   % box(413,310,19,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.3}{37.9}\selectfont] at (211.8,322.5) {\textsf{\textbf{\textit{B}}}};   % box(200,311,20,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.2}{36.5}\selectfont] at (338.5,321.9) {\textsf{\textbf{\textit{x}}}};   % box(329,312,17,16)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{24.1}{30.2}\selectfont] at (354.0,331.2) {\textsf{\textbf{0}}};   % box(346,323,12,16)
+  %% ════ 标签（一个标签 = 一个节点，字母斜体、下标数字直立）════
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (228.0,48.5) {\textsf{\textbf{\textit{B}}}\raisebox{-11pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 1}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (405.5,49.5) {\textsf{\textbf{\textit{A}}}\raisebox{-11pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 1}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (29.0,104.5) {\textsf{\textbf{\textit{A}}}\raisebox{-11pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (607.0,102.5) {\textsf{\textbf{\textit{B}}}\raisebox{-11pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (345.5,115.5) {\textsf{\textbf{\textit{e}}}\raisebox{-11pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (333.5,215.0) {\textsf{\textbf{\textit{p}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (342.0,324.0) {\textsf{\textbf{\textit{x}}}\raisebox{-11pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (208.5,320.5) {\textsf{\textbf{\textit{B}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{29}{34.8}\selectfont] at (421.0,319.0) {\textsf{\textbf{\textit{A}}}};
 
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
+  % 画布钉死 633x376
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (633,376);
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 未识别/跳过：⑤ 跳过/未识别的字形

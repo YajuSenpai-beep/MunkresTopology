@@ -2,8 +2,15 @@
 \ProvidesPackage{TopologyBook}[2025/03/25 Customized book style]
 
 % ---------- 基础包 ----------
-% 左右边距 1.55cm：对齐原书版心比例（实测原书版心占页宽 85.0% → 边距各 7.4%；7.4%×21cm=1.55cm）
-\RequirePackage[paperwidth=21cm, paperheight=29.7cm, left=1.55cm, right=1.55cm, top=1.2cm, bottom=1.5cm, includehead]{geometry}
+% 屏幕/电子版：左右 1.55cm（原书版心占页宽 85.0%）。
+% 印刷版：命令行先 \def\PrintLayout{}，改用订口 2.2 / 切口 1.8 / 上下 2.0cm，
+% 输出到工程化/work/print_edition/，不影响仓库内电子版。
+\ifdefined\PrintLayout
+  \RequirePackage[paperwidth=21cm, paperheight=29.7cm, inner=2.2cm, outer=1.8cm,
+    top=2.0cm, bottom=2.0cm, includehead]{geometry}
+\else
+  \RequirePackage[paperwidth=21cm, paperheight=29.7cm, left=1.55cm, right=1.55cm, top=1.2cm, bottom=1.5cm, includehead]{geometry}
+\fi
 \RequirePackage{amsmath}
 \RequirePackage{amsfonts}
 \RequirePackage{amssymb}
@@ -12,6 +19,13 @@
 \usetikzlibrary{arrows.meta, calc}
 \RequirePackage{xcolor}
 \RequirePackage[shortlabels]{enumitem}
+% 列表几何：按 2000 年扫描件实测（正文 10.46pt / 复刻 14.35pt，单位 em）
+% 一级题：题文 2.04em、标签右缘 1.78em、间隙 0.26em；题内续段缩进 1em
+% 二级 (a)：相对父级再缩 1.65em；二级 (i)：右对齐、标签宽 2em
+\setlist[enumerate,1]{leftmargin=2.05em,labelwidth=1.8em,labelsep=0.25em,
+  align=right,listparindent=1em}
+\setlist[enumerate,2]{leftmargin=1.65em,labelwidth=1.35em,labelsep=0.25em,
+  align=right,itemsep=0pt,listparindent=1em}
 
 % ---------- 章节格式（\part）----------
 \RequirePackage{titlesec}
@@ -33,7 +47,8 @@
   \vspace{20pt}%
   {\filright\partfontsize\MakeUppercase{#1}}\par
   \vspace*{\fill}%
-  \clearpage
+  % 书里 Part 页之后空一页，下一章从 recto 起（Part II 在第 319 页，Chapter 9 在 321 页）
+  \cleardoublepage
 }
 \makeatother
 
@@ -69,6 +84,9 @@
 %   suffix = optional dagger, e.g. [\protect\sectionDagger]
 \NewDocumentCommand{\booksection}{s m m o}{%
   \stepcounter{section}%
+  % 先设页眉 mark 再排标题：标题放不下会立刻 shipout 上一页，
+  % 若 mark 晚设，该页会出现“新节号 + 旧节标题”的混搭。
+  \markright{#3}%
   \IfBooleanTF{#1}
     {\section*{\fontsize{19.76}{24}\selectfont\bfseries\raisebox{0.15ex}{\large *}\S#2\quad#3\IfValueT{#4}{#4}}}
     {\section*{\fontsize{19.76}{24}\selectfont\bfseries\S#2\quad#3\IfValueT{#4}{#4}}}%
@@ -76,7 +94,6 @@
   \IfBooleanTF{#1}
     {\addcontentsline{toc}{section}{\makebox[1.6em][r]{\raisebox{0.15ex}{\small *}#2}\quad#3}}
     {\addcontentsline{toc}{section}{\makebox[1.6em][r]{#2}\quad#3}}%
-  \markright{#3}%
 }
 % Supplementary exercises: *-prefixed, no section number
 \NewDocumentCommand{\suppsection}{m}{%
@@ -147,8 +164,8 @@
 % 统一章节开头: \chapteropening[short]{full} 或 \chapteropening{title}
 \NewDocumentCommand{\chapteropening}{om}{%
   \IfNoValueTF{#1}
-    {\chapter{#2}\vspace{7cm}\chaptermark{#2}}
-    {\chapter[#1]{#2}\vspace{7cm}\chaptermark{#1}}%
+    {\chapter{#2}\enlargethispage{-2\baselineskip}\vspace{7cm}\chaptermark{#2}}
+    {\chapter[#1]{#2}\enlargethispage{-2\baselineskip}\vspace{7cm}\chaptermark{#1}}%
 }
 % 节内引用: \exref{1} -> \hyperref[ex:\thesection.1]{Example 1}
 \newcommand{\exref}[1]{\hyperref[ex:\thesection.#1]{Example #1}}
@@ -174,19 +191,21 @@
 \renewcommand{\mainmatter}{
   \clearpage
   \@mainmattertrue
-  \@openrighttrue
+  % 原书章首页奇偶都有（Chapter 5 在 p230），正文不强制 recto；
+  % 只有 Part 页用 \cleardoublepage。
+  \@openrightfalse
   \setcounter{chapter}{0}
   \pagestyle{fancy}
   \fancyhead{}
-  \fancyhead[LO]{\fontsize{14}{18}\selectfont\S\ \thesection}
-  \fancyhead[RO]{\fontsize{14}{18}\selectfont\hdr{\rightmark}\hspace{4em}\textbf{\fontsize{13}{18}\selectfont\thepage}}
-  \fancyhead[LE]{\fontsize{14}{18}\selectfont\textbf{\fontsize{13}{18}\selectfont\thepage}\hspace{2em}\hdr{\leftmark}}
+  \fancyhead[LO]{\fontsize{14}{18}\selectfont\S\thesection}
+  \fancyhead[RO]{\fontsize{14}{18}\selectfont\hdr{\rightmark}\hspace{3em}\textbf{\fontsize{13}{18}\selectfont\thepage}}
+  \fancyhead[LE]{\fontsize{14}{18}\selectfont\textbf{\fontsize{13}{18}\selectfont\thepage}\hspace{1em}\hdr{\leftmark}}
   \fancyhead[RE]{\fontsize{14}{18}\selectfont\hdr{Ch.\,\thechapter}}
   \fancyfoot[C]{}
   \typeout{>>> MAINMATTER: pagestyle=fancy, thechapter=\thechapter}%
   \fancypagestyle{plain}{
     \fancyhead{}
-    \fancyfoot{}
+    \fancyfoot[C]{\thepage}
   }
 }
 \makeatother
@@ -208,7 +227,7 @@
 }
 \fancypagestyle{frontmatter}{%
   \fancyhead[LE]{\fontsize{14}{18}\selectfont\textbf{\fontsize{13}{18}\selectfont\thepage}\hspace{2em}\hdr{\leftmark}}%
-  \fancyhead[RO]{\fontsize{14}{18}\selectfont\hdr{\leftmark}\hspace{4em}\textbf{\fontsize{13}{18}\selectfont\thepage}}%
+  \fancyhead[RO]{\fontsize{14}{18}\selectfont\hdr{\leftmark}\hspace{2em}\textbf{\fontsize{13}{18}\selectfont\thepage}}%
   \fancyhead[RE,LO]{}%
   \fancyfoot[C]{}%
 }
@@ -345,11 +364,24 @@
 \newcommand{\thmtitle}[1]{\if\relax\detokenize{#1}\relax\else\ (#1)\fi}
 % 书上的定理正文是 Times-Roman 的合成斜体（\sl 形状，斜切约 0.167），
 % 不是 Times-Italic；标签仍是粗体正体。定义/例子的正文不套这个。
-\newfontfamily\ThmSlanted{AdobeTimes}[Path=./fonts/,Extension=.otf,UprightFont=Times-Roman]
-\newcommand{\ThmBody}{\ThmSlanted\addfontfeatures{FakeSlant=0.167}}
+% 完整字族：正文 fake-slant、加重=粗体 fake-slant、强调=真 Times-Italic。
+% 只给 UprightFont 会让 \textbf / \textit 在定理正文里静默回退成正体 Roman。
+\newfontfamily\ThmSlanted{AdobeTimes}[Path=./fonts/,Extension=.otf,
+  UprightFont=Times-Roman,ItalicFont=Times-Italic,
+  BoldFont=Times-Bold,BoldItalicFont=Times-BoldItalic,
+  SlantedFont=Times-Roman,BoldSlantedFont=Times-Bold,
+  UprightFeatures={FakeSlant=0.167},BoldFeatures={FakeSlant=0.167},
+  SlantedFeatures={FakeSlant=0.167},BoldSlantedFeatures={FakeSlant=0.167}]
+\newcommand{\ThmBody}{\ThmSlanted}
+% 2000 年版的定理标签（Lemma 80.1. / Theorem / Corollary）是**粗体正体**；
+% 2000 p502 的 Proof. 是普通斜体，不是粗斜体。不要给标签加 FakeSlant。
+\newfontfamily\ThmHeadUpright{AdobeTimes}[Path=./fonts/,Extension=.otf,UprightFont=Times-Bold]
+\newcommand{\ThmHead}{\ThmHeadUpright}
+% 行内定理标签（习题里的 Theorem. 等）：在 \ThmBody 段里只把标签切成粗斜体
+\newcommand{\ThmLabel}[1]{{\ThmHead #1}}
 \newtheoremstyle{CustomBookMath}%
   {8pt}{8pt}{\ThmBody}{0pt}%
-  {\bfseries}{}{0.85em}%
+  {\ThmHead}{}{0.85em}%
   {\thmname{#1} \thmnumber{#2}\thmtitle{#3}.}%  标题在括号内、句点收尾(对齐原书)
 \theoremstyle{CustomBookMath}
 \newtheorem{question}{Question}[chapter]
@@ -362,7 +394,7 @@
 \newtheorem{corollarstar}[theorem]{*Corollary}
 \newtheoremstyle{UnnumberedBookMath}%
   {8pt}{8pt}{\ThmBody}{0pt}%
-  {\bfseries}{}{0.85em}%
+  {\ThmHead}{}{0.85em}%
   {\thmname{#1}\thmtitle{#3}.}
 \theoremstyle{UnnumberedBookMath}
 \newtheorem*{ucorollary}{Corollary}
@@ -497,11 +529,11 @@
 \ExplSyntaxOff
 
 % ---------- 空白页 ----------
-\newcommand*{\blankpage}{%
-  \vspace*{\fill}
-  {\centering This page intentionally left blank.\par}
-  \vspace{\fill}
-}
+% 原书的空白页是真正的空页（无任何文字），不是“此页留白”提示页。
+\newcommand*{\blankpage}{\null}
+% 注意：此处在 \makeatother 之后，@ 不是字母；缺 \makeatletter 会把
+% \if@twoside / \c@page 拆成普通 token，整段条件失效（空白页从不插入）。
+\makeatletter
 \renewcommand*{\cleardoublepage}{%
   \clearpage\if@twoside\ifodd\c@page\else
   \blankpage
@@ -509,6 +541,7 @@
   \newpage
   \if@twocolumn\hbox{}\newpage\fi\fi\fi
 }
+\makeatother
 
 % ---------- 超链接 ----------
 \RequirePackage{hyperref}
@@ -573,9 +606,19 @@
   \addvspace{8pt}%
 }
 
+% ---------- 断行容差 ----------
+% Tier-1 审计发现 19 行越过右边界（2 行跑出页面）。允许 TeX 在实在无法
+% 断行时多拉伸一点，只影响本会 overfull 的行，不改变正常行。
+\setlength{\emergencystretch}{3em}
+
 % ---------- 索引 ----------
 \usepackage{makeidx}
 \makeindex
+% 2000 年版索引把 see / see also 放在圆括号里，且后面不跟逗号：
+%   Lindelöf condition, 192 (see also Regular Lindelöf space)
+% makeidx 默认是 "\emph{see also} X"（无括号）；这里补括号。
+\renewcommand*{\see}[2]{(\emph{\seename} #1)}
+\renewcommand*{\seealso}[2]{(\emph{\alsoname} #1)}
 \makeatletter
 \patchcmd{\theindex}{\@makeschapterhead{\indexname}}{\@makeschapterhead{\indexname}\vspace*{6.5cm}\phantomsection\addcontentsline{toc}{chapter}{\indexname}}{}{}
 \patchcmd{\theindex}{\@mkboth{\MakeUppercase\indexname}{\MakeUppercase\indexname}}{\@mkboth{\indexname}{\indexname}}{}{}

@@ -1,89 +1,60 @@
-% 图 78.3 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 78.3` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 2 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
+% 图 78.3 —— §78 Constructing Compact Surfaces
+% 三角区域 X（底边内点 x）与其 ε-邻域 W（半圆盘）；箭头示意 W−x 可缩为一点。
+% 语义规格：spec.json（region）；坐标清单：COORDS.md
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=6.0pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
-  %% ════ 直线段（prims2 的 strokes）════
-  % （略）线段 (473.0,281.0)-(480.0,277.0) 线宽6.0 —— 是箭头头那一坨，已由箭头头代替
-  \draw[line width=3.9pt] (521.4,240.4) -- (518.0,239.0);
-  \draw[line width=5.0pt] (434.0,212.0) -- (431.0,204.0);
-  \draw[line width=5.0pt] (520.0,313.0) -- (472.0,282.0);
-  \draw[line width=8.0pt] (355.0,269.0) -- (352.0,276.0);
-  \draw[line width=5.0pt] (544.0,315.0) -- (731.0,314.0);
-  \draw[line width=5.0pt] (408.0,248.0) -- (395.0,282.0);
-  \fill (399.9,283.9) -- (390.1,280.1) -- (400.6,267.4) -- cycle;
-  \draw[line width=5.0pt] (285.0,295.0) -- (283.0,313.0);
-  \draw[line width=4.0pt] (426.0,314.0) -- (452.0,314.0);
-  \draw[line width=9.4pt] (435.0,213.0) -- (443.0,213.0);
-  \draw[line width=5.0pt] (432.0,281.0) -- (417.0,254.0);
-  \draw[line width=6.8pt] (732.0,313.0) -- (728.5,307.5);
-  \draw[line width=4.0pt] (728.5,307.5) -- (340.6,17.0);
-  \draw[line width=5.0pt] (340.6,17.0) -- (332.5,21.5);
-  \draw[line width=5.0pt] (332.5,21.5) -- (22.8,307.2);
-  \draw[line width=5.5pt] (22.8,307.2) -- (20.0,313.0);
-  % （略）线段 (386.0,285.0)-(393.0,283.0) 线宽7.7 —— 是箭头头那一坨，已由箭头头代替
-  \draw[line width=4.0pt] (452.0,189.0) -- (435.0,212.0);
-  \draw[line width=5.0pt] (471.0,283.0) -- (472.0,293.0);
-  \draw[line width=5.0pt] (418.0,253.0) -- (470.0,281.0);
-  \fill (472.4,276.6) -- (467.6,285.4) -- (456.8,273.9) -- cycle;
-  \draw[line width=6.0pt] (434.0,281.0) -- (443.0,282.0);
-  \draw[line width=5.5pt] (19.0,314.0) -- (14.0,316.0);
-  \draw[line width=4.0pt] (369.0,233.0) -- (327.0,216.0);
-  \draw[line width=4.0pt] (354.0,268.0) -- (286.0,295.0);
-  \draw[line width=5.0pt] (742.0,316.0) -- (733.0,314.0);
-  \draw[line width=5.0pt] (284.0,314.0) -- (383.0,313.0);
-  % （略）线段 (370.0,232.0)-(367.0,223.0) 线宽9.9 —— 是箭头头那一坨，已由箭头头代替
-  \draw[line width=5.0pt] (453.0,313.0) -- (433.0,283.0);
-  \draw[line width=4.0pt] (414.0,248.0) -- (416.8,245.2);
-  \draw[line width=5.0pt] (416.8,245.2) -- (470.0,242.0);
-  \draw[line width=8.7pt] (432.0,283.0) -- (430.0,291.0);
-  % （略）线段 (363.0,238.0)-(369.0,234.0) 线宽7.6 —— 是箭头头那一坨，已由箭头头代替
-  \draw[line width=4.0pt] (394.0,284.0) -- (383.0,313.0);
-  \draw[line width=4.0pt] (346.0,261.0) -- (354.0,266.0);
-  \draw[line width=5.0pt] (434.0,213.0) -- (410.0,245.0);
-  \draw[line width=5.0pt] (519.0,314.0) -- (454.0,314.0);
-  \draw[line width=5.0pt] (472.0,242.0) -- (518.0,239.0);
-  \draw[line width=5.1pt] (417.0,253.0) -- (414.0,249.0);
-  \draw[line width=5.0pt] (356.0,266.0) -- (405.0,246.0);
-  \draw[line width=5.0pt] (405.0,246.0) -- (371.0,234.0);
-  \fill (369.3,238.7) -- (372.7,229.3) -- (385.1,239.0) -- cycle;
-  \draw[line width=5.0pt] (521.0,314.0) -- (542.0,315.0);
-  \draw[line width=4.0pt] (383.0,313.0) -- (401.0,315.0);
-  % （略）线段 (399.0,290.0)-(395.0,284.0) 线宽7.6 —— 是箭头头那一坨，已由箭头头代替
-  \draw[line width=7.0pt] (474.0,234.0) -- (470.0,241.0);
-  \draw[line width=7.1pt] (474.0,249.0) -- (471.0,243.0);
-  \draw[line width=5.0pt] (283.0,314.0) -- (20.0,314.0);
+  %% ════ 三角区域 X 的边界（三条直线，一个视觉元素一条命令）════
+  \draw[line width=4.5pt] (16.8,313.5) -- (736.5,313.5);   % 底边 e（含点 x）
+  \draw[line width=4.5pt] (16.8,313.5) -- (339.6,15.2);    % 左边
+  \draw[line width=4.5pt] (339.6,15.2) -- (736.5,313.5);   % 右边
 
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=5.0pt] (543.0,314.0) .. controls (543.2,287.2) and (534.8,262.8) .. (521.4,240.4);
-  \draw[line width=5.0pt] (452.0,188.0) .. controls (410.8,171.5) and (356.4,183.2) .. (327.0,216.0);
-  \draw[line width=5.0pt] (453.0,188.0) .. controls (478.5,195.7) and (506.5,213.9) .. (518.0,239.0);
-  \draw[line width=4.0pt] (327.0,216.0) .. controls (302.1,234.3) and (288.1,264.3) .. (285.0,294.0);
+  %% ════ W：x 在 X 中的 ε-邻域 = 底边上方的半圆盘 ════
+  \begin{scope}
+    \clip (0,0) rectangle (751,313.5);   % 只保留底边以上的上半圆
+    \draw[line width=4.5pt] (413,313.5) circle (130);
+  \end{scope}
 
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.0}{35.0}\selectfont] at (301.7,200.4) {\textsf{\textbf{\textit{W}}}};   % box(289,189,25,21)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33.2}{41.5}\selectfont] at (414.8,317.7) {\textsf{\textbf{\textit{o}}}};   % box(405,307,18,18)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.2}{36.5}\selectfont] at (414.0,351.4) {\textsf{\textbf{\textit{x}}}};   % box(405,341,16,17)
+  %% ════ 点 x 的记号：底边上的小空心环（一个视觉元素一条命令）════
+  \draw[line width=4pt, fill=white] (412.5,313.5) circle (6);
 
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
+  %% ════ 箭头：7 条箭杆从 W 的边界射向汇聚点 C=(409,245) ════
+  % arrow a1 from=- to=- solid ; 弧上起点 (450.9,189.2)
+  \draw[line width=4.5pt] (450.9,189.2) -- (409,245);
+  % arrow a2 from=- to=- solid ; 弧上起点 (327.3,215.7)
+  \draw[line width=4.5pt] (327.3,215.7) -- (409,245);
+  % arrow a3 from=- to=- solid ; 弧上起点 (519.2,238.5)
+  \draw[line width=4.5pt] (519.2,238.5) -- (409,245);
+  % arrow a4 from=- to=- solid ; 弧上起点 (284.2,295.9)
+  \draw[line width=4.5pt] (284.2,295.9) -- (409,245);
+  % arrow a5 from=- to=- solid ; 底边上起点 (379.4,313.5)
+  \draw[line width=4.5pt] (379.4,313.5) -- (409,245);
+  % arrow a6 from=- to=- solid ; 底边上起点 (454.0,313.5)
+  \draw[line width=4.5pt] (454.0,313.5) -- (409,245);
+  % arrow a7 from=- to=- solid ; 底边上起点 (526.2,313.5)
+  \draw[line width=4.5pt] (526.2,313.5) -- (409,245);
+
+  %% ════ 箭头头：实心三角，长 16、半宽 7.5，尖端朝 C（一箭头一条命令）════
+  \fill (427.9,219.9) -- (443.5,211.6) -- (431.5,202.6) -- cycle;   % A1
+  \fill (378.5,234.1) -- (366.0,221.6) -- (360.9,235.7) -- cycle;   % A2
+  \fill (459.2,242.0) -- (475.6,248.6) -- (474.7,233.6) -- cycle;   % A3
+  \fill (363.7,263.5) -- (346.1,262.6) -- (351.7,276.5) -- cycle;   % A4
+  \fill (396.9,273.0) -- (383.6,284.7) -- (397.4,290.7) -- cycle;   % A5
+  \fill (427.1,272.5) -- (429.6,290.0) -- (442.1,281.8) -- cycle;   % A6
+  \fill (462.6,276.3) -- (472.6,290.9) -- (480.2,277.9) -- cycle;   % A7
+
+  %% ════ 标签（一个标签 = 一个节点，白晕 1.5pt）════
+  \node[fill=white, inner sep=1.5pt, font=\fontsize{29}{35}\selectfont] at (300.5,198) {\textsf{\textbf{\textit{W}}}};
+  \node[fill=white, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (411,347.5) {\textsf{\textbf{\textit{x}}}};
+
+  % 钉死画布：751×365
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (751,365);
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 可疑字形：\node[anchor=center,inner sep=0pt,font=\fontsize{33.2}{41.5}\selectfont] at (414.8,317.7) {\textsf{\textbf{\te
-%   · 未识别/跳过：⑤ 跳过/未识别的字形

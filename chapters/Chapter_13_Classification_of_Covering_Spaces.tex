@@ -15,7 +15,7 @@ If \(p : E \rightarrow B\) is a covering map, with \(p( e_{0}) = b_{0}\), then t
 \[
 H_{0} = p_{ * }( {{\pi }_{1}( {E,e_{0}}) })
 \]
-is a subgroup of \({\pi }_{1}( {B,b_{0}})\) isomorphic to \({\pi }_{1}( {E,e_{0}})\). It turns out that the subgroup \(H_{0}\) determines the covering \(p\) completely, up to a suitable notion of equivalence of coverings. This we shall prove in \S\ 79. Furthermore, under a (fairly mild) additional ``local niceness'' condition on \(B\), there exists, for each subgroup \(H_{0}\) of \({\pi }_{1}( {B,b_{0}})\), a covering \(p : E \rightarrow B\) of \(B\) whose corresponding subgroup is \(H_{0}\). This we shall prove in \S\ 82.
+is a subgroup of \({\pi }_{1}( {B,b_{0}})\) isomorphic to \({\pi }_{1}( {E,e_{0}})\). It turns out that the subgroup \(H_{0}\) determines the covering \(p\) completely, up to a suitable notion of equivalence of coverings. This we shall prove in \S79. Furthermore, under a (fairly mild) additional ``local niceness'' condition on \(B\), there exists, for each subgroup \(H_{0}\) of \({\pi }_{1}( {B,b_{0}})\), a covering \(p : E \rightarrow B\) of \(B\) whose corresponding subgroup is \(H_{0}\). This we shall prove in \S82.
 
 Roughly speaking, these results show that one can determine all covering spaces of \(B\) merely by examining the collection of all subgroups of \({\pi }_{1}( {B,b_{0}})\). This is the classical procedure of algebraic topology; one ``solves'' a problem of topology by reducing it to a problem of algebra, hopefully one that is more tractable.
 
@@ -45,16 +45,15 @@ In this section, we show that the subgroup \(H_{0}\) of \({\pi }_{1}( {B,b_{0}})
 \end{center}
 \par\nopagebreak
 
-Given two covering maps \(p : E \rightarrow B\) and \(p^{\prime } : E^{\prime } \rightarrow B\) whose corresponding subgroups \(H_{0}\) and \(H_0^{\prime }\) are equal, we shall prove that there exists an equivalence \(h\) : \(E \rightarrow {E}^{\prime }\). For this purpose, we need to generalize the lifting lemmas of \S\ 54.
+Given two covering maps \(p : E \rightarrow B\) and \(p^{\prime } : E^{\prime } \rightarrow B\) whose corresponding subgroups \(H_{0}\) and \(H_0^{\prime }\) are equal, we shall prove that there exists an equivalence \(h\) : \(E \rightarrow {E}^{\prime }\). For this purpose, we need to generalize the lifting lemmas of \S54.
 
 \begin{lemma}[The general lifting lemma]
 \index{Lifting lemma:!general@general}\index{General lifting lemma}\label{lem:\thetheorem}
-	Let \(p : E \rightarrow B\) be a covering map; let \(p( e_{0}) = b_{0}\). Let \(f : Y \rightarrow B\) be a continuous map, with \(f( y_{0}) = b_{0}\). Suppose \(Y\) is path connected and locally path connected. The map \(f\) can be lifted to a map \(\widetilde{f} : Y \rightarrow E\) such that \(\widetilde{f}( y_{0}) = e_{0}\) if and only if
+	Let \(p : E \rightarrow B\) be a covering map; let \(p( e_{0}) = b_{0}\). Let \(f : Y \rightarrow B\) be a continuous map, with \(f\mkern3.7mu( y_{0}) = b_{0}\). Suppose \(Y\) is path connected and locally path connected. The map \(f\) can be lifted to a map \(\widetilde{f} : Y \rightarrow E\) such that \(\widetilde{f}( y_{0}) = e_{0}\) if and only if
 
 \[
 f_{ * }( {{\pi }_{1}( {Y,y_{0}}) }) \subset {p}_{ * }( {{\pi }_{1}( {E,e_{0}}) }).
 \]
-
 Furthermore, if such a lifting exists, it is unique.
 \end{lemma}
 
@@ -63,7 +62,6 @@ Furthermore, if such a lifting exists, it is unique.
 \[
 f_{ * }( {{\pi }_{1}( {Y,y_{0}}) }) = p_{ * }( {\widetilde{f}_{ * }( {{\pi }_{1}( {Y,y_{0}}) }) }) \subset {p}_{ * }( {{\pi }_{1}( {E,e_{0}}) }).
 \]
-
 This proves the ``only if'' part of the theorem.
 
 Now we prove that if \(\widetilde{f}\) exists, it is unique. Given \(y_{1} \in Y\), choose a path \(\alpha\) in \(Y\) from \(y_{0}\) to \(y_{1}\). Take the path \(f \circ \alpha\) in \(B\) and lift it to a path \(\gamma\) in \(E\) beginning at \(e_{0}\). If a lifting \(\widetilde{f}\) of \(f\) exists, then \(\widetilde{f}( y_{1})\) must equal the end point \(\gamma (1)\) of \(\gamma\), for \(\widetilde{f} \circ \alpha\) is a lifting of \(f \circ \alpha\) that begins at \(e_{0}\), and path liftings are unique.
@@ -71,7 +69,7 @@ Now we prove that if \(\widetilde{f}\) exists, it is unique. Given \(y_{1} \in Y
 Finally, we prove the ``if'' part of the theorem. The uniqueness part of the proof gives us a clue how to proceed. Given \(y_{1} \in Y\), choose a path \(\alpha\) in \(Y\) from \(y_{0}\) to \(y_{1}\). Lift the path \(f \circ \alpha\) to a path \(\gamma\) in \(E\) beginning at \(e_{0}\), and define \(\widetilde{f}( y_{1}) = \gamma (1)\). See \hyperref[fig:79.1]{Figure 79.1}. It is a certain amount of work to show that \(\widetilde{f}\) is well-defined, independent of the choice of \(\alpha\). Once we prove that, continuity of \(\widetilde{f}\) is proved easily, as we now show.
 
 \munkresfig[1.0]{79.1}[Figure 79.1]
-To prove continuity of \(\widetilde{f}\) at the point \(y_{1}\) of \(Y\), we show that, given a neighborhood \(N\) of \(\widetilde{f}( y_{1})\), there is a neighborhood \(W\) of \(y_{1}\) such that \(\widetilde{f}( W) \subset N\). To begin, choose a path-connected neighborhood \(U\) of \(f( y_{1})\) that is evenly covered by \(p\). Break \(p\mkern1.5mu^{-1}( U)\) up into slices, and let \(V_{0}\) be the slice that contains the point \(\widetilde{f}( y_{1})\). Replacing \(U\) by a smaller neighborhood of \(f( y_{1})\) if necessary, we can assume that \(V_{0} \subset N\). Let \(p_{0} : V_{0} \rightarrow U\) be obtained by restricting \(p\); then \(p_{0}\) is a homeomorphism. Because \(f\) is continuous at \(y_{1}\) and \(Y\) is locally path connected, we can find a path-connected neighborhood \(W\) of \(y_{1}\) such that \(f( W) \subset U\). We shall show that \(\widetilde{f}( W) \subset {V}_{0}\); then our result is proved.
+To prove continuity of \(\widetilde{f}\) at the point \(y_{1}\) of \(Y\), we show that, given a neighborhood \(N\) of \(\widetilde{f}( y_{1})\), there is a neighborhood \(W\) of \(y_{1}\) such that \(\widetilde{f}( W) \subset N\). To begin, choose a path-connected neighborhood \(U\) of \(f\mkern3.7mu( y_{1})\) that is evenly covered by \(p\). Break \(p\mkern1.5mu^{-1}( U)\) up into slices, and let \(V_{0}\) be the slice that contains the point \(\widetilde{f}( y_{1})\). Replacing \(U\) by a smaller neighborhood of \(f\mkern3.7mu( y_{1})\) if necessary, we can assume that \(V_{0} \subset N\). Let \(p_{0} : V_{0} \rightarrow U\) be obtained by restricting \(p\); then \(p_{0}\) is a homeomorphism. Because \(f\) is continuous at \(y_{1}\) and \(Y\) is locally path connected, we can find a path-connected neighborhood \(W\) of \(y_{1}\) such that \(f\mkern3.7mu( W) \subset U\). We shall show that \(\widetilde{f}( W) \subset {V}_{0}\); then our result is proved.
 
 Given \(y \in W\), choose a path \(\beta\) in \(W\) from \(y_{1}\) to \(y\). Since \(\widetilde{f}\) is well defined, \(\widetilde{f}( y)\) can be obtained by taking the path \(\alpha * \beta\) from \(y_{0}\) to \(y\), lifting the path \(f \circ ( {\alpha * \beta })\) to a path in \(E\) beginning at \(e_{0}\), and letting \(\widetilde{f}( y)\) be the end point of this lifted path. Now \(\gamma\) is a lifting of \(\alpha\) that begins at \(e_{0}\). Since the path \(f \circ \beta\) lies in \(U\), the path \(\delta = p_0^{-1} \circ f \circ \beta\) is a lifting of it that begins at \(\widetilde{f}( y_{1})\). Then \(\gamma * \delta\) is a lifting of \(f \circ ( {\alpha * \beta })\) that begins at \(e_{0}\); it ends at the point \(\delta (1)\) of \(V_{0}\). Hence \(\widetilde{f}( W) \subset {V}_{0}\), as desired.
 
@@ -82,7 +80,6 @@ First, we lift \(f \circ \alpha\) to a path \(\gamma\) in \(E\) beginning at \(e
 \[
 f_{ * }( {{\pi }_{1}( {Y,y_{0}}) }) \subset {p}_{ * }( {{\pi }_{1}( {E,e_{0}}) }).
 \]
-
 Hence \([ {f \circ ( {\alpha * \bar{\beta }}) }]\) belongs to the image of \(p_{ * }\). \hyperref[thm:54.6]{Theorem 54.6} now implies that its lift \(\gamma * \delta\) is a loop in \(E\).
 
 It follows that \(\widetilde{f}\) is well defined. For \(\bar{\delta }\) is a lifting of \(f \circ \beta\) that begins at \(e_{0}\), and \(\gamma\) is a lifting of \(f \circ \alpha\) that begins at \(e_{0}\), and both liftings end at the same point of \(E\).
@@ -102,7 +99,6 @@ are equal. If \(h\) exists, it is unique.
 \[
 h_{ * }( {{\pi }_{1}( {E,e_{0}}) }) = {\pi }_{1}( {E^{\prime },e_0^{\prime }}).
 \]
-
 Since \(p^{\prime } \circ h = p\), we have \(H_{0} = H_0^{\prime }\).
 
 Now we prove the ``if'' part of the theorem; we assume that \(H_{0} = H_0^{\prime }\) and show that \(h\) exists. We shall apply the preceding lemma (four times!). Consider the maps
@@ -122,7 +118,7 @@ Now we prove the ``if'' part of the theorem; we assume that \(H_{0} = H_0^{\prim
 \end{center}
 \par\nopagebreak 
 
-Because \(p^{\prime }\) is a covering map and \(E\) is path connected and locally path connected, there exists a map \(h : E \rightarrow {E}^{\prime }\) with \(h( e_{0}) = e_0^{\prime }\) that is a lifting of \(p\) (that is, such that \(p^{\prime } \circ h = p)\). Reversing the roles of \(E\) and \(E^{\prime }\) in this argument, we see there is a map \(k : E^{\prime } \rightarrow E\) with \(k( e_0^{\prime }) = e_{0}\) such that \(p \circ k = p^{\prime }\). Now consider the maps
+\noindent Because \(p^{\prime }\) is a covering map and \(E\) is path connected and locally path connected, there exists a map \(h : E \rightarrow {E}^{\prime }\) with \(h( e_{0}) = e_0^{\prime }\) that is a lifting of \(p\) (that is, such that \(p^{\prime } \circ h = p)\). Reversing the roles of \(E\) and \(E^{\prime }\) in this argument, we see there is a map \(k : E^{\prime } \rightarrow E\) with \(k( e_0^{\prime }) = e_{0}\) such that \(p \circ k = p^{\prime }\). Now consider the maps
 
 % 交换图 com_79_2_b：几何取自原书实测（坐标 = 墨迹宽/1000，原书 y 向下故取负）
 % 尺寸/字号推导见 TopologyBook.sty 的 \munkrescomm
@@ -200,28 +196,28 @@ We conclude from the preceding theorem that every path-connected covering space 
 \end{exampleblock}
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Show that if \(n > 1\), every continuous map \(f : S^{n} \rightarrow {S}^{1}\) is nulhomotopic. [Hint: Use the lifting lemma.]
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that every continuous map \(f : P^{2} \rightarrow {S}^{1}\) is nulhomotopic.
 
  \item Find a continuous map of the torus into \(S^{1}\) that is not nulhomotopic.
  \end{enumerate}
 \item Let \(p : E \rightarrow B\) be a covering map; let \(p( e_{0}) = b_{0}\). Show that \(H_{0} =\) \(p_{ * }( {{\pi }_{1}( {E,e_{0}}) })\) is a normal subgroup of \({\pi }_{1}( {B,b_{0}})\) if and only if for every pair of points \(e_{1},e_{2}\) of \(p\mkern1.5mu^{-1}( b_{0})\), there is an equivalence \(h : E \rightarrow E\) with \(h( e_{1}) = e_{2}\).
 \item Let \(T = S^{1} \times {S}^{1}\), the torus. There is an isomorphism of \({\pi }_{1}( {T,b_{0} \times {b}_{0}})\) with \(\mathbb{Z} \times \mathbb{Z}\) induced by projections of \(T\) onto its two factors.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Find a covering space of \(T\) corresponding to the subgroup of \(\mathbb{Z} \times \mathbb{Z}\) generated by the element \(m \times 0\), where \(m\) is a positive integer.
  \item Find a covering space of \(T\) corresponding to the trivial subgroup of \(\mathbb{Z} \times \mathbb{Z}\).
  \item\index{Equivalence of covering maps!existence@existence}\index{Covering space!szz1@of $S^{1}$} Find a covering space of \(T\) corresponding to the subgroup of \(\mathbb{Z} \times \mathbb{Z}\) generated by \(m \times 0\) and \(0 \times n\), where \(m\) and \(n\) are positive integers.
  \end{enumerate}
 \item[*5.]\index{Covering space!torus@of torus}\index{Torus!coveringspaceof@covering space of} Let \(T = S^{1} \times {S}^{1}\) be the torus; let \(x_{0} = b_{0} \times {b}_{0}\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
- \item Prove the following: {\ThmBody Theorem.} {\ThmBody Every isomorphism of \({\pi }_{1}( {T,x_{0}})\) with itself is induced by a homeomorphism of \(T\) with itself that maps \(x_{0}\) to \(x_{0}\).} [Hint: Let \(p : \mathbb{R}^{2} \rightarrow T\) be the usual covering map. If \(A\) is a \(2 \times 2\) matrix with integer entries, the linear map \(T_{A} : \mathbb{R}^{2} \rightarrow {\mathbb{R}}^{2}\) with matrix \(A\) induces a continuous map \(f : T \rightarrow T\). Furthermore, \(f\) is a homeomorphism if \(A\) is invertible over the integers.]
- \item Prove the following: {\ThmBody Theorem.} {\ThmBody If \(E\) is a covering space of \(T\), then \(E\) is homeomorphic either to \(\mathbb{R}^{2}\), or to \(S^{1} \times \mathbb{R}\), or to \(T\).} [Hint: You may use the following result from algebra: If \(F\) is a free abelian group of rank 2 and \(N\) is a nontrivial subgroup, then there is a basis \(a_{1},a_{2}\) for \(F\) such that either (1) \(ma_{1}\) is a basis for \(N\), for some positive integer \(m\), or (2) \(ma_{1},na_{2}\) is a basis for \(N\), where \(m\) and \(n\) are positive integers.]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \item Prove the following: {\ThmHead Theorem.} {\ThmBody Every isomorphism of \({\pi }_{1}( {T,x_{0}})\) with itself is induced by a homeomorphism of \(T\) with itself that maps \(x_{0}\) to \(x_{0}\).} [Hint: Let \(p : \mathbb{R}^{2} \rightarrow T\) be the usual covering map. If \(A\) is a \(2 \times 2\) matrix with integer entries, the linear map \(T_{A} : \mathbb{R}^{2} \rightarrow {\mathbb{R}}^{2}\) with matrix \(A\) induces a continuous map \(f : T \rightarrow T\). Furthermore, \(f\) is a homeomorphism if \(A\) is invertible over the integers.]
+ \item Prove the following: {\ThmHead Theorem.} {\ThmBody If \(E\) is a covering space of \(T\), then \(E\) is homeomorphic either to \(\mathbb{R}^{2}\), or to \(S^{1} \times \mathbb{R}\), or to \(T\).} [Hint: You may use the following result from algebra: If \(F\) is a free abelian group of rank 2 and \(N\) is a nontrivial subgroup, then there is a basis \(a_{1},a_{2}\) for \(F\) such that either (1) \(ma_{1}\) is a basis for \(N\), for some positive integer \(m\), or (2) \(ma_{1},na_{2}\) is a basis for \(N\), where \(m\) and \(n\) are positive integers.]
  \end{enumerate}
-\item[*6.]\index{Topological group!coveringspaceof@covering space of} Prove the following: {\ThmBody Theorem.} {\ThmBody Let \(G\) be a topological group with multiplication operation \(m : G \times G \rightarrow G\) and identity element \(e\). Assume \(p : \widetilde{G} \rightarrow G\) is a covering map. Given \(\widetilde{e}\) with \(p( \widetilde{e}) = e\), there is a unique multiplication operation on \(\widetilde{G}\) that makes it into a topological group such that \(\widetilde{e}\) is the identity element and \(p\) is a homomorphism.} \textit{Proof.} Recall that, by our convention, \(G\) and \(\widetilde{G}\) are path connected and locally path connected.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+\item[*6.]\index{Topological group!coveringspaceof@covering space of} Prove the following: {\ThmHead Theorem.} {\ThmBody Let \(G\) be a topological group with multiplication operation \(m : G \times G \rightarrow G\) and identity element \(e\). Assume \(p : \widetilde{G} \rightarrow G\) is a covering map. Given \(\widetilde{e}\) with \(p( \widetilde{e}) = e\), there is a unique multiplication operation on \(\widetilde{G}\) that makes it into a topological group such that \(\widetilde{e}\) is the identity element and \(p\) is a homomorphism.} \textit{Proof.} Recall that, by our convention, \(G\) and \(\widetilde{G}\) are path connected and locally path connected.
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Let \(I : G \rightarrow G\) be the map \(I( g) = g\mkern1.5mu^{-1}\). Show there exist unique maps \(\widetilde{m} : \widetilde{G} \times \widetilde{G} \rightarrow \widetilde{G}\) and \(\widetilde{I} : \widetilde{G} \rightarrow \widetilde{G}\) with \(\widetilde{m}( {\widetilde{e} \times \widetilde{e}}) = \widetilde{e}\) and \(\widetilde{I}( \widetilde{e}) = \widetilde{e}\) such that \(p \circ \widetilde{m} = m \circ ( {p \times p})\) and \(p \circ \widetilde{I} = I \circ p\).
  \item Show the maps \(\widetilde{G} \rightarrow \widetilde{G}\) given by \(\widetilde{g} \rightarrow \widetilde{m}( {\widetilde{e} \times \widetilde{g}})\) and \(\widetilde{g} \rightarrow \widetilde{m}( {\widetilde{g} \times \widetilde{e}})\) equal the identity map of \(\widetilde{G}\). [Hint: Use the uniqueness part of Lemma 79.1.]
  \item Show the maps \(\widetilde{G} \rightarrow \widetilde{G}\) given by \(\widetilde{g} \rightarrow \widetilde{m}( {\widetilde{g} \times \widetilde{I}( \widetilde{g}) })\) and \(\widetilde{g} \rightarrow \widetilde{m}( {\widetilde{I}( \widetilde{g}) \times \widetilde{g}})\) map \(\widetilde{G}\) to \(\widetilde{e}\).
@@ -274,7 +270,8 @@ Now we show \(p_{0} : E_{0} \rightarrow B\) is a covering map. Given \(x \in B\)
 
 \begin{proof}
 	By our convention, \(X,Y\), and \(Z\) are path connected and locally path connected. Let \(x_{0} \in X\); set \(y_{0} = q( x_{0})\) and \(z_{0} = p( x_{0})\).
-\index{Composite:!coveringmaps@of covering maps}\index{Covering map!composite@composite}(a) Assume that \(p\) and \(r\) are covering maps. We show first that \(q\) is surjective. Given \(y \in Y\), choose a path \(\widetilde{\alpha }\) in \(Y\) from \(y_{0}\) to \(y\). Then \(\alpha = r \circ \widetilde{\alpha }\) is a path in \(Z\) beginning at \(z_{0}\); let \(\widetilde{\alpha }\) be a lifting of \(\alpha\) to a path in \(X\) beginning at \(x_{0}\). Then \(q \circ \widetilde{\alpha }\) is a lifting of \(\alpha\) to \(Y\) that begins at \(y_{0}\). By uniqueness of path liftings, \(\widetilde{\alpha } = q \circ \widetilde{\alpha }\). Then \(q\) maps the end point of \(\widetilde{\alpha }\) to the end point \(y\) of \(\widetilde{\alpha }\). Thus \(q\) is surjective.
+
+\index{Composite:!coveringmaps@of covering maps}\index{Covering map!composite@composite}(a) Assume that \(p\) and \(r\) are covering maps. We show first that \(q\) is surjective. Given \(y \in Y\), choose a path \(\bar{\alpha }\) in \(Y\) from \(y_{0}\) to \(y\). Then \(\alpha = r \circ \bar{\alpha }\) is a path in \(Z\) beginning at \(z_{0}\); let \(\widetilde{\alpha }\) be a lifting of \(\alpha\) to a path in \(X\) beginning at \(x_{0}\). Then \(q \circ \widetilde{\alpha }\) is a lifting of \(\alpha\) to \(Y\) that begins at \(y_{0}\). By uniqueness of path liftings, \(\bar{\alpha } = q \circ \widetilde{\alpha }\). Then \(q\) maps the end point of \(\widetilde{\alpha }\) to the end point \(y\) of \(\bar{\alpha }\). Thus \(q\) is surjective.
 
 Given \(y \in Y\), we find a neighborhood of \(y\) that is evenly covered by \(q\). Let \(z =\) \(r( y)\). Since \(p\) and \(r\) are covering maps, we can find a path-connected neighborhood \(U\) of \(z\) that is evenly covered by both \(p\) and \(r\). Let \(V\) be the slice of \(r\mkern1.5mu^{-1}( U)\) that contains the point \(y\); we show \(V\) is evenly covered by \(q\). Let \(\{ U_{\alpha }\}\) be the collection of slices of \(p\mkern1.5mu^{-1}( U)\). Now \(q\) maps each set \(U_{\alpha }\) into the set \(r\mkern1.5mu^{-1}( U)\); because \(U_{\alpha }\) is connected, it must be mapped by \(q\) into a single one of the slices of \(r\mkern1.5mu^{-1}( U)\). Therefore, \(q\mkern1.5mu^{-1}( V)\) equals the union of those slices \(U_{\alpha }\) that are mapped by \(q\) into \(V\). It is easy to see that each such \(U_{\alpha }\) is mapped homeomorphically \textit{onto} \(V\) by \(q\). For let \(p_{0},q_{0},r_{0}\) be the maps obtained by restricting \(p,q\), and \(r\), respectively, as indicated in the following diagram:
 
@@ -318,7 +315,7 @@ Let \(\{ U_{\alpha }\}\) be the collection of slices of \(p\mkern1.5mu^{-1}( U)\
 \end{center}
 \par\nopagebreak 
 
-obtained by restricting \(p,q\), and \(r\). Because \(p_{0}\) and \(q_{0}\) are homeomorphisms, so is \(r_{0}\).
+\noindent obtained by restricting \(p,q\), and \(r\). Because \(p_{0}\) and \(q_{0}\) are homeomorphisms, so is \(r_{0}\).
 \end{proof}
 \begin{theorem}
 \label{thm:\thetheorem}
@@ -366,7 +363,7 @@ i_{ * } : {\pi }_{1}( {U,b_{0}}) \rightarrow {\pi }_{1}( {B,b_{0}}).
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-\index{Infinite earring!nouniversalcovering@no universal covering}	Let \(X\) be our familiar ``infinite earring'' in the plane, where \(C_{n}\) is the circle of radius \(1/n\) in the plane with center at the point \(( {1/n,0})\), then \(X\) is the union of the circles \(C_{n}\). Let \(b_{0}\) be the origin; we show that if \(U\) is any neighborhood of \(b_{0}\) in \(X\), then the homomorphism of fundamental groups induced by inclusion \(i : U \rightarrow X\) is not trivial.
+\index{Infinite earring!nouniversalcovering@no universal covering}	Let \(X\) be our familiar ``infinite earring'' in the plane, if \(C_{n}\) is the circle of radius \(1/n\) in the plane with center at the point \(( {1/n,0})\), then \(X\) is the union of the circles \(C_{n}\). Let \(b_{0}\) be the origin; we show that if \(U\) is any neighborhood of \(b_{0}\) in \(X\), then the homomorphism of fundamental groups induced by inclusion \(i : U \rightarrow X\) is not trivial.
 
 Given \(n\), there is a retraction \(r : X \rightarrow {C}_{n}\) obtained by letting \(r\) map each circle \(C_{i}\) for \(i \neq n\) to the point \(b_{0}\). Choose \(n\) large enough that \(C_{n}\) lies in \(U\). Then in the following diagram of homomorphisms induced by inclusion, \(j_{ * }\) is injective, hence \(i_{ * }\) cannot be trivial.
 
@@ -381,7 +378,7 @@ Given \(n\), there is a retraction \(r : X \rightarrow {C}_{n}\) obtained by let
 	%    放大 y 后 ar 与原书一致。这是本图特有的一处经验修正。
 	\munkrescomm{0.4000}{%
 		\node (Cn) at ( 106.2,  -76.8) {$\pi_1(C_n,b_0)$};
-		\node (Xn) at ( 871.5,  -76.8) {$\pi_1(X,b_0)$};
+		\node (Xn) at ( 871.5,  -76.8) {$\pi_1(\mkern0.65muX,b_0)$};
 		\node (Un) at ( 497.6, -388.3) {$\pi_1(U,b_0)$};   % x 由 524.1 左移：原书 π₁(U,b₀) 墨迹中心在两上节点中点（偏离 +0.8% 顶边跨度），524.1 时偏离 +4.6%
 		\draw[->] (Cn) -- node[inner sep=0pt,above=3.5pt,pos=.5] {$j_*$} (Xn);
 		\draw[->] (Cn) -- node[inner sep=0pt,below left=3pt,pos=.5] {$k_*$} (Un);   % below right 会让标签朝右下展开、正好跨过下行的线
@@ -397,31 +394,36 @@ It follows that even though \(X\) is path connected and locally path connected, 
 \end{proof}
 \section*{Exercise}
 
-1. Let \(q : X \rightarrow Y\) and \(r : Y \rightarrow Z\) be maps; let \(p = r \circ q\).
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
+\item[\textbf{1.}] Let \(q : X \rightarrow Y\) and \(r : Y \rightarrow Z\) be maps; let \(p = r \circ q\).
 
-\index{Composite:!coveringmaps@of covering maps}\index{Covering map!composite@composite}(a) Let \(q\) and \(r\) be covering maps. Show that if \(Z\) has a universal covering space, then \(p\) is a covering map. Compare Exercise 4 of \S\ 53.
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\index{Composite:!coveringmaps@of covering maps}\index{Covering map!composite@composite}
+\item[\textbf{(a)}] Let \(q\) and \(r\) be covering maps. Show that if \(Z\) has a universal covering space, then \(p\) is a covering map. Compare Exercise 4 of \S53.
 
-*(b) Give an example where \(q\) and \(r\) are covering maps but \(p\) is not.
+\item[\textbf{*(b)}] Give an example where \(q\) and \(r\) are covering maps but \(p\) is not.
+\end{enumerate}
+\end{enumerate}
 
 \index{Classification:!coveringtransformations@of covering transformations}\booksection*{81}{Covering Transformations}
 
 \index{Group of covering transformations}\index{Covering transformation}\index{C(E, p, B)}Given a covering map \(p : E \rightarrow B\), it is of some interest to consider the set of all equivalences of this covering space with \textit{itself}. Such an equivalence is called a \textbf{\textsl{covering transformation}}. Composites and inverses of covering transformations are covering transformations, so this set forms a group; it is called the \textbf{\textsl{group of covering transformations}} and denoted \(\mathcal{C}( {E,p,B})\).
 
-Throughout this section, we shall assume that \(p : E \rightarrow B\) is a covering map with \(p( e_{0}) = b_{0}\); and we shall let \(H_{0} = p_{ * }( {{\pi }_{1}( {E,e_{0}}) })\). We shall show that the group \(\mathcal{C}( {E,p,B})\) is completely determined by the group \({\pi }_{1}( {B,b_{0}})\) and the subgroup \(H_{0}\). Specifically, we shall show that if \(N( H_{0})\) is the largest subgroup of \({\pi }_{1}( {B,b_{0}})\) of which \(H_{0}\) is a normal subgroup, then \(\mathcal{C}( {E,p,B})\) is isomorphic to \(N( H_{0}) /H_{0}\).
+Throughout this section, we shall assume that \(p : E \rightarrow B\) is a covering map with \(p( e_{0}) = b_{0}\); and we shall let \(H_{0} = p_{ * }( {{\pi }_{1}( {E,e_{0}}) })\). We shall show that the group \(\mathcal{C}( {E,p,B})\) is completely determined by the group \({\pi }_{1}( {B,b_{0}})\) and the subgroup \(H_{0}\). Specifically, we shall show that if \(N\mkern2.0mu( H_{0})\) is the largest subgroup of \({\pi }_{1}( {B,b_{0}})\) of which \(H_{0}\) is a normal subgroup, then \(\mathcal{C}( {E,p,B})\) is isomorphic to \(N\mkern2.0mu( H_{0}) /H_{0}\).
 
-We define \(N( H_{0})\) formally as follows:
+We define \(N\mkern2.0mu( H_{0})\) formally as follows:
 
 \begin{definition}
 \index{Normalizer}	If \(H\) is a subgroup of the group \(G\), then the \textbf{\textsl{normalizer}} of \(H\) in \(G\) is the subset of \(G\) defined by the equation
 
 \[
-N( H) = \{ {g \mid {gH}g\mkern1.5mu^{-1} = H}\}.
+N\mkern2.0mu( H) = \{ {g \mid {gH}g\mkern1.5mu^{-1} = H}\}.
 \]
 \end{definition}
 
-It is easy to see that \(N( H)\) is a subgroup of \(G\). It follows from the definition that it contains \(H\) as a normal subgroup and is the largest such subgroup of \(G\).
+\noindent It is easy to see that \(N\mkern2.0mu( H)\) is a subgroup of \(G\). It follows from the definition that it contains \(H\) as a normal subgroup and is the largest such subgroup of \(G\).
 
-The correspondence between the groups \(N( H_{0}) /H_{0}\) and \(\mathcal{C}( {E,p,B})\) is established by using the lifting correspondence of \S\ 54 and the results about the existence of equivalences proved in \S\ 79. We make the following definition:
+The correspondence between the groups \(N\mkern2.0mu( H_{0}) /H_{0}\) and \(\mathcal{C}( {E,p,B})\) is established by using the lifting correspondence of \S54 and the results about the existence of equivalences proved in \S79. We make the following definition:
 
 \begin{definition}
 	Given \(p : E \rightarrow B\) with \(p( e_{0}) = b_{0}\), let \(F\) be the set \(F = p\mkern1.5mu^{-1}( b_{0})\). Let
@@ -439,19 +441,19 @@ be the lifting correspondence of \hyperref[thm:54.6]{Theorem 54.6}; it is a bije
 
 \begin{lemma}
 \label{lem:\thetheorem}
-	The image of the map \(\Psi\) equals the image under \(\Phi\) of the subset \(N( H_{0}) /H_{0}\) of \({\pi }_{1}( {B,b_{0}}) /H_{0}\).
+	The image of the map \(\Psi\) equals the image under \(\Phi\) of the subset \(N\mkern2.0mu( H_{0}) /H_{0}\) of \({\pi }_{1}( {B,b_{0}}) /H_{0}\).
 \end{lemma}
 
 \begin{proof}
-	Recall that the lifting correspondence \(\phi : {\pi }_{1}( {B,b_{0}}) \rightarrow F\) is defined as follows: Given a loop \(\alpha\) in \(B\) at \(b_{0}\), let \(\gamma\) be its lift to \(E\) beginning at \(e_{0}\); let \(e_{1} = \gamma (1)\); and define \(\phi\) by setting \(\phi ( [ \alpha ] ) = e_{1}\). To prove the lemma, we need to show that there is a covering transformation \(h : E \rightarrow E\) with \(h( e_{0}) = e_{1}\) if and only if \([ \alpha ] \in N( H_{0})\).
-This is easy. \hyperref[lem:79.1]{Lemma 79.1} tells us that \(h\) exists if and only if \(H_{0} = H_{1}\), where \(H_{1} = p_{ * }( {{\pi }_{1}( {E,e_{1}}) })\). And \hyperref[lem:79.3]{Lemma 79.3} tells us that \([ \alpha ] * H_{1} * {[ \alpha ] }^{-1} = H_{0}\). Hence \(h\) exists if and only if \([ \alpha ] * H_{0} * {[ \alpha ] }^{-1} = H_{0}\), which is simply the statement that \([ \alpha ] \in\) \(N( H_{0})\).
+	Recall that the lifting correspondence \(\phi : {\pi }_{1}( {B,b_{0}}) \rightarrow F\) is defined as follows: Given a loop \(\alpha\) in \(B\) at \(b_{0}\), let \(\gamma\) be its lift to \(E\) beginning at \(e_{0}\); let \(e_{1} = \gamma (1)\); and define \(\phi\) by setting \(\phi ( [ \alpha ] ) = e_{1}\). To prove the lemma, we need to show that there is a covering transformation \(h : E \rightarrow E\) with \(h( e_{0}) = e_{1}\) if and only if \([ \alpha ] \in N\mkern2.0mu( H_{0})\).
+This is easy. \hyperref[lem:79.1]{Lemma 79.1} tells us that \(h\) exists if and only if \(H_{0} = H_{1}\), where \(H_{1} = p_{ * }( {{\pi }_{1}( {E,e_{1}}) })\). And \hyperref[lem:79.3]{Lemma 79.3} tells us that \([ \alpha ] * H_{1} * {[ \alpha ] }^{-1} = H_{0}\). Hence \(h\) exists if and only if \([ \alpha ] * H_{0} * {[ \alpha ] }^{-1} = H_{0}\), which is simply the statement that \([ \alpha ] \in\) \(N\mkern2.0mu( H_{0})\).
 \end{proof}
 \begin{theorem}
 \label{thm:\thetheorem}
 	The bijection
 
 \[
-{\Phi }^{-1} \circ \Psi : \mathcal{C}( {E,p,B}) \rightarrow N( H_{0}) /H_{0}
+{\Phi }^{-1} \circ \Psi : \mathcal{C}( {E,p,B}) \rightarrow N\mkern2.0mu( H_{0}) /H_{0}
 \]
 is an isomorphism of groups.
 \end{theorem}
@@ -508,7 +510,7 @@ Since \(\delta\) is a path from \(e_{0}\) to \(e_{2}\), the path \(h \circ \delt
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-\index{Covering space!regular@regular}	For an example at the other extreme, consider the covering space of the figure eight indicated in \hyperref[fig:81.2]{Figure 81.2}. (We considered this covering earlier, in \S\ 60. The \(x\)-axis is wrapped around the circle \(A\) and the \(y\)-axis is wrapped around \(B\). The circles \(A_{i}\) and \(B_{i}\) are mapped homeomorphically onto \(A\) and \(B\), respectively.) In this case, we show that the group \(\mathcal{C}( {E,p,B})\) is trivial.
+\index{Covering space!regular@regular}	For an example at the other extreme, consider the covering space of the figure eight indicated in \hyperref[fig:81.2]{Figure 81.2}. (We considered this covering earlier, in \S60. The \(x\)-axis is wrapped around the circle \(A\) and the \(y\)-axis is wrapped around \(B\). The circles \(A_{i}\) and \(B_{i}\) are mapped homeomorphically onto \(A\) and \(B\), respectively.) In this case, we show that the group \(\mathcal{C}( {E,p,B})\) is trivial.
 
 In general, if \(h : E \rightarrow E\) is a covering transformation, then any loop in the base space that lifts to a loop in \(E\) at \(e_{0}\) also lifts to a loop when the lift begins at \(h( e_{0})\). In the present case, a loop that generates the fundamental group of \(A\) lifts to a non-loop when the lift is based at \(e_{0}\) and lifts to a loop when it is based at any other point of \(p\mkern1.5mu^{-1}( b_{0})\) lying on the \(y\)-axis. Similarly, a loop that generates the fundamental group of \(B\) lifts to a non-loop beginning at \(e_{0}\) and to a loop beginning at any other point of \(p\mkern1.5mu^{-1}( b_{0})\) lying on the \(x\)-axis. It follows that \(h( e_{0}) = e_{0}\), so that \(h\) is the identity map.
 
@@ -533,6 +535,7 @@ In general, if \(h : E \rightarrow E\) is a covering transformation, then any lo
 
 \begin{proof}
 	We show \(\pi\) is an open map. If \(U\) is open in \(X\), then \({\pi }^{-1}\pi ( U)\) is the union of the open sets \(g( U)\) of \(X\), for \(g \in G\). Hence \({\pi }^{-1}\pi ( U)\) is open in \(X\), so that \(\pi ( U)\) is open in \(X/G\) by definition. Thus \(\pi\) is open.
+
 Step 1. We suppose that the action of \(G\) is properly discontinuous and show that \(\pi\) is a covering map. Given \(x \in X\), let \(U\) be a neighborhood of \(x\) such that \(g_{0}( U)\) and \(g_{1}( U)\) are disjoint whenever \(g_{0} \neq {g}_{1}\). Then \(\pi ( U)\) is evenly covered by \(\pi\). Indeed, \({\pi }^{-1}\pi ( U)\) equals the union of the disjoint open sets \(g( U)\), for \(g \in G\), each of which contains at most one point of each orbit. Therefore, the map \(g( U) \rightarrow \pi ( U)\) obtained by restricting \(\pi\) is bijective; being continuous and open, it is a homeomorphism. The sets \(g( U)\), for \(g \in G\), thus form a partition of \({\pi }^{-1}\pi ( U)\) into slices.
 
 Step 2. We suppose now that \(\pi\) is a covering map and show that the action of \(G\) is properly discontinuous. Given \(x \in X\), let \(V\) be a neighborhood of \(\pi (x)\) that is evenly covered by \(\pi\). Partition \({\pi }^{-1}( V)\) into slices; let \(U_{\alpha }\) be the slice containing \(x\). Given \(g \in G\) with \(g \neq e\), the set \(g( U_{\alpha })\) must be disjoint from \(U_{\alpha }\), for otherwise, two points of \(U_{\alpha }\) would belong to the same orbit and the restriction of \(\pi\) to \(U_{\alpha }\) would not be injective. It follows that the action of \(G\) is properly discontinuous.
@@ -576,22 +579,22 @@ It follows that \(\pi\) is regular. Indeed, for any two points \(x_{1}\) and \(x
 \end{exampleblock}
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Find a group \(G\) of homeomorphisms of the torus \(T\) having order 2 such that \(T/G\) is homeomorphic to the torus.
 
  \item Find a group \(G\) of homeomorphisms of \(T\) having order 2 such that \(T/G\) is homeomorphic to the Klein bottle.
  \end{enumerate}
 \item Let \(X = A \vee B\) be the wedge of two circles.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Let \(E\) be the space pictured in \hyperref[fig:81.4]{Figure 81.4}; let \(p : E \rightarrow X\) wrap each arc \(A_{1}\) and \(A_{2}\) around \(A\) and map \(B_{1}\) and \(B_{2}\) homeomorphically onto \(B\). Show \(p\) is a regular covering map.
  \item\index{Figure-eight space!coveringspace@covering space}\index{Covering space!figureeight@of figure eight} Determine the group of covering transformations of the covering of \(X\) indicated in \hyperref[fig:81.5]{Figure 81.5}. Is this covering regular? \munkresfig[1.0]{81.4}[Figure 81.4] \munkresfig[0.7]{81.5}[Figure 81.5]
  \item Repeat (b) for the covering pictured in \hyperref[fig:81.6]{Figure 81.6}. \munkresfig[1.0]{81.6}[Figure 81.6]
  \item Repeat (b) for the covering pictured in \hyperref[fig:81.7]{Figure 81.7}. \munkresfig[1.0]{81.7}[Figure 81.7]
  \end{enumerate}
 \item Let \(p : X \rightarrow B\) be a covering map (not necessarily regular); let \(G\) be its group of covering transformations.
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that the action of \(G\) on \(X\) is properly discontinuous.
  \item Let \(\pi : X \rightarrow X/G\) be the projection map. Show there is a covering map \(k : X/G \rightarrow B\) such that \(k \circ \pi = p\). % 交换图 81.7_comm：几何取自原书实测（坐标 = 墨迹宽/1000，原书 y 向下故取负）
 % 尺寸/字号推导见 TopologyBook.sty 的 \munkrescomm
@@ -611,14 +614,14 @@ It follows that \(\pi\) is regular. Indeed, for any two points \(x_{1}\) and \(x
 \index{Fixed-point-free action} \end{enumerate}
 \item Let \(G\) be a group of homeomorphisms of \(X\). The action of \(G\) on \(X\) is said to be \textbf{\textsl{fixed-point free}} if no element of \(G\) other than the identity \(e\) has a fixed point. Show that if \(X\) is Hausdorff, and if \(G\) is a finite group of homeomorphisms of \(X\) whose action is fixed-point free, then the action of \(G\) is properly discontinuous.
 \item Consider \(S^{3}\) as the space of all pairs of complex numbers \(( {z_{1},z_{2}})\) satisfying the equation \({| z_{1}| }^{2} + {| z_{2}| }^{2} = 1\). Given relatively prime positive integers \(n\) and \(k\), define \(h : S^{3} \rightarrow {S}^{3}\) by the equation \[ h( {z_{1},z_{2}}) = ( {z_{1}e^{{2\pi i}/n},z_{2}e^{{2\pi ik}/n}}). \]
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item\index{Lens space} Show that \(h\) generates a subgroup \(G\) of the homeomorphism group of \(S^{3}\) that is cyclic of order \(n\), and that only the identity element of \(G\) has a fixed point. The orbit space \(S^{3}/G\) is called the lens space \(L( {n,k})\).
  \item Show that if \(L( {n,k})\) and \(L( {n^{\prime },k^{\prime }})\) are homeomorphic, then \(n = n^{\prime }\). [It is a theorem that \(L( {n,k})\) and \(L( {n^{\prime },k^{\prime }})\) are homeomorphic if and only if \(n = n^{\prime }\) and either \(k \equiv {k}^{\prime }( {\;\operatorname{mod}\;n})\) or \(kk^{\prime } \equiv 1( {\;\operatorname{mod}\;n})\). The proof is decidedly nontrivial.]
  \item Show that \(L( {n,k})\) is a compact 3-manifold.
  \end{enumerate}
-\item Prove the following: {\ThmBody Theorem.} {\ThmBody Let \(X\) be a locally compact Hausdorff space; let \(G\) be a group of homeomorphisms of \(X\) such that the action of \(G\) is fixed-point free. Suppose that for each compact subspace \(C\) of \(X\), there are only finitely many elements \(g\) of \(G\) such that the intersection \(C \cap g( C)\) is nonempty. Then the action of \(G\) is properly discontinuous, and \(X/G\) is locally compact Hausdorff.} \textit{Proof.}
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
- \item\index{Figure-eight space!coveringspace@covering space}\index{Covering space!figureeight@of figure eight} For each compact subspace \(C\) of \(X\), show that the union of the sets \(g( C)\), for \(g \in G\), is closed in \(X\). [\textit{Hint}: If \(U\) is a neighborhood of \(x\) with \(\widetilde{U}\) compact, then \(\bar{U} \cup C\) intersects \(g( {\bar{U} \cup C})\) for only finitely many \(g\).]
+\item Prove the following: {\ThmHead Theorem.} {\ThmBody Let \(X\) be a locally compact Hausdorff space; let \(G\) be a group of homeomorphisms of \(X\) such that the action of \(G\) is fixed-point free. Suppose that for each compact subspace \(C\) of \(X\), there are only finitely many elements \(g\) of \(G\) such that the intersection \(C \cap g( C)\) is nonempty. Then the action of \(G\) is properly discontinuous, and \(X/G\) is locally compact Hausdorff.} \textit{Proof.}
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \item\index{Figure-eight space!coveringspace@covering space}\index{Covering space!figureeight@of figure eight} For each compact subspace \(C\) of \(X\), show that the union of the sets \(g( C)\), for \(g \in G\), is closed in \(X\). [{\ThmHead Hint}: If \(U\) is a neighborhood of \(x\) with \(\widetilde{U}\) compact, then \(\bar{U} \cup C\) intersects \(g( {\bar{U} \cup C})\) for only finitely many \(g\).]
  \item Show \(X/G\) is Hausdorff.
  \item Show the action of \(G\) is properly discontinuous.
  \item Show \(X/G\) is locally compact.
@@ -628,7 +631,7 @@ It follows that \(\pi\) is regular. Indeed, for any two points \(x_{1}\) and \(x
 
 We have shown that corresponding to each covering map \(p : E \rightarrow B\) is a conjugacy class of subgroups of \({\pi }_{1}( {B,b_{0}})\), and that two such covering maps are equivalent if and only if they correspond to the same such class. Thus, we have an injective correspondence from equivalence classes of coverings of \(B\) to conjugacy classes of subgroups of \({\pi }_{1}( {B,b_{0}})\). Now we ask the question whether this correspondence is surjective, that is, whether for every conjugacy class of subgroups of \({\pi }_{1}( {B,b_{0}})\), there exists a covering of \(B\) that corresponds to this class.
 
-\index{Covering space!existence@existence}The answer to this question is ``no,'' in general. In \S\ 80, we gave an example of a path-connected, locally path-connected space \(B\) that had no simply connected covering space, that is, that had no covering space corresponding to the class of the trivial subgroup. This example relied on \hyperref[lem:80.4]{Lemma 80.4}, which gave a condition that any space having a simply connected covering space must satisfy. We now introduce this condition formally.
+\index{Covering space!existence@existence}The answer to this question is ``no,'' in general. In \S80, we gave an example of a path-connected, locally path-connected space \(B\) that had no simply connected covering space, that is, that had no covering space corresponding to the class of the trivial subgroup. This example relied on \hyperref[lem:80.4]{Lemma 80.4}, which gave a condition that any space having a simply connected covering space must satisfy. We now introduce this condition formally.
 
 \begin{definition}
 	A space \(B\) is said to be \textbf{\textsl{semilocally simply connected}} if for each \(b \in B\), there is a neighborhood \(U\) of \(b\) such that the homomorphism
@@ -668,12 +671,12 @@ Since \(B\) is path connected, \(p\) is surjective. We shall topologize \(E\) so
 
 We first note two facts:
 
-\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\arabic*), align=left]
+\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\arabic*)]
 \item If \([ \alpha ] = [ \beta ]\), then \({\alpha }^{\# } = {\beta }^{\# }\).
 \item If \({\alpha }^{\# } = {\beta }^{\# }\), then \({( \alpha * \delta ) }^{\# } = {( \beta * \delta ) }^{\# }\) for any path \(\delta\) in \(B\) beginning at \(\alpha (1)\).
 \end{enumerate}
 
-The first follows by noting that if \([ \alpha ] = [ \beta ]\), then \([ {\alpha * \bar{\beta }}]\) is the identity element, which belongs to \(H\). The second follows by noting that \(\alpha * \delta\) and \(\beta * \delta\) end at the same point of \(B\), and
+\noindent The first follows by noting that if \([ \alpha ] = [ \beta ]\), then \([ {\alpha * \bar{\beta }}]\) is the identity element, which belongs to \(H\). The second follows by noting that \(\alpha * \delta\) and \(\beta * \delta\) end at the same point of \(B\), and
 
 \[
 [ {( {\alpha * \delta }) * \overline{( \beta * \delta ) }}] = [ {( {\alpha * \delta }) * ( {\bar{\delta } * \bar{\beta }}) }] = [ {\alpha * \bar{\beta }}] ,
@@ -687,7 +690,6 @@ Let \(\alpha\) be any element of \(\mathcal{P}\), and let \(U\) be any path-conn
 \[
 B( {U,\alpha }) = \{ {{( \alpha * \delta ) }^{\# } \mid \delta \text{ is a path in }U\text{ beginning at }\alpha (1) }\}.
 \]
-
 Note that \({\alpha }^{\# }\) is an element of \(B( {U,\alpha })\), since if \(b = \alpha (1)\), then \({\alpha }^{\# } = {( \alpha * e_{b}) }^{\# }\), this element belongs to \(B( {U,\alpha })\) by definition. We assert that the sets \(B( {U,\alpha })\) form a basis for a topology on \(E\).
 
 First, we show that if \({\beta }^{\# } \in B( {U,\alpha })\), then \({\alpha }^{\# } \in B( {U,\beta })\) and \(B( {U,\alpha }) = B( {U,\beta })\).
@@ -738,7 +740,6 @@ It follows that \(p : E \rightarrow B\) is a covering map in the sense used in e
 \[
 {\alpha }_{c}( t) = \alpha ( {tc}) \;\text{ for }\;0 \leq t \leq 1.
 \]
-
 Then \({\alpha }_{c}\) is the ``portion'' of \(\alpha\) that runs from \(\alpha ( 0)\) to \(\alpha ( c)\). In particular, \({\alpha }_{0}\) is the constant path at \(b_{0}\), and \({\alpha }_{1}\) is the path \(\alpha\) itself. We define \(\widetilde{\alpha } : I \rightarrow E\) by the equation
 
 \[
@@ -756,7 +757,6 @@ So suppose \(| {c - d}| < \epsilon\). Take first the case where \(d > c\). Set \
 \[
 \widetilde{\alpha }( d) = {( {\alpha }_{d}) }^{\# } = {( {\alpha }_{c} * \delta ) }^{\# }.
 \]
-
 Since \(\delta\) lies in \(U\), we have \(\widetilde{\alpha }( d) \in B( {U,{\alpha }_{c}})\), as desired. If \(d < c\), set \(\delta = {\delta }_{d,c}\) and proceed similarly.
 
 \textit{Step 6. The map \(p : E \rightarrow B\) is a covering map.} We need only verify that \(E\) is path connected, and this is easy. For if \({\alpha }^{\# }\) is any point of \(E\), then the lift \(\widetilde{\alpha }\) of the path \(\alpha\) is a path in \(E\) from \(e_{0}\) to \({\alpha }^{\# }\).
@@ -769,7 +769,7 @@ Since \(\delta\) lies in \(U\), we have \(\widetilde{\alpha }( d) \in B( {U,{\al
 \end{corollary}
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Show that a simply connected space is semilocally simply connected.
 \item\index{Infinite earring!fundamentalgroup@fundamental group}\index{Cone} Let \(X\) be the infinite earring in \(\mathbb{R}^{2}\). (See \exrefs{80}{1}.) Let \(C( X)\) be the subspace of \(\mathbb{R}^{3}\) that is the union of all line segments joining points of \(X \times 0\) to the point \(p = ( {0,0,1})\). It is called the \textbf{\textsl{cone}} on \(X\). Show that \(C( X)\) is simply connected, but is not locally simply connected at the origin.
 \end{enumerate}
@@ -777,45 +777,51 @@ Since \(\delta\) lies in \(U\), we have \(\widetilde{\alpha }( d) \in B( {U,{\al
 
 \index{Fundamental group!whenuncountable@when uncountable}\index{Fundamental group!whenfinitelygenerated@when finitely generated}\index{Fundamental group!whencountable@when countable}\index{Fundamental group!infiniteearring@of infinite earring}The results of the preceding section tell us that the appropriate hypotheses for classifying the covering spaces of \(B\) are that \(B\) is path connected, locally path connected, and semilocally simply connected. We now show that they are also the correct hypotheses for studying the relation between various topological properties of \(B\) and the fundamental group of \(B\).
 
-1. Let \(X\) be a space; let \(\mathcal{A}\) be an open covering of \(X\). Under what conditions does there exist an open covering \(\mathcal{B}\) of \(X\) refining \(\mathcal{A}\) such that for each pair \(B,B^{\prime }\) of elements of \(\mathcal{B}\) that have nonempty intersection, the union \(B \cup {B}^{\prime }\) lies in an element of \(\mathcal{A}\)?
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
+\item[\textbf{1.}] Let \(X\) be a space; let \(\mathcal{A}\) be an open covering of \(X\). Under what conditions does there exist an open covering \(\mathcal{B}\) of \(X\) refining \(\mathcal{A}\) such that for each pair \(B,B^{\prime }\) of elements of \(\mathcal{B}\) that have nonempty intersection, the union \(B \cup {B}^{\prime }\) lies in an element of \(\mathcal{A}\)?
 
-(a) Show that such a covering \(\mathcal{B}\) exists if \(X\) is metrizable. [\textit{Hint}: Choose \(\epsilon (x)\) so \(B( {x,{3\epsilon }(x) })\) lies in an element of \(\mathcal{A}\). Let \(\mathcal{B}\) consist of the open sets \(B( {x,\epsilon (x) })\).]
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(a)}] Show that such a covering \(\mathcal{B}\) exists if \(X\) is metrizable. [{\ThmHead Hint}: Choose \(\epsilon (x)\) so \(B( {x,{3\epsilon }(x) })\) lies in an element of \(\mathcal{A}\). Let \(\mathcal{B}\) consist of the open sets \(B( {x,\epsilon (x) })\).]
 
-(b) Show that such a covering exists if \(X\) is compact Hausdorff. [\textit{Hint}: Let \(A_{1},\ldots ,A_{n}\) be a finite subcollection of \(\mathcal{A}\) that covers \(X\). Choose an open covering \(C_{1},\ldots ,C_{n}\) of \(X\) such that \(\bar{C}_{i} \subset {A}_{i}\) for each \(i\). For each nonempty subset \(J\) of \(\{ 1,\ldots, n\}\), consider the set
+\item[\textbf{(b)}] Show that such a covering exists if \(X\) is compact Hausdorff. [{\ThmHead Hint}: Let \(A_{1},\ldots ,A_{n}\) be a finite subcollection of \(\mathcal{A}\) that covers \(X\). Choose an open covering \(C_{1},\ldots ,C_{n}\) of \(X\) such that \(\bar{C}_{i} \subset {A}_{i}\) for each \(i\). For each nonempty subset \(J\) of \(\{ 1,\ldots, n\}\), consider the set
 
 \[
 B_{J} = \mathop{\bigcap }\limits_{{j \in J}}A_{j} - \mathop{\bigcup }\limits_{{j \notin J}}\bar{C}_{j}.
 \]
+\end{enumerate}
 
-\index{Infinite earring!fundamentalgroup@fundamental group}\index{Fundamental group!whenuncountable@when uncountable}\index{Fundamental group!infiniteearring@of infinite earring}\index{Covering space!topologicalproperties@topological properties}2. Prove the following:
+\index{Infinite earring!fundamentalgroup@fundamental group}\index{Fundamental group!whenuncountable@when uncountable}\index{Fundamental group!infiniteearring@of infinite earring}\index{Covering space!topologicalproperties@topological properties}
+\item[\textbf{2.}] Prove the following:
 
-{\ThmBody Theorem.}
+{\ThmHead Theorem.}
 \index{Fundamental group!whencountable@when countable}	{\ThmBody Let \(X\) be a space that is path connected, locally path connected, and semilocally simply connected. If \(X\) is regular with a countable basis, then \({\pi }_{1}( {X,x_{0}})\) is countable.}
 
 \textsl{Proof.}
 	Let \(\mathcal{A}\) be a covering of \(X\) by path-connected open sets \(A\) such that for each \(A \in \mathcal{A}\) and each \(a \in A\), the homomorphism \({\pi }_{1}( {A,a}) \rightarrow {\pi }_{1}( {X,a})\) induced by inclusion is trivial. Let \(\mathcal{B}\) be a countable open covering of \(X\) by nonempty path-connected sets that satisfies the conditions of Exercise 1. Choose a point \(p( B) \in B\) for each \(B \in \mathcal{B}\). For each pair \(B,B^{\prime }\) of elements of \(\mathcal{B}\) for which \(B \cap {B}^{\prime } \neq \varnothing\), choose a path \(g( {B,B^{\prime }})\) in \(B \cup {B}^{\prime }\) from \(p( B)\) to \(p( B^{\prime })\). We call the path \(g( {B,B^{\prime }})\) a \textit{select path}.
 Let \(B_{0}\) be a fixed element of \(\mathcal{B}\); let \(x_{0} = p( B_{0})\). Show that if \(f\) is a loop in \(X\) based at \(x_{0}\), then \(f\) is path homotopic to a product of select paths, as follows:
 
-(a) Show that there is a subdivision
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(a)}] Show that there is a subdivision
 
 \[
 0 = t_{0} < \cdots < t_{n} = 1
 \]
 of \([ {0,1}]\) such that \(f\) maps \([ {t_{n - 1},t_{n}}]\) into \(B_{0}\), and for each \(i = 1,\ldots, n - 1\), \(f\) maps \([ {t_{i - 1},t_{i}}]\) into an element \(B_{i}\) of \(\mathcal{B}\). Set \(B_{n} = B_{0}\).
 
-(b) Let \(f_{i}\) be the positive linear map of \([ {0,1}]\) onto \([ {t_{i - 1},t_{i}}]\) followed by \(f\). Let \(g_{i} = g( {B_{i - 1},B_{i}})\). Choose a path \({\alpha }_{i}\) in \(B_{i}\) from \(f( t_{i})\) to \(p( B_{i})\); if \(i = 0\) or \(n\), let \({\alpha }_{i}\) be the constant path at \(x_{0}\). Show that
+\item[\textbf{(b)}] Let \(f_{i}\) be the positive linear map of \([ {0,1}]\) onto \([ {t_{i - 1},t_{i}}]\) followed by \(f\). Let \(g_{i} = g( {B_{i - 1},B_{i}})\). Choose a path \({\alpha }_{i}\) in \(B_{i}\) from \(f\mkern3.7mu( t_{i})\) to \(p( B_{i})\); if \(i = 0\) or \(n\), let \({\alpha }_{i}\) be the constant path at \(x_{0}\). Show that
 
 \[
 [ f_{i}] * [ {\alpha }_{i}] = [ {\alpha }_{i - 1}] * [ g_{i}] .
 \]
 
-(c) Show that \([ f] = [ g_{1}] * \cdots * [ g_{n}]\).
+\item[\textbf{(c)}] Show that \([ f] = [ g_{1}] * \cdots * [ g_{n}]\).
+\end{enumerate}
 
-3. Let \(p : E \rightarrow X\) be a covering map such that \({\pi }_{1}( {X,x_{0}})\) is countable. Show that if \(X\) is regular with a countable basis, so is \(E\). [\textit{Hint}: Let \(\mathcal{B}\) be a countable basis for \(X\) consisting of path-connected sets. Let \(\mathcal{C}\) be the collection of path components of \(p\mkern1.5mu^{-1}( B)\), for \(B \in \mathcal{B}\). Compare Exercise 6 of \S\ 53.]
+\item[\textbf{3.}] Let \(p : E \rightarrow X\) be a covering map such that \({\pi }_{1}( {X,x_{0}})\) is countable. Show that if \(X\) is regular with a countable basis, so is \(E\). [{\ThmHead Hint}: Let \(\mathcal{B}\) be a countable basis for \(X\) consisting of path-connected sets. Let \(\mathcal{C}\) be the collection of path components of \(p\mkern1.5mu^{-1}( B)\), for \(B \in \mathcal{B}\). Compare Exercise 6 of \S53.]
 
-4. Prove the following:
+\item[\textbf{4.}] Prove the following:
 
-{\ThmBody Theorem.}
+{\ThmHead Theorem.}
 \index{Fundamental group!whenfinitelygenerated@when finitely generated}	{\ThmBody Let \(X\) be a space that is path connected, locally path connected, and semilocally simply connected. If \(X\) is compact Hausdorff, then \({\pi }_{1}( {X,x_{0}})\) is finitely generated, and hence countable.}
 
 \textsl{Proof.}
@@ -834,7 +840,8 @@ where \(x = p( B)\) and \(y = p( B^{\prime })\). Show that
 [ f] = [ {L( g_{1}) }] * \cdots * [ {L( g_{n}) }] .
 \]
 
-5. Let \(X\) be the infinite earring (see \exrefs{80}{1}). Show that \(X\) is a compact Hausdorff space with a countable basis whose fundamental group is uncountable. [Hint: Let \(r_{n} : X \rightarrow {C}_{n}\) be a retraction. Given a sequence \(a_{1},a_{2},\ldots\) of zeros and ones, show there exists a loop \(f\) in \(X\) such that, for each \(n\), the element \({( r_{n}) }_{ * }[ f]\) is trivial if and only if \(a_{n} = 0\).]
+\item[\textbf{5.}] Let \(X\) be the infinite earring (see \exrefs{80}{1}). Show that \(X\) is a compact Hausdorff space with a countable basis whose fundamental group is uncountable. [Hint: Let \(r_{n} : X \rightarrow {C}_{n}\) be a retraction. Given a sequence \(a_{1},a_{2},\ldots\) of zeros and ones, show there exists a loop \(f\) in \(X\) such that, for each \(n\), the element \({( r_{n}) }_{ * }[ f]\) is trivial if and only if \(a_{n} = 0\).]
+\end{enumerate}
 
 % see / see-also entries (index pass)
 \index{C(E, p, B)|seealso{Group of covering transformations}}

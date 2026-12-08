@@ -1,122 +1,86 @@
-% 图 74.4 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 74.4` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 1 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=4.0pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
-  %% ════ 填充区（prims2 的 fills）════
-
-  %% ════ 直线段（prims2 的 strokes）════
-  \draw[line width=4.0pt] (923.0,172.0) -- (931.0,158.0);
-  \draw[line width=5.0pt] (714.1,111.1) -- (700.5,110.0);
-  \draw[line width=5.0pt] (700.5,110.0) -- (476.0,130.0);
-  \draw[line width=4.0pt] (480.0,223.0) -- (491.0,192.0);
-  \draw[line width=7.1pt] (735.0,171.0) -- (741.0,174.0);
-  %% ★ 2026-10-07：这里原有 `\draw (369,162)--(387,161)` —— 是**第一处 ≅ 的笔画**，
-  %%   prims2 把 ≅ 的两笔近似成了直条（且**没有波浪**，渲染出来是个「=」）。
-  %%   ⇒ 已删除，整个 ≅ 改由文末的 `\node` 承担（见「标签」一节）。
-  \draw[line width=5.0pt] (490.0,156.0) -- (475.0,131.0);
-  \draw[line width=6.5pt] (53.0,143.0) -- (58.0,147.0);
-  \draw[line width=5.0pt] (618.0,145.0) -- (729.0,136.0);
-  \draw[line width=6.0pt] (186.0,34.0) -- (189.0,39.0);
-  \draw[line width=5.0pt] (474.0,130.0) -- (461.9,130.1);
-  \draw[line width=5.0pt] (462.7,223.7) -- (479.0,224.0);
-  \draw[line width=5.0pt] (906.0,141.0) -- (913.2,134.0);
-  % ★ 2026-10-07：原有 `\draw (799,161)--(781,162)` 与 `\draw (799,167)--(781,169)` =
-  %   **第二处 ≅ 的笔画**（同上，prims2 的直条近似）⇒ 已删除，改由文末 `\node` 承担。
-  \draw[line width=4.0pt] (1037.0,149.0) -- (1048.0,138.6);
-  \draw[line width=4.0pt] (1048.0,138.6) -- (1047.0,128.0);
-  \draw[line width=4.0pt] (301.0,147.0) -- (300.6,295.4);
-  \draw[line width=5.0pt] (300.6,295.4) -- (191.0,296.0);
-  \draw[line width=5.0pt] (52.0,142.0) -- (51.0,44.2);
-  \draw[line width=4.0pt] (51.0,44.2) -- (53.7,41.3);
-  \draw[line width=5.0pt] (53.7,41.3) -- (187.0,41.0);
-  \draw[line width=6.7pt] (50.0,145.0) -- (44.0,147.0);
-  \draw[line width=7.4pt] (613.0,152.0) -- (617.0,146.0);
-  \draw[line width=5.0pt] (480.0,224.0) -- (711.5,206.0);
-  \draw[line width=5.0pt] (711.5,206.0) -- (720.2,202.8);
-  \draw[line width=4.0pt] (51.0,146.0) -- (50.2,293.2);
-  \draw[line width=4.0pt] (50.2,293.2) -- (53.0,296.0);
-  \draw[line width=5.0pt] (53.0,296.0) -- (187.0,295.0);
-  \draw[line width=5.0pt] (491.0,156.0) -- (616.0,145.0);
-  \draw[line width=5.0pt] (1072.4,113.4) -- (1082.0,128.4);
-  \draw[line width=4.0pt] (1082.0,128.4) -- (1079.6,143.4);
-  \draw[line width=5.0pt] (1079.6,143.4) -- (1070.4,154.6);
-  \draw[line width=6.0pt] (614.0,139.0) -- (617.0,144.0);
-  \draw[line width=3.0pt] (302.0,144.0) -- (300.3,41.3);
-  \fill (307.0,143.9) -- (297.0,144.1) -- (301.8,129.0) -- cycle;
-  \draw[line width=5.0pt] (300.3,41.3) -- (190.0,40.0);
-  \draw[line width=8.5pt] (499.0,193.0) -- (492.0,189.0);
-  \draw[line width=7.1pt] (186.0,302.0) -- (190.0,297.0);
-  \draw[line width=5.0pt] (730.0,136.0) -- (734.0,170.0);
-  \draw[line width=5.0pt] (490.0,157.0) -- (491.0,188.0);
-  % （略）线段 (308.0,148.0)-(303.0,145.0) 线宽6.1 —— 是箭头头那一坨，已由箭头头代替
-  \draw[line width=4.0pt] (837.1,141.9) -- (849.2,115.8);
-  \draw[line width=4.0pt] (1075.9,95.0) -- (1104.0,120.0);
-  \draw[line width=5.0pt] (1113.0,150.3) -- (1105.0,176.0);
-  \draw[line width=4.0pt] (1105.0,176.0) -- (1072.0,206.0);
-
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=4.0pt] (730.0,135.0) .. controls (729.7,125.1) and (722.3,116.6) .. (714.1,111.1);
-  \draw[line width=4.0pt] (905.0,123.0) .. controls (898.4,126.5) and (898.0,138.6) .. (905.0,142.0);
-  \draw[line width=4.0pt] (461.9,130.1) .. controls (434.2,151.3) and (438.3,200.7) .. (462.7,223.7);
-  \draw[line width=5.0pt] (913.2,134.0) .. controls (951.2,114.7) and (1003.7,114.1) .. (1040.0,137.0);
-  \draw[line width=5.0pt] (921.0,174.0) .. controls (914.8,189.4) and (918.5,207.1) .. (926.0,221.0);
-  \draw[line width=5.0pt] (932.0,157.0) .. controls (965.6,161.1) and (1004.7,160.8) .. (1037.0,149.0);
-  \draw[line width=4.5pt] (720.2,202.8) .. controls (729.1,195.1) and (732.4,184.2) .. (733.0,173.0);
-  \draw[line width=4.0pt] (931.0,157.0) .. controls (923.4,151.6) and (910.1,152.1) .. (906.0,143.0);
-  \draw[line width=5.0pt] (921.0,173.0) .. controls (902.7,166.3) and (878.9,159.0) .. (872.0,137.4);
-  \draw[line width=4.0pt] (872.0,137.4) .. controls (870.6,129.2) and (874.0,122.2) .. (878.1,115.9);
-  \draw[line width=5.0pt] (878.1,115.9) .. controls (931.8,72.9) and (1016.0,79.2) .. (1072.4,113.4);
-  \draw[line width=5.0pt] (1070.4,154.6) .. controls (1027.2,179.6) and (972.2,185.2) .. (923.0,173.0);
-  \draw[line width=5.0pt] (926.0,221.0) .. controls (897.0,218.7) and (867.5,203.1) .. (847.0,179.7);
-  \draw[line width=5.0pt] (847.0,179.7) .. controls (840.5,168.4) and (835.1,156.1) .. (837.1,141.9);
-  \draw[line width=5.0pt] (849.2,115.8) .. controls (907.2,55.9) and (1006.7,61.8) .. (1075.9,95.0);
-  \draw[line width=4.0pt] (1104.0,120.0) .. controls (1109.8,129.1) and (1112.5,139.3) .. (1113.0,150.3);
-  \draw[line width=5.0pt] (1072.0,206.0) .. controls (1027.8,223.7) and (974.3,235.6) .. (926.0,221.0);
-
-  %% ════ 实心点 ════
-  \fill (729.0,170.5) circle (4.6);
-  \fill (486.0,190.0) circle (4.1);
-
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.9}{41.1}\selectfont] at (152.1,23.6) {\textsf{\textbf{\textit{a}}}};   % box(143,13,16,18)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.3}\selectfont] at (28.8,166.8) {\textsf{\textbf{\textit{b}}}};   % box(19,154,17,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.0}{37.5}\selectfont] at (274.8,166.2) {\textsf{\textbf{\textit{b}}}};   % box(265,154,17,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33.0}{41.2}\selectfont] at (589.6,170.1) {\textsf{\textbf{\textit{a}}}};   % box(580,160,17,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.3}\selectfont] at (712.8,179.8) {\textsf{\textbf{\textit{b}}}};   % box(703,167,17,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.3}\selectfont] at (513.8,194.8) {\textsf{\textbf{\textit{b}}}};   % box(504,182,17,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.0}{40.0}\selectfont] at (169.1,266.1) {\textsf{\textbf{\textit{a}}}};   % box(160,256,16,17)
-
-  %% ★ 2026-10-07 补 **≅**（同构号）—— probe **整字漏检**，原稿两处全无（`_续做须知.md` 第 188 行明列类）。
-  %%   依据 = 原书 74.4.png 直接量：两处墨迹框 (368..388,160..171)=21×12、中心 (378.0,165.5)；
-  %%                                 (781..800,160..171)=20×12、中心 (790.5,165.5)。
-  %%   ⚠ Arial **没有 U+2245 ≅**（xelatex 会报 Missing character），故照本库 74.5 的 `−` 的办法用 \mfallback(DejaVu Sans)。
-  %%   ⚠ 字号 30 是折中：DejaVu 的 ≅ 墨迹 ≈(0.625W,0.60H)×字号 ⇒ 19×18，
-  %%     宽度与原书一致；**高度比原书(12)高**（原书那个记号是"两个波浪"、很扁，字形库里没有这种画法）——
-  %%     这是**画法差异不是字符差异**，按本库口径不修。
-  %%   ⚠ 节点坐标 = 原书框心**再 +(2.0,+1.5)** —— 实测 `anchor=center` 对 DejaVu 的 ≅ 有约 2px 的
-  %%     左偏（字形左侧边距）与 1.5px 的上偏（文本框含降部），加回后墨迹框才落在原书框上。
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.0}{37.5}\selectfont] at (380.0,167.0) {{\mfallback\textbf{≅}}};   % box(368,160,21,12)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.0}{37.5}\selectfont] at (794.0,167.0) {{\mfallback\textbf{≅}}};   % box(781,160,20,12)
-
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
-  \pgfresetboundingbox
+  % 画布钉死 1130 x 317，y 向下，1pt = 1px
   \path[use as bounding box] (0,0) rectangle (1130,317);
+
+  %% ════ 箭头语义声明 ════
+  % arrow sq_top from=- to=- solid
+  % arrow sq_bot from=- to=- solid
+  % arrow sq_left from=- to=- solid
+  % arrow sq_right from=- to=- solid
+  % arrow cyl_a from=- to=- solid
+  % arrow cyl_left_b from=- to=- solid
+  % arrow cyl_right_b from=- to=- solid
+  %% ════ 元素计数声明 ════
+  % arrow_count 7
+
+  %% ═════ 左：正方形 I×I（边界一条闭合折线）═════
+  \draw[line width=4.5pt] (51.5,41) -- (301.5,41) -- (301.5,295) -- (51.5,295) -- cycle;
+
+  %% ═════ 中：圆柱面（两端为透视圆）═════
+  % 左端面：完整椭圆
+  \draw[line width=4.5pt] (467,177) ellipse [x radius=23.5, y radius=47.5];
+  % 右端面：可见的右半椭圆（左半被柱面遮住）
+  \draw[line width=4.5pt] (720,110.5) arc[start angle=-90, end angle=90, x radius=15, y radius=47.5];
+  % 上下两条母线（公切线）
+  \draw[line width=4.5pt] (467,129.5) -- (720,110.5);
+  \draw[line width=4.5pt] (467,224.5) -- (720,205.5);
+  % a 经线（可见表面上的纬线），带向右箭头
+  \draw[line width=4.5pt] (489,159) -- (731,136);
+
+  %% ═════ 右：环面（两个套叠椭圆 + 横穿内椭圆的接缝）═════
+  % 外轮廓（手绘自由闭合曲线）
+  \draw[line width=4.5pt] plot[smooth cycle] coordinates {
+    (960,70) (1050,78) (1105,105) (1113,145) (1090,185) (1040,212)
+    (980,228) (924,221) (870,202) (840,172) (835,130) (870,95) };
+  % 内椭圆（洞的边界）
+  \draw[line width=4.5pt] plot[smooth cycle] coordinates {
+    (975,86) (1040,94) (1080,120) (1078,150) (1035,170) (990,178)
+    (945,177) (920,172) (900,163) (872,145) (870,120) (895,100) (935,90) };
+  % 中央小螺旋：上弧（右端留断口，左端小勾）
+  \draw[line width=4.5pt] plot[smooth] coordinates {
+    (1038,137) (1005,122) (964,119) (924,127) (904,143) };
+  \draw[line width=4.5pt] (904,143) .. controls (897,138) and (897,128) .. (903,121);
+  % 小螺旋左端的连接段
+  \draw[line width=4.5pt] (904,143) -- (925,156);
+  % 下弧 + 接缝：从右端断口绕回，横穿内椭圆(919,173)，落到外轮廓(924,220)
+  \draw[line width=4.5pt] plot[smooth] coordinates {
+    (1045,128) (1045,140) (1036,148) (1023,153) (968,159)
+    (929,157) (919,173) (916,198) (924,220) };
+
+  %% ═════ 箭头（实心三角，尖端沿前进方向）═════
+  % 正方形上边 a：向右
+  \fill (208,41) -- (190,35) -- (190,47) -- cycle;
+  % 正方形下边 a：向右
+  \fill (208,295) -- (190,289) -- (190,301) -- cycle;
+  % 正方形左边 b：向上
+  \fill (51.5,130) -- (45.5,148) -- (57.5,148) -- cycle;
+  % 正方形右边 b：向上
+  \fill (301.5,130) -- (295.5,148) -- (307.5,148) -- cycle;
+  % 圆柱 a 经线：向右
+  \fill (633,142) -- (613.6,150.1) -- (612.5,137.2) -- cycle;
+  % 圆柱左端 b：沿左椭圆向上
+  \fill (483,206) -- (477.6,220.9) -- (469.8,214.7) -- cycle;
+  % 圆柱右端 b：沿右半椭圆向上
+  \fill (734,154) -- (737.8,169.4) -- (727.8,168.6) -- cycle;
+
+  %% ═════ 标签（一标签一节点，白底，最上层）═════
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (152.1,23.6) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (28.8,166.8) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (274.8,166.2) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (169.1,266.1) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (589.6,170.1) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (513.8,194.8) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (712.8,179.8) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33}{40}\selectfont] at (379.5,165.5) {{\mfallback\textbf{≈}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33}{40}\selectfont] at (790.5,165.5) {{\mfallback\textbf{≈}}};
+
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 未识别/跳过：⑤ 跳过/未识别的字形

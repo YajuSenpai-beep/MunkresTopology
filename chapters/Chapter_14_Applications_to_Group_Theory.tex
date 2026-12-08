@@ -1,6 +1,6 @@
 \chapteropening[Applications to Group Theory]{Applications to Group Theory}
 
-In the preceding chapter, we showed how a problem of topology---classifying all covering spaces of a space \(B\) ---can be reduced to a problem of algebra---classifying all subgroups of the fundamental group of \(B\). Now we consider the reverse process, that of reducing a problem of algebra to one of topology. The problem of algebra in question is that of showing that any subgroup of a free group is itself a free group. While this statement is certainly believable, it is not one whose proof is obvious. We shall proceed by applying the theory of covering spaces to certain topological spaces called \textit{linear graphs}.
+In the preceding chapter, we showed how a problem of topology---classifying all covering spaces of a space \(B\)---can be reduced to a problem of algebra---classifying all subgroups of the fundamental group of \(B\). Now we consider the reverse process, that of reducing a problem of algebra to one of topology. The problem of algebra in question is that of showing that any subgroup of a free group is itself a free group. While this statement is certainly believable, it is not one whose proof is obvious. We shall proceed by applying the theory of covering spaces to certain topological spaces called \textit{linear graphs}.
 
 \index{Normality!lineargraph@of linear graph}\index{Edge:!lineargraph@of a linear graph}\index{Edge:!lineargraph@of a linear graph}\booksection{83}{Covering Spaces of a Graph}
 
@@ -11,7 +11,7 @@ Recall that an \textit{arc} \(A\) is a space homeomorphic to the unit interval \
 \begin{definition}
 \index{Normality!lineargraph@of linear graph}	A \textbf{\textsl{linear graph}} is a space \(X\) that is written as the union of a collection of subspaces \(A_{\alpha }\), each of which is an arc, such that:
 
-	\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\arabic*), align=left]
+	\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\arabic*)]
 	\item The intersection \(A_{\alpha } \cap {A}_{\beta }\) of two arcs is either empty or consists of a single point that is an end point of each.
 	\item The topology of \(X\) is coherent with the subspaces \(A_{\alpha }\).
 	\end{enumerate}
@@ -83,14 +83,14 @@ Form \(Y\) by choosing, for each vertex \(x\) of \(X\) belonging to \(C\), an ed
 
 If \(x\) lies interior to some edge of \(X\), then the interior of this edge is such a neighborhood. So suppose \(x\) is a vertex of \(X\). Let \(\overline{\operatorname{St}}x\) denote the union of those edges of \(X\) that have \(x\) as an end point, and let \(\operatorname{St}x\) denote the subspace of \(\overline{\operatorname{St}}x\) obtained by deleting all vertices other than \(x\). (St \(x\) is called the \textit{star} of \(x\) in \(X\).) The set \(\operatorname{St}x\) is open in \(X\), since its complement is a union of arcs and vertices. We show that \({\pi }_{1}( {\operatorname{St}x, x})\) is trivial.
 
-Let \(f\) be a loop in \(\operatorname{St}x\) based at \(x\). Then the image set \(f( I)\) is compact, so it lies in some finite union of arcs of \(\overline{\operatorname{St}}x\). Any such union is homeomorphic to the union of a finite set of line segments in the plane having an end point in common. And for any loop in such a space, the straight-line homotopy will shrink it to the constant loop at \(x\).
+Let \(f\) be a loop in \(\operatorname{St}x\) based at \(x\). Then the image set \(f\mkern3.7mu( I)\) is compact, so it lies in some finite union of arcs of \(\overline{\operatorname{St}}x\). Any such union is homeomorphic to the union of a finite set of line segments in the plane having an end point in common. And for any loop in such a space, the straight-line homotopy will shrink it to the constant loop at \(x\).
 
 Now if \(x\) is a vertex of \(X\), it is in fact true that the one-point space \(\{ x\}\) is a deformation retract of \(\overline{\operatorname{St}}x\). But there is a surprising amount of effort required to show that the obvious deformation is continuous. One needs the fact that a map
 
 \[
 F : ( {\overline{\operatorname{St}}x}) \times I \rightarrow \overline{\operatorname{St}}x
 \]
-is continuous if its restriction to each subspace \(A_{\alpha } \times I\) is continuous. This result follows from the pasting lemma in the case where \(\overline{\operatorname{St}}x\) is a union of only finitely many arcs, but the general result requires one to show that the topology of \(( {\overline{\operatorname{St}}x}) \times I\) is coherent with the subspaces \(A_{\alpha } \times I\). This in turn follows from a basic theorem about products of quotient maps. (See Exercise 11 of \S\ 29.) These considerations do not arise if one wishes merely to shrink a loop to a point (rather than shrinking the entire space \(\overline{\operatorname{St}}x\) ), since any loop lies in the union of a finite number of edges, where there is no problem.
+is continuous if its restriction to each subspace \(A_{\alpha } \times I\) is continuous. This result follows from the pasting lemma in the case where \(\overline{\operatorname{St}}x\) is a union of only finitely many arcs, but the general result requires one to show that the topology of \(( {\overline{\operatorname{St}}x}) \times I\) is coherent with the subspaces \(A_{\alpha } \times I\). This in turn follows from a basic theorem about products of quotient maps. (See Exercise 11 of \S29.) These considerations do not arise if one wishes merely to shrink a loop to a point (rather than shrinking the entire space \(\overline{\operatorname{St}}x\) ), since any loop lies in the union of a finite number of edges, where there is no problem.
 \end{proof}
 
 \index{Linear graph!coveringspaceof@covering space of}\index{Covering space!lineargraph@of linear graph}Now we discuss covering spaces of linear graphs. Note that the convention that every covering space is assumed to be path connected and locally path connected, which we assumed in the last chapter, no longer applies.
@@ -112,7 +112,7 @@ Second, we prove our result in the special case where the set \(W\) is contained
 Finally, we prove our result in general. Choose a covering \(\mathcal{A}\) of \(X\) by open sets \(U\) that are evenly covered by \(p\). Then the slices \(V\) of the sets \(p\mkern1.5mu^{-1}( U)\), for \(U \in \mathcal{A}\), cover \(E\). For each such slice \(V\), let \(W_{V} = W \cap V\). The set \(W_{V}\) has the property that for each arc \(B\) of \(E\), the set \(W_{V} \cap B\) is open in \(B\), for \(W_{V} \cap B = ( {W \cap B}) \cap ( {V \cap B})\) and both \(W \cap B\) and \(V \cap B\) are open in \(B\). The result of the preceding paragraph implies that \(W_{V}\) is open in \(E\). Since \(W\) is the union of the sets \(W_{V}\), it also is open in \(E\).
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item In the proof of normality of a linear graph \(X\), why did we assume that every vertex of \(X\) belongs either to \(B\) or to \(C\)?
 \item\index{Euler number} The \textit{Euler number} of a finite linear graph \(X\) equals the number of vertices of \(X\) minus the number of edges of \(X\). It is in fact a topological invariant of \(X\), as we shall see. What is the Euler number of an arc? a circle? a wedge of \(n\) circles? the complete graph on \(n\) vertices? If \(E\) is an \(n\)-fold covering space of \(X\), how are the Euler numbers of \(E\) and \(X\) related?
 \end{enumerate}
@@ -151,7 +151,7 @@ Note that if this situation \textit{does} occur, then one can delete \(e_{i}\) a
 \index{Tree}	A subgraph \(T\) of \(X\) is said to be a \textbf{\textsl{tree}} in \(X\) if \(T\) is connected and \(T\) contains no closed reduced edge paths.
 \end{definition}
 
-A linear graph consisting of a single edge is a tree. The graph in \hyperref[fig:84.2]{Figure 84.2} is not a tree, but deletion of the edge \(e\) would make it a tree. The graph in \hyperref[fig:84.3]{Figure 84.3} is a tree; deletion of the edge \(A\) would leave a tree remaining.
+A linear graph consisting of a single edge is a \textit{tree}. The graph in \hyperref[fig:84.2]{Figure 84.2} is not a tree, but deletion of the edge \(e\) would make it a tree. The graph in \hyperref[fig:84.3]{Figure 84.3} is a tree; deletion of the edge \(A\) would leave a tree remaining.
 
  \begin{center}
   \begin{tabular}{c@{\hspace{3em}}c}
@@ -194,7 +194,7 @@ To prove the general case, let \(f\) be a loop in \(T\). The image set of \(f\) 
 \end{theorem}
 
 \begin{proof}
-	Suppose \(T\) is a tree in \(X\) that contains all the vertices of \(X\). If \(Y\) is a subgraph of \(X\) that properly contains \(T\), we show that \(Y\) contains a closed reduced edge path; it follows that \(T\) is maximal. Let \(A\) be an edge of \(Y\) that is not in \(T\); by hypothesis, the end points \(a\) and \(b\) of \(A\) belong to \(T\). Since \(T\) is connected, we can choose a reduced edge path \(e_{1},\ldots ,e_{n}\) in \(T\) from \(a\) to \(b\). If we follow this sequence by the edge \(A\), oriented from \(b\) to \(a\), we obtain a closed reduced edge path in \(Y\).
+	Suppose \(T\) is a tree in \(X\) that contains all the vertices of \(X\). If \(Y\) is a subgraph of \(X\) that properly contains \(T\), we show that \(Y\) contains a closed reduced edge path; it follows that \(T\) is maximal. Let \(A\) be an edge of \(Y\) that is not in \(T\); by hypothesis, the end points \(a\) and \(b\) of \(A\) belong to \(T\). Since \(T\) is connected, we can choose a reduced edge path \(e_{1},\ldots ,e_{n}\) in \(T\) \textit{from} \(a\) \textit{to} \(b\). If we follow this sequence by the edge \(A\), oriented \textit{from} \(b\) \textit{to} \(a\), we obtain a closed reduced edge path in \(Y\).
 Now let \(T\) be a tree in \(X\) that does not contain all the vertices of \(X\). We show \(T\) is not maximal. Let \(x_{0}\) be a vertex of \(X\) not in \(T\). Since \(X\) is connected, we may choose an edge path in \(X\) from \(x_{0}\) to a vertex of \(T\), specified by the sequence of vertices \(x_{0}\), \(\ldots ,x_{n}\). Let \(i\) be the smallest index such that \(x_{i} \in T\). Let \(A\) be the edge of \(X\) with vertices \(x_{i - 1}\) and \(x_{i}\). Then \(T \cup A\) is a tree in \(X\), by the preceding lemma, and \(T \cup A\) properly contains \(T\).
 \end{proof}
 \begin{theorem}
@@ -207,7 +207,7 @@ Now let \(T\) be a tree in \(X\) that does not contain all the vertices of \(X\)
 
 \textit{If \(\mathcal{T}^{\prime }\) is a subcollection of \(\mathcal{T}\) that is simply ordered by proper inclusion, then the union \(Y\) of the elements of \(\mathcal{T}^{\prime }\) is a tree in \(X\).}
 
-To begin, we note that since \(Y\) is a union of subgraphs of \(X\), it is a subgraph of \(X\). Second, since \(Y\) is a union of connected spaces that contain the connected space \(T_{0}\), the space \(Y\) is connected.
+\noindent To begin, we note that since \(Y\) is a union of subgraphs of \(X\), it is a subgraph of \(X\). Second, since \(Y\) is a union of connected spaces that contain the connected space \(T_{0}\), the space \(Y\) is connected.
 
 Finally, we suppose that \(e_{1},\ldots ,e_{n}\) is a closed reduced edge path in \(Y\) and derive a contradiction. For each \(i\), choose an element \(T_{i}\) of \(\mathcal{T}^{\prime }\) that contains \(e_{i}\). Because \(\mathcal{T}^{\prime }\) is simply ordered by proper inclusion, one of the trees \(T_{1},\ldots ,T_{n}\), say \(T_{j}\), contains all the others. But then \(e_{1},\ldots ,e_{n}\) is a closed reduced edge path in \(T_{j}\), contrary to hypothesis.
 
@@ -220,12 +220,11 @@ Now we compute the fundamental group of a graph. We need the following result.
 
 \begin{proof}
 	The situation is similar to that of \hyperref[thm:59.1]{Theorem 59.1}, except that \(U \cap V\) has two path components instead of one. The proof is also similar.
-Let \(f\) be a loop in \(X\) based at \(a\). Choose a subdivision \(0 = a_{0} < a_{1} < \cdots < a_{n} =\) 1 of \([ {0,1}]\) such that for each \(i,f( a_{i}) \in U \cap V\) and \(f\) maps \([ {a_{i - 1},a_{i}}]\) into either \(U\) or \(V\). Let \(f_{i}\) be the positive linear map of \([ {0,1}]\) onto \([ {a_{i - 1},a_{i}}]\) followed by \(f\); then \([ f] = [ f_{1}] * \cdots * [ f_{n}]\). For \(i = 1,\ldots, n - 1\), choose a path \({\alpha }_{i}\) in either \(A\) or \(B\) from \(a\) or \(b\) to \(f( a_{i})\); choose \({\alpha }_{0}\) and \({\alpha }_{n}\) to be the constant paths at \(a\). Then set
+Let \(f\) be a loop in \(X\) based at \(a\). Choose a subdivision \(0 = a_{0} < a_{1} < \cdots < a_{n} =\) 1 of \([ {0,1}]\) such that for each \(i,f\mkern3.7mu( a_{i}) \in U \cap V\) and \(f\) maps \([ {a_{i - 1},a_{i}}]\) into either \(U\) or \(V\). Let \(f_{i}\) be the positive linear map of \([ {0,1}]\) onto \([ {a_{i - 1},a_{i}}]\) followed by \(f\); then \([ f] = [ f_{1}] * \cdots * [ f_{n}]\). For \(i = 1,\ldots, n - 1\), choose a path \({\alpha }_{i}\) in either \(A\) or \(B\) \textit{from} \(a\) or \(b\) to \(f\mkern3.7mu( a_{i})\); choose \({\alpha }_{0}\) and \({\alpha }_{n}\) to be the constant paths at \(a\). Then set
 
 \[
 g_{i} = {\alpha }_{i - 1} * ( {f_{i} * \bar{\alpha }_{i}}).
 \]
-
 By direct computation, \([ f] = [ g_{1}] * \cdots * [ g_{n}]\). Because \(g_{i}\) is a path in \(U\) or in \(V\) with end points in the set \(\{ a,b\}\), and because \(U\) and \(V\) are simply connected, \(g_{i}\) is path homotopic either to a constant or to \(\alpha ,\beta ,\bar{\alpha }\), or \(\bar{\beta }\). It follows that either \([ f]\) is trivial, or it equals a positive power of \([ {\alpha * \beta }]\) or \([ {\bar{\beta } * \bar{\alpha }}]\). Hence \([ {\alpha * \beta }]\) generates the group \({\pi }_{1}( {X,a})\). See \hyperref[fig:84.5]{Figure 84.5}.
 
 \munkresfig[1.0]{84.5}[Figure 84.5]
@@ -236,11 +235,10 @@ By direct computation, \([ f] = [ g_{1}] * \cdots * [ g_{n}]\). Because \(g_{i}\
 \end{theorem}
 
 \begin{proof}
-	Let \(T\) be a maximal tree in \(X\); it contains all the vertices of \(X\). Let \(x_{0}\) be a fixed vertex of \(T\). For each vertex \(x\) of \(X\), choose a path \({\gamma }_{x}\) in \(T\) from \(x_{0}\) to \(x\). Then for each edge \(A\) of \(X\) that is not in \(T\), define a loop \(g_{A}\) in \(X\) as follows. Orient \(A\); let \(f_{A}\) be the linear path in \(A\) from its initial end point \(x\) to its final end point \(y\); and set
+	Let \(T\) be a maximal tree in \(X\); it contains all the vertices of \(X\). Let \(x_{0}\) be a fixed vertex of \(T\). For each vertex \(x\) of \(X\), choose a path \({\gamma }_{x}\) in \(T\) \textit{from} \(x_{0}\) to \(x\). Then for each edge \(A\) of \(X\) that is not in \(T\), define a loop \(g_{A}\) in \(X\) as follows. Orient \(A\); let \(f_{A}\) be the linear path in \(A\) \textit{from} its initial end point \(x\) to its final end point \(y\); and set
 \[
 g_{A} = {\gamma }_{x} * ( {f_{A} * \bar{\gamma }_{y}}).
 \]
-
 We show that the classes \([ g_{A}]\) form a system of free generators for \({\pi }_{1}( {X,x_{0}})\).
 
 \textit{Step 1.} We first prove the theorem when the edges of \(X\) not in \(T\) are finite in number. We proceed by induction. The induction step is easy, so we consider it first.
@@ -250,7 +248,6 @@ Let \(A_{1},\ldots ,A_{n}\) be the edges of \(X\) not in \(T\), where \(n > 1\).
 \[
 U = X - p_{2} - \cdots - p_{n}\;\text{ and }\;V = X - p_{1}.
 \]
-
 Then \(U\) and \(V\) are open in \(X\), and the space \(U \cap V = X - p_{1} - \cdots - p_{n}\) is simply connected, since it has \(T\) as a deformation retract. Therefore, \({\pi }_{1}( {X,x_{0}})\) is the free product of the groups \({\pi }_{1}( {U,x_{0}})\) and \({\pi }_{1}( {V,x_{0}})\), by \hyperref[cor:70.3]{Corollary 70.3}.
 
 The space \(U\) has \(T \cup {A}_{1}\) as a deformation retract, so \({\pi }_{1}( {U,x_{0}})\) is free on the generator \([ g_{1}]\), as we shall prove in Step 2. The space \(V\) has \(T \cup {A}_{2} \cup \cdots \cup {A}_{n}\) as a deformation retract, so it is free on the generators \([ g_{2}] ,\ldots ,[ g_{n}]\), by the induction hypothesis. It follows from \hyperref[thm:69.2]{Theorem 69.2} that \({\pi }_{1}( {X,x_{0}})\) is free on the generators \([ g_{1}]\), \(\ldots ,[ g_{n}]\). See \hyperref[fig:84.6]{Figure 84.6}.
@@ -266,7 +263,6 @@ Choose a point \(p\) interior to the arc \(D_{2}\). Set \(U = D - a_{0} - a_{1}\
 \[
 [ {\alpha * \beta }] = [ f_{2}] * [ f_{3}] * [ \bar{\gamma }_{1}] * [ {\gamma }_{0}] * [ f_{1}] .
 \]
-
 It follows that \({\pi }_{1}( {X,x_{0}})\) is generated by \(\hat{\delta }[ {\alpha * \beta }]\), where \(\delta\) is the path \(\bar{f}_{1} * \bar{\gamma }_{0}\) from \(a\) to \(x_{0}\). We compute this path-homotopy class as follows:
 
 \[
@@ -284,7 +280,6 @@ It follows that \({\pi }_{1}( {X,x_{0}})\) is generated by \(\hat{\delta }[ {\al
 \[
 = [ g_{D}] \text{.}
 \]
-
 Therefore, \([ g_{D}]\) generates \({\pi }_{1}( {X,x_{0}})\).
 
 It remains to show that the element \([ g_{D}]\) has infinite order, so that \({\pi }_{1}( {X,x_{0}})\) is infinite cyclic. One can apply \hyperref[thm:63.1]{Theorem 63.1} (which we used in proving the Jordan curve theorem), which states that \([ {\alpha * \beta }]\) has infinite order in \({\pi }_{1}( {X,a})\). Alternatively (and more easily), one can consider the map \(\pi : X \rightarrow {S}^{1}\) that collapses the tree \(T\) to a single point \(p\) and maps the open arc Int \(D\) homeomorphically onto \(S^{1} - p\). Then \(\pi \circ {\gamma }_{0}\) and \(\pi \circ {\bar{\gamma }}_{1}\) are constant paths, so that
@@ -292,7 +287,6 @@ It remains to show that the element \([ g_{D}]\) has infinite order, so that \({
 \[
 {\pi }_{ * }( [ g_{D}] ) = [ {\pi \circ {f}_{D}}] .
 \]
-
 This class generates \({\pi }_{1}( {S^{1},p})\). It follows that \([ g_{D}]\) has infinite order in \({\pi }_{1}( {X,x_{0}})\).
 
 \textit{Step 3.} Now we consider the situation where the collection of edges of \(X\) not in \(T\) is infinite. The proof in this case is so similar to the corresponding proof for an infinite wedge of circles that we omit the details. (See \hyperref[thm:71.3]{Theorem 71.3}.) The crucial facts are these: Any loop in \(X\) based at \(x_{0}\) lies in the space
@@ -303,11 +297,11 @@ X( {{\alpha }_{1},\ldots ,{\alpha }_{n}}) = T \cup {A}_{{\alpha }_{1}} \cup \cdo
 for some finite set of indices \({\alpha }_{i}\), and any path homotopy between such loops also lies in such a space. By this means the general case is reduced to the finite case.
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Give an example to show that the second part of \hyperref[lem:84.2]{Lemma 84.2} need not hold if \(T\) is infinite.
 \item What is the cardinality of a system of free generators for the fundamental group of the complete graph on \(n\) vertices? of the utilities graph? (See \S64.)
 \item Let \(X\) be the wedge of two circles; let \(p : E \rightarrow X\) be a covering map. The fundamental group of \(E\) maps isomorphically under \(p_{ * }\) onto a subgroup \(H\) of the fundamental group of \(X\); the latter is free on two generators \(\alpha\) and \(\beta\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item For each of the four covering spaces \(E\) given in Exercise 2 of \S81, determine the cardinality of a system of free generators for the fundamental group of \(E\).
  \item For each of these covering spaces, find, in terms of \(\alpha\) and \(\beta\), a system of free generators for the subgroup \(H\) of the fundamental group of \(X\).
  \end{enumerate}
@@ -375,7 +369,7 @@ The space \(E\) is also a linear graph. Given an edge \(A\) of \(X\), the path c
 Note that if \(F\) is a free group with a finite system of free generators and \(H\) is a subgroup of \(F\) such that \(F/H\) is infinite, then nothing can be said about the cardinality of a system of free generators for \(H\). It might be finite (for instance, if \(H\) is the trivial subgroup) or infinite (for instance, if \(H\) is the fundamental group of the covering space pictured in \exrefs{81}{2}).
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item\index{Euler number} Show that the Euler number of a finite linear graph \(X\) is a topological invariant of \(X\). [\textit{Hint:} First consider the case where \(X\) is connected.]
 \item Let \(F\) be a free group on two free generators \(\alpha\) and \(\beta\). Let \(H\) be the subgroup generated by \(\alpha\). Show that \(H\) has infinite \textit{index} in \(F\).
 \item Let \(p : \mathbb{R} \rightarrow {S}^{1}\) be the standard covering map; consider the covering map \(p \times p : \mathbb{R} \times \mathbb{R} \rightarrow {S}^{1} \times {S}^{1}\). Let \(b_{0} = ( {1,0}) \in {S}^{1}\); set \(X = ( {b_{0} \times {S}^{1}}) \cup ( {S^{1} \times {b}_{0}})\); let \(E = {( p \times p) }^{-1}( X)\); and let \(q : E \rightarrow X\) be the covering map obtained by restricting \(p \times p\). The fundamental group of \(X\) has free generators \(\alpha\) and \(\beta\), where \(\alpha\) is represented by a loop in \(b_{0} \times {S}^{1}\) and \(\beta\) by a loop in \(S^{1} \times {b}_{0}\). Find a system of free generators for the subgroup \(q_{ * }( {{\pi }_{1}( {E,e_{0}}) })\), where \(e_{0}\) is the origin in \(\mathbb{R}^{2}\).

@@ -1,86 +1,83 @@
-% 图 53.1 —— 由 `checks/emit_hand.py` 自动拼出（probe 精测 + prims2 图元分解）
-%%
-% ⚠ 这是**稿子不是成品**：跑 `checks/checkhand.py 53.1` 看指标 + 看叠合图。
-%%
-%% ⚠ 待核：
-%   · 本图 probe 报出阴影族 1 个 —— **本脚本不生成阴影**（要照原书手写）；prims2 的 strokes 里可能含阴影线，核对时留意别画重
-%   · 可疑字形 1 项（空心圈 ⊙ 常被认成字母 o）—— 见文件末
-%%
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=5.0pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round, line width=4.0pt]
 
-  %% ════ 直线段（prims2 的 strokes）════
-  \draw[line width=5.0pt] (57.7,50.3) -- (82.0,39.0);
-  \draw[line width=5.0pt] (422.1,33.1) -- (464.0,53.0);
-  \draw[line width=5.0pt] (464.0,53.0) -- (492.9,81.9);
-  \draw[line width=7.0pt] (265.0,490.0) -- (260.0,486.0);
-  \draw[line width=5.0pt] (496.0,301.9) -- (468.5,339.5);
-  \draw[line width=4.0pt] (468.5,339.5) -- (445.2,355.8);
-  \draw[line width=4.0pt] (124.2,368.0) -- (95.5,352.5);
-  \draw[line width=4.0pt] (95.5,352.5) -- (87.1,344.1);
-  \draw[line width=4.0pt] (87.1,344.1) -- (60.0,282.2);
-  \draw[line width=4.0pt] (60.0,282.2) -- (22.0,246.8);
-  \draw[line width=5.0pt] (499.0,176.0) -- (466.1,216.9);
-  \draw[line width=5.0pt] (135.0,245.0) -- (100.0,228.0);
-  \draw[line width=4.0pt] (80.8,195.8) -- (63.8,158.8);
-  \draw[line width=6.0pt] (266.0,509.0) -- (266.0,491.0);
-  \draw[line width=4.0pt] (266.0,489.0) -- (267.0,409.0);
-  \draw[line width=7.1pt] (267.0,490.0) -- (272.0,486.0);
-  \draw[line width=4.0pt] (466.0,288.0) -- (443.7,302.0);
-  \draw[line width=4.0pt] (130.9,314.9) -- (95.4,296.4);
-  \draw[line width=5.0pt] (95.4,296.4) -- (89.0,290.0);
-  \draw[line width=4.0pt] (89.0,290.0) -- (60.0,225.0);
-  \draw[line width=5.0pt] (60.0,225.0) -- (31.0,202.0);
-  \draw[line width=4.0pt] (249.0,428.0) -- (135.6,444.0);
-  \draw[line width=4.0pt] (71.7,565.7) -- (92.9,607.9);
-  \draw[line width=4.0pt] (109.9,639.9) -- (142.9,656.9);
-  \draw[line width=4.0pt] (442.9,651.0) -- (475.3,632.7);
+%% ════ 箭头语义声明 ════
+% arrow p from=pm1U to=U solid
+%% ════ 元素计数声明 ════
+% pancake_count 3
+% region_count 4
+% arrow_count 1
+% label_count 3
 
-  %% ════ 曲线（prims2 的 curves —— 三段式，坐标同为 (y,x)）════
-  \draw[line width=5.0pt] (501.0,241.0) .. controls (502.4,219.4) and (509.9,196.5) .. (501.0,176.0);
-  \draw[line width=5.0pt] (39.0,136.0) .. controls (24.1,126.2) and (14.3,107.8) .. (23.0,90.2);
-  \draw[line width=5.0pt] (23.0,90.2) .. controls (29.5,73.7) and (43.2,60.3) .. (57.7,50.3);
-  \draw[line width=4.0pt] (82.0,39.0) .. controls (189.6,12.9) and (313.8,0.0) .. (422.1,33.1);
-  \draw[line width=5.0pt] (492.9,81.9) .. controls (510.9,109.7) and (505.3,144.0) .. (500.0,175.0);
-  \draw[line width=4.0pt] (38.0,137.0) .. controls (22.3,154.2) and (10.5,182.1) .. (30.0,201.0);
-  \draw[line width=5.0pt] (502.0,242.0) .. controls (507.3,262.1) and (501.0,283.1) .. (496.0,301.9);
-  \draw[line width=5.0pt] (445.2,355.8) .. controls (347.5,399.1) and (226.3,398.4) .. (124.2,368.0);
-  \draw[line width=4.0pt] (22.0,246.8) .. controls (13.1,232.4) and (20.8,214.7) .. (29.0,202.0);
-  \draw[line width=4.0pt] (466.1,216.9) .. controls (435.3,238.4) and (399.2,248.8) .. (362.3,254.0);
-  \draw[line width=4.0pt] (362.3,254.0) .. controls (288.8,272.6) and (206.9,261.2) .. (135.0,245.0);
-  \draw[line width=4.0pt] (100.0,228.0) .. controls (88.9,219.5) and (83.6,208.4) .. (80.8,195.8);
-  \draw[line width=4.0pt] (63.8,158.8) .. controls (57.1,150.9) and (50.3,140.2) .. (40.0,137.0);
-  \draw[line width=4.0pt] (501.0,242.0) .. controls (491.2,257.4) and (482.0,275.1) .. (466.0,288.0);
-  \draw[line width=5.0pt] (443.7,302.0) .. controls (347.4,343.9) and (231.6,342.2) .. (130.9,314.9);
-  \draw[line width=4.0pt] (135.6,444.0) .. controls (105.3,447.2) and (75.6,456.4) .. (52.5,477.5);
-  \draw[line width=5.0pt] (52.5,477.5) .. controls (42.4,490.7) and (31.1,504.5) .. (32.1,522.1);
-  \draw[line width=4.0pt] (32.1,522.1) .. controls (35.2,543.6) and (59.3,549.6) .. (71.7,565.7);
-  \draw[line width=4.0pt] (92.9,607.9) .. controls (96.3,619.6) and (99.2,631.7) .. (109.9,639.9);
-  \draw[line width=5.0pt] (142.9,656.9) .. controls (238.3,684.1) and (349.7,684.4) .. (442.9,651.0);
-  \draw[line width=5.0pt] (475.3,632.7) .. controls (520.4,600.3) and (532.5,531.5) .. (499.6,487.6);
-  \draw[line width=5.0pt] (499.6,487.6) .. controls (441.5,429.1) and (357.2,430.5) .. (279.0,426.0);
+  %% ════ 标签（一个标签 = 一个节点；白底）════
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.5}{35}\selectfont] at (565.5,208) {$\textsf{\textbf{\textit{p}}}^{\mbox{\mfallback\textbf{−}}\textsf{\textbf{\textup{1}}}}\textsf{\textbf{(\textit{U})}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.5}{35}\selectfont] at (288,453) {$\textsf{\textbf{\textit{p}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.5}{35}\selectfont] at (540.5,551.5) {$\textsf{\textbf{\textit{U}}}$};
 
-  %% ════ 标签（probe 直接给的 \node 行）════
-  %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{24.5}{30.6}\selectfont] at (562.9,200.9) {\textsf{\textbf{1}}};   % box(556,192,8,17)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.3}{37.9}\selectfont] at (592.0,208.8) {\textsf{\textbf{\textit{U}}}};   % box(582,196,20,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.7}{35.9}\selectfont] at (575.0,211.5) {\textsf{\textbf{(}}};   % box(571,197,7,28)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.2}{37.7}\selectfont] at (611.5,211.0) {\textsf{\textbf{)}}};   % box(606,197,8,27)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{21.1}{26.4}\selectfont] at (550.6,202.7) {{\mfallback\textbf{−}}};   % box(540,198,11,3)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.8}{37.3}\selectfont] at (530.0,214.5) {\textsf{\textbf{\textit{P}}}};   % box(519,202,18,23)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.2}{36.4}\selectfont] at (290.9,455.0) {\textsf{\textbf{\textit{P}}}};   % box(280,443,18,22)
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (541.0,553.2) {\textsf{\textbf{\textit{U}}}};   % box(531,541,20,22)
+  %% ════ 第一只煎饼（闭合：上轮廓 + 右缘 + 前缘）════
+  % 上轮廓：左尖点 (19,116) 过顶到右上角 (502,102)
+  \draw (19,116) .. controls (22.4,104.2) and (26.6,89.4) .. (30,77.5)
+                .. controls (92.8,18.1) and (185.9,18.0) .. (270,12)
+                .. controls (360.4,17.2) and (444.2,19.7) .. (502,102);
+  % 右缘：近竖直，依次经过 rim1 / rim2 / rim3 的接头
+  \draw (502,102) .. controls (511.2,115.1) and (506,148) .. (501,168)
+                 .. controls (504,195) and (504,215) .. (503,232)
+                 .. controls (505,250) and (504,268) .. (502,280);
+  % rim1（前缘）左段：尖点 → 最低点
+  \draw (20,118) .. controls (40.8,137.8) and (58.1,148.3) .. (70,176.5)
+                .. controls (91.7,218.5) and (104.5,236.6) .. (150,248)
+                .. controls (195,259.3) and (243.4,264.5) .. (290,263);
+  % rim1 右段：最低点 → 右缘
+  \draw (290,263) .. controls (328.3,261.4) and (363.3,255.7) .. (400,246.5)
+                 .. controls (448.6,234.3) and (476.3,211.6) .. (501,168);
 
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
+  %% ════ 第二只煎饼（左瓣 + rim2）════
+  % 左瓣：上端止于 rim1
+  \draw (39,136) .. controls (23.9,156.2) and (11.1,176) .. (29,198);
+  % rim2 左段：左瓣下端 → 最低点 → 右折点
+  \draw (29,198) .. controls (62.7,222.5) and (74.4,254.8) .. (90,291)
+                .. controls (142.6,327.8) and (207,331.9) .. (270,335)
+                .. controls (325.8,333.4) and (377.4,325.5) .. (430,308);
+  % rim2 右段：右折点 → 右缘
+  \draw (430,308) .. controls (467.6,291.6) and (486,270) .. (503,232);
+
+  %% ════ 第三只煎饼（左瓣 + rim3）════
+  % 左瓣：上端止于 rim2
+  \draw (30,202) .. controls (19.7,220.5) and (14.2,230.3) .. (23,248);
+  % rim3 左段：左瓣下端 → 最低点 → 右折点
+  \draw (23,248) .. controls (60.2,277.6) and (72,309.8) .. (90,348)
+                .. controls (143.9,383.1) and (207.2,386.9) .. (270,390)
+                .. controls (324.4,390) and (378.5,382) .. (430,362);
+  % rim3 右段：右折点 → 右缘下端
+  \draw (430,362) .. controls (470.6,346.8) and (486.3,320) .. (503,281);
+
+  %% ════ 底区域 U（闭合自由轮廓）════
+  % 上界：左尖点 → 顶部 → 右上
+  \draw (31,519) .. controls (31,496) and (67.1,459.7) .. (110,449)
+                .. controls (196.2,432.1) and (281.2,421.9) .. (370,433)
+                .. controls (424.6,439.8) and (473.8,455) .. (508,501);
+  % 右侧：右上 → 右极值 → 右下
+  \draw (508,501) .. controls (515,515) and (518,529.4) .. (518,545)
+                 .. controls (518,561.6) and (515.4,578.3) .. (508,593.5);
+  % 下界右段：右下 → 底部 → 左下折点
+  \draw (508,593.5) .. controls (477.4,642.7) and (433.5,656.5) .. (380,668)
+                   .. controls (294.4,682.3) and (204.7,680.3) .. (124,648);
+  % 下界左段：左下折点 → 左波浪 → 左尖点
+  \draw (124,648) .. controls (98,635) and (91.5,608.7) .. (80,583.5)
+                 .. controls (67.6,558) and (31,542) .. (31,519);
+
+  %% ════ 映射 p：竖直箭头 ════
+  \draw[line cap=butt] (266.5,408) -- (266.5,486);
+  \fill (259,486) -- (274,486) -- (266.5,510) --cycle;
+
+  % 钉死画布
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (621,690);
 \end{tikzpicture}
 \end{document}
-
-% ⚠ 待核清单（probe 拿不准，人眼过一遍）：
-%   · 未识别/跳过：⑤ 跳过/未识别的字形

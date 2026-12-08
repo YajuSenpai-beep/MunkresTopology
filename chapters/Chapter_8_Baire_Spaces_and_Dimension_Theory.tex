@@ -2,13 +2,13 @@
 
 In this chapter, we introduce a class of topological spaces called the \textit{Baire spaces}. The defining condition for a Baire space is a bit complicated to state, but it is often useful in the applications, in both analysis and topology. Most of the spaces we have been studying are Baire spaces. For instance, a Hausdorff space is a Baire space if it is compact, or even locally compact. And a metrizable space \(X\) is a Baire space if it is topologically complete, that is, if there is a metric for \(X\) relative to which \(X\) is complete.
 
-It follows that, since the space \(\mathcal{C}({X,\mathbb{R}^{n}})\) of all continuous functions from a space \(X\) to \(\mathbb{R}^{n}\) is complete in the uniform metric, it is a Baire space in the uniform topology. This fact has a number of interesting applications.
+It follows that, since the space \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) of all continuous functions from a space \(X\) to \(\mathbb{R}^{n}\) is complete in the uniform metric, it is a Baire space in the uniform topology. This fact has a number of interesting applications.
 
-One application is the proof we give in \S\ 49 of the existence of a continuous nowhere-differentiable real-valued function.
+One application is the proof we give in \S49 of the existence of a continuous nowhere-differentiable real-valued function.
 
-Another application arises in that branch of topology called \textit{dimension theory}. In \S\ 50, we define a topological notion of dimension, due to Lebesgue. And we prove the classical theorem that every compact metrizable space of topological dimension \(m\) can be imbedded in euclidean space \(\mathbb{R}^{N}\) of dimension \(N = {2m} + 1\). It follows that every compact \(m\)-manifold can be imbedded in \(\mathbb{R}^{{2m} + 1}\). This generalizes the imbedding theorem proved in \S\ 36.
+Another application arises in that branch of topology called \textit{dimension theory}. In \S50, we define a topological notion of dimension, due to Lebesgue. And we prove the classical theorem that every compact metrizable space of topological dimension \(m\) can be imbedded in euclidean space \(\mathbb{R}^{N}\) of dimension \(N = {2m} + 1\). It follows that every compact \(m\)-manifold can be imbedded in \(\mathbb{R}^{{2m} + 1}\). This generalizes the imbedding theorem proved in \S36.
 
-Throughout the chapter, we assume familiarity with complete metric spaces (\S\ 43). When we study dimension theory, we shall make use of \S\ 36, Imbeddings of Manifolds, as well as a bit of linear algebra.
+Throughout the chapter, we assume familiarity with complete metric spaces (\S43). When we study dimension theory, we shall make use of \S36, Imbeddings of Manifolds, as well as a bit of linear algebra.
 
 \booksection{48}{Baire Spaces}
 
@@ -79,7 +79,6 @@ Consider the first set \(A_{1}\). By hypothesis, \(A_{1}\) does not contain \(U_
 \[
 \bar{U}_{1} \subset {U}_{0}\text{.}
 \]
-
 If \(X\) is metric, we also choose \(U_{1}\) small enough that its diameter is less than 1.
 
 In general, given the nonempty open set \(U_{n - 1}\), we choose a point of \(U_{n - 1}\) that is not in the closed set \(A_{n}\), and then we choose \(U_{n}\) to be a neighborhood of this point such that
@@ -107,11 +106,11 @@ Let \(C_{1} \supset {C}_{2} \supset \cdots\) be a nested sequence of nonempty cl
 \end{lemma}
 
 \begin{proof}
-We gave this as an exercise in \S\ 43. Here is a proof: Choose \(x_{n} \in {C}_{n}\) for each \(n\). Because \(x_{n},x_{m} \in {C}_{N}\) for \(n,m \geq N\), and because \(\operatorname{diam}C_{N}\) can be made less than any given \(\epsilon\) by choosing \(N\) large enough, the sequence \((x_{n})\) is a Cauchy sequence. Suppose that it converges to \(x\). Then for given \(k\), the subsequence \(x_{k},x_{k + 1},\ldots\) also converges to \(x\). Thus \(x\) necessarily belongs to \(\bar{C}_{k} = C_{k}\). Then \(x \in \bigcap {C}_{k}\), as desired.
+We gave this as an exercise in \S43. Here is a proof: Choose \(x_{n} \in {C}_{n}\) for each \(n\). Because \(x_{n},x_{m} \in {C}_{N}\) for \(n,m \geq N\), and because \(\operatorname{diam}C_{N}\) can be made less than any given \(\epsilon\) by choosing \(N\) large enough, the sequence \((x_{n})\) is a Cauchy sequence. Suppose that it converges to \(x\). Then for given \(k\), the subsequence \(x_{k},x_{k + 1},\ldots\) also converges to \(x\). Thus \(x\) necessarily belongs to \(\bar{C}_{k} = C_{k}\). Then \(x \in \bigcap {C}_{k}\), as desired.
 \end{proof}
 \index{Baire space!opensubspaceofbairespace@open subspace of Baire space}Here is one application of the theory of Baire spaces; we shall give further applications in the sections that follow. This application is perhaps more amusing than profound. It concerns a question that a student might ask concerning convergent sequences of continuous functions.
 
-Let \(f_{n} : [ {0,1}] \rightarrow \mathbb{R}\) be a sequence of continuous functions such that \(f_{n}(x) \rightarrow\) \(f(x)\) for each \(x \in [ {0,1}]\). There are examples that show the limit function \(f\) need not be continuous. But one might wonder just how discontinuous \(f\) can be. Could it be discontinuous everywhere, for instance? The answer is ``no.'' We shall show that \(f\) must be continuous at infinitely many points of \([ {0,1}]\). In fact, the set of points at which \(f\) is continuous is dense in \([ {0,1}]\)!
+Let \(f_{n} : [ {0,1}] \rightarrow \mathbb{R}\) be a sequence of continuous functions such that \(f_{n}(x) \rightarrow\) \(f\mkern3.7mu(x)\) for each \(x \in [ {0,1}]\). There are examples that show the limit function \(f\) need not be continuous. But one might wonder just how discontinuous \(f\) can be. Could it be discontinuous everywhere, for instance? The answer is ``no.'' We shall show that \(f\) must be continuous at infinitely many points of \([ {0,1}]\). In fact, the set of points at which \(f\) is continuous is dense in \([ {0,1}]\)!
 
 To prove this result, we need the following lemma:
 
@@ -128,54 +127,50 @@ If the union of the sets \(A_{n}\) contains the nonempty open set \(W\) of \(Y\)
 
 \begin{theoremstar}
 \label{thm:\thetheorem}
-Let \(X\) be a space; let \((Y, d)\) be a metric space. Let \(f_{n} : X \rightarrow Y\) be a sequence of continuous functions such that \(f_{n}(x) \rightarrow f(x)\) for all \(x \in X\), where \(f : X \rightarrow Y\). If \(X\) is a \textbf{\textsl{Baire space}}, the set of points at which \(f\) is continuous is dense in \(X\).
+Let \(X\) be a space; let \((Y, d)\) be a metric space. Let \(f_{n} : X \rightarrow Y\) be a sequence of continuous functions such that \(f_{n}(x) \rightarrow f\mkern3.7mu(x)\) for all \(x \in X\), where \(f : X \rightarrow Y\). If \(X\) is a \textbf{\textsl{Baire space}}, the set of points at which \(f\) is continuous is dense in \(X\).
 \end{theoremstar}
 
 \begin{proof}
 Given a positive integer \(N\) and given \(\epsilon > 0\), define
 
 \[
-A_{N}( \epsilon ) = \{ x \mid d({f_{n}(x),f_{m}(x) }) \leq \epsilon \text{ for all } n,m \geq N \}.
+A_{N}( \epsilon ) = \{ x \mid d\mkern1.25mu(\mkern3.2mu{f_{n}(x),f_{m}(x) }) \leq \epsilon \text{ for all } n,m \geq N \}.
 \]
+Note that \(A_{N}( \epsilon )\) is closed in \(X\). For the set of those \(x\) for which \(d\mkern1.25mu(\mkern3.2mu{f_{n}(x),f_{m}(x) }) \leq \epsilon\) is closed in \(X\), by continuity of \(f_{n}\) and \(f_{m}\), and \(A_{N}( \epsilon )\) is the intersection of these sets for all \(n,m \geq N\).
 
-Note that \(A_{N}( \epsilon )\) is closed in \(X\). For the set of those \(x\) for which \(d({f_{n}(x),f_{m}(x) }) \leq \epsilon\) is closed in \(X\), by continuity of \(f_{n}\) and \(f_{m}\), and \(A_{N}( \epsilon )\) is the intersection of these sets for all \(n,m \geq N\).
-
-For fixed \(\epsilon\), consider the sets \(A_{1}( \epsilon ) \subset {A}_{2}( \epsilon ) \subset \cdots\). The union of these sets is all of \(X\). For, given \(x_{0} \in X\), the fact that \(f_{n}(x_{0}) \rightarrow f(x_{0})\) implies that the sequence \(f_{n}(x_{0})\) is a Cauchy sequence; hence \(x_{0} \in {A}_{N}( \epsilon )\) for some \(N\).
+For fixed \(\epsilon\), consider the sets \(A_{1}( \epsilon ) \subset {A}_{2}( \epsilon ) \subset \cdots\). The union of these sets is all of \(X\). For, given \(x_{0} \in X\), the fact that \(f_{n}(x_{0}) \rightarrow f\mkern3.7mu(x_{0})\) implies that the sequence \(f_{n}(x_{0})\) is a Cauchy sequence; hence \(x_{0} \in {A}_{N}( \epsilon )\) for some \(N\).
 
 Now let
 
 \[
-U( \epsilon ) = \mathop{\bigcup }\limits_{{N \in {\mathbb{Z}}_{ + }}}\operatorname{Int}A_{N}( \epsilon )
+U\mkern1.95mu( \epsilon ) = \mathop{\bigcup }\limits_{{N \in {\mathbb{Z}}_{ + }}}\operatorname{Int}A_{N}( \epsilon )
 \]
 We shall prove two things:
 
-(1) \(U( \epsilon )\) is open and dense in \(X\).
+(1) \(U\mkern1.95mu( \epsilon )\) is open and dense in \(X\).
 
 (2) The function \(f\) is continuous at each point of the set
 
 \[
-C = U(1) \cap U({1/2}) \cap U({1/3}) \cap \cdots .
+C = U\mkern1.95mu(1) \cap U\mkern1.95mu({1/2}) \cap U\mkern1.95mu({1/3}) \cap \cdots .
 \]
-
 Our theorem then follows from the fact that \(X\) is a Baire space.
 
-To show that \(U( \epsilon )\) is dense in \(X\), it suffices to show that for any nonempty open set \(V\) of \(X\), there is an \(N\) such that the set \(V \cap \operatorname{Int}A_{N}( \epsilon )\) is nonempty. For this purpose, we note first that for each \(N\), the set \(V \cap {A}_{N}( \epsilon )\) is closed in \(V\). Because \(V\) is a Baire space by the preceding lemma, at least one of these sets, say \(V \cap {A}_{M}( \epsilon )\), must contain a nonempty open set \(W\) of \(V\). Because \(V\) is open in \(X\), the set \(W\) is open in \(X\); therefore, it is contained in Int \(A_{M}( \epsilon )\).
+To show that \(U\mkern1.95mu( \epsilon )\) is dense in \(X\), it suffices to show that for any nonempty open set \(V\) of \(X\), there is an \(N\) such that the set \(V \cap \operatorname{Int}A_{N}( \epsilon )\) is nonempty. For this purpose, we note first that for each \(N\), the set \(V \cap {A}_{N}( \epsilon )\) is closed in \(V\). Because \(V\) is a Baire space by the preceding lemma, at least one of these sets, say \(V \cap {A}_{M}( \epsilon )\), must contain a nonempty open set \(W\) of \(V\). Because \(V\) is open in \(X\), the set \(W\) is open in \(X\); therefore, it is contained in Int \(A_{M}( \epsilon )\).
 
-Now we show that if \(x_{0} \in C\), then \(f\) is continuous at \(x_{0}\). Given \(\epsilon > 0\), we shall find a neighborhood \(W\) of \(x_{0}\) such that \(d({f(x),f(x_{0}) }) < \epsilon\) for \(x \in W\).
+Now we show that if \(x_{0} \in C\), then \(f\) is continuous at \(x_{0}\). Given \(\epsilon > 0\), we shall find a neighborhood \(W\) of \(x_{0}\) such that \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu(x_{0}) }) < \epsilon\) for \(x \in W\).
 
-First, choose \(k\) so that \(1/k < \epsilon /3\). Since \(x_{0} \in C\), we have \(x_{0} \in U({1/k})\); therefore, there is an \(N\) such that \(x_{0} \in \operatorname{Int}A_{N}({1/k})\). Finally, continuity of the function \(f_{N}\) enables us to choose a neighborhood \(W\) of \(x_{0}\), contained in \(A_{N}({1/k})\), such that
+First, choose \(k\) so that \(1/k < \epsilon /3\). Since \(x_{0} \in C\), we have \(x_{0} \in U\mkern1.95mu({1/k})\); therefore, there is an \(N\) such that \(x_{0} \in \operatorname{Int}A_{N}({1/k})\). Finally, continuity of the function \(f_{N}\) enables us to choose a neighborhood \(W\) of \(x_{0}\), contained in \(A_{N}({1/k})\), such that
 
 (*)
 \[
-d({f_{N}(x),f_{N}(x_{0}) }) < \epsilon /3\;\text{ for }x \in W.
+d\mkern1.25mu(\mkern3.2mu{f_{N}(x),f_{N}(x_{0}) }) < \epsilon /3\;\text{ for }x \in W.
 \]
-
 The fact that \(W \subset {A}_{N}({1/k})\) implies that
 
 \[
-d({f_{n}(x),f_{N}(x) }) \leq 1/k\;\text{ for }n \geq N\text{ and }x \in W.
+d\mkern1.25mu(\mkern3.2mu{f_{n}(x),f_{N}(x) }) \leq 1/k\;\text{ for }n \geq N\text{ and }x \in W.
 \]
-
 Letting \(n \rightarrow \infty\), we obtain the inequality
 
 \[
@@ -183,9 +178,8 @@ Letting \(n \rightarrow \infty\), we obtain the inequality
 \]
 
 \[
-d({f(x),f_{N}(x) }) \leq 1/k < \epsilon /3\;\text{ for }x \in W.
+d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f_{N}(x) }) \leq 1/k < \epsilon /3\;\text{ for }x \in W.
 \]
-
 In particular, since \(x_{0} \in W\), we have
 
 \[
@@ -193,30 +187,29 @@ In particular, since \(x_{0} \in W\), we have
 \]
 
 \[
-d({f(x_{0}),f_{N}(x_{0}) }) < \epsilon /3.
+d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x_{0}),f_{N}(x_{0}) }) < \epsilon /3.
 \]
-
 Applying the triangle inequality to \(( *),({* * })\), and \(({* * * })\) gives us our desired result.
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Let \(X\) equal the countable union \(\cup {B}_{n}\). Show that if \(X\) is a nonempty Baire space, at least one of the sets \(\bar{B}_{n}\) has a nonempty interior.
 \item The Baire category theorem implies that \(\mathbb{R}\) cannot be written as a countable union of closed subsets having empty interiors. Show this fails if the sets are not required to be closed.
 \item\index{Locally compact Hausdorff space:!bairecondition@Baire condition}\index{Baire space!locallycompacthausdorffspace@locally compact Hausdorff space} Show that every locally compact Hausdorff space is a Baire space.
-\item Show that if every point \(x\) of \(X\) has a neighborhood that is a Baire space, then \(X\) is a Baire space. [\textit{Hint}: Use the open set formulation of the Baire condition.]
-\item\index{Locally compact Hausdorff space:!bairecondition@Baire condition}\index{Baire space!locallycompacthausdorffspace@locally compact Hausdorff space} Show that if \(Y\) is a \(G_{\delta }\) set in \(X\), and if \(X\) is compact Hausdorff or complete metric, then \(Y\) is a Baire space in the subspace topology. [\textit{Hint}: Suppose that \(Y = \bigcap {W}_{n}\), where \(W_{n}\) is open in \(X\), and that \(B_{n}\) is closed in \(Y\) and has empty interior in \(Y\). Given \(U_{0}\) open in \(X\) with \(U_{0} \cap Y \neq \varnothing\), find a sequence of open sets \(U_{n}\) of \(X\) with \(U_{n} \cap Y\) nonempty, such that \[ \bar{U}_{n} \subset {U}_{n - 1}, \] \[ \bar{U}_{n} \cap {\bar{B}}_{n} = \varnothing \] \[ \operatorname{diam}U_{n} < 1/n\;\text{ in the metric case, } \] \[ \bar{U}_{n} \subset {W}_{n}. \]]
+\item Show that if every point \(x\) of \(X\) has a neighborhood that is a Baire space, then \(X\) is a Baire space. [{\ThmHead Hint}: Use the open set formulation of the Baire condition.]
+\item\index{Locally compact Hausdorff space:!bairecondition@Baire condition}\index{Baire space!locallycompacthausdorffspace@locally compact Hausdorff space} Show that if \(Y\) is a \(G_{\delta }\) set in \(X\), and if \(X\) is compact Hausdorff or complete metric, then \(Y\) is a Baire space in the subspace topology. [{\ThmHead Hint}: Suppose that \(Y = \bigcap {W}_{n}\), where \(W_{n}\) is open in \(X\), and that \(B_{n}\) is closed in \(Y\) and has empty interior in \(Y\). Given \(U_{0}\) open in \(X\) with \(U_{0} \cap Y \neq \varnothing\), find a sequence of open sets \(U_{n}\) of \(X\) with \(U_{n} \cap Y\) nonempty, such that \[ \bar{U}_{n} \subset {U}_{n - 1}, \] \[ \bar{U}_{n} \cap {\bar{B}}_{n} = \varnothing \] \[ \operatorname{diam}U_{n} < 1/n\;\text{ in the metric case, } \] \[ \bar{U}_{n} \subset {W}_{n}. \]]
 \item Show that the irrationals are a Baire space.
-\item Prove the following: {\ThmBody Theorem.} {\ThmBody If \(D\) is a countable dense subset of \(\mathbb{R}\), there is no function \(f : \mathbb{R} \rightarrow \mathbb{R}\) that is continuous precisely at the points of \(D\).} \textit{Proof.}
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
- \item Show that if \(f : \mathbb{R} \rightarrow \mathbb{R}\), then the set \(C\) of points at which \(f\) is continuous is a \(G_{\delta }\) set in \(\mathbb{R}\). [\textit{Hint}: Let \(U_{n}\) be the union of all open sets \(U\) of \(\mathbb{R}\) such that \(\operatorname{diam}f( U) < 1/n\). Show that \(C = \bigcap {U}_{n}\).]
- \item Show that \(D\) is not a \(G_{\delta }\) set in \(\mathbb{R}\). [\textit{Hint}: Suppose \(D = \bigcap {W}_{n}\), where \(W_{n}\) is open in \(\mathbb{R}\). For \(d \in D\), set \(V_{d} = \mathbb{R} - \{ d\}\). Show \(W_{n}\) and \(V_{d}\) are dense in \(\mathbb{R}\).]
+\item Prove the following: {\ThmHead Theorem.} {\ThmBody If \(D\) is a countable dense subset of \(\mathbb{R}\), there is no function \(f : \mathbb{R} \rightarrow \mathbb{R}\) that is continuous precisely at the points of \(D\).} \textit{Proof.}
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \item Show that if \(f : \mathbb{R} \rightarrow \mathbb{R}\), then the set \(C\) of points at which \(f\) is continuous is a \(G_{\delta }\) set in \(\mathbb{R}\). [{\ThmHead Hint}: Let \(U_{n}\) be the union of all open sets \(U\) of \(\mathbb{R}\) such that \(\operatorname{diam}f\mkern3.7mu( U) < 1/n\). Show that \(C = \bigcap {U}_{n}\).]
+ \item Show that \(D\) is not a \(G_{\delta }\) set in \(\mathbb{R}\). [{\ThmHead Hint}: Suppose \(D = \bigcap {W}_{n}\), where \(W_{n}\) is open in \(\mathbb{R}\). For \(d \in D\), set \(V_{d} = \mathbb{R} - [ d]\). Show \(W_{n}\) and \(V_{d}\) are dense in \(\mathbb{R}\).]
  \end{enumerate}
-\item If \(f_{n}\) is a sequence of continuous functions \(f_{n} : \mathbb{R} \rightarrow \mathbb{R}\) such that \(f_{n}(x) \rightarrow f(x)\) for each \(x \in \mathbb{R}\), show that \(f\) is continuous at uncountably many points of \(\mathbb{R}\).
-\item Let \(g : \mathbb{Z}_{ + } \rightarrow \mathbb{Q}\) be a bijective function; let \(x_{n} = g(n)\). Define \(f : \mathbb{R} \rightarrow \mathbb{R}\) as follows: \[ f(x_{n}) = 1/n\;\text{ for }x_{n} \in \mathbb{Q}, \] \[ f(x) = 0\;\text{ for }x \notin \mathbb{Q} \] Show that \(f\) is continuous at each irrational and discontinuous at each rational. Can you find a sequence of continuous functions \(f_{n}\) converging to \(f\)?
-\item\index{Uniform boundedness principle} Prove the following: {\ThmBody Theorem (Uniform boundedness principle).} {\ThmBody Let \(X\) be a complete metric space, and let \(\mathcal{F}\) be a subset of \(\mathcal{C}({X,\mathbb{R}})\) such that for each \(a \in X\), the set} \[ \mathcal{F}_{a} = \{ f( a) \mid f \in \mathcal{F}\} \] {\ThmBody is bounded. Then there is a nonempty open set \(U\) of \(X\) on which the functions in \(\mathcal{F}\) are uniformly bounded, that is, there is a number \(M\) such that \(| {f(x) }| \leq M\) for all \(x \in U\) and all \(f \in \mathcal{F}\).} [\textit{Hint}: Let \(A_{N} = \{ x;| {f(x) }| \leq N\) for all \(f \in \mathcal{F}\}\).] 
+\item If \(f_{n}\) is a sequence of continuous functions \(f_{n} : \mathbb{R} \rightarrow \mathbb{R}\) such that \(f_{n}(x) \rightarrow f\mkern3.7mu(x)\) for each \(x \in \mathbb{R}\), show that \(f\) is continuous at uncountably many points of \(\mathbb{R}\).
+\item Let \(g : \mathbb{Z}_{ + } \rightarrow \mathbb{Q}\) be a bijective function; let \(x_{n} = g(n)\). Define \(f : \mathbb{R} \rightarrow \mathbb{R}\) as follows: \[ f\mkern3.7mu(x_{n}) = 1/n\;\text{ for }x_{n} \in \mathbb{Q}, \] \[ f\mkern3.7mu(x) = 0\;\text{ for }x \notin \mathbb{Q} \] Show that \(f\) is continuous at each irrational and discontinuous at each rational. Can you find a sequence of continuous functions \(f_{n}\) converging to \(f\)?
+\item\index{Uniform boundedness principle} Prove the following: {\ThmHead Theorem (Uniform boundedness principle).} {\ThmBody Let \(X\) be a complete metric space, and let \(\mathcal{F}\) be a subset of \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}})\) such that for each \(a \in X\), the set} \[ \mathcal{F}_{a} = \{ f\mkern3.7mu( a) \mid f \in \mathcal{F}\} \] {\ThmBody is bounded. Then there is a nonempty open set \(U\) of \(X\) on which the functions in \(\mathcal{F}\) are uniformly bounded, that is, there is a number \(M\) such that \(| {f\mkern3.7mu(x) }| \leq M\) for all \(x \in U\) and all \(f \in \mathcal{F}\).} [{\ThmHead Hint}: Let \(A_{N} = \{ x;| {f\mkern3.7mu(x) }| \leq N\) for all \(f \in \mathcal{F}\}\).] 
 \item Determine whether or not \(\mathbb{R}_{\ell }\) is a Baire space.
 \item Show that \(\mathbb{R}^{J}\) is a Baire space in the box, product, and uniform topologies.
-\item[*13.] Let \(X\) be a topological space; let \(Y\) be a complete metric space. Show that \(\mathcal{C}({X,Y})\) is a Baire space in the fine topology (see Exercise 11 of \S\ 46). [\textit{Hint}: Given basis elements \(B({f_{i},{\delta }_{i}})\) such that \({\delta }_{1} \leq 1\) and \({\delta }_{i + 1} \leq {\delta }_{i}/3\) and \(f_{i + 1} \in\) \(B({f_{i},{\delta }_{i}/3})\), show that \[ \bigcap B({f_{i},{\delta }_{i}}) \neq \varnothing \text{ .] } \]
+\item[*13.] Let \(X\) be a topological space; let \(Y\) be a complete metric space. Show that \(\mathcal{C}(\mkern0.65mu{X,Y})\) is a Baire space in the fine topology (see Exercise 11 of \S46). [{\ThmHead Hint}: Given basis elements \(B(\mkern3.2mu{f_{i},{\delta }_{i}})\) such that \({\delta }_{1} \leq 1\) and \({\delta }_{i + 1} \leq {\delta }_{i}/3\) and \(f_{i + 1} \in\) \(B(\mkern3.2mu{f_{i},{\delta }_{i}/3})\), show that \[ \bigcap B(\mkern3.2mu{f_{i},{\delta }_{i}}) \neq \varnothing \text{ .] } \]
 \end{enumerate}
 \booksection*{49}{A Nowhere-Differentiable Function}
 
@@ -228,11 +221,10 @@ We prove the following result from analysis:
 \end{theorem}
 
 \begin{proof}
-Let \(I = [ {0,1}]\). Consider the space \(\mathcal{C} = \mathcal{C}({I,\mathbb{R}})\) of continuous maps from \(I\) to \(\mathbb{R}\), in the metric
+Let \(I = [ {0,1}]\). Consider the space \(\mathcal{C} = \mathcal{C}(\mkern0.6mu{I,\mathbb{R}})\) of continuous maps from \(I\) to \(\mathbb{R}\), in the metric
 \[
-\rho ({f,g}) = \max \{ | {f(x) - g(x) }| \}.
+\rho (\mkern3.2mu{f,g}) = \max \{ | {f\mkern3.7mu(x) - g(x) }| \}.
 \]
-
 \index{Fine topology!isbaire@is Baire}\index{Baire space!finetopologyoncxy@fine topology on C(X, Y)}This space is a complete metric space and, therefore, is a Baire space. We shall define, for each \(n\), a certain subset \(U_{n}\) of \(\mathcal{C}\) that is open in \(\mathcal{C}\) and dense in \(\mathcal{C}\), and has the property that the functions belonging to the intersection
 
 \[
@@ -243,15 +235,13 @@ are nowhere differentiable. Because \(\mathcal{C}\) is a Baire space, this inter
 The tricky part is to define the set \(U_{n}\) properly. We first take a function \(f\) and consider its difference quotients. Given \(x \in I\) and given \(0 < h \leq \frac{1}{2}\), consider the expressions
 
 \[
-| \frac{f({x + h}) - f(x) }{h}| \;\text{ and }\;| \frac{f({x - h}) - f(x) }{-h}| .
+| \frac{f\mkern3.7mu({x + h}) - f\mkern3.7mu(x) }{h}| \;\text{ and }\;| \frac{f\mkern3.7mu({x - h}) - f\mkern3.7mu(x) }{-h}| .
 \]
-
 Since \(h \leq \frac{1}{2}\), at least one of the numbers \(x + h\) and \(x - h\) belongs to \(I\), so that at least one of these expressions is defined. Let \({\Delta f}({x,h})\) denote the larger of the two if both are defined; otherwise, let it denote the one that is defined. If the derivative \(f^{\prime }(x)\) of \(f\) at \(x\) exists, it equals the limit of these difference quotients, so that
 
 \[
 | {f^{\prime }(x) }| = \mathop{\lim }\limits_{{h \rightarrow 0}}{\Delta f}({x,h}).
 \]
-
 We seek to find a continuous function for which this limit does not exist. To be specific, we shall construct \(f\) so that given \(x\), there is a sequence of numbers \(h_{n}\) converging to 0 for which the numbers \({\Delta f}({x,h_{n}})\) become arbitrarily large.
 
 This gives us the idea for defining the set \(U_{n}\). Given any positive number \(h \leq 1/2\), let
@@ -264,7 +254,7 @@ Then for \(n \geq 2\), we define \(U_{n}\) by declaring that a function \(f\) be
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-Let \(\alpha > 0\) be given. The function \(f : [ {0,1}] \rightarrow \mathbb{R}\) given by the equation \(f(x) = {4\alpha x}({1 - x})\), whose graph is a parabola, satisfies the condition \({\Delta f}({x,h}) \geq \alpha\) for \(h = 1/4\) and all \(x\), as you can check. Geometrically speaking, what this says is that for each \(x\), at least one of the indicated secant lines of the parabola in \hyperref[fig:49.1]{Figure 49.1} has slope of absolute value at least \(\alpha\). Hence if \(\alpha > 4\), the function \(f\) belongs to \(U_{4}\). The function \(g\) pictured in \hyperref[fig:49.1]{Figure 49.1} satisfies the condition \({\Delta g}({x,h}) \geq \alpha\) for \textit{any} \(h \leq 1/4\); hence \(g\) belongs to \(U_{n}\) provided \(\alpha > n\). The function \(k\) satisfies the condition \({\Delta k}({x,h}) \geq \alpha\) for \textit{any} \(h \leq 1/8\); hence \(k\) belongs to \(U_{n}\) if \(\alpha > n\).
+Let \(\alpha > 0\) be given. The function \(f : [ {0,1}] \rightarrow \mathbb{R}\) given by the equation \(f\mkern3.7mu(x) = {4\alpha x}({1 - x})\), whose graph is a parabola, satisfies the condition \({\Delta f}({x,h}) \geq \alpha\) for \(h = 1/4\) and all \(x\), as you can check. Geometrically speaking, what this says is that for each \(x\), at least one of the indicated secant lines of the parabola in \hyperref[fig:49.1]{Figure 49.1} has slope of absolute value at least \(\alpha\). Hence if \(\alpha > 4\), the function \(f\) belongs to \(U_{4}\). The function \(g\) pictured in \hyperref[fig:49.1]{Figure 49.1} satisfies the condition \({\Delta g}({x,h}) \geq \alpha\) for \textit{any} \(h \leq 1/4\); hence \(g\) belongs to \(U_{n}\) provided \(\alpha > n\). The function \(k\) satisfies the condition \({\Delta k}({x,h}) \geq \alpha\) for \textit{any} \(h \leq 1/8\); hence \(k\) belongs to \(U_{n}\) if \(\alpha > n\).
 
 \munkresfig[1.0]{49.1}[Figure 49.1]
 \end{example}
@@ -282,7 +272,6 @@ does not exist: Given \(n\), the fact that \(f\) belongs to \(U_{n}\) means that
 \[
 {\Delta f}({x,h_{n}}) > n\text{.}
 \]
-
 Then the sequence \((h_{n})\) converges to zero, but the sequence \(({{\Delta f}({x,h_{n}}) })\) does not converge. As a result, \(f\) is not differentiable at \(x\).
 
 (2) \(U_{n}\) \textit{is open in \(\mathcal{C}\)}. Suppose that \(f \in {U}_{n}\); we find a \(\delta\)-neighborhood of \(f\) that is contained in \(U_{n}\). Because \(f \in {U}_{n}\), there is a number \(h\) with \(0 < h \leq 1/n\) such that \({\Delta }_{h}f > n\). Set \(M = {\Delta }_{h}f\), and let
@@ -290,29 +279,27 @@ Then the sequence \((h_{n})\) converges to zero, but the sequence \(({{\Delta f}
 \[
 \delta = h({M - n}) /4.
 \]
-We assert that if \(g\) is a function with \(\rho ({f,g}) < \delta\), then
+We assert that if \(g\) is a function with \(\rho (\mkern3.2mu{f,g}) < \delta\), then
 
 \[
 {\Delta g}({x,h}) \geq \frac{1}{2}({M + n}) > n
 \]
 for all \(x \in I\), so that \(g \in {U}_{n}\).
 
-To prove the assertion, let us first assume that \({\Delta f}({x,h})\) is equal to the quotient \(| {f({x + h}) - f(x) }| /h\). We compute
+To prove the assertion, let us first assume that \({\Delta f}({x,h})\) is equal to the quotient \(| {f\mkern3.7mu({x + h}) - f\mkern3.7mu(x) }| /h\). We compute
 
 \[
-| {\frac{f({x + h}) - f(x) }{h} - \frac{g({x + h}) - g(x) }{h}}| =
+| {\frac{f\mkern3.7mu({x + h}) - f\mkern3.7mu(x) }{h} - \frac{g({x + h}) - g(x) }{h}}| =
 \]
 
 \[
-({1/h}) | {[ {f({x + h}) - g({x + h}) }] - [ {f(x) - g(x) }] }| \leq {2\delta }/h = ({M - n}) /2.
+({1/h}) | {[ {f\mkern3.7mu({x + h}) - g({x + h}) }] - [ {f\mkern3.7mu(x) - g(x) }] }| \leq {2\delta }/h = ({M - n}) /2.
 \]
-
 If the first difference quotient is at least \(M\) in absolute value, then the second is in absolute value at least
 
 \[
 M - \frac{1}{2}({M - n}) = \frac{1}{2}({M + n}).
 \]
-
 A similar remark applies if \({\Delta f}({x,h})\) equals the other difference quotient.
 
 (3) \(U_{n}\) \textit{is dense in \(\mathcal{C}\)}. We must show that given \(f\) in \(\mathcal{C}\), given \(\epsilon > 0\), and given \(n\), we can find an element \(g\) of \(U_{n}\) within \(\epsilon\) of \(f\).
@@ -327,7 +314,6 @@ be a partition of the interval \([ {0,1}]\) such that the restriction of \(g\) t
 \[
 h \leq \frac{1}{2}\min \{ {| {x_{i} - x_{i - 1}}| ;i = 1,\ldots, k}\}.
 \]
-
 If \(x\) is in \([ {0,1}]\), then \(x\) belongs to some subinterval \(I_{i}\). If \(x\) belongs to the first half of the subinterval \(I_{i}\), then \(x + h\) belongs to \(I_{i}\) and \(({g({x + h}) - g(x) }) /h\) equals the slope of the linear function \(g \mid {I}_{i}\). Similarly, if \(x\) belongs to the second half of \(I_{i}\), then \(x - h\) belongs to \(I_{i}\) and \(({g({x - h}) - g(x) }) /({-h})\) equals the slope of \(g \mid {I}_{i}\). In either case, \({\Delta g}({x,h}) \geq \alpha\), so \(g \in {U}_{n}\), as desired.
 
 Now given \(f,\epsilon\), and \(\alpha\), we must show how to construct the desired piecewise-linear function \(g\). First, we use uniform continuity of \(f\) to choose a partition of the interval
@@ -338,20 +324,19 @@ Now given \(f,\epsilon\), and \(\alpha\), we must show how to construct the desi
 having the property that \(f\) varies by at most \(\epsilon /4\) on each subinterval \([ {t_{i - 1},t_{i}}]\) of this partition. For each \(i = 1,\ldots, m\), choose a point \(a_{i} \in ({t_{i - 1},t_{i}})\). We then define a piecewise-linear function \(g_{1}\) by the equations
 
 \[
-g_{1}(x) = \{ \begin{array}{ll} f(t_{i - 1}) & \text{ for }x \in [ {t_{i - 1},a_{i}}] , \\ f(t_{i - 1}) + m_{i}({x - a_{i}}) & \text{ for }x \in [ {a_{i},t_{i}}] , \end{array}
+g_{1}(x) = \{ \begin{array}{ll} f\mkern3.7mu(t_{i - 1}) & \text{ for }x \in [ {t_{i - 1},a_{i}}] , \\ f\mkern3.7mu(t_{i - 1}) + m_{i}({x - a_{i}}) & \text{ for }x \in [ {a_{i},t_{i}}] , \end{array}
 \]
-
-where \(m_{i} = ({f(t_{i}) - f(t_{i - 1}) }) /({t_{i} - a_{i}})\). The graphs of \(f\) and \(g_{1}\) are pictured in \hyperref[fig:49.2]{Figure 49.2}.
+where \(m_{i} = (\mkern3.2mu{f\mkern3.7mu(t_{i}) - f\mkern3.7mu(t_{i - 1}) }) /({t_{i} - a_{i}})\). The graphs of \(f\) and \(g_{1}\) are pictured in \hyperref[fig:49.2]{Figure 49.2}.
 
 \munkresfig[0.9]{49.2}[Figure 49.2]
-We have some freedom of choice in choosing the point \(a_{i}\). If \(f(t_{i}) \neq f(t_{i - 1})\), we require \(a_{i}\) to be close enough to \(t_{i}\) that
+We have some freedom of choice in choosing the point \(a_{i}\). If \(f\mkern3.7mu(t_{i}) \neq f\mkern3.7mu(t_{i - 1})\), we require \(a_{i}\) to be close enough to \(t_{i}\) that
 
 \[
-t_{i} - a_{i} < \frac{| f(t_{i}) - f(t_{i - 1}) | }{\alpha }
+t_{i} - a_{i} < \frac{| f\mkern3.7mu(t_{i}) - f\mkern3.7mu(t_{i - 1}) | }{\alpha }
 \]
 Then the graph of \(g_{1}\) will consist entirely of line segments of slope zero and line segments of slope at least \(\alpha\) in absolute value.
 
-Furthermore, we assert that \(\rho ({g_{1},f}) \leq \epsilon /2\). On the interval \(I_{i}\), both \(g_{1}(x)\) and \(f(x)\) vary by at most \(\epsilon /4\) from \(f(t_{i - 1})\); therefore, they are within \(\epsilon /2\) of each other. Then \(\rho ({g_{1},f}) = \max \{ | {g_{1}(x) - f(x) }| \} \leq \epsilon /2\).
+Furthermore, we assert that \(\rho ({g_{1},f}) \leq \epsilon /2\). On the interval \(I_{i}\), both \(g_{1}(x)\) and \(f\mkern3.7mu(x)\) vary by at most \(\epsilon /4\) from \(f\mkern3.7mu(t_{i - 1})\); therefore, they are within \(\epsilon /2\) of each other. Then \(\rho ({g_{1},f}) = \max \{ | {g_{1}(x) - f\mkern3.7mu(x) }| \} \leq \epsilon /2\).
 
 \munkresfig[0.9]{49.3}[Figure 49.3]
 The function \(g_{1}\) is not yet the function we want. We now define a function \(g\) by replacing each horizontal line segment in the graph of \(g_{1}\) by a ``sawtooth'' graph that lies within \(\epsilon /2\) of the graph of \(g_{1}\) and has the property that each edge of the sawtooth has slope at least \(\alpha\) in absolute value. We leave this part of the construction to you. The result is the desired piecewise-linear function \(g\). See \hyperref[fig:49.3]{Figure 49.3}.
@@ -359,13 +344,13 @@ The function \(g_{1}\) is not yet the function we want. We now define a function
 You may find this proof frustrating, in that it seems so abstract and nonconstructive. Implicit in the proof, however, is a procedure for constructing a specific sequence \(f_{n}\) of piecewise-linear functions that converges uniformly to the nowhere-differentiable function \(f\). And defining the function \(f\) in this way is just as constructive as the usual definition of the sine function, for instance, as the limit of an infinite series.
 \end{proof}
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Check the stated properties of the functions \(f,g\), and \(k\) of \exref{1}.
-\item Given \(n\) and \(\epsilon\), define a continuous function \(f : I \rightarrow \mathbb{R}\) such that \(f \in {U}_{n}\) and \(| {f(x) }| \leq \epsilon\) for all \(x\).
+\item Given \(n\) and \(\epsilon\), define a continuous function \(f : I \rightarrow \mathbb{R}\) such that \(f \in {U}_{n}\) and \(| {f\mkern3.7mu(x) }| \leq \epsilon\) for all \(x\).
 \end{enumerate}
-\index{Utilities graph}\booksection{50}{Introduction to Dimension Theory}
+\booksection{50}{Introduction to Dimension Theory}
 
-We showed in \S\ 36 that if \(X\) is a compact manifold, then \(X\) can be imbedded in \(\mathbb{R}^{N}\) for some positive integer \(N\). In this section, we generalize this theorem to arbitrary compact metrizable spaces.
+We showed in \S36 that if \(X\) is a compact manifold, then \(X\) can be imbedded in \(\mathbb{R}^{N}\) for some positive integer \(N\). In this section, we generalize this theorem to arbitrary compact metrizable spaces.
 
 \index{Topological dimension!zz0zz1@of [0, 1]}\index{Topological dimension!compactsubspaceofr@of compact subspace of R}\index{Covering dimension}We shall define, for an arbitrary topological space \(X\), a notion of topological dimension. It is the ``covering dimension'' originally defined by Lebesgue. We shall prove that each compact subset of \(\mathbb{R}^{m}\) has topological dimension at most \(m\). We shall also prove that the topological dimension of any compact \(m\)-manifold is at most \(m\). (It is, in fact, precisely \(m\), but this we shall not prove.)
 
@@ -388,7 +373,7 @@ A collection \(\mathcal{A}\) of subsets of the space \(X\) is said to have \text
 \label{ex:\thesection.\theexample}
 \textit{Any compact subspace \(X\) of \(\mathbb{R}\) has topological dimension at most 1.} We begin by defining an open covering of \(\mathbb{R}\) of order 2. Let \(\mathcal{A}_{1}\) denote the collection of all open intervals of the form \(({n,n + 1})\) in \(\mathbb{R}\), where \(n\) is an integer. Let \(\mathcal{A}_{0}\) denote the collection of all open intervals of the form \(({n - 1/2,n + 1/2})\), for \(n\) an integer. Then \(\mathcal{A} = \mathcal{A}_{0} \cup {\mathcal{A}}_{1}\) is an open covering of \(\mathbb{R}\) by sets of diameter one. Because no two elements of \(\mathcal{A}_{0}\) intersect, and no two elements of \(\mathcal{A}_{1}\) intersect, \(\mathcal{A}\) has order 2 .
 
-Now let \(X\) be a compact subspace of \(\mathbb{R}\). Given a covering \(\mathcal{C}\) of \(X\) by sets open in \(X\), this covering has a positive Lebesgue number \(\delta\). This means that any collection of subsets of \(X\) that have diameter less than \(\delta\) is automatically a refinement of \(\mathcal{C}\). Consider the homeomorphism \(f : \mathbb{R} \rightarrow \mathbb{R}\) defined by \(f(x) = ({\frac{1}{2}\delta }) x\). The images under \(f\) of the elements of the collection \(\mathcal{A}\) form an open covering of \(\mathbb{R}\) of order 2 whose elements have diameter \(\frac{1}{2}\delta\); their intersections with \(X\) form the required open covering of \(X\).
+Now let \(X\) be a compact subspace of \(\mathbb{R}\). Given a covering \(\mathcal{C}\) of \(X\) by sets open in \(X\), this covering has a positive Lebesgue number \(\delta\). This means that any collection of subsets of \(X\) that have diameter less than \(\delta\) is automatically a refinement of \(\mathcal{C}\). Consider the homeomorphism \(f : \mathbb{R} \rightarrow \mathbb{R}\) defined by \(f\mkern3.7mu(x) = ({\frac{1}{2}\delta }) x\). The images under \(f\) of the elements of the collection \(\mathcal{A}\) form an open covering of \(\mathbb{R}\) of order 2 whose elements have diameter \(\frac{1}{2}\delta\); their intersections with \(X\) form the required open covering of \(X\).
 \end{example}
 \end{exampleblock}
 
@@ -417,7 +402,7 @@ and expanding it slightly to an open set \(U_{e}\) of \(\mathbb{R}^{2}\), being 
 The collection of open sets \(\mathcal{A} = \mathcal{A}_{2} \cup {\mathcal{A}}_{1} \cup {\mathcal{A}}_{0}\) covers \(\mathbb{R}^{2}\). Each of its elements has diameter at most 2 . And it has order 3, since no point of \(\mathbb{R}^{2}\) can lie in more than one set from each \(\mathcal{A}_{i}\).
 
 \munkresfig[1.0]{50.1}[Figure 50.1]
-Now let \(X\) be a compact subspace of \(\mathbb{R}^{2}\). Given an open covering of \(X\), it has a positive Lebesgue number \(\delta\). Consider the homeomorphism \(f : \mathbb{R}^{2} \rightarrow {\mathbb{R}}^{2}\) defined by the equation \(f(x) = ({\delta /3}) x\). The images under \(f\) of the open sets of the collection \(\mathcal{A}\) form an open covering of \(\mathbb{R}^{2}\) by sets of diameter less than \(\delta\); their intersections with \(X\) form the required open covering of \(X\).
+Now let \(X\) be a compact subspace of \(\mathbb{R}^{2}\). Given an open covering of \(X\), it has a positive Lebesgue number \(\delta\). Consider the homeomorphism \(f : \mathbb{R}^{2} \rightarrow {\mathbb{R}}^{2}\) defined by the equation \(f\mkern3.7mu(x) = ({\delta /3}) x\). The images under \(f\) of the open sets of the collection \(\mathcal{A}\) form an open covering of \(\mathbb{R}^{2}\) by sets of diameter less than \(\delta\); their intersections with \(X\) form the required open covering of \(X\).
 
 We shall generalize this result to compact subsets of \(\mathbb{R}^{n}\) shortly.
 \end{example}
@@ -448,6 +433,7 @@ Let \(X = Y \cup Z\), where \(Y\) and \(Z\) are closed subspaces of \(X\) having
 
 \begin{proof}
 Let \(m = \max \{ \dim Y,\dim Z\}\). We shall show that \(X\) is finite dimensional and has topological dimension at most \(m\). It then follows from the preceding theorem that \(X\) has topological dimension precisely \(m\).
+
 \textit{Step 1.} If \(\mathcal{A}\) is an open covering of \(X\), we say that \(\mathcal{A}\) has order at most \(m + 1\) \textit{at points of \(Y\)} provided no point of \(Y\) lies in more than \(m + 1\) elements of \(\mathcal{A}\).
 
 We show that if \(\mathcal{A}\) is an open covering of \(X\), then there is an open covering of \(X\) that refines \(\mathcal{A}\) and has order at most \(m + 1\) at points of \(Y\).
@@ -457,19 +443,17 @@ To prove this fact, consider the collection
 \[
 \{ A \cap Y \mid A \in \mathcal{A}\}.
 \]
-
 It is an open covering of \(Y\), so it has a refinement \(\mathcal{B}\) that is an open covering of \(Y\) and has order at most \(m + 1\). Given \(B \in \mathcal{B}\), choose an open set \(U_{B}\) of \(X\) such that \(U_{B} \cap Y = B\). Choose also an element \(A_{B}\) of \(\mathcal{A}\) such that \(B \subset {A}_{B}\). Let \(\mathcal{C}\) be the collection consisting of all the sets \(U_{B} \cap {A}_{B}\), for \(B \in \mathcal{B}\), along with all the sets \(A - Y\), for \(A \in \mathcal{A}\). Then \(\mathcal{C}\) is the desired open covering of \(X\).
 
 \textit{Step 2.} Now let \(\mathcal{A}\) be an open covering of \(X\). We construct an open covering \(\mathcal{D}\) of \(X\) that refines \(\mathcal{A}\) and has order at most \(m + 1\). Let \(\mathcal{B}\) be an open covering of \(X\) refining \(\mathcal{A}\) that has order at most \(m + 1\) at points of \(Y\). Then let \(\mathcal{C}\) be an open covering of \(X\) refining \(\mathcal{B}\) that has order at most \(m + 1\) at points of \(Z\).
 
-\index{Topological dimension!union@of a union}We form a new covering \(\mathcal{D}\) of \(X\) as follows: Define \(f : \mathcal{C} \rightarrow \mathcal{B}\) by choosing for each \(C \in \mathcal{C}\) an element \(f( C)\) of \(\mathcal{B}\) such that \(C \subset f( C)\). Given \(B \in \mathcal{B}\), define \(D( B)\) to be the union of all those elements \(C\) of \(\mathcal{C}\) for which \(f( C) = B\). (Of course, \(D( B)\) is empty if \(B\) is not in the image of \(f\).) Let \(\mathcal{D}\) be the collection of all the sets \(D( B)\), for \(B \in \mathcal{B}\).
+\index{Topological dimension!union@of a union}We form a \textit{new} covering \(\mathcal{D}\) of \(X\) as follows: Define \(f : \mathcal{C} \rightarrow \mathcal{B}\) by choosing for each \(C \in \mathcal{C}\) an element \(f\mkern3.7mu( C)\) of \(\mathcal{B}\) such that \(C \subset f\mkern3.7mu( C)\). Given \(B \in \mathcal{B}\), define \(D( B)\) to be the union of all those elements \(C\) of \(\mathcal{C}\) for which \(f\mkern3.7mu( C) = B\). (Of course, \(D( B)\) is empty if \(B\) is not in the image of \(f\).) Let \(\mathcal{D}\) be the collection of all the sets \(D( B)\), for \(B \in \mathcal{B}\).
 
-Now \(\mathcal{D}\) refines \(\mathcal{B}\), because \(D( B) \subset B\) for each \(B\); therefore, \(\mathcal{D}\) refines \(\mathcal{A}\). Also, \(\mathcal{D}\) covers \(X\) because \(\mathcal{C}\) covers \(X\) and \(C \subset D({f( C) })\) for each \(C \in \mathcal{C}\). We show that \(\mathcal{D}\) has order at most \(m + 1\). Suppose \(x \in D(B_{1}) \cap \cdots \cap D(B_{k})\), where the sets \(D(B_{i})\) are distinct. We wish to prove that \(k \leq m + 1\). Note that the sets \(B_{1},\ldots ,B_{k}\) must be distinct because the sets \(D(B_{i})\) are. Because \(x \in D(B_{i})\), we can choose for each \(i\), a set \(C_{i} \in \mathcal{C}\) such that \(x \in {C}_{i}\) and \(f(C_{i}) = B_{i}\). The sets \(C_{i}\) are distinct because the sets \(B_{i}\) are. Furthermore,
+Now \(\mathcal{D}\) refines \(\mathcal{B}\), because \(D( B) \subset B\) for each \(B\); therefore, \(\mathcal{D}\) refines \(\mathcal{A}\). Also, \(\mathcal{D}\) covers \(X\) because \(\mathcal{C}\) covers \(X\) and \(C \subset D(\mkern3.2mu{f\mkern3.7mu( C) })\) for each \(C \in \mathcal{C}\). We show that \(\mathcal{D}\) has order at most \(m + 1\). Suppose \(x \in D(\mkern0.65muB_{1}) \cap \cdots \cap D(\mkern0.65muB_{k})\), where the sets \(D(\mkern0.65muB_{i})\) are distinct. We wish to prove that \(k \leq m + 1\). Note that the sets \(B_{1},\ldots ,B_{k}\) must be distinct because the sets \(D(\mkern0.65muB_{i})\) are. Because \(x \in D(\mkern0.65muB_{i})\), we can choose for each \(i\), a set \(C_{i} \in \mathcal{C}\) such that \(x \in {C}_{i}\) and \(f\mkern3.7mu(C_{i}) = B_{i}\). The sets \(C_{i}\) are distinct because the sets \(B_{i}\) are. Furthermore,
 
 \[
-x \in [ {C_{1} \cap \cdots \cap {C}_{k}}] \subset [ {D(B_{1}) \cap \cdots \cap D(B_{k}) }] \subset [ {B_{1} \cap \cdots \cap {B}_{k}}] .
+x \in [ {C_{1} \cap \cdots \cap {C}_{k}}] \subset [ {D(\mkern0.65muB_{1}) \cap \cdots \cap D(\mkern0.65muB_{k}) }] \subset [ {B_{1} \cap \cdots \cap {B}_{k}}] .
 \]
-
 If \(x\) happens to lie in \(Y\), then \(k \leq m + 1\) because \(\mathcal{B}\) has order at most \(m + 1\) at points of \(Y\); and if \(x\) is in \(Z\), then \(k \leq m + 1\) because \(\mathcal{C}\) has order at most \(m + 1\) at points of \(Z\).
 \end{proof}
 \begin{corollary}
@@ -495,7 +479,7 @@ Let \(X = Y_{1} \cup \cdots \cup {Y}_{k}\), where each \(Y_{i}\) is a closed sub
 \end{example}
 \end{exampleblock}
 
-An obvious question occurs at this point: Does a compact 2-manifold have topological dimension precisely 2? The answer is ``yes,'' but the proof is not easy; it requires the tools of algebraic topology. We will prove in Part II of this book that every closed triangular region in \(\mathbb{R}^{2}\) has topological dimension at least 2. (See \S\ 55.) It then follows that any compact subspace of \(\mathbb{R}^{2}\) that contains a closed triangular region has topological dimension 2, from which it follows that every compact 2-manifold has topological dimension 2.
+An obvious question occurs at this point: Does a compact 2-manifold have topological dimension precisely 2? The answer is ``yes,'' but the proof is not easy; it requires the tools of algebraic topology. We will prove in Part II of this book that every closed triangular region in \(\mathbb{R}^{2}\) has topological dimension at least 2. (See \S55.) It then follows that any compact subspace of \(\mathbb{R}^{2}\) that contains a closed triangular region has topological dimension 2, from which it follows that every compact 2-manifold has topological dimension 2.
 
 \begin{exampleblock}
 \begin{example}
@@ -504,7 +488,7 @@ An obvious question occurs at this point: Does a compact 2-manifold have topolog
 \end{example}
 \end{exampleblock}
 
-\index{Complete graph!fivevertices@on five vertices}Two particular linear graphs are sketched in \hyperref[fig:50.2]{Figure 50.2}. The first is a diagram of the familiar ``gas-water-electricity problem''; the second is called the ``complete graph on five vertices.'' Neither of them can be imbedded in \(\mathbb{R}^{2}\). Although this fact is ``intuitively obvious,'' it is highly nontrivial to prove. We shall give a proof in \S\ 64.
+\index{Utilities graph}\index{Complete graph!fivevertices@on five vertices}Two particular linear graphs are sketched in \hyperref[fig:50.2]{Figure 50.2}. The first is a diagram of the familiar ``gas-water-electricity problem''; the second is called the ``complete graph on five vertices.'' Neither of them can be imbedded in \(\mathbb{R}^{2}\). Although this fact is ``intuitively obvious,'' it is highly nontrivial to prove. We shall give a proof in \S64.
 
 \munkresfig[1.0]{50.2}[Figure 50.2]
 \begin{exampleblock}
@@ -521,7 +505,7 @@ are in general position. For if four of these points belonged to a single plane 
 \]
 would have four distinct real roots! And if three of these points belonged to a single line, we could take an additional point of \(S\) and obtain four points that lie on a plane.
 
-\index{Vertex:!lineargraph@of a linear graph}Now, given a finite linear graph \(G\), with vertices \(v_{1},\ldots ,v_{n}\), let us choose a set \(\{ {\mathbf{z}_{1},\ldots ,\mathbf{z}_{n}}\}\) of points of \(\mathbb{R}^{3}\) that is in general position. Define a map \(f : G \rightarrow {\mathbb{R}}^{3}\) by letting \(f\) map the vertex \(v_{i}\) to the point \(\mathbf{z}_{i}\), and map the edge joining \(v_{i}\) and \(v_{j}\) homeomorphically onto the line segment joining \(\mathbf{z}_{i}\) and \(\mathbf{z}_{j}\). Now each edge of \(G\) is closed in \(G\). It follows that \(f\) is continuous, by the pasting lemma. We show that \(f\) is injective, from which it follows that \(f\) is an imbedding. Let \(e = v_{i}v_{j}\) and \(e^{\prime } = v_{k}v_{m}\) be two edges of \(G\). If they have no vertex in common, then the line segments \(f( e)\) and \(f(e^{\prime })\) are disjoint, for otherwise the points \(\mathbf{z}_{i},\mathbf{z}_{j},\mathbf{z}_{k},\mathbf{z}_{m}\) would be coplanar. And if \(e\) and \(e^{\prime }\) have a vertex in common, so that \(i = k\), say, then the line segments \(f( e)\) and \(f(e^{\prime })\) intersect only in the point \(\mathbf{z}_{i} = \mathbf{z}_{k}\), for otherwise \(\mathbf{z}_{i},\mathbf{z}_{j}\), and \(\mathbf{z}_{m}\) would be collinear.
+\index{Vertex:!lineargraph@of a linear graph}Now, given a finite linear graph \(G\), with vertices \(v_{1},\ldots ,v_{n}\), let us choose a set \(\{ {\mathbf{z}_{1},\ldots ,\mathbf{z}_{n}}\}\) of points of \(\mathbb{R}^{3}\) that is in general position. Define a map \(f : G \rightarrow {\mathbb{R}}^{3}\) by letting \(f\) map the vertex \(v_{i}\) to the point \(\mathbf{z}_{i}\), and map the edge joining \(v_{i}\) and \(v_{j}\) homeomorphically onto the line segment joining \(\mathbf{z}_{i}\) and \(\mathbf{z}_{j}\). Now each edge of \(G\) is closed in \(G\). It follows that \(f\) is continuous, by the pasting lemma. We show that \(f\) is injective, from which it follows that \(f\) is an imbedding. Let \(e = v_{i}v_{j}\) and \(e^{\prime } = v_{k}v_{m}\) be two edges of \(G\). If they have no vertex in common, then the line segments \(f\mkern3.7mu( e)\) and \(f\mkern3.7mu(e^{\prime })\) are disjoint, for otherwise the points \(\mathbf{z}_{i},\mathbf{z}_{j},\mathbf{z}_{k},\mathbf{z}_{m}\) would be coplanar. And if \(e\) and \(e^{\prime }\) have a vertex in common, so that \(i = k\), say, then the line segments \(f\mkern3.7mu( e)\) and \(f\mkern3.7mu(e^{\prime })\) intersect only in the point \(\mathbf{z}_{i} = \mathbf{z}_{k}\), for otherwise \(\mathbf{z}_{i},\mathbf{z}_{j}\), and \(\mathbf{z}_{m}\) would be collinear.
 \end{example}
 \end{exampleblock}
 
@@ -543,7 +527,7 @@ Obviously, a set consisting of only one point is geometrically independent. But 
 \[
 \mathop{\sum }\limits_{{i = 1}}^{k}a_{i}({\mathbf{x}_{i} - \mathbf{x}_{0}}) = \mathbf{0}
 \]
-holds only if each \(a_{i} = 0\). This is just the definition of \textit{linear independence} for the set of vectors \(\mathbf{x}_{1} - \mathbf{x}_{0},\ldots ,\mathbf{x}_{k} - \mathbf{x}_{0}\) of the vector space \(\mathbb{R}^{N}\). This gives us something to visualize: Any two distinct points form a geometrically independent set. Three points form a geometrically independent set if they are not collinear. Four points in \(\mathbb{R}^{3}\) form a geometrically independent set if they are not coplanar. And so on.
+holds only if each \(a_{i} = 0\). This is just the definition of \textit{linear independence} for the set of vectors \(\mathbf{x}_{1} - \mathbf{x}_{0},\ldots ,\mathbf{x}_{k} - \mathbf{x}_{0}\) of the vector space \(\mathbb{R}^{N}\). This gives us something to visualize: \textit{Any} two distinct points form a geometrically independent set. Three points form a geometrically independent set if they are not collinear. Four points in \(\mathbb{R}^{3}\) form a geometrically independent set if they are not coplanar. And so on.
 
 It follows from these remarks that the points
 
@@ -617,92 +601,84 @@ Let \(N = {2m} + 1\). Let us denote the square metric for \(\mathbb{R}^{N}\) by
 \[
 | {\mathbf{x} - \mathbf{y}}| = \max \{ {| {x_{i} - y_{i}}| ;i = 1,\ldots, N}\}.
 \]
-
-Then we can use \(\rho\) to denote the corresponding sup metric on the space \(\mathcal{C}({X,\mathbb{R}^{N}})\);
+Then we can use \(\rho\) to denote the corresponding sup metric on the space \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\);
 
 \[
-\rho ({f,g}) = \sup \{ | {f(x) - g(x) }|, x \in X\}.
+\rho (\mkern3.2mu{f,g}) = \sup \{ | {f\mkern3.7mu(x) - g(x) }|, x \in X\}.
 \]
-
-The space \(\mathcal{C}({X,\mathbb{R}^{N}})\) is complete in the metric \(\rho\), since \(\mathbb{R}^{N}\) is complete in the square metric.
+The space \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\) is complete in the metric \(\rho\), since \(\mathbb{R}^{N}\) is complete in the square metric.
 
 Choose a metric \(d\) for the space \(X\); because \(X\) is compact, \(d\) is bounded. Given a continuous map \(f : X \rightarrow {\mathbb{R}}^{N}\), let us define
 
 \[
-\Delta ( f) = \sup \{ {\operatorname{diam}f\mkern1.5mu^{-1}({\{ z\} }) \mid z \in f( X) }\}.
+\Delta ( f\mkern4.6mu) = \sup \{ {\operatorname{diam}f\mkern1.5mu^{-1}({\{ z\} }) \mid z \in f\mkern3.7mu( X) }\}.
 \]
+The number \(\Delta ( f\mkern4.6mu)\) measures how far \(f\) ``deviates'' from being injective; if \(\Delta ( f\mkern4.6mu) = 0\), each set \(f\mkern1.5mu^{-1}({\{ z\} })\) consists of exactly one point, so \(f\) is injective.
 
-The number \(\Delta ( f)\) measures how far \(f\) ``deviates'' from being injective; if \(\Delta ( f) = 0\), each set \(f\mkern1.5mu^{-1}({\{ z\} })\) consists of exactly one point, so \(f\) is injective.
-
-Now, given \(\epsilon > 0\), define \(U_{\epsilon }\) to be the set of all those continuous maps \(f : X \rightarrow\) \(\mathbb{R}^{N}\) for which \(\Delta ( f) < \epsilon\); it consists of all those maps that ``deviate'' from being injective by less than \(\epsilon\). We shall show that \(U_{\epsilon }\) is both open and dense in \(\mathcal{C}({X,\mathbb{R}^{N}})\). It follows that the intersection
+Now, given \(\epsilon > 0\), define \(U_{\epsilon }\) to be the set of all those continuous maps \(f : X \rightarrow\) \(\mathbb{R}^{N}\) for which \(\Delta ( f\mkern4.6mu) < \epsilon\); it consists of all those maps that ``deviate'' from being injective by less than \(\epsilon\). We shall show that \(U_{\epsilon }\) is both open and dense in \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\). It follows that the intersection
 
 \[
 \mathop{\bigcap }\limits_{{n \in {\mathbb{Z}}_{ + }}}U_{1/n}
 \]
-is dense in \(\mathcal{C}({X,\mathbb{R}^{N}})\) and is in particular nonempty.
+is dense in \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\) and is in particular nonempty.
 
-\index{Imbedding theorem:!spaceofdimensionm@for a space of dimension m}If \(f\) is an element of this intersection, then \(\Delta ( f) < 1/n\) for every \(n\). Therefore, \(\Delta ( f) = 0\) and \(f\) is injective. Because \(X\) is compact, \(f\) is an imbedding. Thus, the imbedding theorem is proved.
+\index{Imbedding theorem:!spaceofdimensionm@for a space of dimension m}If \(f\) is an element of this intersection, then \(\Delta ( f\mkern4.6mu) < 1/n\) for every \(n\). Therefore, \(\Delta ( f\mkern4.6mu) = 0\) and \(f\) is injective. Because \(X\) is compact, \(f\) is an imbedding. Thus, the imbedding theorem is proved.
 
-(1) \(U_{\epsilon }\) \textit{is open in \(\mathcal{C}({X,\mathbb{R}^{N}})\)}. Given an element \(f\) of \(U_{\epsilon }\), we wish to find some ball \(B_{\rho }({f,\delta })\) about \(f\) that is contained in \(U_{\epsilon }\). First choose a number \(b\) such that \(\Delta ( f) < b < \epsilon\). Note that if \(f(x) = f( y) = z\), then \(x\) and \(y\) belong to the set \(f\mkern1.5mu^{-1}({\{ z\} })\), so that \(d({x,y})\) must be less than \(b\). It follows that if we let \(A\) be the following subset of \(X \times X\),
-
-\[
-A = \{ x \times y \mid d({x,y}) \geq b\}
-\]
-then the function \(| {f(x) - f( y) }|\) is positive on \(A\). Now \(A\) is closed in \(X \times X\) and therefore compact; hence the function \(| {f(x) - f( y) }|\) has a positive minimum on \(A\). Let
+(1) \(U_{\epsilon }\) \textit{is open in \(\mathcal{C}({X,\mathbb{R}^{N}})\)}. Given an element \(f\) of \(U_{\epsilon }\), we wish to find some ball \(B_{\rho }(\mkern3.2mu{f,\delta })\) about \(f\) that is contained in \(U_{\epsilon }\). First choose a number \(b\) such that \(\Delta ( f\mkern4.6mu) < b < \epsilon\). Note that if \(f\mkern3.7mu(x) = f\mkern3.7mu( y) = z\), then \(x\) and \(y\) belong to the set \(f\mkern1.5mu^{-1}({\{ z\} })\), so that \(d\mkern1.25mu({x,y})\) must be less than \(b\). It follows that if we let \(A\) be the following subset of \(X \times X\),
 
 \[
-\delta = \frac{1}{2}\min \{ | {f(x) - f( y) }| ;x \times y \in A\}.
+A = \{ x \times y \mid d\mkern1.25mu({x,y}) \geq b\}
 \]
+then the function \(| {f\mkern3.7mu(x) - f\mkern3.7mu( y) }|\) is positive on \(A\). Now \(A\) is closed in \(X \times X\) and therefore compact; hence the function \(| {f\mkern3.7mu(x) - f\mkern3.7mu( y) }|\) has a positive minimum on \(A\). Let
 
+\[
+\delta = \frac{1}{2}\min \{ | {f\mkern3.7mu(x) - f\mkern3.7mu( y) }| ;x \times y \in A\}.
+\]
 We assert that this value of \(\delta\) will suffice.
 
-Suppose that \(g\) is a map such that \(\rho ({f,g}) < \delta\). If \(x \times y \in A\), then \(| {f(x) - f( y) }| \geq\) \({2\delta }\) by definition; since \(g(x)\) and \(g( y)\) are within \(\delta\) of \(f(x)\) and \(f( y)\), respectively, we must have \(| {g(x) - g( y) }| > 0\). Hence the function \(| {g(x) - g( y) }|\) is positive on \(A\). As a result, if \(x\) and \(y\) are two points such that \(g(x) = g( y)\), then necessarily \(d({x,y}) < b\). We conclude that \({\Delta g} \leq b < \epsilon\), as desired.
+Suppose that \(g\) is a map such that \(\rho (\mkern3.2mu{f,g}) < \delta\). If \(x \times y \in A\), then \(| {f\mkern3.7mu(x) - f\mkern3.7mu( y) }| \geq\) \({2\delta }\) by definition; since \(g(x)\) and \(g( y)\) are within \(\delta\) of \(f\mkern3.7mu(x)\) and \(f\mkern3.7mu( y)\), respectively, we must have \(| {g(x) - g( y) }| > 0\). Hence the function \(| {g(x) - g( y) }|\) is positive on \(A\). As a result, if \(x\) and \(y\) are two points such that \(g(x) = g( y)\), then necessarily \(d\mkern1.25mu({x,y}) < b\). We conclude that \({\Delta g} \leq b < \epsilon\), as desired.
 
-(2) \(U_{\epsilon }\) \textit{is dense in \(\mathcal{C}({X,\mathbb{R}^{N}})\)}. This is the difficult part of the proof. We need to use the analytic geometry of \(\mathbb{R}^{N}\) discussed earlier. Let \(f \in \mathcal{C}({X,\mathbb{R}^{N}})\). Given \(\epsilon > 0\) and given \(\delta > 0\), we wish to find a function \(g \in \mathcal{C}({X,\mathbb{R}^{N}})\) such that \(g \in {U}_{\epsilon }\) and \(\rho ({f,g}) < \delta\).
+(2) \(U_{\epsilon }\) \textit{is dense in \(\mathcal{C}({X,\mathbb{R}^{N}})\)}. This is the difficult part of the proof. We need to use the analytic geometry of \(\mathbb{R}^{N}\) discussed earlier. Let \(f \in \mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\). Given \(\epsilon > 0\) and given \(\delta > 0\), we wish to find a function \(g \in \mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\) such that \(g \in {U}_{\epsilon }\) and \(\rho (\mkern3.2mu{f,g}) < \delta\).
 
 Let us cover \(X\) by finitely many open sets \(\{ {U_{1},\ldots ,U_{n}}\}\) such that
 
 (1) \(\operatorname{diam}U_{i} < \epsilon /2\) in \(X\),
 
-(2) \(\operatorname{diam}f(U_{i}) < \delta /2\) in \(\mathbb{R}^{N}\),
+(2) \(\operatorname{diam}f\mkern3.7mu(U_{i}) < \delta /2\) in \(\mathbb{R}^{N}\),
 
 (3) \(\{ {U_{1},\ldots ,U_{n}}\}\) has order \(\leq m + 1\).
 
-Let \(\{ {\phi }_{i}\}\) be a partition of unity dominated by \(\{ U_{i}\}\) (see \S\ 36). For each \(i\), choose a point \(x_{i} \in {U}_{i}\). Then choose, for each \(i\), a point \(\mathbf{z}_{i} \in {\mathbb{R}}^{N}\) such that \(\mathbf{z}_{i}\) is within \(\delta /2\) of the point \(f(x_{i})\), and such that the set \(\{ {\mathbf{z}_{1},\ldots ,\mathbf{z}_{n}}\}\) is in general position in \(\mathbb{R}^{N}\). Finally, define \(g : X \rightarrow {\mathbb{R}}^{N}\) by the equation
+Let \(\{ {\phi }_{i}\}\) be a partition of unity dominated by \(\{ U_{i}\}\) (see \S36). For each \(i\), choose a point \(x_{i} \in {U}_{i}\). Then choose, for each \(i\), a point \(\mathbf{z}_{i} \in {\mathbb{R}}^{N}\) such that \(\mathbf{z}_{i}\) is within \(\delta /2\) of the point \(f\mkern3.7mu(x_{i})\), and such that the set \(\{ {\mathbf{z}_{1},\ldots ,\mathbf{z}_{n}}\}\) is in general position in \(\mathbb{R}^{N}\). Finally, define \(g : X \rightarrow {\mathbb{R}}^{N}\) by the equation
 
 \[
 g(x) = \mathop{\sum }\limits_{{i = 1}}^{n}{\phi }_{i}(x) \mathbf{z}_{i}.
 \]
-
 We assert that \(g\) is the desired function.
 
-First, we show that \(\rho ({f,g}) < \delta\). Note that
+First, we show that \(\rho (\mkern3.2mu{f,g}) < \delta\). Note that
 
 \[
-g(x) - f(x) = \mathop{\sum }\limits_{{i = 1}}^{n}{\phi }_{i}(x) \mathbf{z}_{i} - \mathop{\sum }\limits_{{i = 1}}^{n}{\phi }_{i}(x) f(x) ;
+g(x) - f\mkern3.7mu(x) = \mathop{\sum }\limits_{{i = 1}}^{n}{\phi }_{i}(x) \mathbf{z}_{i} - \mathop{\sum }\limits_{{i = 1}}^{n}{\phi }_{i}(x) f\mkern3.7mu(x) ;
 \]
 here we use the fact that \(\sum {\phi }_{i}(x) = 1\). Then
 
 \[
-g(x) - f(x) = \sum {\phi }_{i}(x) ({\mathbf{z}_{i} - f(x_{i}) }) + \sum {\phi }_{i}(x) ({f(x_{i}) - f(x) }).
+g(x) - f\mkern3.7mu(x) = \sum {\phi }_{i}(x) ({\mathbf{z}_{i} - f\mkern3.7mu(x_{i}) }) + \sum {\phi }_{i}(x) (\mkern3.2mu{f\mkern3.7mu(x_{i}) - f\mkern3.7mu(x) }).
 \]
+Now \(| {\mathbf{z}_{i} - f\mkern3.7mu(x_{i}) }| < \delta /2\) for each \(i\), by choice of the points \(\mathbf{z}_{i}\). And if \(i\) is an index such that \({\phi }_{i}(x) \neq 0\), then \(x \in {U}_{i}\); because we have diam \(f\mkern3.7mu(U_{i}) < \delta /2\), it follows that \(| {f\mkern3.7mu(x_{i}) - f\mkern3.7mu(x) }| < \delta /2\). Since \(\sum {\phi }_{i}(x) = 1\), we conclude that \(| {g(x) - f\mkern3.7mu(x) }| < \delta\). Therefore, \(\rho ({g,f}) < \delta\), as desired.
 
-Now \(| {\mathbf{z}_{i} - f(x_{i}) }| < \delta /2\) for each \(i\), by choice of the points \(\mathbf{z}_{i}\). And if \(i\) is an index such that \({\phi }_{i}(x) \neq 0\), then \(x \in {U}_{i}\); because we have diam \(f(U_{i}) < \delta /2\), it follows that \(| {f(x_{i}) - f(x) }| < \delta /2\). Since \(\sum {\phi }_{i}(x) = 1\), we conclude that \(| {g(x) - f(x) }| < \delta\). Therefore, \(\rho ({g,f}) < \delta\), as desired.
-
-Second, we show that \(g \in {U}_{\epsilon }\). We shall prove that if \(x,y \in X\) and \(g(x) = g( y)\), then \(x\) and \(y\) belong to one of the open sets \(U_{i}\), so that necessarily \(d({x,y}) < \epsilon /2\) (since \(\operatorname{diam}U_{i} < \epsilon /2\) ). As a result, \(\Delta ( g) \leq \epsilon /2 < \epsilon\), as desired.
+Second, we show that \(g \in {U}_{\epsilon }\). We shall prove that if \(x,y \in X\) and \(g(x) = g( y)\), then \(x\) and \(y\) belong to one of the open sets \(U_{i}\), so that necessarily \(d\mkern1.25mu({x,y}) < \epsilon /2\) (since \(\operatorname{diam}U_{i} < \epsilon /2\) ). As a result, \(\Delta ( g) \leq \epsilon /2 < \epsilon\), as desired.
 
 So suppose \(g(x) = g( y)\). Then
 
 \[
 \mathop{\sum }\limits_{{i = 1}}^{n}[ {{\phi }_{i}(x) - {\phi }_{i}( y) }] \mathbf{z}_{i} = \mathbf{0}.
 \]
-
 Because the covering \(\{ U_{i}\}\) has order at most \(m + 1\), at most \(m + 1\) of the numbers \({\phi }_{i}(x)\) are nonzero, and at most \(m + 1\) of the numbers \({\phi }_{i}( y)\) are nonzero. Thus, the sum \(\sum [ {{\phi }_{i}(x) - {\phi }_{i}( y) }] \mathbf{z}_{i}\) has at most \({2m} + 2\) nonzero terms. Note that the sum of the coefficients vanishes because
 
 \[
 \sum [ {{\phi }_{i}(x) - {\phi }_{i}( y) }] = 1 - 1 = 0.
 \]
-
 The points \(\mathbf{z}_{i}\) are in general position in \(\mathbb{R}^{N}\), so that any subset of them having \(N + 1\) or fewer elements is geometrically independent. And by hypothesis \(N + 1 = {2m} + 2\). (Aha!) Therefore, we conclude that
 
 \[
@@ -739,17 +715,17 @@ C = A_{1} \times {A}_{2} \times \cdots \times {A}_{N},
 \]
 where exactly \(M\) of the sets \(A_{i}\) belong to \(\mathcal{J}\), and the remainder belong to \(\mathcal{K}\). If \(M > 0\), then \(C\) is homeomorphic to the product \({( 0,1) }^{M}\) and will be called an \textbf{\textsl{\(M\)-cube}}. If \(M = 0\), then \(C\) consists of a single point and will be called a \textbf{\textsl{0-cube}}.
 
-Let \(\mathcal{C} = \mathcal{C}_{0} \cup {\mathcal{C}}_{1} \cup \cdots \cup {\mathcal{C}}_{N}\). Note that each point \(\mathbf{x}\) of \(\mathbb{R}^{N}\) lies in precisely one element of \(\mathcal{C}\) because each real number \(x_{i}\) lies in precisely one element of \(\mathcal{J} \cup \mathcal{K}\). We shall expand each element \(C\) of \(\mathcal{C}\) slightly to an open set \(U( C)\) of \(\mathbb{R}^{N}\) of diameter at most \(3/2\), in such a way that if \(C\) and \(D\) are two different \(M\)-cubes, then \(U( C)\) and \(U( D)\) are disjoint.
+Let \(\mathcal{C} = \mathcal{C}_{0} \cup {\mathcal{C}}_{1} \cup \cdots \cup {\mathcal{C}}_{N}\). Note that each point \(\mathbf{x}\) of \(\mathbb{R}^{N}\) lies in precisely one element of \(\mathcal{C}\) because each real number \(x_{i}\) lies in precisely one element of \(\mathcal{J} \cup \mathcal{K}\). We shall expand each element \(C\) of \(\mathcal{C}\) slightly to an open set \(U\mkern1.95mu( C)\) of \(\mathbb{R}^{N}\) of diameter at most \(3/2\), in such a way that if \(C\) and \(D\) are two different \(M\)-cubes, then \(U\mkern1.95mu( C)\) and \(U\mkern1.95mu( D)\) are disjoint.
 
-Let \(\mathbf{x} = ({x_{1},\ldots ,x_{N}})\) be a point of the \(M\)-cube \(C\). We show that there is a number \(\epsilon ( \mathbf{x}) > 0\) such that the \(\epsilon ( \mathbf{x})\)-neighborhood of \(\mathbf{x}\) intersects no \(M\)-cube other than \(C\). If \(C\) is a 0-cube, we set \(\epsilon ( \mathbf{x}) = 1/2\) and we are finished. Otherwise, \(M > 0\), and exactly \(M\) of the numbers \(x_{i}\) are not integers. Choose \(\epsilon \leq 1/2\) so that for each \(x_{i}\) that is not an integer, the interval \(({x_{i} - \epsilon ,x_{i} + \epsilon })\) contains no integer. If \(\mathbf{y} = ({y_{1},\ldots ,y_{N}})\) is a point lying in the \(\epsilon\)-neighborhood of \(\mathbf{x}\), then \(y_{i}\) is nonintegral whenever \(x_{i}\) is nonintegral. This means that \(y\) either belongs to the same \(M\)-cube as \(x\) does, or \(y\) belongs to some \(L\)-cube for \(L > M\). In either case, the \(\epsilon\)-neighborhood of \(\mathbf{x}\) intersects no \(M\)-cube other than \(C\).
+Let \(\mathbf{x} = ({x_{1},\ldots ,x_{N}})\) be a point of the \(M\)-cube \(C\). We show that there is a number \(\epsilon ( \mathbf{x}) > 0\) such that the \(\epsilon ( \mathbf{x})\)-neighborhood of \(\mathbf{x}\) intersects no \(M\)-cube other than \(C\). If \(C\) is a 0-cube, we set \(\epsilon ( \mathbf{x}) = 1/2\) and we are finished. Otherwise, \(M > 0\), and exactly \(M\) of the numbers \(x_{i}\) are not integers. Choose \(\epsilon \leq 1/2\) so that for each \(x_{i}\) that is not an integer, the interval \(({x_{i} - \epsilon ,x_{i} + \epsilon })\) contains no integer. If \(\mathbf{y} = (\mkern0.45mu{y_{1},\ldots ,y_{N}})\) is a point lying in the \(\epsilon\)-neighborhood of \(\mathbf{x}\), then \(y_{i}\) is nonintegral whenever \(x_{i}\) is nonintegral. This means that \(y\) either belongs to the same \(M\)-cube as \(x\) does, or \(y\) belongs to some \(L\)-cube for \(L > M\). In either case, the \(\epsilon\)-neighborhood of \(\mathbf{x}\) intersects no \(M\)-cube other than \(C\).
 
-Given an \(M\)-cube \(C\), we define the neighborhood \(U( C)\) of \(C\) to be the union of the \(\epsilon ( \mathbf{x}) /2\)-neighborhoods of \(\mathbf{x}\) for all \(\mathbf{x} \in C\). It is then immediate that if \(C\) and \(D\) are different \(M\)-cubes, \(U( C)\) and \(U( D)\) are disjoint. Furthermore, if \(\mathbf{z}\) is a point of \(U( C)\), then \(d({\mathbf{z},\mathbf{x}}) < \epsilon ( \mathbf{x}) /2 < 1/4\) for some point \(\mathbf{x}\) of \(C\). Since \(C\) has diameter 1, the set \(U( C)\) has diameter at most \(3/2\).
+Given an \(M\)-cube \(C\), we define the neighborhood \(U\mkern1.95mu( C)\) of \(C\) to be the union of the \(\epsilon ( \mathbf{x}) /2\)-neighborhoods of \(\mathbf{x}\) for all \(\mathbf{x} \in C\). It is then immediate that if \(C\) and \(D\) are different \(M\)-cubes, \(U\mkern1.95mu( C)\) and \(U\mkern1.95mu( D)\) are disjoint. Furthermore, if \(\mathbf{z}\) is a point of \(U\mkern1.95mu( C)\), then \(d\mkern1.25mu({\mathbf{z},\mathbf{x}}) < \epsilon ( \mathbf{x}) /2 < 1/4\) for some point \(\mathbf{x}\) of \(C\). Since \(C\) has diameter 1, the set \(U\mkern1.95mu( C)\) has diameter at most \(3/2\).
 
-\textit{Step 2.} Given \(M\) with \(0 \leq M \leq N\), define \(\mathcal{A}_{M}\) to be the collection of all sets \(U( C)\), where \(C \in {\mathcal{C}}_{M}\). The elements of \(\mathcal{A}_{M}\) are disjoint, and each has diameter at most \(3/2\). The remainder of the proof is a copy of the proof given in \exref{3} for \(\mathbb{R}^{2}\).
+\textit{Step 2.} Given \(M\) with \(0 \leq M \leq N\), define \(\mathcal{A}_{M}\) to be the collection of all sets \(U\mkern1.95mu( C)\), where \(C \in {\mathcal{C}}_{M}\). The elements of \(\mathcal{A}_{M}\) are disjoint, and each has diameter at most \(3/2\). The remainder of the proof is a copy of the proof given in \exref{3} for \(\mathbb{R}^{2}\).
 \end{proof}
 \index{Manifold!imbeddinginrn@imbedding in $R^{n}$}\index{cube in rn@Cube in $R^{n}$}\begin{corollary}
 \label{cor:\thetheorem}
-\index{Imbedding theorem:!compactmanifold@for a compact manifold}\index{Manifold!topologicaldimension@topological dimension}\index{Topological dimension!compactmanifold@of compact manifold}Every compact \(m\)-manifold has topological dimension at most \(m\).
+\index{Imbedding theorem:!compactmanifold@for a compact manifold}\index{Manifold!topologicaldimension@topological dimension}\index{Topological dimension!compactmanifold@of compact manifold}Every compact \(m\)-manifold has topological dimension at most \(m\)
 \end{corollary}
 
 \begin{corollary}
@@ -771,27 +747,27 @@ Nor do we ask you to prove that \(N = {2m} + 1\) is the smallest value of \(N\) 
 For further results in dimension theory, the reader is referred to the classical book of Hurewicz and Wallman \cite{HurewiczWallman1974}. In particular, this book discusses another, entirely different, definition of topological dimension, due to Menger and Urysohn. It is an \index{Inductive dimension}inductive definition. The empty set has dimension -1 . And a space has dimension at most \(n\) if there is a basis for its topology such that for each basis element \(B\), the boundary of \(B\) has dimension at most \(n - 1\). The dimension of a space is the smallest value of \(n\) for which this condition holds. This notion of dimension agrees with ours for compact metrizable spaces.
 
 \section*{Exercises}
-\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{\arabic*.}, ref=\arabic*]
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Show that any discrete space has dimension 0.
 \item Show that any connected \(T_{1}\) space having more than one point has dimension at least 1.
 \item Show that the topologist's sine curve has dimension 1.
 \item Show that the points \(0,{\epsilon }_{1},{\epsilon }_{2},{\epsilon }_{3}\), and \((1,1,1)\) are in general position in \(\mathbb{R}^{3}\). Sketch the corresponding imbedding into \(\mathbb{R}^{3}\) of the complete graph on five vertices.
 \item\index{Imbedding theorem:!manifold@for a manifold} Examine the proof of the imbedding theorem in the case \(m = 1\) and show that the map \(g\) of part (2) actually maps \(X\) onto a linear graph in \(\mathbb{R}^{3}\).
-\item Prove the following: {\ThmBody Theorem.} {\ThmBody Let \(X\) be a locally compact Hausdorff space with a countable basis, such that every compact subspace of \(X\) has topological dimension at most \(m\). Then \(X\) is homeomorphic to a closed subspace of \(\mathbb{R}^{{2m} + 1}\).} \textsl{Proof.} If \(f : X \rightarrow {\mathbb{R}}^{N}\) is a continuous map, we say \(f(x) \rightarrow \infty\) as \(x \rightarrow \infty\) if given \(n\), there is a compact subspace \(C\) of \(X\) such that \(f(x) > n\) for \(x \in X - C\).
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
- \item Let \(\bar{\rho }\) be the uniform metric on \(\mathcal{C}({X,\mathbb{R}^{N}})\). Show that if \(f(x) \rightarrow \infty\) as \(x \rightarrow \infty\) and \(\bar{\rho }({f,g}) < 1\), then \(g(x) \rightarrow \infty\) as \(x \rightarrow \infty\).
- \item Show that if \(f(x) \rightarrow \infty\) as \(x \rightarrow \infty\), then \(f\) extends to a continuous map of one-point compactifications. Conclude that if \(f\) is injective as well, then \(f\) is a homeomorphism of \(X\) with a closed subspace of \(\mathbb{R}^{N}\).
- \item Given \(f : X \rightarrow {\mathbb{R}}^{N}\) and given a compact subspace \(C\) of \(X\), let \[ U_{\epsilon }( C) = \{ f \mid \Delta ({f \mid C}) < \epsilon \}. \] Show that \(U_{\epsilon }( C)\) is open in \(\mathcal{C}({X,\mathbb{R}^{N}})\).
- \item Show that if \(N = {2m} + 1\), then \(U_{\epsilon }( C)\) is dense in \(\mathcal{C}({X,\mathbb{R}^{N}})\). [\textit{Hint}: Given \(f\) and given \(\epsilon ,\delta > 0\), choose \(g : C \rightarrow {\mathbb{R}}^{N}\) so that \(d({f(x),g(x) }) < \delta\) for \(x \in C\), and \(\Delta ( g) < \epsilon\). Extend \(f - g\) to \(h : X \rightarrow {[ -\delta ,\delta ] }^{N}\) using the Tietze theorem.]
- \item Show there exists a map \(f : X \rightarrow \mathbb{R}\) such that \(f(x) \rightarrow \infty\) as \(x \rightarrow \infty\). [\textit{Hint}: Write \(X\) as the union of compact subspaces \(C_{n}\) such that \(C_{n} \subset\) Int \(C_{n + 1}\) for each \(n\).]
- \item Let \(C_{n}\) be as in (e). Use the fact that \(\bigcap {U}_{1/n}(C_{n})\) is dense in \(\mathcal{C}({X,\mathbb{R}^{N}})\) to complete the proof.
+\item Prove the following: {\ThmHead Theorem.} {\ThmBody Let \(X\) be a locally compact Hausdorff space with a countable basis, such that every compact subspace of \(X\) has topological dimension at most \(m\). Then \(X\) is homeomorphic to a closed subspace of \(\mathbb{R}^{{2m} + 1}\).} \textsl{Proof.} If \(f : X \rightarrow {\mathbb{R}}^{N}\) is a continuous map, we say \(f\mkern3.7mu(x) \rightarrow \infty\) as \(x \rightarrow \infty\) if given \(n\), there is a compact subspace \(C\) of \(X\) such that \(f\mkern3.7mu(x) > n\) for \(x \in X - C\).
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \item Let \(\bar{\rho }\) be the uniform metric on \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\). Show that if \(f\mkern3.7mu(x) \rightarrow \infty\) as \(x \rightarrow \infty\) and \(\bar{\rho }(\mkern3.2mu{f,g}) < 1\), then \(g(x) \rightarrow \infty\) as \(x \rightarrow \infty\).
+ \item Show that if \(f\mkern3.7mu(x) \rightarrow \infty\) as \(x \rightarrow \infty\), then \(f\) extends to a continuous map of one-point compactifications. Conclude that if \(f\) is injective as well, then \(f\) is a homeomorphism of \(X\) with a closed subspace of \(\mathbb{R}^{N}\).
+ \item Given \(f : X \rightarrow {\mathbb{R}}^{N}\) and given a compact subspace \(C\) of \(X\), let \[ U_{\epsilon }( C) = \{ f \mid \Delta (\mkern3.2mu{f \mid C}) < \epsilon \}. \] Show that \(U_{\epsilon }( C)\) is open in \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\).
+ \item Show that if \(N = {2m} + 1\), then \(U_{\epsilon }( C)\) is dense in \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\). [{\ThmHead Hint}: Given \(f\) and given \(\epsilon ,\delta > 0\), choose \(g : C \rightarrow {\mathbb{R}}^{N}\) so that \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),g(x) }) < \delta\) for \(x \in C\), and \(\Delta ( g) < \epsilon\). Extend \(f - g\) to \(h : X \rightarrow {[ -\delta ,\delta ] }^{N}\) using the Tietze theorem.]
+ \item Show there exists a map \(f : X \rightarrow \mathbb{R}\) such that \(f\mkern3.7mu(x) \rightarrow \infty\) as \(x \rightarrow \infty\). [{\ThmHead Hint}: Write \(X\) as the union of compact subspaces \(C_{n}\) such that \(C_{n} \subset\) Int \(C_{n + 1}\) for each \(n\).]
+ \item Let \(C_{n}\) be as in (e). Use the fact that \(\bigcap {U}_{1/n}(C_{n})\) is dense in \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{N}})\) to complete the proof.
  \end{enumerate}
 \item\index{Imbedding theorem:!manifold@for a manifold}\index{Manifold!topologicaldimension@topological dimension}\index{Manifold} {\ThmBody Corollary. Every \(m\)-manifold can be imbedded in \(\mathbb{R}^{{2m} + 1}\) as a closed subspace.}
-\item\index{Topological dimension!closedsubspaceofrn@of closed subspace of $R^{N}$}\index{Manifold!imbeddinginrn@imbedding in $R^{n}$} Recall that \(X\) is said to be \index{sigma compact@$\sigma$-compact}\textit{\(\sigma\)-compact} if there is a countable collection of compact subspaces of \(X\) whose interiors cover \(X\). {\ThmBody Theorem.} {\ThmBody Let \(X\) be a \(\sigma\)-compact Hausdorff space. If every compact subspace of \(X\) has topological dimension at most \(m\), then so does \(X\).} \textit{Proof.} Let \(\mathcal{A}\) be an open cover of \(X\). Find an open cover \(\mathcal{B}\) of \(X\) refining \(\mathcal{A}\) that has order at most \(m + 1\), as follows:
- \begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=\textbf{(\alph*)}, align=left]
+\item\index{Topological dimension!closedsubspaceofrn@of closed subspace of $R^{N}$}\index{Manifold!imbeddinginrn@imbedding in $R^{n}$} Recall that \(X\) is said to be \index{sigma compact@$\sigma$-compact}\textit{\(\sigma\)-compact} if there is a countable collection of compact subspaces of \(X\) whose interiors cover \(X\). {\ThmHead Theorem.} {\ThmBody Let \(X\) be a \(\sigma\)-compact Hausdorff space. If every compact subspace of \(X\) has topological dimension at most \(m\), then so does \(X\).} \textit{Proof.} Let \(\mathcal{A}\) be an open cover of \(X\). Find an open cover \(\mathcal{B}\) of \(X\) refining \(\mathcal{A}\) that has order at most \(m + 1\), as follows:
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
  \item Show that \(X = \bigcup {X}_{n}\), where \(X_{n}\) is compact and \(X_{n} \subset \operatorname{Int}X_{n + 1}\) for each \(n\). Let \(X_{0} = \varnothing\).
  \item Find an open covering \(\mathcal{B}_{0}\) of \(X\) refining \(\mathcal{A}\) such that for each \(n\), each element of \(\mathcal{B}_{0}\) that intersects \(X_{n}\) lies in \(X_{n + 1}\).
- \item Suppose \(n \geq 0\) and \(\mathcal{B}_{n}\) is an open covering of \(X\) refining \(\mathcal{B}_{0}\) such that \(\mathcal{B}_{n}\) has order at most \(m + 1\) at points of \(X_{n}\). Choose an open covering \(\mathcal{C}\) of \(X\) refining \(\mathcal{B}_{n}\) that has order at most \(m + 1\) at points of \(X_{n + 1}\). Choose \(f : \mathcal{C} \rightarrow {\mathcal{B}}_{n}\) so that \(C \subset f( C)\). For \(B \in {\mathcal{B}}_{n}\), let \(D( B)\) be the union of those \(C\) for which \(f( C) = B\). Let \(\mathcal{B}_{n + 1}\) consist of all sets \(B \in {\mathcal{B}}_{n}\) for which \(B \cap {X}_{n - 1} \neq \varnothing\), along with all sets \(D( B)\) for which \(B \in {\mathcal{B}}_{n}\) and \(B \cap {X}_{n - 1} = \varnothing\). Show that \(\mathcal{B}_{n + 1}\) is an open covering of \(X\) that refines \(\mathcal{B}_{n}\) and has order at most \(m + 1\) at points of \(X_{n + 1}\).
+ \item Suppose \(n \geq 0\) and \(\mathcal{B}_{n}\) is an open covering of \(X\) refining \(\mathcal{B}_{0}\) such that \(\mathcal{B}_{n}\) has order at most \(m + 1\) at points of \(X_{n}\). Choose an open covering \(\mathcal{C}\) of \(X\) refining \(\mathcal{B}_{n}\) that has order at most \(m + 1\) at points of \(X_{n + 1}\). Choose \(f : \mathcal{C} \rightarrow {\mathcal{B}}_{n}\) so that \(C \subset f\mkern3.7mu( C)\). For \(B \in {\mathcal{B}}_{n}\), let \(D( B)\) be the union of those \(C\) for which \(f\mkern3.7mu( C) = B\). Let \(\mathcal{B}_{n + 1}\) consist of all sets \(B \in {\mathcal{B}}_{n}\) for which \(B \cap {X}_{n - 1} \neq \varnothing\), along with all sets \(D( B)\) for which \(B \in {\mathcal{B}}_{n}\) and \(B \cap {X}_{n - 1} = \varnothing\). Show that \(\mathcal{B}_{n + 1}\) is an open covering of \(X\) that refines \(\mathcal{B}_{n}\) and has order at most \(m + 1\) at points of \(X_{n + 1}\).
  \item Define \(\mathcal{B}\) as follows: Given a set \(B\), it belongs to \(\mathcal{B}\) if there is an \(N\) such that \(B \in {\mathcal{B}}_{n}\) for all \(n \geq N\).
  \end{enumerate}
 \item\index{Topological dimension!manifold@of manifold} {\ThmBody Corollary. Every \(m\)-manifold has topological dimension at most \(m\).}
@@ -800,15 +776,16 @@ For further results in dimension theory, the reader is referred to the classical
 \end{enumerate}
 \index{Locally euclidean}\suppsection{Supplementary Exercises: Locally Euclidean Spaces}
 
-A space \(X\) is said to be \textbf{\textsl{locally m-euclidean}} if for each \(x \in X\), there is a neighborhood of \(x\) that is homeomorphic to an open set of \(\mathbb{R}^{m}\). Such a space \(X\) automatically satisfies the \(T_{1}\) axiom, but it need not be Hausdorff. (See the exercises of \S\ 36.) However, if \(X\) is Hausdorff and has a countable basis, then \(X\) is called an \textbf{\textsl{\(m\)-manifold}}.
+A space \(X\) is said to be \textbf{\textsl{locally m-euclidean}} if for each \(x \in X\), there is a neighborhood of \(x\) that is homeomorphic to an open set of \(\mathbb{R}^{m}\). Such a space \(X\) automatically satisfies the \(T_{1}\) axiom, but it need not be Hausdorff. (See the exercises of \S36.) However, if \(X\) is Hausdorff and has a countable basis, then \(X\) is called an \textbf{\textsl{\(m\)-manifold}}.
 
 Throughout these exercises, let \(X\) be a space that is locally \(m\)-euclidean.
 
-1. Show that \(X\) is locally compact and locally metrizable.
+\begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
+\item[\textbf{1.}] Show that \(X\) is locally compact and locally metrizable.
 
-2. Consider the following conditions on \(X\) :
+\item[\textbf{2.}] Consider the following conditions on \(X\) :
 
-\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\roman*), align=left]
+\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\roman*), leftmargin=2.33em, labelwidth=2em, labelsep=0.25em, align=right, listparindent=1em]
 \item \(X\) is compact Hausdorff.
 \item \(X\) is an \(m\)-manifold.
 \item \(X\) is metrizable.
@@ -818,72 +795,73 @@ Throughout these exercises, let \(X\) be a space that is locally \(m\)-euclidean
 
 Show that (i) \(\Rightarrow\) (ii) \(\Rightarrow\) (iii) \(\Rightarrow\) (iv) \(\Rightarrow\) (v).
 
-3. Show that \(\mathbb{R}\) is locally 1-euclidean and satisfies (ii) but not (i).
+\item[\textbf{3.}] Show that \(\mathbb{R}\) is locally 1-euclidean and satisfies (ii) but not (i).
 
-4. Show that \(\mathbb{R} \times \mathbb{R}\) in the dictionary order topology is locally 1-euclidean and satisfies (iii) but not (ii).
+\item[\textbf{4.}] Show that \(\mathbb{R} \times \mathbb{R}\) in the dictionary order topology is locally 1-euclidean and satisfies (iii) but not (ii).
 
-\index{Long line}5. Show that the long line is locally 1-euclidean and satisfies (iv) but not (iii). (See the exercises of \S\ 24.)
+\index{Long line}
+\item[\textbf{5.}] Show that the long line is locally 1-euclidean and satisfies (iv) but not (iii). (See the exercises of \S24.)
 
-*6. There is a space that is locally 2-euclidean and satisfies (v) but not (iv). It is constructed as follows. Let \(A\) be the following subspace of \(\mathbb{R}^{3}\) :
+\item[\textbf{*6.}] There is a space that is locally 2-euclidean and satisfies (v) but not (iv). It is constructed as follows. Let \(A\) be the following subspace of \(\mathbb{R}^{3}\) :
 
 \[
 A = \{ ({x,y,0}) \mid x > 0\}.
 \]
-
 Given \(c\) real, let \(B_{c}\) be the following subspace of \(\mathbb{R}^{3}\) :
 
 \[
 B_{c} = \{ ({x,y,c}) \mid x \leq 0\}.
 \]
-
 Let \(X\) be the set that is the union of \(A\) and all the spaces \(B_{c}\), for \(c\) real. Topologize \(X\) by taking as a basis all sets of the following three types:
 
-\begin{enumerate}[itemsep=0.2em, parsep=0pt, topsep=0pt, partopsep=0pt, leftmargin=*, label=(\roman*), align=left]
+\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\roman*), leftmargin=2.33em, labelwidth=2em, labelsep=0.25em, align=right, listparindent=1em]
 \item \(U\), where \(U\) is open in \(A\).
 
 \item \(V\), where \(V\) is open in the subspace of \(B_{c}\) consisting of points with \(x < 0\).
 
-\item For each open interval \(I = ({a,b})\) of \(\mathbb{R}\), each real number \(c\), and each \(\epsilon > 0\), the set \(A_{c}({I,\epsilon }) \cup {B}_{c}({I,\epsilon })\), where
+\item For each open interval \(I = ({a,b})\) of \(\mathbb{R}\), each real number \(c\), and each \(\epsilon > 0\), the set \(A_{c}(\mkern0.6mu{I,\epsilon }) \cup {B}_{c}(\mkern0.6mu{I,\epsilon })\), where
 
 \[
-A_{c}({I,\epsilon }) = \{ ({x,y,0}) \mid 0 < x < \epsilon \text{ and }c + {ax} < y < c + {bx}\},
+A_{c}(\mkern0.6mu{I,\epsilon }) = \{ ({x,y,0}) \mid 0 < x < \epsilon \text{ and }c + {ax} < y < c + {bx}\},
 \]
 
 \[
-B_{c}({I,\epsilon }) = \{ ({x,y,c}) \mid - \epsilon < x \leq 0\text{ and }a < y < b\}.
+B_{c}(\mkern0.6mu{I,\epsilon }) = \{ ({x,y,c}) \mid - \epsilon < x \leq 0\text{ and }a < y < b\}.
 \]
 \end{enumerate}
 
 \index{prufer manifold@Pr\"ufer manifold}The space \(X\) is called the ``Prüfer manifold.''
 
-(a) Sketch the sets \(A_{c}({I,\epsilon })\) and \(B_{c}({I,\epsilon })\).
+\begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{(a)}] Sketch the sets \(A_{c}(\mkern0.6mu{I,\epsilon })\) and \(B_{c}(\mkern0.6mu{I,\epsilon })\).
 
-(b) Show the sets of types (i)-(iii) form a basis for a topology on \(X\).
+\item[\textbf{(b)}] Show the sets of types (i)-(iii) form a basis for a topology on \(X\).
 
-(c) Show the map \(f_{c} : \mathbb{R}^{2} \rightarrow X\) given by
+\item[\textbf{(c)}] Show the map \(f_{c} : \mathbb{R}^{2} \rightarrow X\) given by
 
 \[
 f_{c}({x,y}) = \{ \begin{array}{ll} ({x,c + {xy},0}) & \text{ for }x > 0, \\ ({x,y,c}) & \text{ for }x \leq 0 \end{array}
 \]
-
 defines a homeomorphism of \(\mathbb{R}^{2}\) with the subspace \(A \cup {B}_{c}\) of \(X\).
 
-(d) Show that \(A \cup {B}_{c}\) is open in \(X\); conclude that \(X\) is 2-euclidean.
+\item[\textbf{(d)}] Show that \(A \cup {B}_{c}\) is open in \(X\); conclude that \(X\) is 2-euclidean.
 
-(e) Show that \(X\) is Hausdorff.
+\item[\textbf{(e)}] Show that \(X\) is Hausdorff.
 
-(f) Show that \(X\) is not normal. [\textit{Hint}: The subspace
+\item[\textbf{(f)}] Show that \(X\) is not normal. [{\ThmHead Hint}: The subspace
 
 \[
 L = \{ ({0,0,c}) \mid c \in \mathbb{R}\}
 \]
 of \(X\) is closed and discrete. Compare \exrefs{31}{3}.]
+\end{enumerate}
 
-7. Show that \(X\) is Hausdorff if and only if \(X\) is completely regular.
+\item[\textbf{7.}] Show that \(X\) is Hausdorff if and only if \(X\) is completely regular.
 
-8. Show that \(X\) is metrizable if and only if \(X\) is paracompact Hausdorff.
+\item[\textbf{8.}] Show that \(X\) is metrizable if and only if \(X\) is paracompact Hausdorff.
 
-9. Show that if \(X\) is metrizable, then each component of \(X\) is an \(m\)-manifold.
+\item[\textbf{9.}] Show that if \(X\) is metrizable, then each component of \(X\) is an \(m\)-manifold.
+\end{enumerate}
 
 % see / see-also entries (index pass)
 \index{Dimension, topological|seealso{Topological dimension}}
