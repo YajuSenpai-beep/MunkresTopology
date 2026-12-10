@@ -24,7 +24,7 @@
 
   %% ════ 排线（三区，"/"，垂距 13.1，lw 3.2）════
   \begin{scope}
-    \clip[rotate around={5:(990,144)}] (990,144) ellipse [x radius=78, y radius=47];
+    \clip[rotate around={1.75:(991.10,143.15)}] (991.10,143.15) ellipse [x radius=72.35, y radius=44.68];
     \foreach \c in {1000,1018.5,...,1270} { \draw[line width=3.2pt] (0,\c) -- (\c,0); }
   \end{scope}
   \begin{scope}
@@ -44,17 +44,16 @@
 
   %% ════ N 邻域、V0 切片、U 切片、W 邻域 ════
   \draw[line width=5pt] plot[smooth cycle, tension=0.7] coordinates {(997,83) (970,84) (945,89) (922,100) (905,120) (900,146) (908,170) (926,186) (948,197) (964,218) (987,228) (1013,232) (1039,230) (1064,224) (1087,213) (1101,193) (1104,166) (1116,144) (1132,124) (1125,100) (1099,102) (1073,99) (1048,94) (1023,88)};
-  \draw[rotate around={5:(990,144)}, line width=5pt] (990,144) ellipse [x radius=78, y radius=47];
+  \draw[rotate around={1.75:(991.10,143.15)}, line width=5pt] (991.10,143.15) ellipse [x radius=72.35, y radius=44.68];
   \draw[line width=5pt] (995,492) ellipse [x radius=76, y radius=46];
   \draw[line width=5pt] \Wbell;
 
   %% ════ 路径（每元素一条命令）════
   \draw[line width=5pt] (84,540) .. controls (89.37,494.32) and (128.43,495.56) .. (166,505)
-    .. controls (192,503) and (212,486) .. (228,464);
-  \draw[line width=5pt] (719,196) .. controls (733,166) and (760,149) .. (792,149) .. controls (820,150) and (845,166) .. (866,178)
-    .. controls (905,180) and (950,163) .. (978,143);
+    .. controls (192,503) and (212,486) .. (217.4,481.5);
+  \draw[line width=5pt] plot[smooth] coordinates {(719,196) (731,181) (746,167) (761,158) (776,153) (791,152) (806,152) (821,156) (836,160) (851,168) (866,174) (881,177) (896,179) (911,179) (926,178) (941,174) (956,165) (971,156) (981,148)};
   \draw[line width=5pt] (731,489) .. controls (755,471) and (775,459) .. (800,459) .. controls (830,462) and (875,498) .. (902,504)
-    .. controls (925,512) and (960,506) .. (982,489);
+    .. controls (925,512) and (960,506) .. (971.1,505.2);
 
   %% ════ 直箭头 / 虚线箭头（杆）════
   \draw[line width=5pt] (444,483) -- (530,483);
@@ -69,18 +68,13 @@
   %% ════ 实心点（r=8）════
   %% ════ 箭头头（实心三角，\fill --cycle）════
   % 尖端压到目标点（点随后画，盖住尖端），与源一致
-  \fill (225,463) -- (219,481) -- (208,471) -- cycle;   % alpha  -> y1，尖端停在点缘
-  \fill (977,141) -- (960,154) -- (956,140) -- cycle;   % gamma  -> f~y1
-  \fill (983,487) -- (969,497) -- (966,483) -- cycle;   % f∘alpha -> fy1
   \fill (552,483) -- (530,475) -- (530,491) -- cycle;   % f
   \fill (880,363) -- (873,341) -- (887,341) -- cycle;   % p
   \fill (576,229) -- (555,239) -- (553,223) -- cycle;   % ft (dashed)
 
   %% ════ 标签引线（源图 f~(y1)/f(y1) 各有细引线箭头）════
-  \draw[line width=2.2pt] (1026,80) .. controls (1010,98) and (996,116) .. (992,127);
-  \fill (988,132) -- (991,120) -- (998,127) -- cycle;
-  \draw[line width=2.2pt] (1026,440) .. controls (1012,456) and (1000,470) .. (999,475);
-  \fill (995,480) -- (998,468) -- (1005,475) -- cycle;
+  \draw[line width=4pt] (1026,80) .. controls (1010,98) and (997,114) .. (994,122);
+  \draw[line width=4pt] (1026,440) .. controls (1012,456) and (1001,470) .. (1001,471);
 
   %% ════ 实心标记点（最后画，压在箭头/排线之上）════
   \fill (83,541) circle (8);
@@ -93,32 +87,39 @@
   \fill (992,489) circle (8);
   \fill (1042,494) circle (8);
 
+  %% ════ 三个映射箭头头 + 两条引线头（点在先、头在后，避免只剩半形）════
+  \fill (228.0,466.9) -- (223.1,485.6) -- (211.7,477.4) -- cycle;   % alpha -> y1
+  \fill (981,148) -- (971.3,164.7) -- (962.6,153.8) -- cycle;   % gamma -> f~y1 (18x14，与 α/f∘α 同尺寸)
+  \fill (985.3,494.2) -- (975.4,510.7) -- (966.8,499.7) -- cycle;   % f∘alpha -> fy1
+  \fill (989.4,133.2) -- (989.5,120.2) -- (998.7,124.2) -- cycle;   % f~(y1) 引线头
+  \fill (995.8,481.4) -- (996.7,468.5) -- (1005.7,472.9) -- cycle;  % f(y1) 引线头
+
   %% ════ 标签（一个标签 = 一个节点，白晕）════
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (77,575) {\textsf{\textbf{\textit{y}}}\raisebox{-7pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (76,575) {\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (138,481) {\mfallback\textbf{\textit{α}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (208,426) {\textsf{\textbf{\textit{y}}}\raisebox{-7pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
+  \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (207,426) {\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (291,421) {\textsf{\textbf{\textit{W}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (247,512) {\mfallback\textbf{\textit{β}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (313,491) {\textsf{\textbf{\textit{y}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (257,590) {\textsf{\textbf{\textit{Y}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (850,142) {\fr\textbf{\textit{γ}}};
-  \node[fill=white, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (698,221) {\textsf{\textbf{\textit{e}}}\raisebox{-7pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1051,62) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\raisebox{-7pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
+  \node[fill=none, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (700,216) {\textsf{\textbf{\textit{e}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
+  \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1050,62) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1140,81) {\textsf{\textbf{\textit{N}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1069,191) {\textsf{\textbf{\textit{V}}}\raisebox{-7pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1068,191) {\textsf{\textbf{\textit{V}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1007,210) {\mfallback\textbf{\textit{δ}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1179,160) {\textsf{\textbf{\textit{E}}}};
+  \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1179,160) {\textsf{\textbf{\textit{E}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (500,457) {\textsf{\textbf{\textit{f}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1051,422) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\raisebox{-7pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
-  \node[fill=white, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (713,513) {\textsf{\textbf{\textit{b}}}\raisebox{-7pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
+  \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1050,422) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
+  \node[fill=none, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (714,509) {\textsf{\textbf{\textit{b}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (823,441) {\textsf{\textbf{\textit{f}}}{\mfallback\textbf{∘}}\textsf{\textbf{\textit{α}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1050,548) {\textsf{\textbf{\textit{U}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1160,499) {\textsf{\textbf{\textit{B}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (462,234) {\textsf{\textbf{\textit{f}}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (455,234) {\textsf{\textbf{\textit{f}}}};
 
   %% f̃ 的波浪号（源图 13x5；2026-12-09 修正：原为直横杠，书上是 tilde）
   \node[inner sep=0pt] at (459,218) {\fontsize{22}{24}\selectfont\mfallback\textbf{\textasciitilde}};
-  \node[inner sep=0pt] at (1030,45) {\fontsize{22}{24}\selectfont\mfallback\textbf{\textasciitilde}};
+  \node[inner sep=0pt] at (1029.1,45) {\fontsize{22}{24}\selectfont\mfallback\textbf{\textasciitilde}};
 
   % p 标签（源 (900,312)；2026-12-09 补，批检漏画）
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (900,312) {\textsf{\textbf{\textit{p}}}};

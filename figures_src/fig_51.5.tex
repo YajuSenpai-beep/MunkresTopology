@@ -29,7 +29,7 @@
   % dot_count 3
 
   %% ════ 空间 X：大圆 ════
-  \draw (874.1,223.9) circle (201.8);
+  \draw[rotate around={86.35:(874.57,224.31)}] (874.57,224.31) ellipse [x radius=205.99, y radius=194.66];
 
   %% ════ 三个方框 ════
   \draw (35,169) rectangle (206,337);          % H 的参数方框 I_s x I_t
@@ -39,7 +39,8 @@
   %% ════ 左方框顶部的 t 轴记号 + 底部的 s 轴延伸 ════
   \draw (35,114) -- (35,169);
   \draw (35,127) -- (55,127);
-  \draw (35,152) -- (122,152);
+  % t 区间上花括号：源图中央有向上小尖（2026-12-10 按 8× 补）
+  \draw (35,152) -- (70,152) -- (78,147) -- (86,152) -- (122,152);
   \draw (122,152) -- (122,169);
   \draw (206,337) -- (245,337);   % s 轴：底边向右延伸（源 7× 实测 x 206→245, y=337）
 
@@ -118,13 +119,13 @@
 
   %% ════ f/f'/g/g' 上的方向小箭头（源为实心平背三角；8× 量于 src_hi）════
   %% dir_f : 源尖端 src(1556,250) -> canvas(860,145)，方向 75.9°，头长 15 / 宽 16
-  \draw[-{Triangle[length=15pt,width=16pt]}] (856.3,130.5) -- (860,145);
+  \fill (860.0,145.0) -- (848.7,132.3) -- (864.2,128.5) -- cycle;
   %% dir_fp: 源尖端 src(1415,431) -> canvas(782,240)，方向 21.7°，头长 17 / 宽 15.5
-  \draw[-{Triangle[length=17pt,width=15.5pt]}] (766.2,233.7) -- (782,240);
-  %% dir_g : 源尖端 src(1762,456) -> canvas(972,256)，方向 41.3°，头长 12.5 / 宽 18.8
-  \draw[-{Triangle[length=12.5pt,width=18.8pt]}] (962.6,247.7) -- (972,256);
+  \fill (782.0,240.0) -- (765.2,242.3) -- (770.7,227.3) -- cycle;
+  %% dir_g : 2026-12-10 移到 g 曲线中段 (940,237)，避开 g 标签白底；方向沿曲线朝左 194.7°，头 15×16
+  \fill (940.0,237.0) -- (956.5,233.1) -- (952.5,248.5) -- cycle;
   %% dir_gp: 源尖端 src(1668,665) -> canvas(921,367)，方向 -19.9°，头长 16 / 宽 20
-  \draw[-{Triangle[length=16pt,width=20pt]}] (906.0,372.4) -- (921,367);
+  \fill (921.0,367.0) -- (932.3,354.3) -- (937.8,369.3) -- cycle;
 
   %% ════ 端点（x0, x1=f(1)=g(0), x2）════
   \fill (733,162) circle (5);
@@ -132,29 +133,31 @@
   \fill (1002,338) circle (4.5);
 
   %% ════ 四个映射箭头 ════
-  \draw (78,150) .. controls (160,90) and (270,78) .. (364,80);
-  \draw (145,368) .. controls (210,368) and (300,404) .. (362,397);
-  \draw (543.5,113.5) .. controls (610,100) and (680,105) .. (755,125);
-  \draw (540.5,399) .. controls (610,405) and (714,379) .. (766,341);
+  \draw[line cap=butt] (87,136) .. controls (160,95) and (270,78) .. (344,80);
+  \draw[line cap=butt] plot[smooth] coordinates {(171,372) (181,376) (191,379) (201,381) (211,384) (221,386) (231,387) (241,388) (251,390) (261,391) (271,393) (281,393) (291,394) (301,395) (311,396) (321,396) (331,396) (341,396) (342,397)};
+  \draw[line cap=butt] (543.5,113.5) .. controls (610,100) and (680,105) .. (744.5,122);
+  \draw[line cap=butt] (540.5,399) .. controls (610,405) and (714,379) .. (750,353);
   %% 实心三角箭头头（尖端吸附箭杆末端；B 项要求 \fill ... --cycle）
   \fill (364,80) -- (344,87) -- (344,73) -- cycle;
   \fill (362,397) -- (343,406) -- (341,392) -- cycle;
-  \fill (755,125) -- (734,127) -- (738,113) -- cycle;
+  \fill (755,125) -- (733.9,126.2) -- (737.7,112.8) -- cycle;
   \fill (766,341) -- (754,359) -- (746,347) -- cycle;
 
   %% ════ s 的下花括号 ════
-  \draw (122,352) .. controls (122,360) and (158,359) .. (164,361)
-                 .. controls (170,359) and (206,360) .. (206,352);
+  % s 区间下花括号：源图中央有向下小尖（2026-12-10 按 8× 补）
+  \draw (124,353) .. controls (124,356) and (150,356) .. (160,356)
+                 -- (164,358.5) -- (168,356)
+                 .. controls (178,356) and (205,356) .. (205,353);
 
   %% ════ 标签（一个标签 = 一个 node；斜体字母、直立撇）════
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (21,132)  {$\mbox{\textsf{\textbf{\textit{t}}}}$};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (262.5,339.5) {$\mbox{\textsf{\textbf{\textit{s}}}}$};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (643,81)  {$\mbox{\textsf{\textbf{\textit{F}}}}$};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (650,415) {$\mbox{\textsf{\textbf{\textit{G}}}}$};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (874,120) {$\mbox{\textsf{\textbf{\textit{f}}}}$};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (768,262) {$\mbox{\textsf{\textbf{\textit{f}}}}'$};
+  \node[anchor=center,inner sep=1pt,font=\fontsize{30}{36}\selectfont] at (874,120) {$\mbox{\textsf{\textbf{\textit{f}}}}$};
+  \node[anchor=center,inner sep=1pt,font=\fontsize{30}{36}\selectfont] at (768,262) {\textsf{\textbf{\textit{f}}}{\mfallback\bfseries ′}};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (995,250) {$\mbox{\textsf{\textbf{\textit{g}}}}$};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (930,392) {$\mbox{\textsf{\textbf{\textit{g}}}}'$};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (930,392) {\textsf{\textbf{\textit{g}}}{\mfallback\bfseries ′}};
 
   % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
   \pgfresetboundingbox
