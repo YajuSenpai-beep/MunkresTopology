@@ -1,6 +1,7 @@
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
+\newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \input{../_symbols/symbols.tex}
@@ -31,21 +32,21 @@
   % ===== hatch: lower band, "/" family =====
   \begin{scope}
     \clip (216,232) rectangle (363.5,396);
-    \foreach \x in {50.2,68.4,...,359.6} { \draw[line width=3pt] (\x,396) -- (\x+164,232); }
+    \foreach \x in {43.9,62.1,...,353.3} { \draw[line width=3pt] (\x,396) -- (\x+164,232); }
   \end{scope}
 
   % ===== cross hatch band ("/" and "\") first; blob covers it =====
   \begin{scope}
     \clip (216,145) rectangle (363.5,232);
-    \foreach \x in {23.0,41.3,...,352.4} { \draw[line width=3pt] (\x,232) -- (\x+87,145); }
-    \foreach \x in {109.8,128.1,...,366.0} { \draw[line width=3pt] (\x,145) -- (\x+87,232); }
+    \foreach \x in {21.0,39.3,...,350.4} { \draw[line width=3pt] (\x,232) -- (\x+87,145); }
+    \foreach \x in {112.8,131.1,...,369.0} { \draw[line width=3pt] (\x,145) -- (\x+87,232); }
   \end{scope}
 
   % ===== blob f^-1(U): one closed outline on top of all hatch（源图不填白）=====
   \draw[line width=5pt] plot[smooth cycle, tension=0.5] coordinates {
     (216,136) (235,127) (250,114) (266,107) (282,106) (296,113) (307,123) (318,132)
-    (331,133) (345,127) (357,121) (367,117) (385,118) (405,126) (422,136) (436,146) (445,158)
-    (452,172) (457,186) (458,202) (456,221) (451,233) (444,243) (435,251) (425,257)
+    (331,133) (345,127) (357,118.5) (367,115.5) (385,112.5) (405,115.5) (422,123.5) (436,135)
+    (445,147) (452,161.5) (455,171) (457,186) (458,202) (456,221) (451,233) (444,243) (435,251) (425,257)
     (413,261) (402,261) (390,259) (378,256) (367,253) (359,251) (340,255) (321,258)
     (307,264) (295,270) (284,284) (276,290) (266,296) (254,297) (240,298) (216,296)
     (210,296) (197,290) (185,282) (174,272) (168,259) (167,245) (167,232) (168,218)
@@ -101,10 +102,10 @@
 
   % ===== arrows =====
   \draw[-{Triangle[length=20pt,width=14pt]}, line width=4pt] (568,95) .. controls (610,66) and (690,63) .. (748,93);
-  \draw[-{Triangle[length=20pt,width=13pt]}, line width=4pt] (509,163) -- (368,173);
+  \draw[-{Triangle[length=24pt,width=15pt]}, line width=4pt] (499,166.9) -- (370,181.8);
   \draw[-{Triangle[length=17pt,width=12pt]}, line width=4pt] (503,298) .. controls (487,292) and (466,278) .. (440,256);
   \draw[-{Triangle[length=21pt,width=14.5pt]}, line width=4pt] (953,210) .. controls (936,194) and (922,182) .. (919,160)
-    .. controls (917,144) and (918,126) .. (919,112);
+    .. controls (917,144) and (918,126) .. (919,109);
 
   % ===== pin canvas =====
   \pgfresetboundingbox

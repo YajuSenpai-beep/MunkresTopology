@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -11,8 +12,9 @@
 % arrow none   （本图无箭头）
 
 %% ════ 元素计数声明 ════
-% ellipse_count 4        （D 外轮廓 / 孔口 / C1 / C2 定义椭圆）
-% solid_arc_count 2      （C2 前半实线弧 / 肩线）
+% ellipse_count 3        （D 外轮廓 / 孔口远缘 / C1 的 ellipse 命令）
+% solid_arc_count 3      （C2 前半实线弧 / C2 颈右露出段 / 孔口外唇弧）
+% solid_cubic_count 3    （肩线 / 颈部右轮廓 / 左唇→a 短支）
 % dashed_arc_count 4     （C2 后左、后右隐藏弧 + 孔壁左、右隐藏弧）
 % axis_line_count 3      （x / y / z 轴）
 % marker_dot_count 4     （a、C1 圆心、b、f(a×b)）
@@ -27,25 +29,40 @@
 %% ════ 环面 D 的外轮廓 ════
 \draw (362,319) ellipse [x radius=349, y radius=201];
 
-%% ════ 孔口上缘 ════
-\draw (368,295) ellipse [x radius=172, y radius=47];
+%% ════ 孔口：远缘椭圆 + 外唇椭圆弧 ════
+% 远缘（开口上缘）：源骨架拟合 max 残差 2.5px（2026-12-10 由 295/172/47 微调）
+\draw (368,297) ellipse [x radius=173, y radius=47];
+% 外唇（含左边、近缘、右边）：源手绘唇线拟合为单椭圆弧
+% center (362.3,277.3) rx 195.5 ry 65.1；208°→-26°（经底部）
+\draw (189.7,246.8) arc[start angle=208, end angle=-26, x radius=195.5, y radius=65.1];
 
 %% ════ 正面生成圆 C1 ════
-\draw (380,423) ellipse [x radius=150, y radius=98];
+\draw (380,423) ellipse [x radius=146, y radius=98];
 
 %% ════ C2：前半实线弧（左端经底部到 b 点）════
-\draw (103.2,323.6) arc[start angle=178, end angle=61, x radius=258, y radius=104];
+% 起点按源骨架上延到 200°（与后左虚线同端点），覆盖源左段 x[103,114] y[285,316]
+\draw (118.6,284.4) arc[start angle=200, end angle=61, x radius=258, y radius=104];
+
+%% ════ C2：颈右在 b 之后重新露出的可见段 ════
+% 源 x[531,570] y[382,397] 为实线，被颈部遮挡出缺口；同椭圆 48°→36°
+\draw (533.6,397.3) arc[start angle=48, end angle=36, x radius=258, y radius=104];
 
 %% ════ C2：后半左、右隐藏弧（虚）════
 \draw[dash pattern=on 8pt off 6pt] (118.6,284.4) arc[start angle=-160, end angle=-130, x radius=258, y radius=104];
 \draw[dash pattern=on 8pt off 6pt] (509.0,234.8) arc[start angle=-55, end angle=-8, x radius=258, y radius=104];
 
 %% ════ 前带肩线（过 a 与 f(a×b)）════
-\draw (200,392) .. controls (245,366) and (420,350) .. (509,354);
+\draw (247,364) .. controls (368.5,388.7) and (469.5,367.9) .. (509,354);
+
+%% ════ 孔口外唇向右下的颈部轮廓（实）════
+% 源 x[491,522] y[334,395]：外唇右端向下汇入 C1 右肩的实线；拟合 max 0.4px
+\draw (490,333) .. controls (506.5,341.0) and (518.4,373.9) .. (522,395);
+% 源 x[252,265] y[339,356]：外唇左端向 a 点的短支；拟合 max 0.1px
+\draw (265,339) .. controls (259.4,344.7) and (254.0,349.3) .. (253,353);
 
 %% ════ 孔壁隐藏弧（虚，各一条）════
-\draw[dash pattern=on 7pt off 6pt] (296,352) .. controls (312,395) and (308,465) .. (292,493);
-\draw[dash pattern=on 7pt off 6pt] (460,345) .. controls (444,395) and (455,465) .. (472,487);
+\draw[line cap=butt, dash pattern=on 12pt off 6pt, dash phase=6pt] (296,352) .. controls (312,395) and (308,465) .. (292,493);
+\draw[line cap=butt, dash pattern=on 12pt off 6pt, dash phase=4pt] (460,345) .. controls (444,395) and (455,465) .. (472,487);
 
 %% ════ 实心标记点 ════
 \fill (247,364) circle (6);               % a
@@ -57,8 +74,8 @@
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (362,25)  {\textsf{\textbf{\textit{z}}}};
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (780,323) {\textsf{\textbf{\textit{y}}}};
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (123,600) {\textsf{\textbf{\textit{x}}}};
-\node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (147,408) {${\textsf{\textbf{\textit{C}}}}_{\textsf{\textbf{2}}}$};
-\node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (328,472) {${\textsf{\textbf{\textit{C}}}}_{\textsf{\textbf{1}}}$};
+\node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (147,408) {${\textsf{\textbf{\textit{C}}}}_{\text{\textsf{\textbf{2}}}}$};
+\node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (328,472) {${\textsf{\textbf{\textit{C}}}}_{\text{\textsf{\textbf{1}}}}$};
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (614,481) {\textsf{\textbf{\textit{D}}}};
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (226,361) {\textsf{\textbf{\textit{a}}}};
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (505,422) {\textsf{\textbf{\textit{b}}}};

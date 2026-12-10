@@ -9,9 +9,10 @@
 % blob_count 2
 % path_count 3
 % arrowhead_count 4
-% dot_count 3
+% dot_count 4
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
+\usepackage{amsmath}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
@@ -26,14 +27,17 @@
     (608,247) (586,241) (568,229) (548,220) (526,217) (505,221) (484,220)
     (466,207) (457,192) (455,173) (461,155) (476,142) (495,134) (510,129)}}
   \def\blobBot{plot[smooth cycle, tension=0.6] coordinates {
-    (437,566) (447,546) (466,532) (489,523) (511,519) (536,519) (560,520)
+    (443,570) (447,546) (466,532) (489,523) (511,519) (536,519) (560,520)
     (583,527) (603,534) (623,545) (639,563) (647,586) (646,606) (634,624)
-    (612,637) (590,642) (565,630) (540,634) (510,629) (482,617) (462,596)}}
+    (612,637) (596,639) (586,638) (577,635) (569,630) (562,623) (557,619)
+    (548,617) (537,611) (529,610) (521,608) (513,608) (505,608) (497,610)
+    (489,613) (481,614) (473,614) (464,609) (456,605) (449,597) (446,589)
+    (442,578)}}
 
   % ---- hatching: one parallel family per blob, clipped ----
   \begin{scope}
     \clip \blobTop;
-    \foreach \b in {560,578.4,...,940} {
+    \foreach \b in {568,586.4,...,946} {
       \draw[line width=3.2pt] (0,\b) -- (811,{\b-811});
     }
   \end{scope}
@@ -54,27 +58,27 @@
 
   % ---- covering map p ----
   \draw[line width=6pt] (240,366) -- (240,413);
-  \fill (240,424) -- (231.5,405) -- (248.5,405) -- cycle;
+  \fill (240,428) -- (231.5,407) -- (248.5,407) -- cycle;
 
-  % ---- path alpha (from b0 towards U; head sits on the path as in the source) ----
-  \draw[line width=6pt] plot[smooth] coordinates {(197,630) (230,657) (270,671) (305,669) (340,655) (380,626)};
-  \draw[line width=6pt] plot[smooth] coordinates {(380,626) (410,595) (440,579)};
-  \fill (380,626) -- (370.9,642.5) -- (361.5,629.5) -- cycle;
+  % ---- path alpha (from b0 through U to the delta-loop arrow) ----
+  \draw[line width=6pt] plot[smooth] coordinates {(192,624) (230,657) (270,671) (305,669) (340,655) (380,626)};
+  \draw[line width=6pt] plot[smooth] coordinates {(380,626) (410,595) (440,579) (455,574) (470,569) (490,568) (510,565) (525,565)};
+  \fill (381,625) -- (366,627) -- (376,639) -- cycle;
 
-  % ---- path beta (from b0 into U) ----
-  \draw[line width=6pt] plot[smooth] coordinates {(197,630) (230,688) (260,706) (295,716) (330,721)};
-  \draw[line width=6pt] plot[smooth] coordinates {(330,721) (370,717) (410,705) (450,683) (490,652) (515,620)};
-  \draw[line width=6pt] plot[smooth] coordinates {(515,620) (520,596) (529,568)};
-  \fill (529,567) -- (531.7,584.6) -- (516.5,579.8) -- cycle;
+  % ---- path beta (from b0 into U; its arrowhead sits mid-path at (466,671)) ----
+  \draw[line width=6pt] plot[smooth] coordinates {(192,624) (199,646) (205,661) (215,676) (230,688) (260,706) (295,716) (330,721)};
+  \draw[line width=6pt] plot[smooth] coordinates {(330,721) (370,717) (410,705) (450,683) (485,659) (515,637) (541,624) (555,618) (570,612) (585,606) (598,602) (610,599)};
+  \fill (473,666) -- (457,668) -- (468,680) -- cycle;
 
-  % ---- loop delta inside U ----
-  \draw[line width=5.5pt] plot[smooth] coordinates {(612,539) (604,555) (590,568) (570,573) (553,567)};
-  \fill (548,567) -- (562.3,565.6) -- (558.3,577.0) -- cycle;
+  % ---- loop delta inside U: from the dot at beta's end, back to alpha's end (arrow points left) ----
+  \draw[line width=5.5pt] plot[smooth] coordinates {(533,572) (537,577) (545,580) (554,576) (562,574) (570,571) (578,567) (586,565) (594,568) (600,573) (605,581) (609,589) (610,597)};
+  \fill (515,564) -- (533,555) -- (534,577) -- cycle;
 
   % ---- marked points ----
   \fill (537,162) circle (5.5);
   \fill (622,204) circle (5.5);
   \fill (189,621) circle (6);
+  \fill (610,599) circle (6);
 
   % ---- labels (one node each; white halo) ----
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (684,298) {$\textsf{\textbf{\textit{E}}}$};
@@ -85,9 +89,9 @@
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (364,607) {$\textsf{\textbf{\textit{α}}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (490,690) {$\textsf{\textbf{\textit{β}}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (562,548) {$\textsf{\textbf{\textit{δ}}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (163,624) {$\textsf{\textbf{\textit{b}}}_{\textsf{\textbf{0}}}$};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (163,624) {$\textsf{\textbf{\textit{b}}}_{\text{\textsf{\textbf{0}}}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (571,168) {$\textsf{\textbf{\textit{α}}}^{\textsf{\textbf{\#}}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (719,235) {$\textsf{\textbf{(}}\textsf{\textbf{\textit{α}}}*\textsf{\textbf{\textit{δ}}}\textsf{\textbf{)}}^{\textsf{\textbf{\#}}}\textsf{\textbf{=}}\textsf{\textbf{\textit{β}}}^{\textsf{\textbf{\#}}}$};
+  \node[anchor=west,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (638,230) {$\textsf{\textbf{(}}\textsf{\textbf{\textit{α}}}{*}\textsf{\textbf{\textit{δ}}}\textsf{\textbf{)}}^{\textsf{\textbf{\#}}}\ \textsf{\textbf{=}}\ \textsf{\textbf{\textit{β}}}^{\textsf{\textbf{\#}}}$};
 
   % pin the canvas
   \pgfresetboundingbox

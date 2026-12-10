@@ -41,45 +41,45 @@
 \draw[line width=4.6pt] (904.7,359.6) -- (945.4,288.6);  % p5p0
 \draw[line width=4.6pt] (945.4,288.6) -- (645.2,154.7);  % cut p0p2
 
-%% ════ 右图 Q1'：三边 + 顶部辅助弧 ════
+%% ════ 右图 Q1'：三边 + 顶部辅助弧 + 外弧 q1→q0 ════
 \draw[line width=4.6pt] (1006.5,41.8) -- (1084.4,230.8); % q1q0
 \draw[line width=4.6pt] (1084.4,230.8) -- (784.2,96.9);  % q0q2
 \draw[line width=4.6pt] (784.2,96.9) -- (1006.5,41.8);   % q2q1
 \draw[line width=4.6pt] (924.5,186.1) ++(212.4:166.0) arc[start angle=212.4, delta angle=87.2, radius=166.0];
+\draw[line width=4.6pt] (924.5,186.1) ++(299.6:166.0) arc[start angle=299.6, delta angle=76.0, radius=166.0]; % q1q0 外弧 = 平移辅助圆 r166（与左图同形）
 
 %% ════ 中间大箭头 ════
 \draw[line width=3.0pt] (455,274) -- (535,274);
 \fill (557,274) -- (534,267) -- (534,281) -- cycle;
 
-%% ════ 切割线上的小箭头（指向 p2，方向 p0→p2）════
-\draw[line width=3.0pt] (222.0,175.5) -- (205.5,168.9);
-\fill (190.0,162.0) -- (207.9,163.4) -- (203.1,174.4) -- cycle;
-\draw[line width=3.0pt] (797.0,218.3) -- (780.5,211.7);
-\fill (765.0,204.8) -- (782.9,206.2) -- (778.1,217.2) -- cycle;
+%% ════ 切割线上的小箭头（指向 p2，方向 p0→p2；边本身即杆）════
+% 2026-12-09 按源重定：源箭头为细长三角，尖端更靠 p2（约 (175,156)），
+% 头长约 28px、底宽约 11px；删去多余的 3pt 杆（切线本身就是杆）。
+\fill (172.5,157.5) -- (193.6,159.3) -- (188.0,171.9) -- cycle;
+\fill (747.5,200.3) -- (768.6,202.1) -- (763.0,214.7) -- cycle;
 
-%% ════ Q1' 内箭头（平行 q0q2，指向 q2）════
-\draw[line width=3.0pt] (945.0,156.0) -- (858.0,117.0);
-\fill (840.0,109.0) -- (858.7,113.2) -- (852.6,123.9) -- cycle;
+%% ════ Q1' 箭头（贴 q0q2 边，指向 q2；边本身即杆）════
+\fill (866.4,133.6) -- (887.6,135.3) -- (881.9,148.2) -- cycle;
 
 %% ════ 标签（全部一个 node，白底）════
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (318.5,39.0) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{1}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (44.5,92.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{2}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (25.0,283.0) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{3}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (153.5,389.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{4}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (339.5,345.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{5}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (399.0,255.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{0}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (255.5,128.0) {$\text{\textsf{\textbf{\textit{Q}}}}_{\text{\textsf{\textbf{1}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (174.5,258.5) {$\text{\textsf{\textbf{\textit{Q}}}}_{\text{\textsf{\textbf{2}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (621.0,136.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{2}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (607.0,323.0) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{3}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (730.5,433.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{4}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (916.0,389.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{5}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (977.5,299.0) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\textsf{\textbf{0}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (755.5,302.0) {$\text{\textsf{\textbf{\textit{Q}}}}_{\text{\textsf{\textbf{2}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (1037.5,23.5) {$\text{\textsf{\textbf{\textit{q}}}}_{\text{\textsf{\textbf{1}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (759.5,72.5) {$\text{\textsf{\textbf{\textit{q}}}}_{\text{\textsf{\textbf{2}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (1099.5,248.5) {$\text{\textsf{\textbf{\textit{q}}}}_{\text{\textsf{\textbf{0}}}}$};
-\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (956.0,125.0) {$\text{\textsf{\textbf{\textit{Q}}}}_{\text{\textsf{\textbf{1}}}}^{\text{\textsf{\textbf{\mfallback ′}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (318.5,39.0) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{1}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (44.5,92.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{2}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (35.5,274.0) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{3}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (153.5,389.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{4}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (339.5,345.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{5}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (399.0,255.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{0}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (255.5,128.0) {$\text{\textsf{\textbf{\textit{Q}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{1}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (174.5,258.5) {$\text{\textsf{\textbf{\textit{Q}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{2}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (621.0,136.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{2}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (607.0,323.0) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{3}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (730.5,433.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{4}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (916.0,389.5) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{5}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (977.5,299.0) {$\text{\textsf{\textbf{\textit{p}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{0}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (755.5,302.0) {$\text{\textsf{\textbf{\textit{Q}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{2}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (1037.5,23.5) {$\text{\textsf{\textbf{\textit{q}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{1}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (759.5,72.5) {$\text{\textsf{\textbf{\textit{q}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{2}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (1099.5,248.5) {$\text{\textsf{\textbf{\textit{q}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{0}}}}$};
+\node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (956.0,125.0) {$\text{\textsf{\textbf{\textit{Q}}}}_{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{1}}}}^{\text{\textsf{\textbf{\mfallback ′}}}}$};
 
 %% ════ 箭头语义声明 ════
 % arrow mid from=- to=- solid

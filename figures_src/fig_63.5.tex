@@ -7,6 +7,8 @@
 \begin{document}
 \newcommand{\figsub}[1]{\raisebox{-11.5pt}[0pt][0pt]{\fontsize{22}{24}\selectfont #1}}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
+  % 配准：canvas 相对 render 整体偏移 (-3,+2)px，在坐标层修正（不改画布）
+  \begin{scope}[shift={(-3,2)}]
   % 画布钉死：699 x 421
   % 元素计数声明（语义元素，不是 \draw 数）
   % arc_count 2          (C1 = upper+tail, C2 = lower)
@@ -74,6 +76,7 @@
   \node[anchor=base west, inner sep=0pt, fill=white, font=\fontsize{29}{36}\selectfont] at (226,224) {\textsf{\textbf{\textit{W}}}\figsub{\textsf{\textbf{1}}}};
   \node[anchor=base west, inner sep=0pt, fill=white, font=\fontsize{29}{36}\selectfont] at (651,240) {\textsf{\textbf{\textit{W}}}\figsub{\textsf{\textbf{2}}}};
 
+  \end{scope}
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (699,421);
 \end{tikzpicture}

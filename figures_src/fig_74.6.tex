@@ -8,20 +8,22 @@
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
   %% ════ 排线（阴影线族）════
-  % hatch region: left square interior  dir=/ slope=-1.00  spacing=18.5
+  % hatch region: left square interior  dir=/ slope=-1.00  spacing=18.5  phase=99.9
   \begin{scope}
     \clip (61.5,45.5) rectangle (261.5,249.5);
     \foreach \k in {0,...,24} {
-      \draw[line width=3.0pt] ({95+18.5*\k},0) -- ({-205+18.5*\k},300);
+      \draw[line width=3.0pt] ({99.9+18.5*\k},0) -- ({-200.1+18.5*\k},300);
     }
   \end{scope}
-  % hatch region: band top surface  dir=/ slope=-0.79  spacing=18.5
+  % hatch region: band top surface  dir=/ slope=-1.00  spacing=18.5  phase=811.2
   \begin{scope}
-    \clip (756,92) .. controls (820,52) and (1000,50) .. (1086,65)
-          -- (1086,108)
-          .. controls (990,85) and (800,130) .. (757,93) --cycle;
-    \foreach \k in {0,...,32} {
-      \draw[line width=3.0pt] ({800+18.5*\k},0) -- ({420+18.5*\k},300);
+    \clip (756,92) .. controls (866,39.9) and (976,35.1) .. (1086,65)
+          -- (1086,72)
+          .. controls (1055.7,72.6) and (1025.3,112.2) .. (995,98.5)
+          .. controls (938.3,96.6) and (876.7,98.5) .. (815,118)
+          .. controls (795.3,108) and (775.7,100.2) .. (756,93) --cycle;
+    \foreach \k in {0,...,24} {
+      \draw[line width=3.0pt] ({811.2+18.5*\k},0) -- ({511.2+18.5*\k},300);
     }
   \end{scope}
 
@@ -32,39 +34,49 @@
 
   %% ════ 麦比乌斯带 ════
   % band_count 1
-  % 外轮廓：上缘 → 右端 → 下缘 → 左端
-  \draw[line width=5.0pt] (756,92) .. controls (820,52) and (1000,50) .. (1086,65)
+  % 外轮廓：上缘 → 右端 → 下缘 → 自由端折线（直线，实测近直）→ 上表面左缘 → 回到左端尖角
+  \draw[line width=5.0pt] (756,92) .. controls (866,39.9) and (976,35.1) .. (1086,65)
         -- (1086,133)
-        .. controls (1000,150) and (860,160) .. (756,169) --cycle;
-  % 上表面近缘（排线下边界）
-  \draw[line width=5.0pt] (757,93) .. controls (800,130) and (990,85) .. (1086,108);
-  % 隐藏的近缘，左端自由（931,126）
-  \draw[line width=5.0pt] (931,126) .. controls (1000,126) and (1050,118) .. (1086,112);
-  % 隐藏的下缘，右端自由（859,156）
+        .. controls (1018.7,148.6) and (951.3,143.3) .. (884,139)
+        -- (815,118)
+        .. controls (795.3,108) and (775.7,100.2) .. (756,92) --cycle;
+  % 上表面右缘（排线下边界，815,118 起）
+  \draw[line width=5.0pt] (815,118)
+        .. controls (876.7,98.5) and (938.3,96.6) .. (995,98.5)
+        .. controls (1025.3,112.2) and (1055.7,72.6) .. (1086,72);
+  % 左端面竖边（自由端）
+  \draw[line width=5.0pt] (756,92) -- (756,169);
+  % 内部隐藏近缘，左端自由（931,126），右端并入上表面右缘
+  \draw[line width=5.0pt] (931,126) .. controls (959,123.1) and (987,115.2) .. (1015,101);
+  % 隐藏下缘，右端自由（859,156）
   \draw[line width=5.0pt] (757,168) .. controls (800,162) and (835,158) .. (859,156);
 
-  %% ════ 箭头（实心三角，尖端沿路径前进方向）════
+  %% ════ 等价号 ≈（中方形与带之间，按 canvas 640-662 / 120-131）════
+  \draw[line width=3.0pt] (641,123.0) .. controls (648,120.0) and (655,124.5) .. (662,121.5);
+  \draw[line width=3.0pt] (641,129.5) .. controls (648,126.5) and (655,131.0) .. (662,128.0);
+
+  %% ════ 箭头（实心三角，按 canvas 逐支实测：尖端/底边/头宽）════
   % arrow_count 10
   % arrow 1 from=- to=- solid
-  \fill (161,45) -- (148,38.5) -- (148,51.5) --cycle;
+  \fill (174,45) -- (150,37.6) -- (150,52.4) --cycle;
   % arrow 2 from=- to=- solid
-  \fill (173,250) -- (160,243.5) -- (160,256.5) --cycle;
+  \fill (188,251) -- (164.5,243.5) -- (164.5,258.5) --cycle;
   % arrow 3 from=- to=- solid
-  \fill (61,114) -- (54.5,127) -- (67.5,127) --cycle;
+  \fill (61,94) -- (53,117) -- (69,117) --cycle;
   % arrow 4 from=- to=- solid
-  \fill (262,119) -- (255.5,132) -- (268.5,132) --cycle;
+  \fill (262,96.5) -- (253.5,122) -- (270.5,122) --cycle;
   % arrow 5 from=- to=- solid
-  \fill (473,45) -- (460,38.5) -- (460,51.5) --cycle;
+  \fill (487.5,45) -- (464,36.8) -- (464,53.2) --cycle;
   % arrow 6 from=- to=- solid
-  \fill (471,249) -- (458,242.5) -- (458,255.5) --cycle;
+  \fill (489,249) -- (462,240.6) -- (462,257.4) --cycle;
   % arrow 7 from=- to=- solid
-  \fill (354,113) -- (347.5,126) -- (360.5,126) --cycle;
+  \fill (354,100) -- (345.8,121) -- (362.2,121) --cycle;
   % arrow 8 from=- to=- solid
-  \fill (555,142) -- (548.5,129) -- (561.5,129) --cycle;
+  \fill (555,151.5) -- (546,124) -- (564,124) --cycle;
   % arrow 9 from=- to=- solid
-  \fill (756,134) -- (749.5,147) -- (762.5,147) --cycle;
+  \fill (756,125) -- (748.6,145) -- (763.4,145) --cycle;
   % arrow 10 from=- to=- solid
-  \fill (1086,100) -- (1079.5,113) -- (1092.5,113) --cycle;
+  \fill (1086,96) -- (1079.5,114) -- (1092.5,114) --cycle;
 
   %% ════ 标签（一个标签 = 一个 node）════
   % label_count 10

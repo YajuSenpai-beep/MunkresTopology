@@ -8,7 +8,8 @@
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round, line width=5pt]
   \useasboundingbox (0,0) rectangle (1173,357);
   \tikzset{
-    ar/.style={-{Triangle[length=12pt,width=11pt]}},
+    ars/.style={-{Triangle[length=18pt,width=14pt]}},
+    arb/.style={-{Triangle[length=22pt,width=15pt]}},
     lab/.style={anchor=base, inner sep=0pt, fill=white, font=\fontsize{30}{34}\selectfont}
   }
 
@@ -20,14 +21,14 @@
         (139,238)--(139,276);                                  % interval [0,1]
   \fill (142,35) circle (7.5);                                 % lift start 0
   \fill (189,35) circle (7);                                   % lift end 1/2
-  \draw[ar] (150,35) -- (168,35);                              % lift direction
-  \draw[ar] (83,240) .. controls (96,175) and (126,92) .. (151,54);   % f~ arrow to R
-  \draw[ar] (137,219) .. controls (160,207) and (185,199) .. (201,195); % f arrow to S1
-  \draw[ar] (270,67) -- (269,151);                             % p arrow
+  \draw[ars] (150,35) -- (176,35);                              % lift direction
+  \draw[arb] (83,240) .. controls (96,175) and (126,92) .. (151,54);   % f~ arrow to R
+  \draw[arb] (137,219) .. controls (160,207) and (185,199) .. (201,195); % f arrow to S1
+  \draw[arb] (270,67) -- (269,151);                             % p arrow
   \draw (268,255) circle (77);                                 % S1
   \fill (345,255) circle (7.5);                                % b0 = f(0)
   \fill (191,255) circle (7.5);                                % f(1)
-  \draw[ar] (268,255) ++(-78:77) arc[start angle=-78, end angle=-98, radius=77]; % CCW head at top
+  \draw[ars] (268,255) ++(-78:77) arc[start angle=-78, end angle=-98, radius=77]; % CCW head at top
 
 
 
@@ -39,14 +40,14 @@
         (537,238)--(537,276);
   \fill (540,34) circle (7.5);                                 % lift start 0
   \fill (496,34) circle (7);                                   % lift end -1/2
-  \draw[ar] (536,34) -- (518,34);                              % lift direction
-  \draw[ar] (446,240) .. controls (459,175) and (489,92) .. (513,53);   % g~ arrow to R
-  \draw[ar] (535,219) .. controls (558,207) and (583,199) .. (599,196); % g arrow to S1
-  \draw[ar] (668,65) -- (668,151);                             % p arrow
+  \draw[ars] (536,34) -- (509,34);                              % lift direction
+  \draw[arb] (446,240) .. controls (459,175) and (489,92) .. (513,53);   % g~ arrow to R
+  \draw[arb] (535,219) .. controls (558,207) and (583,199) .. (599,196); % g arrow to S1
+  \draw[arb] (668,65) -- (668,151);                             % p arrow
   \draw (666,255) circle (77);                                 % S1
   \fill (743,255) circle (7.5);                                % b0 = g(0)
   \fill (589,255) circle (7.5);                                % g(1)
-  \draw[ar] (666,255) ++(74:77) arc[start angle=74, end angle=92, radius=77]; % CW head at bottom
+  \draw[ars] (666,255) ++(74:77) arc[start angle=74, end angle=92, radius=77]; % CW head at bottom
 
   % ================= panel 3 : lift of h =================
   \draw (830,34) -- (1153,34);
@@ -56,26 +57,26 @@
         (936,238)--(936,276);
   \fill (950,34) circle (7.5);                                 % lift start 0
   \fill (1121,34) circle (7.5);                                % lift end 2
-  \draw[ar] (990,34) -- (1016,34);                             % lift direction
-  \draw[ar] (883,238) .. controls (890,180) and (935,100) .. (998,50);  % h~ arrow to R
-  \draw[ar] (923,218) .. controls (946,207) and (971,199) .. (987,195); % h arrow to S1
-  \draw[ar] (1077,65) -- (1078,151);                           % p arrow
+  \draw[ars] (990,34) -- (1016,34);                             % lift direction
+  \draw[arb] (883,238) .. controls (902.3,175.3) and (950.7,112.7) .. (998,50);  % h~ arrow to R (refit to canvas skeleton)
+  \draw[arb] (923,218) .. controls (946,207) and (971,199) .. (987,195); % h arrow to S1
+  \draw[arb] (1077,65) -- (1078,151);                           % p arrow
   \draw (1065,257) circle (89);                                % first turn (outer)
   \draw (1077,257) circle (77);                                % second turn (inner)
   \fill (1154,257) circle (7.5);                               % b0 = h(0) = h(1)
   % outer turn: three CCW direction heads (top / left / bottom)
-  \draw[ar] (1065,257) ++(-92:89) arc[start angle=-92, end angle=-106, radius=89];
-  \draw[ar] (1065,257) ++(202:89) arc[start angle=202, end angle=188, radius=89];
-  \draw[ar] (1065,257) ++(110:89) arc[start angle=110, end angle=96, radius=89];
+  \draw[ars] (1065,257) ++(-92:89) arc[start angle=-92, end angle=-106, radius=89];
+  \draw[ars] (1065,257) ++(202:89) arc[start angle=202, end angle=188, radius=89];
+  \draw[ars] (1065,257) ++(110:89) arc[start angle=110, end angle=96, radius=89];
   % inner turn: three CCW direction heads
-  \draw[ar] (1077,257) ++(-78:77) arc[start angle=-78, end angle=-92, radius=77];
-  \draw[ar] (1077,257) ++(187:77) arc[start angle=187, end angle=173, radius=77];
-  \draw[ar] (1077,257) ++(107:77) arc[start angle=107, end angle=93, radius=77];
+  \draw[ars] (1077,257) ++(-78:77) arc[start angle=-78, end angle=-92, radius=77];
+  \draw[ars] (1077,257) ++(187:77) arc[start angle=187, end angle=173, radius=77];
+  \draw[ars] (1077,257) ++(107:77) arc[start angle=107, end angle=93, radius=77];
 
   % ================= labels =================
   % -- panel 1
   \node[lab] at (48.5,73)  {\textsf{\textbf{\mfallback −}}\textsf{\textbf{1}}};
-  \node[lab, inner sep=1.8pt] at (142,73)   {\textsf{\textbf{0}}};
+  \node[lab] at (125.5,73) {\textsf{\textbf{0}}};   % back to scan glyph centre (was 142)
   \node[lab] at (229,73)   {\textsf{\textbf{1}}};
   \node[lab] at (313,73)   {\textsf{\textbf{2}}};
   \node[lab] at (94.5,162) {\~{\textsf{\textbf{\textit{f}}}}};

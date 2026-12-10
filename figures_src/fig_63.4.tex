@@ -6,6 +6,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -41,28 +42,42 @@
     (402,182) .. controls (405,181) and (420,177) .. (433,175)
     .. controls (470,172) and (525,163) .. (591,154);
 
-  %% ════ C1 小环（源图 U 内细长小环；两端落在 C 上）════
-  \draw[line width=3.0pt]
-    (523,140) .. controls (552,162) and (541,210) .. (514,248)
-    .. controls (505,260) and (492,262) .. (488,254)
-    .. controls (492,228) and (512,180) .. (523,140);
+  %% ════ C1 小环（源：跨 C 的宽椭圆环：上冠 + 圆底躯干，非尖头）════
+  % 源骨架：上冠 (516,165)-(527,141)-(543,160)；左腿 (514,168)…(487,243)；
+  %          底 (487,244)-(511,244)；右腿 (520,239)-(543,161)
+  \draw[line width=3.0pt] plot[smooth cycle] coordinates {
+    (543.0,160.0) (541.6,151.5) (536.7,140.5) (527.2,141.0) (518.6,145.7) (515.6,155.6)
+    (516.0,165.0) (514.0,168.0) (512.0,182.0) (509.0,196.0) (504.0,211.0) (498.0,222.0)
+    (492.0,233.0) (487.0,243.0) (491.0,245.0) (499.0,244.0) (507.0,243.5) (511.0,244.0)
+    (520.0,239.0) (526.0,226.0) (533.0,213.0) (537.0,200.0) (542.0,187.0) (543.0,174.0)
+  };
+  %% 左下小透镜下缘（源：C 下方、左刻线旁的小闭环下缘；上缘即 U 圆弧）
+  \draw[line width=3.0pt] plot[smooth] coordinates {
+    (438.5,233.5) (437.0,247.0) (441.0,258.0) (452.0,264.0) (463.0,263.0) (474.0,256.0) (480.0,246.0)
+  };
+  %% C 与小透镜之间的短茎（源：左刻线处 y 下方）
+  \draw[line width=3.0pt] plot[smooth] coordinates {
+    (456.0,171.0) (450.0,194.0) (444.0,214.0) (438.5,233.5)
+  };
 
-  %% ════ 邻域 U（圆盘）════
-  % object U kind=circle center=(499,167) r=97
-  \draw[line width=3.0pt] (499,167) circle (97);
+  %% ════ 邻域 U（源为椭圆；圆拟合残差 3.2×，见 SELF_CHECK）════
+  % object U kind=ellipse center=(497.33,170.28) rx=97.40 ry=78.74
+  \draw[line width=3.0pt] (497.33,170.28) ellipse [x radius=97.40, y radius=78.74];
 
   %% ════ C1 两端短竖标记 ════
   % tick_count 2
   \draw[line width=3.6pt] (433.5,156) -- (434.5,192);
   \draw[line width=3.6pt] (553.5,145) -- (555,178);
 
-  %% ════ 路径 a→（a 在内 W1）════
+  %% ════ 路径 a→（a 在内 W1；按源骨架 plot[smooth]，修复拉直）════
   % arrow a_path from=a to=- solid
   % arrow a_lens from=- to=a solid
-  \draw[line width=3.8pt]
-    (366,438) .. controls (400,382) and (442,330) .. (468,293)
-    .. controls (492,264) and (506,252) .. (520,238)
-    .. controls (534,216) and (546,188) .. (544,162);
+  % 源骨架点（snapped 到 canvas 骨架，残差中位 <1px）
+  \draw[line width=3.8pt] plot[smooth] coordinates {
+    (366.0,438.0) (376.8,404.8) (383.3,391.8) (389.9,380.8) (397.8,368.3) (406.8,356.1)
+    (414.7,346.0) (424.4,334.7) (433.7,325.3) (442.8,316.2) (454.0,306.3) (463.9,297.9)
+    (474.1,287.7) (484.2,278.8) (493.8,268.4) (503.0,258.0) (511.0,245.0)
+  };
 
   %% ════ 路径 b→（b 在外 W2，越顶而下）════
   % arrow b_path from=b to=- solid
@@ -90,7 +105,7 @@
   \fill (416.2,43.4) -- (429.7,48.1) -- (421.5,56.7) -- cycle;   % bR 朝 b
   \fill (478.0,284.6) -- (472.3,297.7) -- (464.3,288.9) -- cycle; % aL 朝上
   \fill (500.7,218.3) -- (499.5,203.0) -- (510.5,208.0) -- cycle; % aU 沿小环
-  \fill (447.4,156.9) -- (433.4,153.7) -- (440.8,144.3) -- cycle; % y 指针
+  \fill (441.5,142.0) -- (432.5,152.0) -- (455.0,163.5) -- cycle; % y 指针（按源墨团实测放大，尖端与 b 路径墨迹相接封缝）
 
   %% ════ 标签（一个标签=一个节点）════
   % label_count 8
@@ -98,10 +113,10 @@
   \node[font=\fontsize{29}{35}\selectfont] at (358.5,128.5) {\textsf{\textbf{\textit{y}}}};
   \node[font=\fontsize{30}{36}\selectfont] at (141.5,156) {\textsf{\textbf{\textit{b}}}};
   \node[font=\fontsize{29}{35}\selectfont] at (482.5,194) {\textsf{\textbf{\textit{x}}}};
-  \node[font=\fontsize{30}{36}\selectfont] at (33.5,284)  {\textsf{\textbf{\textit{W}}}$_{\textsf{\textbf{2}}}$};
+  \node[font=\fontsize{30}{36}\selectfont] at (33.5,284)  {\textsf{\textbf{\textit{W}}}$_{\text{\textsf{\textbf{2}}}}$};
   \node[font=\fontsize{30}{36}\selectfont] at (376.5,463) {\textsf{\textbf{\textit{a}}}};
-  \node[font=\fontsize{32}{38}\selectfont] at (730,475)  {\textsf{\textbf{\textit{C}}}$_{\textsf{\textbf{2}}}$};
-  \node[font=\fontsize{30}{36}\selectfont] at (538.5,506) {\textsf{\textbf{\textit{W}}}$_{\textsf{\textbf{1}}}$};
+  \node[font=\fontsize{32}{38}\selectfont] at (730,475)  {\textsf{\textbf{\textit{C}}}$_{\text{\textsf{\textbf{2}}}}$};
+  \node[font=\fontsize{30}{36}\selectfont] at (538.5,506) {\textsf{\textbf{\textit{W}}}$_{\text{\textsf{\textbf{1}}}}$};
 
 \end{tikzpicture}
 \end{document}

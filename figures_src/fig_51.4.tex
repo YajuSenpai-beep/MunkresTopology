@@ -14,7 +14,7 @@
   %% ════ 元素计数声明 ════
   % circle_count 1
   % ellipse_arc_count 1
-  % hatch_count 6
+  % hatch_count 8
   % axis_count 2
   % dot_count 2
   % origin_marker_count 1
@@ -27,16 +27,20 @@
   \draw[line width=5] (12,384) -- (442,384);
   \draw[line width=5] (239,14) -- (239,591);
 
-  %% 排线：g(E) 与 f(C 上半圆) 之间的竖直 6 线
-  \draw[line width=3.5] (133,139) -- (133,261.5);
-  \draw[line width=3.5] (169,91.8) -- (169,237.9);
-  \draw[line width=3.5] (205,67.2) -- (205,225.6);
-  \draw[line width=3.5] (273,67.2) -- (273,225.6);
-  \draw[line width=3.5] (309,91.8) -- (309,237.9);
-  \draw[line width=3.5] (345,139) -- (345,261.5);
+  %% 排线：g(E) 与 f(C 上半圆) 之间的竖直 8 线（两端各 1 条短排线）
+  %% 上端点 = 源拱拟合椭圆（cx=240.57 cy=334.30 a=162 b=288.48）；下端 = 圆 (239,384,162)
+  \draw[line width=3.5] (98.5,195.7) -- (98.5,303.4);
+  \draw[line width=3.5] (133,118.6) -- (133,261.5);
+  \draw[line width=3.5] (169,75.5) -- (169,237.9);
+  \draw[line width=3.5] (205,52.9) -- (205,225.6);
+  \draw[line width=3.5] (276.5,53.0) -- (276.5,226.4);
+  \draw[line width=3.5] (312.5,75.8) -- (312.5,239.6);
+  \draw[line width=3.5] (348.5,119.2) -- (348.5,264.6);
+  \draw[line width=3.5] (387.5,212.8) -- (387.5,319.3);
 
-  %% g：上半椭圆 x^2+((y-384)/2)^2=1，rx=162 ry=324
-  \draw[line width=5] (77,384) arc[start angle=180, end angle=360, x radius=162, y radius=324];
+  %% g：按源拱拟合的椭圆弧（非 b=2a 理想化）
+  %% 拟合：cx=240.57 cy=334.30 rx=162 ry=288.48，apex y=45.82，RMS 0.53 max 1.86px
+  \draw[line width=5] (80.99,384) arc[start angle=170.08, end angle=369.92, x radius=162, y radius=288.48];
 
   %% 圆（f ∪ h），心 (239,384) R=162
   \draw[line width=5] (239,384) circle (162);
@@ -50,12 +54,12 @@
   \draw[line width=3.5] (239,384) circle (6.75);
 
   %% 箭头（贴曲线，实心三角，头长 15）
-  \draw[-{Triangle[length=15,width=10]}, line width=0.4] (302.5,84.8) -- (290,76.5);   % g 沿拱向左上
+  \draw[-{Triangle[length=15,width=10]}, line width=0.4] (307,71.2) -- (293,61.4);   % g 沿拱向左上（随新拱形）
   \draw[-{Triangle[length=15,width=10]}, line width=0.4] (310,237.7) -- (296,232.4);   % f 沿圆顶向左上
   \draw[-{Triangle[length=15,width=10]}, line width=0.4] (336.6,513.8) -- (324,521.9); % h 沿圆底向左下
 
   %% 标签（最后画，白底遮线）
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{34}{41}\selectfont] at (314,64) {\textsf{\textbf{\textit{g}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{28}{34}\selectfont] at (318,60) {\textsf{\textbf{\textit{g}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (294,258) {\textsf{\textbf{\textit{f}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (316,496) {\textsf{\textbf{\textit{h}}}};
 

@@ -13,6 +13,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -35,10 +36,10 @@
   \draw (325.00,413.00) .. controls (317.80,402.10) and (317.30,387.80) .. (322.20,375.80) .. controls (329.10,354.40) and (352.20,349.50) .. (371.00,345.00) -- (404.00,335.00);
 
   % ── 虚线闭环 a -> b -> a（dash 20 / gap 11）
-  \draw[dashed, dash pattern=on 20pt off 11pt] (429.00,245.00) .. controls (433.67,248.50) and (436.50,265.17) .. (438.00,273.00) .. controls (439.50,280.83) and (438.00,279.00) .. (438.00,292.00) .. controls (438.00,305.00) and (439.33,336.67) .. (438.00,351.00);
-  \draw[dashed, dash pattern=on 20pt off 11pt] (438.00,351.00) .. controls (436.67,365.33) and (434.00,370.67) .. (430.00,378.00) .. controls (426.00,385.33) and (419.00,393.67) .. (414.00,395.00) .. controls (409.00,396.33) and (404.33,390.00) .. (400.00,386.00);
-  \draw[dashed, dash pattern=on 20pt off 11pt] (400.00,386.00) .. controls (395.67,382.00) and (392.83,382.50) .. (388.00,371.00) .. controls (383.17,359.50) and (372.67,330.67) .. (371.00,317.00) .. controls (369.33,303.33) and (374.00,297.67) .. (378.00,289.00);
-  \draw[dashed, dash pattern=on 20pt off 11pt] (378.00,289.00) .. controls (382.00,280.33) and (389.67,271.17) .. (395.00,265.00) .. controls (400.33,258.83) and (404.33,255.33) .. (410.00,252.00) .. controls (415.67,248.67) and (424.33,241.50) .. (429.00,245.00);
+  \draw[dashed, line cap=butt, dash pattern=on 22pt off 7pt] (429.00,245.00) .. controls (433.67,248.50) and (436.50,265.17) .. (438.00,273.00) .. controls (439.50,280.83) and (438.00,279.00) .. (438.00,292.00) .. controls (438.00,305.00) and (439.33,336.67) .. (438.00,351.00);
+  \draw[dashed, line cap=butt, dash pattern=on 22pt off 7pt] (438.00,351.00) .. controls (436.67,365.33) and (434.00,370.67) .. (430.00,378.00) .. controls (426.00,385.33) and (419.00,393.67) .. (414.00,395.00) .. controls (409.00,396.33) and (404.33,390.00) .. (400.00,386.00);
+  \draw[dashed, line cap=butt, dash pattern=on 22pt off 7pt] (400.00,386.00) .. controls (395.67,382.00) and (392.83,382.50) .. (388.00,371.00) .. controls (381.17,358.50) and (370.67,329.67) .. (371.00,317.00) .. controls (369.33,303.33) and (374.00,297.67) .. (378.00,289.00);
+  \draw[dashed, line cap=butt, dash pattern=on 22pt off 6.8pt] (378.00,289.00) .. controls (382.00,280.33) and (389.67,271.17) .. (395.00,265.00) .. controls (400.33,258.83) and (404.33,255.33) .. (410.00,252.00) .. controls (415.67,248.67) and (424.33,241.50) .. (429.00,245.00);
 
   % ── 五个实心点
   \fill (21.00,376.00) circle (6.8);
@@ -48,8 +49,8 @@
   \fill (404.00,335.00) circle (6.8);
 
   % ── 标签（一个标签一个节点；字母斜体，下标数字直立）
-  \node[font=\fontsize{29}{35}\selectfont] at (110,144) {$\mbox{\textsf{\textbf{\textit{D}}}}_{\mbox{\textsf{\textbf{1}}}}$};
-  \node[font=\fontsize{29}{35}\selectfont] at (307,93) {$\mbox{\textsf{\textbf{\textit{D}}}}_{\mbox{\textsf{\textbf{2}}}}$};
+  \node[font=\fontsize{29}{35}\selectfont] at (110,144) {$\mbox{\textsf{\textbf{\textit{D}}}}_{\text{\textsf{\textbf{1}}}}$};
+  \node[font=\fontsize{29}{35}\selectfont] at (307,93) {$\mbox{\textsf{\textbf{\textit{D}}}}_{\text{\textsf{\textbf{2}}}}$};
   \node[font=\fontsize{29}{35}\selectfont] at (452,242) {$\mbox{\textsf{\textbf{\textit{a}}}}$};
   \node[font=\fontsize{29}{35}\selectfont] at (447,396) {$\mbox{\textsf{\textbf{\textit{b}}}}$};
   \node[font=\fontsize{29}{35}\selectfont] at (401,303) {$\mbox{\textsf{\textbf{\textit{d}}}}$};

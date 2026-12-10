@@ -6,9 +6,8 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \tikzset{
-  mydash/.style={line width=3.2pt, dash pattern=on 12pt off 8pt},
-  myhatch/.style={line width=2.6pt},
-  arr/.style={-{Triangle[length=20pt,width=14pt]}}
+  mydash/.style={line width=3.2pt, dash pattern=on 19.3pt off 13.2pt},
+  myhatch/.style={line width=2.6pt}
 }
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round, line width=4.5pt]
 
@@ -17,27 +16,32 @@
   % arrow left_to_G from=- to=- solid
   % arrow F_to_X   from=- to=- solid
   % arrow G_to_X   from=- to=- solid
+  % arrow dir_f     from=- to=- solid
+  % arrow dir_fp    from=- to=- solid
+  % arrow dir_g     from=- to=- solid
+  % arrow dir_gp    from=- to=- solid
   % rectangle_count 3
   % circle_count 1
   % bigon_count 2
   % hatched_region_count 3
   % dashed_level_count 6
-  % arrow_count 4
+  % arrow_count 8
   % dot_count 3
 
   %% ════ 空间 X：大圆 ════
-  \draw (873.5,222.5) circle (201);
+  \draw (874.1,223.9) circle (201.8);
 
   %% ════ 三个方框 ════
   \draw (35,169) rectangle (206,337);          % H 的参数方框 I_s x I_t
   \draw (366.5,56) rectangle (543.5,226);      % F 的方框（不排线）
   \draw (364.5,285) rectangle (540.5,450.5);   % G 的方框（全排线）
 
-  %% ════ 左方框顶部的 t 轴记号 ════
+  %% ════ 左方框顶部的 t 轴记号 + 底部的 s 轴延伸 ════
   \draw (35,114) -- (35,169);
   \draw (35,127) -- (55,127);
   \draw (35,152) -- (122,152);
   \draw (122,152) -- (122,169);
+  \draw (206,337) -- (245,337);   % s 轴：底边向右延伸（源 7× 实测 x 206→245, y=337）
 
   %% ════ 水平虚线 t 层（每框 2 条，共 6）════
   \draw[mydash] (35,223.5) -- (206,223.5);
@@ -50,7 +54,7 @@
   %% ════ 排线：左方框右半（H=G 的部分）════
   \begin{scope}
     \clip (122,169) rectangle (206,337);
-    \foreach \c in {-30,-4,22,48,74,100,126,152,178,204} {
+    \foreach \c in {-19.9,-3.4,13,29.4,45.9,62.3,78.8,95.2,111.6,128.1,144.5,161,177.4,193.8} {
       \draw[myhatch] (\c,337) -- ({\c+152.7},169);
     }
   \end{scope}
@@ -58,28 +62,53 @@
   %% ════ 排线：G 的方框 ════
   \begin{scope}
     \clip (364.5,285) rectangle (540.5,450.5);
-    \foreach \c in {214,242,270,298,326,354,382,410,438,466,494,522} {
+    \foreach \c in {207.2,224.9,242.5,260.2,277.9,295.5,313.2,330.9,348.6,366.2,383.9,401.6,419.2,436.9,454.6,472.2,489.9,507.6,525.2,542.9} {
       \draw[myhatch] (\c,450.5) -- ({\c+150.5},285);
     }
   \end{scope}
 
   %% ════ 排线：g / g' 之间的透镜区 ════
   \begin{scope}
-    \clip (863,240) .. controls (910,235) and (985,300) .. (996,332)
-                   .. controls (955,415) and (825,350) .. (863,240);
-    \foreach \c in {790,814,838,862,886,910,934,958,982} {
+    \clip plot[smooth cycle] coordinates {
+      (866.0,240.5) (880.1,241.7) (890.8,239.2) (901.6,236.7) (912.6,235.1) (923.6,234.6)
+      (934.6,235.8) (945.3,238.6) (955.2,243.2) (963.6,250.4) (971.9,257.7) (978.0,266.9)
+      (981.8,277.2) (984.7,287.9) (987.0,298.7) (989.5,309.5) (992.6,320.1) (997.6,330.0)
+      (1001.0,336.4) (1002.0,338.0) (997.6,342.9) (986.8,342.1) (976.1,344.8) (965.7,348.5)
+      (955.7,352.9) (945.8,357.8) (936.1,363.1) (926.3,368.0) (916.0,371.8) (905.6,375.5)
+      (895.0,378.3) (884.1,379.3) (873.1,378.6) (862.4,375.9) (852.6,371.1) (843.9,364.4)
+      (836.6,356.1) (830.9,346.7) (826.8,336.5) (824.3,325.8) (824.0,314.8) (827.0,304.3)
+      (834.3,296.1) (842.8,289.2) (850.6,281.4) (857.3,272.7) (862.6,263.1) (863.4,252.3)
+    };
+    \foreach \c in {655.2,679.2,703.2,727.2,751.2,775.2,799.2,823.2,847.2,871.2,895.2,919.2,943.2,967.2,991.2} {
       \draw[myhatch] (\c,400) -- ({\c+154.5},230);
     }
   \end{scope}
 
-  %% ════ f / f' 大透镜（不排线）════
-  \draw (732,162) .. controls (770,118) and (810,88) .. (837,100);   % f 上段
-  \draw (837,100) .. controls (864,112) and (872,180) .. (863,240);  % f 下段
-  \draw (732,162) .. controls (740,215) and (810,248) .. (863,240);  % f'
+  %% ════ f / f' 大透镜（不排线）— 按 canvas 骨架重追（plot[smooth]）════
+  \draw plot[smooth] coordinates {  % f: x0 -> x1（峰顶约 (828,100)，右侧近竖直 x≈864）
+      (733.0,162.0) (735.1,162.2) (741.9,161.9) (747.0,162.2) (752.6,160.6) (761.3,153.9)
+      (769.1,146.1) (776.3,137.7) (783.2,129.2) (790.2,120.7) (798.1,113.0) (807.0,106.6)
+      (817.0,102.1) (827.8,100.4) (838.4,103.3) (847.1,110.0) (853.1,119.1) (855.8,129.8)
+      (858.5,140.5) (861.1,151.2) (862.0,162.1) (862.7,173.1) (863.4,184.1) (863.7,195.1)
+      (864.2,206.1) (864.9,217.1) (865.6,228.1) (866.0,239.1) (866.0,240.5)};
+  \draw plot[smooth] coordinates {  % f-prime: x0 -> x1（底部低垂至 y≈244）
+      (733.0,162.0) (734.6,170.4) (740.0,179.7) (742.5,190.3) (743.3,201.2) (744.1,212.0)
+      (748.9,221.8) (755.8,230.2) (765.4,235.2) (775.3,239.7) (785.5,243.5) (796.4,243.7)
+      (807.2,242.3) (818.0,240.8) (828.8,239.5) (839.7,239.0) (850.5,240.2) (861.3,240.8)
+      (866.0,240.5)};
 
-  %% ════ g / g' 排线透镜的边界 ════
-  \draw (863,240) .. controls (910,235) and (985,300) .. (996,332);  % g
-  \draw (863,240) .. controls (825,350) and (955,415) .. (996,332);  % g'
+  %% ════ g / g' 排线透镜的边界 — 按 canvas 骨架重追（plot[smooth]）════
+  \draw plot[smooth] coordinates {  % g: x1 -> x2（上缘鼓至 y≈235）
+      (866.0,240.5) (880.1,241.7) (890.8,239.2) (901.6,236.7) (912.6,235.1) (923.6,234.6)
+      (934.6,235.8) (945.3,238.6) (955.2,243.2) (963.6,250.4) (971.9,257.7) (978.0,266.9)
+      (981.8,277.2) (984.7,287.9) (987.0,298.7) (989.5,309.5) (992.6,320.1) (997.6,330.0)
+      (1001.0,336.4) (1002.0,338.0)};
+  \draw plot[smooth] coordinates {  % g-prime: x1 -> x2（左下大瓣，底缘 y≈379）
+      (866.0,240.5) (863.4,252.3) (862.6,263.1) (857.3,272.7) (850.6,281.4) (842.8,289.2)
+      (834.3,296.1) (827.0,304.3) (824.0,314.8) (824.3,325.8) (826.8,336.5) (830.9,346.7)
+      (836.6,356.1) (843.9,364.4) (852.6,371.1) (862.4,375.9) (873.1,378.6) (884.1,379.3)
+      (895.0,378.3) (905.6,375.5) (916.0,371.8) (926.3,368.0) (936.1,363.1) (945.8,357.8)
+      (955.7,352.9) (965.7,348.5) (976.1,344.8) (986.8,342.1) (997.6,342.9) (1002.0,338.0)};
 
   %% ════ 同伦中间虚线（每透镜 2 条）════
   \draw[mydash] (742,172) .. controls (765,200) and (812,225) .. (855,237);
@@ -87,21 +116,31 @@
   \draw[mydash] (872,248) .. controls (900,280) and (945,312) .. (982,325);
   \draw[mydash] (870,255) .. controls (872,305) and (925,355) .. (985,330);
 
+  %% ════ f/f'/g/g' 上的方向小箭头（源为实心平背三角；8× 量于 src_hi）════
+  %% dir_f : 源尖端 src(1556,250) -> canvas(860,145)，方向 75.9°，头长 15 / 宽 16
+  \draw[-{Triangle[length=15pt,width=16pt]}] (856.3,130.5) -- (860,145);
+  %% dir_fp: 源尖端 src(1415,431) -> canvas(782,240)，方向 21.7°，头长 17 / 宽 15.5
+  \draw[-{Triangle[length=17pt,width=15.5pt]}] (766.2,233.7) -- (782,240);
+  %% dir_g : 源尖端 src(1762,456) -> canvas(972,256)，方向 41.3°，头长 12.5 / 宽 18.8
+  \draw[-{Triangle[length=12.5pt,width=18.8pt]}] (962.6,247.7) -- (972,256);
+  %% dir_gp: 源尖端 src(1668,665) -> canvas(921,367)，方向 -19.9°，头长 16 / 宽 20
+  \draw[-{Triangle[length=16pt,width=20pt]}] (906.0,372.4) -- (921,367);
+
   %% ════ 端点（x0, x1=f(1)=g(0), x2）════
-  \fill (732,162) circle (5);
-  \fill (863,240) circle (4);
-  \fill (996,332) circle (4.5);
+  \fill (733,162) circle (5);
+  \fill (866,240.5) circle (4);
+  \fill (1002,338) circle (4.5);
 
   %% ════ 四个映射箭头 ════
   \draw (78,150) .. controls (160,90) and (270,78) .. (364,80);
   \draw (145,368) .. controls (210,368) and (300,404) .. (362,397);
   \draw (543.5,113.5) .. controls (610,100) and (680,105) .. (755,125);
-  \draw (540.5,399) .. controls (610,405) and (690,390) .. (742,352);
+  \draw (540.5,399) .. controls (610,405) and (714,379) .. (766,341);
   %% 实心三角箭头头（尖端吸附箭杆末端；B 项要求 \fill ... --cycle）
   \fill (364,80) -- (344,87) -- (344,73) -- cycle;
   \fill (362,397) -- (343,406) -- (341,392) -- cycle;
   \fill (755,125) -- (734,127) -- (738,113) -- cycle;
-  \fill (742,352) -- (730,370) -- (722,358) -- cycle;
+  \fill (766,341) -- (754,359) -- (746,347) -- cycle;
 
   %% ════ s 的下花括号 ════
   \draw (122,352) .. controls (122,360) and (158,359) .. (164,361)
@@ -109,10 +148,10 @@
 
   %% ════ 标签（一个标签 = 一个 node；斜体字母、直立撇）════
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (21,132)  {$\mbox{\textsf{\textbf{\textit{t}}}}$};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (250,342) {$\mbox{\textsf{\textbf{\textit{s}}}}$};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (262.5,339.5) {$\mbox{\textsf{\textbf{\textit{s}}}}$};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (643,81)  {$\mbox{\textsf{\textbf{\textit{F}}}}$};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (650,415) {$\mbox{\textsf{\textbf{\textit{G}}}}$};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (884,116) {$\mbox{\textsf{\textbf{\textit{f}}}}$};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (874,120) {$\mbox{\textsf{\textbf{\textit{f}}}}$};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (768,262) {$\mbox{\textsf{\textbf{\textit{f}}}}'$};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (995,250) {$\mbox{\textsf{\textbf{\textit{g}}}}$};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (930,392) {$\mbox{\textsf{\textbf{\textit{g}}}}'$};

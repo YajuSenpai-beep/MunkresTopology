@@ -23,12 +23,13 @@
   \draw[line width=5.5pt] (158,14) -- (17,266) -- (307,266) --cycle;
 
   % ════ 面板 2：两 a 边对粘后的锥 ════
-  % 底面：先整椭圆作虚线（后半可见为虚），再用实线弧覆盖前半
-  \draw[line width=5.5pt, dash pattern=on 20pt off 9pt] (592,229) ellipse [x radius=111, y radius=40];
-  \draw[line width=5.5pt] (703,229) arc[start angle=0, end angle=180, x radius=111, y radius=40];
-  % 两条母线（锥的轮廓）
-  \draw[line width=5.5pt] (589,38) -- (481,229);
-  \draw[line width=5.5pt] (589,38) -- (703,229);
+  % 底面：后半背弧为虚线（前半被锥体遮挡）；只画可见背弧，避免整椭圆采样污染
+  \draw[line width=5.5pt, line cap=butt, dash pattern=on 20.5pt off 10pt] (481,227) arc[start angle=180, end angle=360, x radius=111, y radius=33];
+  % 前弧：按源逐列中心线拟合的圆弧（208 点残差均值 0.68px）；源两端比透视椭圆扁 10–13px
+  \draw[line width=5.5pt] (703,226.2) arc[start angle=46.0, end angle=135.1, radius=158.2];
+  % 两条母线（锥的轮廓；端点按源中心线实测）
+  \draw[line width=5.5pt] (589,38) -- (481,224.1);
+  \draw[line width=5.5pt] (589,38) -- (703,226.2);
   % 缝合母线：a 边的像（顶点到前底弧）
   \draw[line width=5.5pt] (589,38) -- (611,268.4);
 

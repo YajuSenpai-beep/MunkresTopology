@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -32,21 +33,24 @@
 
   %% ════ E 中：ĥ 闭路（以 e0 为基点）════
   \draw[line width=4.5pt] (117,262)
-    .. controls (165,264) and (232,280) .. (236,318)
-    .. controls (236,345) and (228,363) .. (200,363)
-    .. controls (180,360) and (150,312) .. (117,262);
+    .. controls (179.3,267.1) and (237.6,269.6) .. (232.5,340)
+    .. controls (231.2,349.1) and (224.2,368.7) .. (205,365)
+    .. controls (170.8,366.3) and (153.1,303.9) .. (117,262);
 
   %% ════ B 中：g 闭路（以 b0 为基点）════
   \draw[line width=4.5pt] (681,211)
-    .. controls (700,170) and (770,139) .. (808,139)
-    .. controls (850,139) and (915,259) .. (805,259)
-    .. controls (755,259) and (705,226) .. (681,211);
+    .. controls (692.8,156.1) and (783.1,138.0) .. (808,140)
+    .. controls (873.1,145.1) and (895.2,225.0) .. (836,253.5)
+    .. controls (772.1,282.2) and (715.2,210.9) .. (681,211);
 
-  %% ════ B 中：h 闭路（以 b0 为基点）════
+  %% ════ B 中：h（以 b0 为基点；源图在 g 下股处断开，上/下两段开口）════
   \draw[line width=4.5pt] (681,211)
-    .. controls (700,202) and (722,196) .. (745,197)
-    .. controls (790,198) and (795,305) .. (770,305)
-    .. controls (745,305) and (703,232) .. (681,211);
+    .. controls (696.4,194.6) and (732.6,197.9) .. (748,203)
+    .. controls (764.8,209.7) and (782.8,231.3) .. (792,249.5);
+  \draw[line width=4.5pt] (681,211)
+    .. controls (696.4,225.4) and (714.2,248.2) .. (721,263)
+    .. controls (727.6,290.3) and (759.2,311.0) .. (778,301)
+    .. controls (787.1,294.6) and (797.9,283.8) .. (796.5,268);
 
   %% ════ p 箭头（箭杆 + 实心三角，尖端 x=526）════
   \draw[line width=4.5pt] (462,255) -- (509,255);
@@ -67,8 +71,8 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (392,206) {\textsf{\textbf{\textit{E}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (969,227) {\textsf{\textbf{\textit{B}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (489,230) {\textsf{\textbf{\textit{p}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (87,280)  {$\textsf{\textbf{\textit{e}}}_{\textsf{\textbf{0}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (662,235) {$\textsf{\textbf{\textit{b}}}_{\textsf{\textbf{0}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (87,280)  {$\textsf{\textbf{\textit{e}}}_{\text{\textsf{\textbf{0}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (662,235) {$\textsf{\textbf{\textit{b}}}_{\text{\textsf{\textbf{0}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (866,140) {\textsf{\textbf{\textit{g}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (794,316) {\textsf{\textbf{\textit{h}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (289,89)  {\textsf{\textbf{\textit{\~{g}}}}};

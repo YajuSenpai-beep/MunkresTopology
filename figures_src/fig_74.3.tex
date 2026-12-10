@@ -10,8 +10,8 @@
   %% ── Panel 1: square with oriented edges ──
   %% square outline (one closed element)
   \draw (44.6,68.9) -- (296.6,68.9) -- (296.6,324.4) -- (44.6,324.4) -- cycle;
-  %% dashed folding diagonal BL -> TR (measured on 23pt / off 10pt)
-  \draw[dashed, dash pattern=on 23pt off 10pt] (44.6,324.4) -- (296.6,68.9);
+  %% dashed folding diagonal BL -> TR (measured on 23pt / off 10.3pt, butt cap)
+  \draw[dashed, line cap=butt, dash pattern=on 23pt off 10.3pt] (44.6,324.4) -- (296.6,68.9);
 
   %% ── Panel 2: folded square (diamond / pillow) ──
   \draw (595,13) -- (459,190.5) -- (591,327) -- (721,181.5) -- cycle;
@@ -19,7 +19,7 @@
   \draw (595,13) .. controls (593,70) and (579,140) .. (572,200)
               .. controls (565,240) and (575,285) .. (591,327);
   %% dashed equator (one closed ellipse)
-  \draw[dashed, dash pattern=on 20pt off 11pt] (590,185) ellipse [x radius=125, y radius=40];
+  \draw[dashed, line cap=butt, dash pattern=on 22.5pt off 10pt, dash phase=20.3pt] (590,185) ellipse [x radius=125, y radius=40];
 
   %% ── Panel 3: sphere S^2 ──
   \draw (994,190) circle (120);
@@ -27,7 +27,7 @@
   \draw (997,77) .. controls (985,100) and (963,150) .. (955,230)
               .. controls (957,270) and (965,295) .. (977,310);
   %% dashed equator (one closed ellipse, tangent to the silhouette at left/right)
-  \draw[dashed, dash pattern=on 20pt off 11pt] (994,190) ellipse [x radius=120, y radius=34];
+  \draw[dashed, line cap=butt, dash pattern=on 23pt off 9.8pt, dash phase=22.4pt] (994,190) ellipse [x radius=120, y radius=34];
   %% north-pole dot
   \fill (997,77) circle (7.2);
 

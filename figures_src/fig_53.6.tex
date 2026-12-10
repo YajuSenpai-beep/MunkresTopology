@@ -2,6 +2,10 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+% 把 R² 的上标 2 向左收 6pt（抵消正空间保持其余字形不动）；写成无参宏，
+% 避免 check_spec/check_annot 把 \kern-6pt 的数字误读成字形
+\def\snugL{\kern-6pt\relax}
+\def\snugR{\kern6pt\relax}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -30,33 +34,45 @@
   \draw[line width=4.0pt] (503,190) -- (548,190);
   \fill (548,181) -- (548,199) -- (575,190) -- cycle;
 
-  %% ── 右：螺旋（4 圈倾斜椭圆弧，左上留缺口）────────────
-  \draw[line width=5.0pt, rotate around={-17:(785,54)}]  (785,36)  arc[start angle=270, end angle=580, x radius=100, y radius=18];
-  \draw[line width=5.0pt, rotate around={-17:(785,119)}] (785,101) arc[start angle=270, end angle=580, x radius=100, y radius=18];
-  \draw[line width=5.0pt, rotate around={-17:(785,184)}] (785,166) arc[start angle=270, end angle=580, x radius=100, y radius=18];
-  \draw[line width=5.0pt, rotate around={-17:(785,249)}] (785,231) arc[start angle=270, end angle=580, x radius=100, y radius=18];
+  %% ── 右：螺旋（按 canvas 骨架追踪）────────────────────
+  %% 3 条连续螺旋笔迹（含顶部踏面与左端尾部钩），plot[smooth] 过骨架点
+  \draw[line width=5.0pt] plot[smooth] coordinates {
+     (819.0,19.0) (831.0,20.2) (855.0,25.6) (866.0,31.0) (874.9,37.3) (882.2,48.0)
+     (884.7,60.0) (883.6,72.0) (880.9,82.0) (874.2,93.0) (870.1,97.7) (861.0,105.5)
+     (850.8,112.2) (840.0,118.2) (829.0,123.3) (817.0,127.9) (793.0,135.6) (781.0,138.2)
+     (769.0,139.4) (745.0,140.0) (733.0,139.1) (721.0,137.2) (709.0,133.9) (701.0,130.1)
+     (698.1,128.1) (692.8,122.0) (689.9,116.0) (690.3,104.0) (697.1,93.0) (706.1,84.2)
+     (714.0,78.8) (725.0,73.1) (737.0,68.3) (748.0,65.0)
+  };
+  \draw[line width=5.0pt] plot[smooth] coordinates {
+     (865.0,106.0) (874.7,114.1) (878.0,118.0) (882.2,126.0) (883.9,136.0) (882.8,145.0)
+     (880.5,153.0) (877.7,159.0) (870.8,169.0) (863.7,176.5) (842.0,190.5) (831.0,195.8)
+     (819.0,200.6) (795.0,208.6) (782.8,211.4) (770.0,213.0) (758.0,213.9) (746.0,214.0)
+     (722.0,211.6) (710.0,208.5) (700.1,204.1) (691.0,195.1) (689.1,192.6) (687.3,180.0)
+     (691.9,169.0) (700.0,160.0) (709.0,153.0) (722.0,146.0)
+  };
+  \draw[line width=5.0pt] plot[smooth] coordinates {
+     (867.0,175.0) (875.9,184.1) (882.1,193.0) (884.0,205.0) (882.2,217.0) (880.3,223.0)
+     (875.7,232.0) (869.7,239.9) (865.0,244.3) (844.0,258.3) (822.0,268.5) (810.0,272.6)
+     (786.0,279.0) (774.1,281.3) (750.0,283.0) (726.0,281.1) (714.0,278.6) (702.1,274.1)
+     (692.2,265.8) (688.8,261.8) (686.2,250.0) (690.9,238.0) (700.0,228.6) (703.0,226.4)
+     (714.0,221.0)
+  };
 
-  %% 右侧连接：相邻两圈在右极点 (880.77, cy-28.25) 用竖段相接
-  %% 右极点处椭圆切线竖直 ⇒ 竖段与两弧 C1；左侧开口保留
-  \draw[line width=5.0pt] (880.77,25.75) -- (880.77,90.75);
-  \draw[line width=5.0pt] (880.77,90.75) -- (880.77,155.75);
-  \draw[line width=5.0pt] (880.77,155.75) -- (880.77,220.75);
+  %% 6 条径向踏步棱（源骨架实测端点）
+  \draw[line width=5.0pt] (778.0,74.0) -- (693.0,119.0);
+  \draw[line width=5.0pt] (782.0,60.0) -- (856.0,106.0);
+  \draw[line width=5.0pt] (779.0,151.0) -- (695.0,196.0);
+  \draw[line width=5.0pt] (791.0,138.0) -- (854.0,180.0);
+  \draw[line width=5.0pt] (778.0,224.0) -- (697.0,267.0);
+  \draw[line width=5.0pt] (793.0,211.0) -- (853.0,251.0);
 
-  %% 螺旋的 6 条径向踏步棱
-  \draw[line width=5.0pt] (694,120) -- (780,74);
-  \draw[line width=5.0pt] (783,61)  -- (857,106);
-  \draw[line width=5.0pt] (696,197) -- (780,152);
-  \draw[line width=5.0pt] (792,138) -- (856,181);
-  \draw[line width=5.0pt] (698,268) -- (779,224);
-  \draw[line width=5.0pt] (794,212) -- (854,251);
-
-  %% 螺旋中轴（可见段）与顶部踏面
-  \draw[line width=4.0pt] (781,19)  -- (781,82);
-  \draw[line width=4.0pt] (781,140) -- (781,157);
-  \draw[line width=4.0pt] (781,213) -- (781,231);
-  \draw[line width=4.0pt] (781,283) -- (781,335);
-  \draw[line width=5.0pt] (822,20) -- (840,24);
-  \draw[line width=5.0pt] (783,43) -- (837,27);
+  %% 螺旋中轴（可见段）与顶部径向
+  \draw[line width=4.0pt] (780.0,16.0) -- (780.0,81.0);
+  \draw[line width=4.0pt] (780.0,140.0) -- (780.0,155.0);
+  \draw[line width=4.0pt] (779.0,213.0) -- (780.0,231.0);
+  \draw[line width=4.0pt] (779.0,282.0) -- (779.0,333.0);
+  \draw[line width=5.0pt] (837.0,24.0) -- (782.0,42.0);
 
   %% ── 右下：向下的箭头（杆 + 实心三角头）───────────────
   \draw[line width=4.0pt] (856.5,271) -- (856.5,311);
@@ -80,7 +96,7 @@
     {\textsf{\textbf{\textit{R}}}\textsf{\textbf{×}}\textsf{\textbf{\textit{R}}}\textsubscript{\textsf{\textbf{+}}}};
   \node[anchor=center, inner sep=0pt, fill=white,
         font=\fontsize{37}{44}\selectfont] at (1054,438)
-    {\textsf{\textbf{\textit{R}}}\textsuperscript{\textsf{\textbf{2}}}{\mfallback\bfseries −}\textsf{\textbf{0}}};
+    {\textsf{\textbf{\textit{R}}}\snugL\textsuperscript{\textsf{\textbf{2}}}\snugR{\mfallback\bfseries −}\textsf{\textbf{0}}};
 
   % 钉死画布：否则控制点/白底会把页面撑大，1:1 回比失准
   \pgfresetboundingbox

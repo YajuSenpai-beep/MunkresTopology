@@ -16,6 +16,7 @@
 % label_count 10
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
+\usepackage{amsmath}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
@@ -30,8 +31,8 @@
   \draw[line width=8.0] (314,354) -- (571,507);
 
   % ---- dashed theta edges a1a3 and a2a4 (2) ----
-  \draw[dashed, dash pattern=on 22pt off 10pt, line width=4.8] (313.6,54) -- (313.7,353);
-  \draw[dashed, dash pattern=on 22pt off 10pt, line width=4.8] (59,508.6) -- (565,507.6);
+  \draw[dashed, line cap=butt, dash pattern=on 23pt off 10pt, dash phase=3.5pt, line width=4.8] (313.6,54) -- (313.7,353);
+  \draw[dashed, line cap=butt, dash pattern=on 23pt off 10pt, dash phase=3.5pt, line width=4.8] (59,508.6) -- (565,507.6);
 
   % ---- filled point dots: a2, a4, x, y (4) ----
   \fill (54,508) circle (10);
@@ -52,10 +53,10 @@
   \filldraw[fill=white, draw=black, line width=4.5] (244,508) circle (8.5);
 
   % ---- labels (one node per label) ----
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (317,27) {$\textsf{\textbf{\textit{a}}}_{\textsf{\textbf{1}}}$};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (27,527) {$\textsf{\textbf{\textit{a}}}_{\textsf{\textbf{2}}}$};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{26}{31}\selectfont] at (340,343) {$\textsf{\textbf{\textit{a}}}_{\textsf{\textbf{3}}}$};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (606,522) {$\textsf{\textbf{\textit{a}}}_{\textsf{\textbf{4}}}$};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (317,27) {$\textsf{\textbf{\textit{a}}}_{\text{\textsf{\textbf{1}}}}$};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (27,527) {$\textsf{\textbf{\textit{a}}}_{\text{\textsf{\textbf{2}}}}$};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (343,343) {$\textsf{\textbf{\textit{a}}}_{\text{\textsf{\textbf{3}}}}$};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (606,522) {$\textsf{\textbf{\textit{a}}}_{\text{\textsf{\textbf{4}}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (336,219) {$\textsf{\textbf{\textit{p}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (246,540) {$\textsf{\textbf{\textit{q}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (230,259) {$\textsf{\textbf{\textit{x}}}$};

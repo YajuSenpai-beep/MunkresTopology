@@ -10,14 +10,14 @@
   %% ===== 排线：左带（弦 c 下方六边形），"/" 斜率 -1，水平交距 18px =====
   \begin{scope}
     \clip (49.0,344.0) -- (453.5,343.0) -- (453.5,363.5) -- (432.5,363.5) -- (432.5,384.0) -- (411.5,384.0) -- (411.5,404.5) -- (390.5,404.5) -- (390.5,425.0) -- (372.0,425.0) -- (372.0,445.5) -- (353.5,445.5) -- (353.5,466.0) -- (335.0,466.0) -- (335.0,466.0) -- (167.0,466.0) -- (150.0,466.0) -- (150.0,446.7) -- (133.0,446.7) -- (133.0,427.3) -- (116.0,427.3) -- (116.0,408.0) -- (93.7,408.0) -- (93.7,386.7) -- (71.3,386.7) -- (71.3,365.3) -- (49.0,365.3) -- (49.0,344.0) -- cycle;
-    \foreach \c in {360,378,396,414,432,450,468,486,504,522,540,558,576,594,612,630,648,666,684,702,720,738,756,774,792,810,828,846,864,882,900,918} {
+    \foreach \c in {366,384,402,420,438,456,474,492,510,528,546,564,582,600,618,636,654,672,690,708,726,744,762,780,798,816,834,852,870,888,906,924} {
       \draw[line width=2.2pt] ({max(5,\c-466)},{min(\c-5,466)}) -- ({min(454,\c-342)},{max(342,\c-454)});
     }
   \end{scope}
   %% ===== 排线：右带（弦 b 上方六边形），"/" 斜率 -1，水平交距 18px =====
   \begin{scope}
     \clip (680.0,56.0) -- (1086.0,56.0) -- (1086.0,76.5) -- (1064.0,76.5) -- (1064.0,97.0) -- (1042.0,97.0) -- (1042.0,117.5) -- (1020.0,117.5) -- (1020.0,138.0) -- (1001.3,138.0) -- (1001.3,158.5) -- (982.7,158.5) -- (982.7,179.0) -- (964.0,179.0) -- (964.0,179.0) -- (796.5,178.0) -- (780.0,178.0) -- (780.0,158.7) -- (763.5,158.7) -- (763.5,139.3) -- (747.0,139.3) -- (747.0,120.0) -- (724.7,120.0) -- (724.7,98.7) -- (702.3,98.7) -- (702.3,77.3) -- (680.0,77.3) -- (680.0,56.0) -- cycle;
-    \foreach \c in {754,772,790,808,826,844,862,880,898,916,934,952,970,988,1006,1024,1042,1060,1078,1096,1114,1132,1150,1168,1186,1204,1222,1240} {
+    \foreach \c in {761,779,797,815,833,851,869,887,905,923,941,959,977,995,1013,1031,1049,1067,1085,1103,1121,1139,1157,1175,1193,1211,1229,1247} {
       \draw[line width=2.2pt] ({max(680,\c-179)},{min(\c-680,179)}) -- ({min(1086,\c-56)},{max(56,\c-1086)});
     }
   \end{scope}
@@ -27,7 +27,7 @@
   \draw[line width=4.2pt] (453.0,171.0) -- (453.5,343.0);  % L_a_r
   \draw[line width=4.2pt] (335.0,466.0) -- (167.0,466.0);  % L_b_bot
   \draw[line width=4.2pt] (49.0,344.0) -- (50.0,173.0);  % L_a_l
-  \draw[line width=4.2pt] (49.0,344.0) -- (453.5,343.0);  % L_c
+  \draw[line width=4.2pt, dash pattern=on 25pt off 7pt, line cap=butt] (49.0,344.0) -- (453.5,343.0);  % L_c（源为虚线：on≈25 off≈7，相位首空中心 t≈28）
   \draw[line width=4.2pt] (680.0,56.0) -- (1086.0,56.0);  % R_c_top
   \draw[line width=4.2pt] (1086.0,299.0) -- (1086.0,471.0);  % R_a_r
   \draw[line width=4.2pt] (1086.0,471.0) -- (678.5,471.5);  % R_c_bot
@@ -83,17 +83,17 @@
   \fill (831.5,471.5) -- (848.5,465.0) -- (848.5,478.0) -- cycle;
 
   %% ===== 阶边方向小箭头 12 个 =====
-  \fill (100.6,131.4) -- (105.5,119.4) -- (112.6,126.5) -- cycle;
-  \fill (372.6,117.4) -- (377.5,105.4) -- (384.6,112.5) -- cycle;
-  \fill (74.6,393.4) -- (79.5,381.4) -- (86.6,388.5) -- cycle;
-  \fill (126.6,449.4) -- (131.5,437.4) -- (138.6,444.5) -- cycle;
-  \fill (422.6,381.4) -- (427.5,369.4) -- (434.6,376.5) -- cycle;
-  \fill (363.6,438.4) -- (368.5,426.4) -- (375.6,433.5) -- cycle;
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (103.4,128.6) -- (100.6,131.4);  % 源开口 V
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (375.4,114.6) -- (372.6,117.4);  % 源开口 V
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (77.4,390.6) -- (74.6,393.4);  % 源开口 V
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (129.4,446.6) -- (126.6,449.4);  % 源开口 V（尖端按源；annot 盒模型假阳性见 annot/77.4.json）
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (422.6,377.4) -- (422.6,381.4);  % 源开口 V（该支朝上）
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (366.4,435.6) -- (363.6,438.4);  % 源开口 V
   \fill (732.6,249.4) -- (737.5,237.4) -- (744.6,244.5) -- cycle;
-  \fill (1001.6,246.4) -- (1006.5,234.4) -- (1013.6,241.5) -- cycle;
-  \fill (703.6,104.4) -- (708.5,92.4) -- (715.6,99.5) -- cycle;
-  \fill (756.6,157.4) -- (761.5,145.4) -- (768.6,152.5) -- cycle;
-  \fill (1054.6,92.4) -- (1059.5,80.4) -- (1066.6,87.5) -- cycle;
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (1004.4,243.6) -- (1001.6,246.4);  % 源开口 V
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (706.4,101.6) -- (703.6,104.4);  % 源开口 V
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (759.4,154.6) -- (756.6,157.4);  % 源开口 V（figtool 标 s19）
+  \draw[line width=4.2pt, -{Straight Barb[length=15pt,width=9pt]}] (1057.4,89.6) -- (1054.6,92.4);  % 源开口 V
   \fill (995.6,139.4) -- (1000.5,127.4) -- (1007.6,134.5) -- cycle;
 
   %% ===== 中箭头 =====
@@ -133,14 +133,14 @@
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (481.0,247.0) {{\textsf{\textbf{\textit{a}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (252.5,316.5) {{\textsf{\textbf{\textit{c}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (454.0,395.5) {{\textsf{\textbf{\textit{w}}}\textsubscript{\textsf{\textbf{\textup{0}}}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29}{35}\selectfont] at (50.0,398.0) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{1}}}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29}{35}\selectfont] at (56.5,400.0) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{1}}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29}{35}\selectfont] at (394.5,461.5) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{5}}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29}{35}\selectfont] at (116.0,464.0) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{4}}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (257.5,496.5) {{\textsf{\textbf{\textit{b}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (883.5,33.5) {{\textsf{\textbf{\textit{c}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1088.0,99.5) {{\textsf{\textbf{\textit{w}}}\textsubscript{\textsf{\textbf{\textup{0}}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29}{35}\selectfont] at (680.0,98.0) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{1}}}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29}{35}\selectfont] at (746.0,179.0) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{4}}}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29}{35}\selectfont] at (754.0,169.5) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{4}}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29}{35}\selectfont] at (1024.0,169.0) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{5}}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (887.5,209.5) {{\textsf{\textbf{\textit{b}}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (705.0,230.5) {{\textsf{\textbf{\textit{y}}}\textsubscript{\textsf{\textbf{\textup{3}}}}}};

@@ -22,20 +22,20 @@
   % ---- P1 hatch: / diagonal family clipped to left half of octagon ----
   \begin{scope}
   \clip (168,39.5)--(85.8,74.8)--(51.5,158)--(84.8,245.2)--(167.1,280.5)--cycle;
-  \foreach \xa/\ya/\xb/\yb in {168/42.0/45.0/165.0,168/51.3/45.0/174.3,168/60.6/45.0/183.6,168/69.9/45.0/192.9,168/79.2/45.0/202.2,168/88.5/45.0/211.5,168/97.8/45.0/220.8,168/107.1/45.0/230.1,168/116.4/45.0/239.4,168/125.7/45.0/248.7,168/135.0/45.0/258.0,168/144.3/45.0/267.3,168/153.6/45.0/276.6,168/162.9/45.0/285.9,168/172.2/45.0/295.2,168/181.5/45.0/304.5,168/190.8/48.8/310.0,168/200.1/58.1/310.0,168/209.4/67.4/310.0,168/218.7/76.7/310.0,168/228.0/86.0/310.0,168/237.3/95.3/310.0,168/246.6/104.6/310.0,168/255.9/113.9/310.0,168/265.2/123.2/310.0,168/274.5/132.5/310.0} { \draw[line width=3.8pt] (\xa,\ya)--(\xb,\yb); }
+  \foreach \xa/\ya/\xb/\yb in {148.0/30.0/-105.7/290.0,166.3/30.0/-87.4/290.0,184.5/30.0/-69.1/290.0,202.8/30.0/-50.9/290.0,221.0/30.0/-32.6/290.0,239.3/30.0/-14.4/290.0,257.6/30.0/3.9/290.0,275.8/30.0/22.2/290.0,294.1/30.0/40.4/290.0,312.3/30.0/58.7/290.0,330.6/30.0/76.9/290.0,348.9/30.0/95.2/290.0,367.1/30.0/113.5/290.0} { \draw[line width=3.8pt] (\xa,\ya)--(\xb,\yb); }
   \end{scope}
   % ---- P1 octagon boundary ----
   \draw[line width=4.6pt] (168,39.5)--(254.2,74.8)--(288.5,158)--(254.2,246.2)--(167.1,280.5)--(84.8,245.2)--(51.5,158)--(85.8,74.8)--cycle;
   % ---- P1 cut line c (broken line) ----
-  \draw[line width=4.2pt, dash pattern=on 24pt off 6pt] (167.8,44) -- (167.5,276);
-  \fill (153.9,45.6) -- (144.3,56.2) -- (139.6,45.2) -- cycle;
-  \fill (67.7,118.7) -- (67.1,104.4) -- (78.2,109.0) -- cycle;
-  \fill (72.0,211.6) -- (61.7,201.6) -- (72.9,197.3) -- cycle;
-  \fill (146.4,271.6) -- (132.1,272.0) -- (136.8,261.0) -- cycle;
-  \fill (213.3,58.0) -- (199.0,58.7) -- (203.5,47.6) -- cycle;
-  \fill (275.7,127.0) -- (265.2,117.3) -- (276.3,112.7) -- cycle;
-  \fill (277.3,186.8) -- (278.2,201.0) -- (267.0,196.7) -- cycle;
-  \fill (202.4,266.6) -- (212.3,256.3) -- (216.7,267.4) -- cycle;
+  \draw[line width=4.2pt, line cap=butt, dash pattern=on 22.5pt off 11pt, dash phase=7.2pt] (167.8,44) -- (167.5,276);
+  \fill (137.2,54.4) -- (127.6,65.0) -- (122.9,54.0) -- cycle;
+  \fill (66.2,124.0) -- (65.6,109.7) -- (76.7,114.3) -- cycle;
+  \fill (74.4,219.1) -- (64.1,209.1) -- (75.3,204.8) -- cycle;
+  \fill (128.1,263.8) -- (113.8,264.2) -- (118.5,253.2) -- cycle;
+  \fill (224.6,61.1) -- (210.3,61.8) -- (214.8,50.7) -- cycle;
+  \fill (276.8,128.4) -- (266.3,118.7) -- (277.4,114.1) -- cycle;
+  \fill (276.9,192.2) -- (277.8,206.4) -- (266.6,202.1) -- cycle;
+  \fill (210.4,265.3) -- (220.3,255.0) -- (224.7,266.1) -- cycle;
   % ---- P2 top torus: 45-degree parallel hatch, clipped to outer ellipse ----
   \begin{scope}
   \clip (528,131) ellipse [x radius=86, y radius=56];
@@ -55,23 +55,24 @@
   \fill[white] (645,262) circle (14);
   \draw[line width=4.2pt] (645,262) circle (14);
   \draw[line width=3.2pt] (695,222) arc[start angle=30,end angle=250,radius=7];
-  \fill (654.4,260.6) -- (642.4,262.2) -- (645.3,252.6) -- cycle;
+  \fill (669.4,261.7) -- (657.4,263.3) -- (660.3,253.7) -- cycle;
   % ---- P3 double torus: hatch on left lobe only ----
   \begin{scope}
-  \clip (946.3,114.1)--(916.1,105.4)--(886.2,95.2)--(854.3,92.9)--(823.4,100.6)--(797.5,120.2)--(796.5,147.8)--(818.4,170.4)--(849.3,177.1)--(882.2,174.9)--(912.1,166.6)--(942.6,156.0)--cycle;
-  \foreach \xa/\ya/\xb/\yb in {675.0/185/775.0/85,683.5/185/783.5/85,692.0/185/792.0/85,700.5/185/800.5/85,709.0/185/809.0/85,717.5/185/817.5/85,726.0/185/826.0/85,734.5/185/834.5/85,743.0/185/843.0/85,751.5/185/851.5/85,760.0/185/860.0/85,768.5/185/868.5/85,777.0/185/877.0/85,785.5/185/885.5/85,794.0/185/894.0/85,802.5/185/902.5/85,811.0/185/911.0/85,819.5/185/919.5/85,828.0/185/928.0/85,836.5/185/936.5/85,845.0/185/945.0/85,853.5/185/953.5/85,862.0/185/962.0/85,870.5/185/970.5/85,879.0/185/979.0/85,887.5/185/987.5/85,896.0/185/996.0/85,904.5/185/1004.5/85} { \draw[line width=3.8pt] (\xa,\ya)--(\xb,\yb); }
+  \clip plot[smooth] coordinates {(946.3,114.1) (916.1,105.4) (886.2,95.2) (854.3,92.9) (823.4,100.6) (797.5,120.2) (796.5,147.8) (818.4,170.4) (849.3,177.1) (882.2,174.9) (912.1,166.6) (942.6,156.0)} -- cycle;
+  \foreach \xa/\ya/\xb/\yb in {835.5/80.0/697.2/190.0,856.2/80.0/717.8/190.0,876.9/80.0/738.5/190.0,897.5/80.0/759.2/190.0,918.2/80.0/779.8/190.0,938.9/80.0/800.5/190.0,959.5/80.0/821.2/190.0,980.2/80.0/841.8/190.0,1000.9/80.0/862.5/190.0,1021.5/80.0/883.2/190.0,1042.2/80.0/903.9/190.0} { \draw[line width=3.8pt] (\xa,\ya)--(\xb,\yb); }
   \end{scope}
   \draw[line width=4.6pt] plot[smooth cycle] coordinates {(1063.7,177.1) (1030.8,174.8) (1001.0,165.5) (971.7,155.9) (942.6,156.0) (912.1,166.6) (882.2,174.9) (849.3,177.1) (818.4,170.4) (796.5,147.8) (797.5,120.2) (823.4,100.6) (854.3,92.9) (886.2,95.2) (916.1,105.4) (946.3,114.1) (976.5,113.0) (1006.9,103.4) (1035.8,94.2) (1069.7,90.9) (1099.6,99.6) (1119.5,122.2) (1117.5,150.8) (1094.6,170.4)};
-  \fill[white] (858,147) ellipse [x radius=43, y radius=16];
-  \draw[line width=4.2pt] (858,147) ellipse [x radius=43, y radius=16];
-  \draw[line width=3.4pt] (858,147) ellipse [x radius=33, y radius=10];
-  \fill[white] (1053,130) ellipse [x radius=38, y radius=13];
-  \draw[line width=4.2pt] (1053,130) ellipse [x radius=38, y radius=13];
-  \draw[line width=3.4pt] (1053,130) ellipse [x radius=28, y radius=8];
+  \fill[white] (865,131) ellipse [x radius=34, y radius=10];
+  \draw[line width=4.2pt] (865,131) ellipse [x radius=34, y radius=10];
+  \draw[line width=2.4pt] (899,127) -- (908,119);
+  \fill[white] (1054,130) ellipse [x radius=34.5, y radius=10];
+  \draw[line width=4.2pt] (1054,130) ellipse [x radius=34.5, y radius=10];
+  \draw[line width=2.4pt] (1016,128) -- (1017.5,121);
+  \draw[line width=2.4pt] (1088,128) -- (1092,122);
   % ---- P3 waist seam c + orientation arrow ----
   \draw[line width=4.0pt] (946,114) -- (948,126);
   \draw[line width=4.0pt] (944,157) -- (947,153);
-  \fill (948,142) -- (943,152) -- (953,152) -- cycle;
+  \fill (934.2,135.0) -- (929.2,145.0) -- (939.2,145.0) -- cycle;
   % ---- approx signs ----
   \draw[line width=3.0pt] (378,148) .. controls (383,144) and (389,152) .. (395,147);
   \draw[line width=3.0pt] (378,154) .. controls (383,150) and (389,158) .. (395,153);
@@ -79,14 +80,14 @@
   \draw[line width=3.0pt] (734,143) .. controls (739,139) and (745,147) .. (751,142);
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1137,315);
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (117,28) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{17}{21}\selectfont\textsf{\textbf{1}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-12] at (241,33) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{17}{21}\selectfont\textsf{\textbf{2}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (38,119) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{17}{21}\selectfont\textsf{\textbf{1}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-12] at (304,108) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{17}{21}\selectfont\textsf{\textbf{2}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (46,224) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{17}{21}\selectfont\textsf{\textbf{1}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=38] at (306,226) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{17}{21}\selectfont\textsf{\textbf{2}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-20] at (111,292) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{17}{21}\selectfont\textsf{\textbf{1}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-10] at (239,290) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{17}{21}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (117,28) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-12] at (241,33) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (38,119) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-12] at (304,108) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (46,224) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=38] at (306,226) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-20] at (111,292) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-10] at (239,290) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{26}{31}\selectfont] at (192,149) {\textsf{\textbf{\textit{c}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{23}{28}\selectfont] at (958,130) {\textsf{\textbf{\textit{c}}}};
 \end{tikzpicture}

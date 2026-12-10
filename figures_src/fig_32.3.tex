@@ -90,9 +90,11 @@
     \clip (158,663) -- plot[smooth] coordinates {\betapts}
       -- plot[smooth] coordinates {\lowenvpts}
       -- (158,738) -- cycle;
-    \foreach \k in {-48,...,52} {
-      \pgfmathsetmacro{\cc}{3.0+17.5*\k}%
-      \draw[line width=3.0] (\cc,0) -- ({\cc+780.5},803);
+    % 相位/斜率/线距按 canvas 实测拟合：b=y-s*x, b=0.98+18.68k,
+    % s=1.0175（45.50°），法向线距 13.09pt；原 17.5 步距/1.0288 斜率偏紧。
+    \foreach \k in {-55,...,45} {
+      \pgfmathsetmacro{\bb}{0.98+18.68*\k}%
+      \draw[line width=3.0] (-100,{\bb-101.75}) -- (1100,{\bb+1119.25});
     }
   \end{scope}
 

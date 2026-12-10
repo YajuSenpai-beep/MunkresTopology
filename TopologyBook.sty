@@ -575,6 +575,17 @@
 }{%
   \end{list}\addvspace{8pt}%
 }
+% Prose block: book style is a left-indented, near-full-width block with a
+% first-line indent (same proportion as body \parindent), not an 85% centered
+% minipage.  Used by the two long ch1 prose blocks.
+\newenvironment{proseblock}{%
+  \par\addvspace{8pt}%
+  \begingroup
+  \leftskip=\parindent
+  \rightskip=0pt
+}{%
+  \par\endgroup\addvspace{8pt}%
+}
 \newenvironment{centeredblock}{%
   \par\addvspace{8pt}%
   \begin{center}%

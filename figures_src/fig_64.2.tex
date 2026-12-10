@@ -1,5 +1,6 @@
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
+\usepackage{amsmath}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
@@ -21,7 +22,7 @@
 
   %% ---- w-h1 : inner top-left arc (split at left extreme) ----
   \draw (318.0,114.2) .. controls (256,77) and (200,50) .. (123,56);
-  \draw (123,56) .. controls (50,55) and (25,160) .. (91,272)
+  \draw (123,56) .. controls (28.3,79.4) and (41.8,210.4) .. (91,272)
                 .. controls (98,284) and (104,289) .. (110.0,292.7);
 
   %% ---- g-h1 straight ----
@@ -45,8 +46,8 @@
 
   %% ---- g-h3 : bottom arc (below h2, dips to y~365; split at extremum) ----
   \draw (113.1,132.5) .. controls (118,143) and (126,154) .. (135,166)
-                      .. controls (185,230) and (285,366) .. (325,366);
-  \draw (325,366) .. controls (380,366) and (460,318) .. (494.7,271.6);
+                      .. controls (193.4,229.0) and (236.8,364.0) .. (335,364);
+  \draw (335,364) .. controls (395.9,364.0) and (437.0,289.4) .. (494.7,271.6);
 
   %% ---- vertex dots (one fill each) ----
   \fill (113.1,132.5) circle (5.2);
@@ -60,9 +61,9 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (116.5,102.5) {$\textsf{\textbf{\textit{g}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (322,90)      {$\textsf{\textbf{\textit{w}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (498.5,88.5)  {$\textsf{\textbf{\textit{e}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (109.5,330)   {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{1}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (317,323)     {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{2}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (498,306)     {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{3}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (109.5,330)   {$\textsf{\textbf{\textit{h}}}_{\text{\textsf{\textbf{1}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (317,323)     {$\textsf{\textbf{\textit{h}}}_{\text{\textsf{\textbf{2}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (498,306)     {$\textsf{\textbf{\textit{h}}}_{\text{\textsf{\textbf{3}}}}$};
 
   %% pin canvas
   \pgfresetboundingbox

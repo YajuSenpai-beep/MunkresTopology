@@ -38,8 +38,9 @@
   %% ═════ 右：环面（两个套叠椭圆 + 横穿内椭圆的接缝）═════
   % 外轮廓（手绘自由闭合曲线）
   \draw[line width=4.5pt] plot[smooth cycle] coordinates {
-    (960,70) (1050,78) (1105,105) (1113,145) (1090,185) (1040,212)
-    (980,228) (924,221) (870,202) (840,172) (835,130) (870,95) };
+    (1111,150) (1084.2,195.2) (1040.6,215.6) (1006.1,225.2) (972,229)
+    (943.7,225.6) (906.9,218) (863.3,196.3) (836,147.5) (861,102.8)
+    (905,80) (942.4,71.4) (975,68.8) (1007.1,72.6) (1042.8,82.2) (1086.7,103.7) };
   % 内椭圆（洞的边界）
   \draw[line width=4.5pt] plot[smooth cycle] coordinates {
     (975,86) (1040,94) (1080,120) (1078,150) (1035,170) (990,178)
@@ -82,5 +83,7 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33}{40}\selectfont] at (379.5,165.5) {{\mfallback\textbf{≈}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33}{40}\selectfont] at (790.5,165.5) {{\mfallback\textbf{≈}}};
 
+  %% pin canvas after all drawing (spline overshoot must not grow the page)
+  \useasboundingbox (0,0) rectangle (1130,317);
 \end{tikzpicture}
 \end{document}

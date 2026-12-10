@@ -15,39 +15,48 @@
 %% ============================================================
 
 %% ---- 排线（先画，结构线压在上面）----
-% 左图下半：y=244..287 与 y=295..332 两带，虚线 y=291 处留白带
+% 左图下半：整带连续排线（源排线穿过虚线，虚线压在其上）；c=x+y 拟合 317.9+18.376k
 \begin{scope}
-\clip (41,244) rectangle (220,287);
-\foreach \i in {0,...,12} { \draw[line width=3pt] ({\i*18.3-72},360) -- ({\i*18.3+48},240); }
+\clip (41,244) rectangle (220,332);
+\foreach \i in {-2,...,11} {
+  \pgfmathsetmacro{\cc}{317.9+18.376*\i}
+  \draw[line width=3pt] (41,{\cc-41}) -- (220,{\cc-220});
+}
+\foreach \i in {12,...,13} {
+  \pgfmathsetmacro{\cc}{317.9+18.376*\i}
+  \draw[line width=3pt] ({\cc-470},470) -- (220,{\cc-220});
+}
 \end{scope}
+% 下方方块：整块连续排线（虚线处不断带）；c=x+y 拟合 765.65+18.431k
 \begin{scope}
-\clip (41,295) rectangle (220,332);
-\foreach \i in {0,...,12} { \draw[line width=3pt] ({\i*18.3-24},360) -- ({\i*18.3+96},240); }
+\clip (454,284) rectangle (631,465);
+\foreach \i in {-2,...,18} {
+  \pgfmathsetmacro{\cc}{765.65+18.431*\i}
+  \draw[line width=3pt] ({\cc-470},470) -- (631,{\cc-631});
+}
 \end{scope}
-% 下方方块：整体排线，虚线 y=376 处留白带
+% X 内 blob：wavy（按 canvas 骨架重追）以下、下轮廓以上；c=x+y 拟合 1133.93+18.471k
 \begin{scope}
-\clip (454,284) rectangle (631,372);
-\foreach \i in {0,...,14} { \draw[line width=3pt] ({\i*18.5+258},480) -- ({\i*18.5+454},284); }
-\end{scope}
-\begin{scope}
-\clip (454,380) rectangle (631,465);
-\foreach \i in {0,...,14} { \draw[line width=3pt] ({\i*18.5+354},480) -- ({\i*18.5+550},284); }
-\end{scope}
-% X 内 blob：wavy 线以下、下轮廓以上
-\begin{scope}
-\clip (790,272)
- .. controls (797,290) and (806,301) .. (820,302)
- .. controls (838,303) and (852,292) .. (868,288)
- .. controls (884,284) and (900,287) .. (912,287)
- .. controls (928,287) and (936,276) .. (950,268)
- .. controls (974,251) and (1004,232) .. (1036,214)
- .. controls (1022,224) and (1004,236) .. (996,254)
- .. controls (992,288) and (990,308) .. (976,327)
- .. controls (966,340) and (952,347) .. (936,349)
- .. controls (928,352) and (916,352) .. (906,347)
- .. controls (886,336) and (866,324) .. (846,310)
- .. controls (822,293) and (803,284) .. (790,272) --cycle;
-\foreach \i in {0,...,20} { \draw[line width=3pt] ({\i*17.5+640},380) -- ({\i*17.5+790},230); }
+\clip plot[smooth] coordinates {
+  (790,272) (796,267.5) (804,256) (812,247.5) (820,240) (828,234)
+  (836,229) (846,225) (856,222) (866,220.5) (876,221.5) (886,226)
+  (896,229) (906,234) (916,239) (926,243) (936,243.5) (946,240.5)
+  (956,234) (966,226.5) (976,219) (986,214) (996,210) (1006,208)
+  (1016,208.5) (1026,209.5) (1036,213)
+} .. controls (1022,223) and (1004,235) .. (996,253)
+ .. controls (992,287) and (990,307) .. (976,326)
+ .. controls (966,339) and (952,346) .. (936,348)
+ .. controls (928,351) and (916,351) .. (906,346)
+ .. controls (886,335) and (866,323) .. (846,309)
+ .. controls (822,292) and (803,283) .. (790,272) --cycle;
+\foreach \i in {-4,...,7} {
+  \pgfmathsetmacro{\cc}{1133.93+18.471*\i}
+  \draw[line width=3pt] (790,{\cc-790}) -- (1036,{\cc-1036});
+}
+\foreach \i in {8,...,9} {
+  \pgfmathsetmacro{\cc}{1133.93+18.471*\i}
+  \draw[line width=3pt] ({\cc-470},470) -- (1036,{\cc-1036});
+}
 \end{scope}
 
 %% ---- 左图：坐标轴与方框 ----
@@ -68,21 +77,23 @@
 %% ---- X 的圆角框 ----
 \draw[line width=6pt, rounded corners=27pt] (755,52) rectangle (1106,400);
 
-%% ---- 四处直线虚线（30/10 节奏实测）----
-\draw[line width=5pt, dash pattern=on 30pt off 10pt] (41,200) -- (220,200);
-\draw[line width=5pt, dash pattern=on 30pt off 10pt] (41,291) -- (220,291);
-\draw[line width=5pt, dash pattern=on 29pt off 11pt] (457,108) -- (634,108);
-\draw[line width=5pt, dash pattern=on 30pt off 9pt]  (454,376) -- (631,376);
+%% ---- 四处直线虚线（源墨程实测；butt 帽避免圆帽吃掉间隙）----
+\draw[line width=5pt, line cap=butt, dash pattern=on 30pt off 10pt] (41,200) -- (220,200);
+\draw[line width=5pt, line cap=butt, dash pattern=on 30pt off 10pt] (41,291) -- (220,291);
+\draw[line width=5pt, line cap=butt, dash pattern=on 29.5pt off 10.2pt] (457,108) -- (634,108);
+\draw[line width=5pt, line cap=butt, dash pattern=on 30pt off 9pt]  (454,376) -- (631,376);
 
 %% ---- X 内自由区域的外轮廓（闭合；顶部小环另画）----
 % 左上边
 \draw[line width=6pt] (790,272) .. controls (786,240) and (795,198) .. (818,170)
                                  .. controls (834,152) and (845,143) .. (858,140);
-% 交叉点 -> 顶边 -> 右上
+% 交叉点 -> 顶边（源骨架 y≈151..157 平台）-> 右上
 \draw[line width=6pt] (858,140) .. controls (866,137) and (872,135) .. (877,134)
-                                 .. controls (914,138) and (954,144) .. (990,152);
+                                 .. controls (878,140) and (886,145) .. (897,150);
+\draw[line width=6pt] (897,150) .. controls (912,156) and (932,158) .. (952,155)
+                                 .. controls (968,152.5) and (981,152) .. (990,155);
 % 右上到 x1
-\draw[line width=6pt] (990,152) .. controls (1014,160) and (1028,184) .. (1036,212);
+\draw[line width=6pt] (990,155) .. controls (1014,160) and (1028,184) .. (1036,212);
 % 右下
 \draw[line width=6pt] (1036,212) .. controls (1022,222) and (1004,234) .. (996,252)
                                  .. controls (992,286) and (990,306) .. (976,325);
@@ -97,19 +108,21 @@
                                  .. controls (876,104) and (888,106) .. (890,116)
                                  .. controls (892,124) and (884,132) .. (877,134) --cycle;
 
-%% ---- 排线区的上边界（wavy，x0 -> x1）----
-\draw[line width=6pt] (790,272) .. controls (797,290) and (806,301) .. (820,302)
-                                 .. controls (838,303) and (852,292) .. (868,288)
-                                 .. controls (884,284) and (900,287) .. (912,287);
-\draw[line width=6pt] (912,287) .. controls (928,287) and (936,276) .. (950,268)
-                                 .. controls (974,251) and (1004,232) .. (1036,214);
+%% ---- 排线区的上边界（wavy，x0 -> x1；按 canvas 骨架重追）----
+\draw[line width=6pt] plot[smooth] coordinates {
+  (790,272) (796,267.5) (804,256) (812,247.5) (820,240) (828,234)
+  (836,229) (846,225) (856,222) (866,220.5) (876,221.5) (886,226)
+  (896,229) (906,234) (916,239) (926,243) (936,243.5) (946,240.5)
+  (956,234) (966,226.5) (976,219) (986,214) (996,210) (1006,208)
+  (1016,208.5) (1026,209.5) (1036,213)
+};
 
 %% ---- X 内虚线曲线（x0 -> x1，20° 以内的缓弧）----
-\draw[line width=5pt, dash pattern=on 29pt off 10pt]
+\draw[line width=5pt, line cap=butt, dash pattern=on 29pt off 10pt]
   (790,272) .. controls (796,250) and (803,235) .. (813,220)
             .. controls (826,204) and (834,197) .. (843,193)
             .. controls (855,187) and (868,184) .. (880,185);
-\draw[line width=5pt, dash pattern=on 29pt off 10pt]
+\draw[line width=5pt, line cap=butt, dash pattern=on 29pt off 10pt, dash phase=21pt]
   (880,185) .. controls (905,186) and (922,186) .. (940,185)
             .. controls (955,186) and (975,187) .. (990,188)
             .. controls (1010,194) and (1026,202) .. (1036,212);
@@ -130,11 +143,11 @@
 
 %% ---- 标签（一个标签 = 一个节点）----
 \node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (27,110)  {$\textsf{\textbf{\textit{t}}}$};
-\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (287,351) {$\textsf{\textbf{\textit{s}}}$};
+\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (302,356) {$\textsf{\textbf{\textit{s}}}$};
 \node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (694,112) {$\textsf{\textbf{\textit{F}}}'$};
 \node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (699,374) {$\textsf{\textbf{\textit{F}}}$};
 \node[anchor=center,inner sep=0pt,font=\fontsize{29}{35}\selectfont] at (783,307)
-  {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{\fontsize{20}{24}\selectfont 0}}}$};
+  {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}$};
 \node[anchor=center,inner sep=0pt,font=\fontsize{29}{35}\selectfont] at (1058,222)
   {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{\fontsize{20}{24}\selectfont 1}}}$};
 \node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (1127,355) {$\textsf{\textbf{\textit{X}}}$};

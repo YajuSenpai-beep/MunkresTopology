@@ -37,7 +37,7 @@
   % ── 左方形排线（45°，间距 18.4）──
   \begin{scope}
     \clip (48,48) rectangle (250,254);
-    \foreach \k in {-40,-21.6,-3.2,15.2,33.6,52,70.4,88.8,107.2,125.6,144,162.4,180.8,199.2,217.6,236,254.4} {
+    \foreach \k in {-145.42,-126.68,...,250} {
       \draw[line width=4.5pt] (\k,254) -- (\k+206,48);
     }
   \end{scope}
@@ -48,7 +48,7 @@
 
   % ── 边箭头（实心三角，尖端沿边前进方向）──
   \fill (155,41.5) -- (155,55.5) -- (171,48) -- cycle;      % topL →
-  \fill (147,254) -- (161,247) -- (161,261) -- cycle;       % botL ←
+  \fill (147,247) -- (147,262.5) -- (175,254.5) -- cycle;   % botL →（canvas：底边 x147，尖端 x≈171,y254.5）
   \fill (47,126) -- (40,139) -- (54,139) -- cycle;          % leftL ↑
   \fill (249,116) -- (242,131) -- (256,131) -- cycle;       % rightL ↑
   \fill (451,40.5) -- (451,54.5) -- (465,47) -- cycle;      % topR →
@@ -74,8 +74,8 @@
   \draw[line width=5.5pt] (1046,111) ellipse [x radius=70, y radius=26];
   \draw[line width=5.5pt] (976,111) -- (976,143) arc[start angle=180, end angle=0, x radius=70, y radius=18] -- (1116,111);
   \draw[line width=5.5pt] (976,111) arc[start angle=180, end angle=0, x radius=70, y radius=12];
-  \fill[white] (1046,118) ellipse [x radius=31, y radius=6];
-  \draw[line width=4.5pt] (1046,118) ellipse [x radius=31, y radius=6];
+  \fill[white] (1046.85,118.7) ellipse [x radius=22, y radius=5.4];
+  \draw[line width=4.5pt] (1046.85,118.7) ellipse [x radius=22, y radius=5.4];
 
   % ── ≈（两段波浪，一个视觉元素）──
   \draw[line width=3.5pt] (642,133) .. controls (647,129) and (652,129) .. (653.5,133)

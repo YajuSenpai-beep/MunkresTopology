@@ -11,38 +11,53 @@
 % arrow none (undirected linear graphs)
 %% ════ 元素计数声明 ════
 % vertex_count 11
-% straight_edge_count 16
-% curved_edge_count 3
+% straight_edge_count 15
+% curved_edge_count 4
 % label_count 6
 
   %% ---- straight edges ----
+  % left K3,3: five straight edges (w-h3 is the gently bowed hand-drawn stroke, drawn below)
   \draw[line width=5pt] (141,164) -- (135,322);
   \draw[line width=5pt] (141,164) -- (347,316);
-  \draw[line width=5pt] (141,164) -- (524,300);
+  % g-h3: source's hand-drawn under-gap at the g-h3 x w-h2 crossing (white run 32px left / 7px right)
+  \draw[line width=5pt] (141,164) -- (310.1,224.1) (359.2,241.4) -- (524,300);
   \draw[line width=5pt] (346,145) -- (347,316);
-  \draw[line width=5pt] (346,145) -- (524,300);
   \draw[line width=5pt] (525,147) -- (524,300);
+  % right K5: five sides, continuous
   \draw[line width=5pt] (896,89) -- (1097,90);
   \draw[line width=5pt] (896,89) -- (842,275);
-  \draw[line width=5pt] (896,89) -- (1148,277);
-  \draw[line width=5pt] (896,89) -- (996,393);
   \draw[line width=5pt] (1097,90) -- (1148,277);
-  \draw[line width=5pt] (1097,90) -- (842,275);
-  \draw[line width=5pt] (1097,90) -- (996,393);
-  \draw[line width=5pt] (842,275) -- (1148,277);
   \draw[line width=5pt] (842,275) -- (996,393);
   \draw[line width=5pt] (1148,277) -- (996,393);
+  % right K5: five star edges, each broken once exactly where the source's hand-drawn
+  % over/under gap is (measured on canvas; one gap per star edge, alternating pentagram).
+  \draw[line width=5pt] (896,89) -- (979.2,151.0) (1007.9,172.5) -- (1148,277);
+  \draw[line width=5pt] (1097,90) -- (1064.9,186.4) (1051.3,227.2) -- (996,393);
+  \draw[line width=5pt] (842,275) -- (1015.5,276.1) (1053.5,276.4) -- (1148,277);
+  \draw[line width=5pt] (1097,90) -- (950.8,196.0) (912.9,223.6) -- (842,275);
+  \draw[line width=5pt] (896,89) -- (949.9,252.9) (965.6,300.5) -- (996,393);
 
-  %% ---- exterior loops (one visual edge split at extrema) ----
-  \draw[line width=5pt] (525,147) .. controls (500.833,132.5) and (429.167,81.8333) .. (380,60) .. controls (330.833,38.1667) and (281.667,16.8333) .. (230,16);
-  \draw[line width=5pt] (230,16) .. controls (178.333,15.1667) and (106,32.6667) .. (70,55) .. controls (34,77.3333) and (19,120.333) .. (14,150);
-  \draw[line width=5pt] (14,150) .. controls (9,179.667) and (25.6667,208) .. (40,233) .. controls (54.3333,258) and (84.1667,285.167) .. (100,300) .. controls (115.833,314.833) and (129.167,318.333) .. (135,322);
-  \draw[line width=5pt] (346,145) .. controls (330,134.5) and (282.667,95.1667) .. (250,82) .. controls (217.333,68.8333) and (178.333,63) .. (150,66);
-  \draw[line width=5pt] (150,66) .. controls (121.667,69) and (96.3333,81) .. (80,100) .. controls (63.6667,119) and (52.3333,157.5) .. (52,180);
-  \draw[line width=5pt] (52,180) .. controls (51.6667,202.5) and (68,215.5) .. (78,235) .. controls (88,254.5) and (102.5,282.5) .. (112,297) .. controls (121.5,311.5) and (131.167,317.833) .. (135,322);
+  %% ---- exterior loops and bowed edge (one visual edge = one command) ----
+  % e-h1 outer loop: retraced from canvas skeleton (22 anchors, fit <=1.5px)
+  \draw[line width=5pt] plot[smooth] coordinates {
+    (525,147) (490.4,124.7) (457.4,103.0) (423.5,82.7) (388.6,64.4) (352.8,47.6)
+    (315.9,33.3) (278.1,22.1) (239.1,16.0) (199.6,14.0) (160.3,16.9) (121.7,25.1)
+    (85.3,40.4) (53.6,63.9) (29.2,94.9) (15.2,131.6) (17.4,170.9) (28.3,208.8)
+    (46.4,243.9) (70.0,275.5) (99.5,301.7) (135,322)};
+  % w-h1 inner loop: retraced from canvas skeleton (18 anchors, fit <=2px mid-curve;
+  % 2.24px only within 10px of h1 where the inner and outer strokes merge)
+  \draw[line width=5pt] plot[smooth] coordinates {
+    (346,145) (318.0,124.2) (290.1,106.0) (261.7,88.5) (231.6,74.2) (199.7,64.5)
+    (166.6,62.0) (134.1,69.0) (105.5,85.8) (83.3,110.5) (69.8,140.8) (66.0,173.7)
+    (69.3,206.8) (79.3,238.6) (93.7,268.6) (112.0,296.5) (122.0,310.5) (135,322)};
+  % e-h2 right loop: unchanged (fit <6px)
   \draw[line width=5pt] (525,147) .. controls (532.5,152.5) and (555.833,164.5) .. (570,180) .. controls (584.167,195.5) and (601,220.833) .. (610,240) .. controls (619,259.167) and (624,277.5) .. (624,295);
   \draw[line width=5pt] (624,295) .. controls (624,312.5) and (620.667,330.5) .. (610,345) .. controls (599.333,359.5) and (578.333,373.5) .. (560,382) .. controls (541.667,390.5) and (521.667,398) .. (500,396);
   \draw[line width=5pt] (500,396) .. controls (478.333,394) and (451.667,380.5) .. (430,370) .. controls (408.333,359.5) and (383.833,342) .. (370,333) .. controls (356.167,324) and (350.833,318.833) .. (347,316);
+  % w-h3: source is a gently bowed stroke (max bow ~8px above chord; 13 column sections)
+  \draw[line width=5pt] plot[smooth] coordinates {
+    (346,145) (364,158.5) (388,177.5) (412,196.5) (436,215.5) (460,235.5)
+    (484,257.5) (508,281.0) (524,300)};
 
   %% ---- vertices (filled dots) ----
   \fill (135,322) circle (7.5);

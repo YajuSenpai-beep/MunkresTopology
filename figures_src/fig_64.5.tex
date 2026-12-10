@@ -10,6 +10,7 @@
 % region_label_count 3
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
+\usepackage{amsmath}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
@@ -18,10 +19,10 @@
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
   % ---- 标签（一个标签 = 一个节点；字母斜体、数字直立；先于几何写，白底不咬线）----
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (350,31) {$\textsf{\textbf{\textit{a}}}_{\textsf{\textbf{1}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (28,504) {$\textsf{\textbf{\textit{a}}}_{\textsf{\textbf{2}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (345,327) {$\textsf{\textbf{\textit{a}}}_{\textsf{\textbf{3}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (603,500) {$\textsf{\textbf{\textit{a}}}_{\textsf{\textbf{4}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (350,31) {$\textsf{\textbf{\textit{a}}}_{\text{\textsf{\textbf{1}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (28,504) {$\textsf{\textbf{\textit{a}}}_{\text{\textsf{\textbf{2}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (345,327) {$\textsf{\textbf{\textit{a}}}_{\text{\textsf{\textbf{3}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (603,500) {$\textsf{\textbf{\textit{a}}}_{\text{\textsf{\textbf{4}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (249,257) {\textsf{\textbf{\textit{U}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (379,257) {\textsf{\textbf{\textit{V}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (509,167) {\textsf{\textbf{\textit{W}}}};
