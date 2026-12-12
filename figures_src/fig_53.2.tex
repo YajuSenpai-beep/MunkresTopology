@@ -27,31 +27,31 @@
   }
 
   %% ════ 区间括号弧（12 条，r=18.8，张角 ±68°）════
-  \draw[line width=4pt] (64.2,71.5) ++(-68:18.8) arc[start angle=-68, end angle=68, radius=18.8];    % V_-3 right
-  \draw[line width=4pt] (163.8,71.5) ++(112:18.8) arc[start angle=112, end angle=248, radius=18.8];    % V_-2 left
-  \draw[line width=4pt] (214.2,71.5) ++(-68:18.8) arc[start angle=-68, end angle=68, radius=18.8];     % V_-2 right
-  \draw[line width=4pt] (314.8,71.5) ++(112:18.8) arc[start angle=112, end angle=248, radius=18.8];    % V_-1 left
-  \draw[line width=4pt] (365.2,71.5) ++(-68:18.8) arc[start angle=-68, end angle=68, radius=18.8];     % V_-1 right
-  \draw[line width=4pt] (465.8,71.5) ++(112:18.8) arc[start angle=112, end angle=248, radius=18.8];    % V_0 left
-  \draw[line width=4pt] (516.2,71.5) ++(-68:18.8) arc[start angle=-68, end angle=68, radius=18.8];     % V_0 right
-  \draw[line width=4pt] (613.8,71.5) ++(112:18.8) arc[start angle=112, end angle=248, radius=18.8];    % V_1 left
-  \draw[line width=4pt] (669.2,71.5) ++(-68:18.8) arc[start angle=-68, end angle=68, radius=18.8];     % V_1 right
-  \draw[line width=4pt] (768.3,71.5) ++(112:18.8) arc[start angle=112, end angle=248, radius=18.8];    % V_2 left
-  \draw[line width=4pt] (820.2,71.5) ++(-68:18.8) arc[start angle=-68, end angle=68, radius=18.8];     % V_2 right
-  \draw[line width=4pt] (915.3,71.5) ++(112:18.8) arc[start angle=112, end angle=248, radius=18.8];    % V_3 left
+  \draw[line width=4pt] (71.24,54.07) .. controls (86.92,60.40) and (86.92,82.60) .. (71.24,88.93);    % V_-3 right
+  \draw[line width=4pt] (156.76,88.93) .. controls (141.08,82.60) and (141.08,60.40) .. (156.76,54.07);    % V_-2 left
+  \draw[line width=4pt] (221.24,54.07) .. controls (236.92,60.40) and (236.92,82.60) .. (221.24,88.93);     % V_-2 right
+  \draw[line width=4pt] (307.76,88.93) .. controls (292.08,82.60) and (292.08,60.40) .. (307.76,54.07);    % V_-1 left
+  \draw[line width=4pt] (372.24,54.07) .. controls (387.92,60.40) and (387.92,82.60) .. (372.24,88.93);     % V_-1 right
+  \draw[line width=4pt] (458.76,88.93) .. controls (443.08,82.60) and (443.08,60.40) .. (458.76,54.07);    % V_0 left
+  \draw[line width=4pt] (523.24,54.07) .. controls (538.92,60.40) and (538.92,82.60) .. (523.24,88.93);     % V_0 right
+  \draw[line width=4pt] (606.76,88.93) .. controls (591.08,82.60) and (591.08,60.40) .. (606.76,54.07);    % V_1 left
+  \draw[line width=4pt] (676.24,54.07) .. controls (691.92,60.40) and (691.92,82.60) .. (676.24,88.93);     % V_1 right
+  \draw[line width=4pt] (761.26,88.93) .. controls (745.58,82.60) and (745.58,60.40) .. (761.26,54.07);    % V_2 left
+  \draw[line width=4pt] (827.24,54.07) .. controls (842.92,60.40) and (842.92,82.60) .. (827.24,88.93);     % V_2 right
+  \draw[line width=4pt] (908.26,88.93) .. controls (892.58,82.60) and (892.58,60.40) .. (908.26,54.07);    % V_3 left
 
   %% ════ S^1（解析圆，1 个）════
-  \draw[line width=8.5pt] (489.4,354.3) circle (144.8);
+  \draw[line width=8.5pt, line cap=butt] (489.4,209.5) arc[start angle=-90, end angle=90, radius=144.8];
+\draw[line width=2.5pt, line cap=butt] (489.4,499.1) arc[start angle=90, end angle=270, radius=144.8];
+  % 2026-12-11：源图只有右半圆 10pt，其余 8.5pt
 
   %% ════ 水平直径 / 竖直直径（2 条）════
   \draw[line width=4pt] (319,355) -- (677,355);
   \draw[line width=5pt] (490,169) -- (490,542);
 
   %% ════ 圆交点处的四段短枝（各 1 条）════
-  \draw[line width=5pt] (492,200) -- (502,189);   % 上交点·上枝
-  \draw[line width=5pt] (493,218) -- (502,227);   % 上交点·下枝
-  \draw[line width=5pt] (492.5,488) -- (500.5,478); % 下交点·上枝
-  \draw[line width=5pt] (493,509) -- (500,517);   % 下交点·下枝
+  \draw[line width=5pt] (502,190) .. controls (492,199) and (492,220) .. (502,229);   % 上交点·整段开区间括弧（开口朝右）
+  \draw[line width=5pt] (502,479.5) .. controls (492,488.5) and (492,509.5) .. (502,518.5);   % 下交点·整段开区间括弧（开口朝右）
 
   %% ════ 箭头 p：杆 + 实心三角（源图实测 头长 20、宽 14）════
   \draw[line width=4pt] (548.5,102) -- (548.5,184);
@@ -67,13 +67,13 @@
   \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (793,29.5)   {\textsf{\textbf{2}}};
   \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (942,29.5)   {\textsf{\textbf{3}}};
   % 实轴下方 V_n
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (38.8,123.5)    {$\textsf{\textbf{\textit{V}}}_{\hspace*{-0.5pt}\raisebox{-3.5pt}{\text{\mfallback\textbf{−}}\text{\textsf{\textbf{3}}}}}$};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (188.2,123.5) {$\textsf{\textbf{\textit{V}}}_{\hspace*{-0.5pt}\raisebox{-3.5pt}{\text{\mfallback\textbf{−}}\text{\textsf{\textbf{2}}}}}$};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (341.5,123.5) {$\textsf{\textbf{\textit{V}}}_{\text{\mfallback\textbf{−}}\text{\textsf{\textbf{1}}}}$};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (484.2,123.5) {$\textsf{\textbf{\textit{V}}}_{\hspace*{-0.5pt}\raisebox{-5.0pt}{\text{\textsf{\textbf{0}}}}}$};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (635,123.5)   {$\textsf{\textbf{\textit{V}}}_{\text{\textsf{\textbf{1}}}}$};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (783.8,123.5)   {$\textsf{\textbf{\textit{V}}}_{\hspace*{-2.5pt}\raisebox{-2.5pt}{\text{\textsf{\textbf{2}}}}}$};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (931.8,124)   {$\textsf{\textbf{\textit{V}}}_{\hspace*{-3.5pt}\raisebox{-4.5pt}{\text{\textsf{\textbf{3}}}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (38.8,123.5)    {$\textsf{\textbf{\textit{V}}}_{\hspace*{-0.5pt}\raisebox{-3.5pt}{\text{\raisebox{2.8pt}{\rule{14pt}{3pt}}}\hspace*{3pt}\text{\raisebox{-3pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{3}}}}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (188.2,123.5) {$\textsf{\textbf{\textit{V}}}_{\hspace*{-0.5pt}\raisebox{-3.5pt}{\text{\raisebox{2.8pt}{\rule{14pt}{3pt}}}\hspace*{3pt}\text{\raisebox{-3pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (341.5,123.5) {$\textsf{\textbf{\textit{V}}}_{\text{\raisebox{-0.2pt}{\rule{14pt}{3pt}}}\hspace*{3pt}\text{\raisebox{-5pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (484.2,123.5) {$\textsf{\textbf{\textit{V}}}_{\hspace*{-0.5pt}\raisebox{-5.0pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{0}}}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (635,123.5)   {$\textsf{\textbf{\textit{V}}}_{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (783.8,123.5)   {$\textsf{\textbf{\textit{V}}}_{\hspace*{-2.5pt}\raisebox{-2.5pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (931.8,124)   {$\textsf{\textbf{\textit{V}}}_{\hspace*{-3.5pt}\raisebox{-4.5pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{3}}}}}$};
   % p, U
   \node[anchor=center,inner sep=0pt,font=\fontsize{30}{35}\selectfont] at (571.5,164.5) {\textsf{\textbf{\textit{p}}}};
   \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{36}\selectfont] at (629.5,256.5) {\textsf{\textbf{\textit{U}}}};

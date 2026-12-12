@@ -12,9 +12,9 @@
   \path[use as bounding box] (0,0) rectangle (1134,481);
 
   %% ════ 箭头语义声明 ════
-  % arrow a_left  from=L-p_3 to=L-p_0 solid
+  % arrow a_left  from=L-p_0 to=L-p_3 solid
   % arrow a_mid   from=M-q_0 to=M-q_3 solid
-  % arrow a_right from=R-p_3 to=R-p_0 solid
+  % arrow a_right from=R-p_0 to=R-p_3 solid
   % arrow a_glob  from=-     to=-     solid
   %% ════ 元素计数声明 ════
   % circle_count 1
@@ -25,7 +25,7 @@
 
   % ═══════════ 左图：Q2 透镜（弦 p3-p0 + 圆弧，排线） ═══════════
   \begin{scope}
-    \clip (191.7,289.1) circle (149);
+    \clip (57.6,224.3) -- (56.6,352.1) -- (171.8,436.8) -- (334.4,332.0) -- cycle;
     \clip (-128.8,151.7) -- (520.8,404.6) -- (520.8,1204.6) -- (-128.8,951.7) -- cycle;
     \foreach \c in {305.0,323.5,...,675.0} {
       \draw[line width=3.1pt] (-40,\c+41.36) -- (420,\c-434.28);
@@ -34,20 +34,21 @@
   % 排线与弦之间的白隙（源图实测 3-4px）
   \draw[line width=7pt, draw=white] (65.0,227.2) -- (334.4,332.0);
   % 源图左 p0 角为有机圆角：弧越过 p0 一小段（到 ~2°）
+  \draw[line width=5pt] (57.6,224.3) -- (56.6,352.1) -- (171.8,436.8) -- (334.4,332.0);
   \draw[line width=5pt] (191.7,289.1) ++(2:149) arc[start angle=2, end angle=205.8, radius=149];
   \draw[line width=5pt] (57.6,224.3) -- (334.4,332.0);
-  % 箭头 a_left：沿弦指向 p0（尖端向右下）
-  \fill (157.9,263.3) -- (140.1,262.2) -- (144.1,252.0) -- cycle;
+  % 箭头 a_left：沿弦指向 p3（尖端向左上）
+  \fill (137.1,255.1) -- (160.2,256.6) -- (155.1,269.6) -- cycle;
 
   % ═══════════ 中图：Q'_1（外弧过 q0..q3 + 内接四边形） ═══════════
   \draw[line width=5pt] (396.9,200.4) ++(-142.3:153.7) arc[start angle=-142.3, end angle=58.1, radius=153.7];
   \draw[line width=5pt] (478.2,330.9) -- (548.7,176.1) -- (370.0,52.1) -- (275.5,109.6) -- cycle;
   % 箭头 a_mid：沿 q0-q3 指向 q3（尖端向左上）
-  \fill (353.3,192.5) -- (360.6,208.9) -- (368.8,201.5) -- cycle;
+  \fill (346.6,187.2) -- (366.6,198.7) -- (356.2,208.1) -- cycle;
 
   % ═══════════ 右图：P = Q1 ∪ Q2 ═══════════
   \begin{scope}
-    \clip (929.2,271.8) circle (155.6);
+    \clip (792.2,197.9) -- (793.0,347.1) -- (893.4,423.3) -- (1076.8,321.1) -- cycle;
     \clip (606.0,117.3) -- (1263.0,401.7) -- (1263.0,1201.7) -- (606.0,917.3) -- cycle;
     \foreach \c in {1029.75,1048.25,...,1436.75} {
       \draw[line width=3.1pt] (700,\c-726.6) -- (1134,\c-1177.09);
@@ -56,8 +57,9 @@
   \draw[line width=7pt, draw=white] (799.6,201.1) -- (1076.8,321.1);
   \draw[line width=5pt] (929.2,271.8) circle (155.6);
   \draw[line width=5pt] (792.2,197.9) -- (907.5,117.7) -- (1013.9,141.3) -- (1076.8,321.1) -- cycle;
-  % 箭头 a_right：沿弦指向 p0（尖端向右下）
-  \fill (905.0,246.7) -- (887.2,245.0) -- (891.6,234.8) -- cycle;
+  \draw[line width=5pt] (792.2,197.9) -- (793.0,347.1) -- (893.4,423.3) -- (1076.8,321.1);
+  % 箭头 a_right：沿弦指向 p3（尖端向左上）
+  \fill (889.9,240.2) -- (912.9,242.6) -- (907.3,255.4) -- cycle;
 
   % ═══════════ 中→右 大箭头 ═══════════
   \draw[line width=3.2pt] (601,293) -- (690,293);
@@ -66,23 +68,25 @@
 
   % ═══════════ 标签（18 个，白底晕 1.8pt） ═══════════
   \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (34,214) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{3}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (45.5,377) {$\textsf{\textbf{\textit{p}}}_{\hspace*{-3.0pt}\raisebox{-2.0pt}{\text{\textsf{\textbf{4}}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (166.3,457) {$\textsf{\textbf{\textit{p}}}_{\hspace*{-2.5pt}\hspace*{-3.0pt}\raisebox{0.5pt}{\text{\textsf{\textbf{5}}}}}$};
+  \node[anchor=center, inner sep=0.4pt, fill=none, font=\fontsize{32}{40}\selectfont] at (42,377) {$\textsf{\textbf{\textit{p}}}_{\hspace*{-3.0pt}\raisebox{-2.0pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{4}}}}$};
+  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (166.3,457) {$\textsf{\textbf{\textit{p}}}_{\hspace*{1.0pt}\raisebox{0.5pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{5}}}}$};
   \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (364,350) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{0}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (155.6,332) {$\textsf{\textbf{\textit{Q}}}_{\hspace*{-2.5pt}\hspace*{-2.5pt}\raisebox{0.5pt}{\text{\textsf{\textbf{2}}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (376.8,28) {$\textsf{\textbf{\textit{q}}}_{\hspace*{-2.0pt}\hspace*{-2.5pt}\raisebox{-1.5pt}{\text{\textsf{\textbf{2}}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (254.8,98) {$\textsf{\textbf{\textit{q}}}_{\hspace*{-1.0pt}\hspace*{-2.5pt}\raisebox{-1.5pt}{\text{\textsf{\textbf{3}}}}}$};
+  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (155.6,332) {$\textsf{\textbf{\textit{Q}}}_{\hspace*{-2.5pt}\hspace*{-2.5pt}\raisebox{0.5pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}$};
+  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (376.8,28) {$\textsf{\textbf{\textit{q}}}_{\hspace*{1.0pt}\raisebox{-1.5pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}$};
+  \node[anchor=center, inner sep=0.4pt, fill=none, font=\fontsize{32}{40}\selectfont] at (256.8,98) {$\textsf{\textbf{\textit{q}}}_{\hspace*{-1.0pt}\raisebox{0.5pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{3}}}}$};
   \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (581,168) {$\textsf{\textbf{\textit{q}}}_{\text{\textsf{\textbf{1}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (415,173) {$\textsf{\textbf{\textit{Q}}}^{\textsf{\textbf{\mfallback ′}}}_{\text{\textsf{\textbf{1}}}}$};
+  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{30}{36}\selectfont] at (411,171) {\textsf{\textbf{\textit{Q}}}};
+  \node[anchor=center, inner sep=0.5pt, fill=none, font=\fontsize{26}{30}\selectfont] at (427.5,180.5) {\textsf{\textbf{1}}};
+  \node[anchor=center, inner sep=0.5pt, fill=none, font=\fontsize{40}{44}\selectfont] at (429.5,172.5) {\textsf{\textbf{\mfallback ′}}};
   \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (495,350) {$\textsf{\textbf{\textit{q}}}_{\text{\textsf{\textbf{0}}}}$};
   \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (901,97) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{2}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (1031,126.5) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{1}}}}$};
+  \node[anchor=center, inner sep=0.4pt, fill=none, font=\fontsize{32}{40}\selectfont] at (1031,126.5) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{1}}}}$};
   \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (772,176) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{3}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (778,357) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{4}}}}$};
+  \node[anchor=center, inner sep=1.8pt, fill=none, font=\fontsize{32}{40}\selectfont] at (775,357) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{4}}}}$};
   \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (888,448) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{5}}}}$};
   \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (1108,330) {$\textsf{\textbf{\textit{p}}}_{\text{\textsf{\textbf{0}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (936,202) {$\textsf{\textbf{\textit{Q}}}_{\hspace*{-2.0pt}\raisebox{-2.5pt}{\text{\textsf{\textbf{1}}}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (905.8,313) {$\textsf{\textbf{\textit{Q}}}_{\hspace*{-2.5pt}\raisebox{-1.0pt}{\text{\textsf{\textbf{2}}}}}$};
+  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (936,202) {$\textsf{\textbf{\textit{Q}}}_{\hspace*{-2.0pt}\raisebox{-2.5pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}$};
+  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{32}{40}\selectfont] at (905.8,313) {$\textsf{\textbf{\textit{Q}}}_{\hspace*{-2.5pt}\raisebox{-1.0pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}$};
 
 \end{tikzpicture}
 \end{document}
