@@ -28,14 +28,14 @@
   \draw[line width=4.6pt] (168,39.5)--(254.2,74.8)--(288.5,158)--(254.2,246.2)--(167.1,280.5)--(84.8,245.2)--(51.5,158)--(85.8,74.8)--cycle;
   % ---- P1 cut line c (broken line) ----
   \draw[line width=4.2pt, line cap=butt, dash pattern=on 22.5pt off 11pt, dash phase=7.2pt] (167.8,44) -- (167.5,276);
-\fill (140.0,53.2) -- (127.0,67.5) -- (120.7,52.7) -- cycle;
-\fill (65.0,126.8) -- (64.2,107.5) -- (79.2,113.7) -- cycle;
-\fill (75.5,221.9) -- (61.6,208.4) -- (76.7,202.6) -- cycle;
-\fill (130.9,265.0) -- (111.6,265.5) -- (117.9,250.7) -- cycle;
-\fill (227.4,62.2) -- (208.1,63.2) -- (214.2,48.2) -- cycle;
-\fill (278.0,131.2) -- (263.8,118.1) -- (278.8,111.9) -- cycle;
-\fill (278.0,189.4) -- (279.2,208.6) -- (264.1,202.8) -- cycle;
-\fill (207.6,266.4) -- (220.9,252.5) -- (226.9,267.5) -- cycle;
+  \fill (137.2,54.4) -- (127.6,65.0) -- (122.9,54.0) -- cycle;
+  \fill (66.2,124.0) -- (65.6,109.7) -- (76.7,114.3) -- cycle;
+  \fill (74.4,219.1) -- (64.1,209.1) -- (75.3,204.8) -- cycle;
+  \fill (128.1,263.8) -- (113.8,264.2) -- (118.5,253.2) -- cycle;
+  \fill (224.6,61.1) -- (210.3,61.8) -- (214.8,50.7) -- cycle;
+  \fill (276.8,128.4) -- (266.3,118.7) -- (277.4,114.1) -- cycle;
+  \fill (276.9,192.2) -- (277.8,206.4) -- (266.6,202.1) -- cycle;
+  \fill (210.4,265.3) -- (220.3,255.0) -- (224.7,266.1) -- cycle;
   % ---- P2 top torus: 45-degree parallel hatch, clipped to outer ellipse ----
   \begin{scope}
   \clip (528,131) ellipse [x radius=86, y radius=56];
@@ -44,18 +44,18 @@
   \draw[line width=4.4pt] (528,131) ellipse [x radius=86, y radius=56];
   \fill[white] (530,126) ellipse [x radius=38, y radius=15];
   \draw[line width=4.4pt] (530,126) ellipse [x radius=38, y radius=15];
-  % leaf-shaped open ring attached to the front rim of the hole (was detached circle)
-  \fill[white] (527,160) ellipse [x radius=9, y radius=10];
-  \draw[line width=4.2pt] (535,142) .. controls (524,143) and (516,151) .. (518,160) .. controls (519,169) and (528,174) .. (535,170) .. controls (540,166) and (538,157) .. (532,155) .. controls (528,154) and (526,157) .. (528,159);
-\fill (527.3,162.0) -- (511.1,160.1) -- (518.1,148.5) -- cycle;
+  \fill[white] (516,155) circle (13);
+  \draw[line width=4.2pt] (516,155) circle (13);
+  \draw[line width=3.2pt] (505,130) arc[start angle=130,end angle=350,radius=8];
+  \fill (525.1,160.7) -- (513.1,159.3) -- (518.3,150.7) -- cycle;
   % ---- P2 bottom torus: rim + hole + removed disc ----
   \draw[line width=4.4pt] (662,229) ellipse [x radius=86, y radius=56];
   \draw[line width=4.0pt] (663,216) ellipse [x radius=63, y radius=34];
   \draw[line width=4.4pt] (663,224) ellipse [x radius=38, y radius=15];
-  % leaf-shaped open ring attached to the front rim of the inner hole
-  \fill[white] (645,264) ellipse [x radius=10, y radius=12];
-  \draw[line width=4.2pt] (652,247) .. controls (642,248) and (634,255) .. (632,264) .. controls (630,273) and (637,279) .. (646,279) .. controls (653,278) and (658,272) .. (658,264) .. controls (658,257) and (654,253) .. (649,255);
-\fill (671.9,262.4) -- (655.7,264.6) -- (659.6,251.6) -- cycle;
+  \fill[white] (645,262) circle (14);
+  \draw[line width=4.2pt] (645,262) circle (14);
+  \draw[line width=3.2pt] (695,222) arc[start angle=30,end angle=250,radius=7];
+  \fill (669.4,261.7) -- (657.4,263.3) -- (660.3,253.7) -- cycle;
   % ---- P3 double torus: hatch on left lobe only ----
   \begin{scope}
   \clip plot[smooth] coordinates {(946.3,114.1) (916.1,105.4) (886.2,95.2) (854.3,92.9) (823.4,100.6) (797.5,120.2) (796.5,147.8) (818.4,170.4) (849.3,177.1) (882.2,174.9) (912.1,166.6) (942.6,156.0)} -- cycle;
@@ -72,7 +72,7 @@
   % ---- P3 waist seam c + orientation arrow ----
   \draw[line width=4.0pt] (946,114) -- (948,126);
   \draw[line width=4.0pt] (944,157) -- (947,153);
-\fill (934.2,132.7) -- (927.5,146.2) -- (941.0,146.2) -- cycle;
+  \fill (934.2,135.0) -- (929.2,145.0) -- (939.2,145.0) -- cycle;
   % ---- approx signs ----
   \draw[line width=3.0pt] (378,148) .. controls (383,144) and (389,152) .. (395,147);
   \draw[line width=3.0pt] (378,154) .. controls (383,150) and (389,158) .. (395,153);
@@ -81,13 +81,13 @@
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1137,315);
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (117.5,28) {\textsf{\textbf{\textit{a}}}\hspace*{1.0pt}\raisebox{-0.43em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (241,33) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-12] at (241,33) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (38.8,119) {\textsf{\textbf{\textit{b}}}\hspace*{1.5pt}\raisebox{-0.41em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (304.8,108) {\textsf{\textbf{\textit{a}}}\hspace*{1.5pt}\raisebox{-0.31em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-12] at (304.8,108) {\textsf{\textbf{\textit{a}}}\hspace*{1.5pt}\raisebox{-0.31em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (46.8,224) {\textsf{\textbf{\textit{a}}}\hspace*{1.5pt}\raisebox{-0.43em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (305.2,226) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (111,292) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont] at (239,290) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=38] at (305.2,226) {\textsf{\textbf{\textit{b}}}\hspace*{-1.5pt}\raisebox{-0.79em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-20] at (111,292) {\textsf{\textbf{\textit{b}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{33}\selectfont,rotate=-10] at (239,290) {\textsf{\textbf{\textit{a}}}\raisebox{-0.20em}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{26}{31}\selectfont] at (192,149) {\textsf{\textbf{\textit{c}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{23}{28}\selectfont] at (958,130) {\textsf{\textbf{\textit{c}}}};
 \end{tikzpicture}
