@@ -1,82 +1,51 @@
-% 图 18.4 —— 2026-10-09 矢量级**重画**（推翻 probe 描摹稿：原稿 8 碎段 + 16 段贝塞尔、线宽 6 档）
-%
-% 元素清单（8 类）：
-%   ① 左端 `[` 方括号   ② 区间线段 [0,1]   ③ 两条 `)` 弧（分别在 ¼ 与 1 处）
-%   ④ 右指箭头 f        ⑤ 圆               ⑥ 圆上**顶部刻痕**（一段弧，骑在圆上）
-%   ⑦ **p 处的区间记号** = 把区间**折成圆环**后，两端 0 与 1 **都落到 p** ⇒
-%      此处同时画出 **`[`（0 那端的闭记号）+ `)`（1 那端的开记号）**，二者都随圆旋转 90°；
-%      ⑧ 标签 U 0 ¼ 1 f f(U) p
-%
-% 几何全部实测自 `images/18.4.png`（975×374 = 画布，1pt = 1px）：
-%   区间线 y=197，x 21.5→233 ；`[` 竖 x=22.5 y179→215.5（上/下横 serif 到 x=35）
-%   左 `)` 弧：弦 x≈66.5 y176→218，右凸至 (79.5,197) ⇒ 圆心 (55.7,197) R=23.7
-%   右 `)` 弧：弦 x≈221.5 y176→217，右凸至 (234,196.5) ⇒ 圆心 (210.7,196.5) R=23.4
-%   箭头：杆 y=197.5 x402→497，头 长21 / 宽13
-%   圆：心 (757.9,199.0) R=162.9（最小二乘拟合 4570 点，rms 2.65px）
-%   顶部刻痕：弦 x=761 y15→56，左凸至 (750,35.5) ⇒ 圆心 (774.6,35.5) R=24.6
-%   p 处刻痕（**600dpi 源 `figpipe/src_hi/18.4.png` 看清结构**）：竖桩 x≈901/937 y186→198、
-%     横杠 y=198.5 x899→939、两条腿 (908,200)→(899.5,215) 与 (928,200)→(939,215)
-%   线宽：圆 5.5（书实测 6~7px）｜其余 4.5（书实测 4~5px）⇒ **2 档**（≤3 ✓）
-\documentclass[12pt]{standalone}
+\documentclass[12pt,border=0pt]{standalone}
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
+\usepackage{contour}
 \usetikzlibrary{arrows.meta}
-
-\def\wL{4.5}
-\def\wC{5.5}
-
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=\wL, line cap=butt, line join=miter]
-
-  %% ════ ① 左端 `[` ════
-  \draw (36,179) -- (23.5,179) -- (23.5,215.5) -- (36,215.5);
-
-  %% ════ ② 区间线段 ════
-  \draw (21.5,197) -- (233,197);
-
-  %% ════ ③ 两条 `)` 弧（**各一条命令**；描摹稿曾把每个拆成两段贝塞尔）════
-  %% ★ 2026-10-09 二轮订正：半径按**原书中心线**重测 —— 弦 (66.5,176)-(67,218)、中段最右 77.2 ⇒ R=26.3
-  %%   （先用 23.7 曾使弧鼓过头、端部外撇）；右弧同理 弦 (222,176)-(221,217)、最右 232 ⇒ R=25.3。
-  \draw (66.5,176) arc[start angle=-53.4, end angle=52.5, radius=26.3];
-  \draw (222,176)  arc[start angle=-53.3, end angle=55.1, radius=25.3];
-
-  %% ════ ④ 右指箭头 f ════
-  \draw[-{Triangle[width=13pt,length=21pt]}] (402,197.5) -- (497,197.5);
-
-  %% ════ ⑤ 圆 ════
-  \draw[line width=\wC] (757.9,199.0) circle (162.9);
-
-  %% ════ ⑥ 顶部刻痕（骑在圆上）════
-  \draw (761,15) arc[start angle=236.4, delta angle=-112.8, radius=24.6];
-
-  %% ════ ⑦ p 处的区间记号 = 旋转 90° 的 `[` ＋ `)`（＝ 区间两端 0、1 落到 p）════
-  %% ★ 2026-10-09 用户逐轮订正：「是开区间记号」「是闭区间的符号」⇒
-  %%   这里不是"⊓ + 两条腿"，而是 **`[` + `)`** —— 区间折成圆环后 0 与 1 同落于 p，
-  %%   故两端的记号一并画在此处；因区间方向沿圆（竖直），两个括号都**旋转 90°**：
-  %%     `[` 的竖脊 → 横杠、两条 serif → 两条上翘短竖；  `)` → 顶点朝上的圆弧。
-  %%   写法与①的 `[`、③的两条 `)` **同款**：`[` = 一条 3 段折线；`)` = 一条 `arc`。
-  \draw (901,186) -- (901,198.8) -- (937,198.8) -- (937,187);   % 旋转后的 `[`（0 端的闭记号）
-  %% `)`（1 端的开记号，本身就是圆弧：对原书中心线最小二乘拟合，心 (919.7,224.6) R=21.9，
-  %%   残差 rms 0.43px / max 0.83px。先前误写成两条独立 `plot[smooth]`、后又不彻底地改成一条 —— 都错。）
-  \draw (900,215.8) arc[start angle=-156.0, end angle=-25.3, radius=21.9];
-
-  %% ════ ⑧ 标签（字符 2026-10-08 已逐字核过：U 0 1 4 f p 大写/小写无误）════
-  %% ¼ 是**二维结构** ⇒ 分子 / 分数线 / 分母各一条命令（分数线按实测画成线段，不用 `−` 字形）
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.4}\selectfont] at (910.5,63.0) {\textsf{\textbf{\textit{f}\hspace*{3pt}\textup{(}\textit{U}\hspace*{2pt}\textup{)}}}};
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (55.0,162.2) {\textsf{\textbf{\textit{U}}}};
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.1}{36.4}\selectfont] at (449.0,174.0) {\textsf{\textbf{\textit{f}}}};
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.8}{37.3}\selectfont] at (959.0,204.5) {\textsf{\textbf{\textit{p}}}};
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31.1}{38.8}\selectfont] at (28.3,243.8) {\textsf{\textbf{0}}};
-     %% ★ 2026-10-09 用户指出「分数不用一个个拼接」⇒ ¼ **合成一个 node**（`\shortstack` 分子/分数线/分母），
-     %%   不再"1 一个 node + 分数线一条 \draw + 4 一个 node"三件手摆。锚点 = 原书整组墨迹框中心 (71.5,252.5)。
-     %%   分数线用 `\rule` 写死 17×5pt（原书 17×6 @(63,249)）；数字字号照原书高 16px 反推。
-     \node[anchor=center,inner sep=0pt,font=\fontsize{22.5}{26}\selectfont] at (71.5,252.5)
-        {\textsf{\textbf{\shortstack{1\\[-2.6pt]\rule{17pt}{5pt}\\[-2.6pt]4}}}};
-     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.4}{38.0}\selectfont] at (226.5,243.0) {\textsf{\textbf{1}}};
-
-  \pgfresetboundingbox
+\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
   \path[use as bounding box] (0,0) rectangle (975,374);
+
+  % ---------- labels (drawn first, white background) ----------
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.4}\selectfont] at (910.5,63.0) {\contourlength{0.7pt}\contour{black}{\textsf{\textbf{\textit{f}\hspace*{3pt}\textup{(}\textit{U}\hspace*{2pt}\textup{)}}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (55.0,162.2) {\contourlength{0.7pt}\contour{black}{\textsf{\textbf{\textit{U}}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.1}{36.4}\selectfont] at (449.0,174.0) {\textsf{\textbf{\textit{f}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.8}{37.3}\selectfont] at (959.0,204.5) {\textsf{\textbf{\textit{p}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31.1}{38.8}\selectfont] at (28.3,243.8) {\textsf{\textbf{0}}};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{22.5}{26}\selectfont] at (71.5,252.5)
+     {\textsf{\textbf{\shortstack{1\\[-2.6pt]\rule{17pt}{5pt}\\[-2.6pt]4}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.4}{38.0}\selectfont] at (226.5,243.0) {\textsf{\textbf{1}}};
+
+  % ---------- left interval [0,1) with U = [0,1/4) ----------
+  \draw[line width=5pt] (23,179.5) -- (23,215.5);
+  \draw[line width=5pt] (23,179.5) -- (33.5,179.5);
+  \draw[line width=5pt] (23,215.5) -- (33.5,215.5);
+  \draw[line width=5pt] (23,197.5) -- (232,197.5);
+  % 2026-12-11 用户：「区间 U 的部分没有加粗」——canvas 实测 0→1/4 段为 8px，其余 5px
+  \draw[line width=8pt, line cap=butt] (23,197.5) -- (80,197.5);
+  \draw[line width=5pt] (68.28,178.09) arc[start angle=-52, end angle=52, radius=24];
+  \draw[line width=5pt] (223.77,178.28) arc[start angle=-52, end angle=52, radius=23.5];
+
+  % ---------- arrow f ----------
+  \draw[line width=4.5pt, -{Triangle[width=13pt,length=21pt]}] (402,197.5) -- (497,197.5);
+
+  % ---------- circle ----------
+  \draw[line width=4.5pt] (757.5,199.5) ellipse[x radius=161.3, y radius=164.8];
+  \begin{scope}
+    % 2026-12-11 用户：「f(U) 加粗部分有个地方没衔接上」——clip 左界 757.5→747，
+    % 让粗弧向左多包 10px，与顶端括弧交叠，消除 junction 的白色缺口
+    \clip (747,199.5) rectangle (960,0);
+    \draw[line width=8pt] (757.5,199.5) ellipse[x radius=161.3, y radius=164.8];
+  \end{scope}
+
+  % ---------- endpoint parenthesis at top (f(0)) ----------
+  \draw[line width=5pt] (758.80,55.27) arc[start angle=128, end angle=232, radius=24.2];
+
+  % ---------- marker at p ----------
+  \draw[line width=3.4pt] (899,188) -- (899,199.5) -- (935,199.5) -- (935,189);
+  \draw[line width=4.5pt] (897.90,215.87) arc[start angle=-161.6, end angle=-18, radius=20.44];
 \end{tikzpicture}
 \end{document}

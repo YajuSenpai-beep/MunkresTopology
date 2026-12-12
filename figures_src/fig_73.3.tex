@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newfontfamily\fr{DejaVu Serif}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -39,24 +40,24 @@
 \fill (284,311.3) circle (6.5);
 
 %% ── 4. 六段弧的朝向箭头（尖端沿逆时针）──
-\fill (326.8,122.2) -- (343.2,136.7) -- (331.1,143.7) -- cycle;   % 30 deg
-\fill (207.6,65.4)  -- (228.4,58.4)  -- (228.4,72.4)  -- cycle;   % 90 deg
-\fill (98.9,140.2)  -- (103.1,118.7) -- (115.3,125.7) -- cycle;   % 150 deg
-\fill (109.2,271.8) -- (92.8,257.3)  -- (105.0,250.3) -- cycle;   % 210 deg
-\fill (228.4,328.6) -- (207.6,335.6) -- (207.6,321.6) -- cycle;   % 270 deg
-\fill (337.1,253.8) -- (332.9,275.3) -- (320.7,268.3) -- cycle;   % 330 deg
+\fill (326.8,122.2) -- (344.8,138.2) -- (331.5,145.9) -- cycle;   % 30 deg
+\fill (207.6,65.4)  -- (230.5,57.7)  -- (230.5,73.1)  -- cycle;   % 90 deg
+\fill (98.9,140.2)  -- (103.5,116.6) -- (116.9,124.3) -- cycle;   % 150 deg
+\fill (109.2,271.8) -- (91.2,255.9)  -- (104.6,248.2) -- cycle;   % 210 deg
+\fill (228.4,328.6) -- (205.5,336.3) -- (205.5,320.9) -- cycle;   % 270 deg
+\fill (337.1,253.8) -- (332.5,277.5) -- (319.1,269.8) -- cycle;   % 330 deg
 
 %% ── 5. 商映射箭头 h: 圆盘 → X ──
 \draw[line width=3.4pt] (486,163.5) .. controls (525,155.5) and (556,155.5) .. (580,160.5);
-\fill (599,161) -- (580,153.5) -- (580,168.5) -- cycle;
+\fill (599,161) -- (576,152.8) -- (576,169.2) -- cycle;   % 2026-12-11 加长（源头更长）
 
 %% ── 6. 标签（一个标签 = 一个节点）──
-\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (222,29.5)  {\textsf{\textbf{\textit{r}}}{\mfallback\textbf{∘}}\textsf{\textbf{\textit{γ}}}};
-\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (51,114)   {\textsf{\textbf{\textit{r}}}\textsuperscript{\textsf{\textbf{2}}}{\mfallback\textbf{∘}}\textsf{\textbf{\textit{γ}}}};
-\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (45,266)   {\textsf{\textbf{\textit{r}}}\textsuperscript{\textsf{\textbf{3}}}{\mfallback\textbf{∘}}\textsf{\textbf{\textit{γ}}}};
-\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (220,366)  {\textsf{\textbf{\textit{r}}}\textsuperscript{\textsf{\textbf{4}}}{\mfallback\textbf{∘}}\textsf{\textbf{\textit{γ}}}};
-\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (380,272)  {\textsf{\textbf{\textit{r}}}\textsuperscript{\textsf{\textbf{5}}}{\mfallback\textbf{∘}}\textsf{\textbf{\textit{γ}}}};
-\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (356,114)  {\textsf{\textbf{\textit{γ}}}};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (222,29.5)  {\textsf{\textbf{\textit{r}}}{\mfallback\textbf{∘}}\fr\textbf{\textit{γ}}};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (51,114)   {\textsf{\textbf{\textit{r}}}\raisebox{9pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{2}}}{\mfallback\textbf{∘}}\fr\textbf{\textit{γ}}};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (45,266)   {\textsf{\textbf{\textit{r}}}\raisebox{9pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{3}}}{\mfallback\textbf{∘}}\fr\textbf{\textit{γ}}};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (220,366)  {\textsf{\textbf{\textit{r}}}\raisebox{9pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{4}}}{\mfallback\textbf{∘}}\fr\textbf{\textit{γ}}};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (380,272)  {\textsf{\textbf{\textit{r}}}\raisebox{9pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{5}}}{\mfallback\textbf{∘}}\fr\textbf{\textit{γ}}};
+\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (356,114)  {\fr\textbf{\textit{γ}}};
 \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (382,202)  {\textsf{\textbf{\textit{p}}}};
 \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (541,118)  {\textsf{\textbf{\textit{h}}}};
 \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (728,176)  {\textsf{\textbf{\textit{X}}}};

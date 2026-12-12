@@ -3,6 +3,7 @@
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
+\usepackage{contour}
 \usetikzlibrary{arrows.meta}
 \input{../_symbols/symbols.tex}
 % 34.1 角标标定（源图实测：下标/底字 0.65–0.72em、下沉 0.32em；R^w 上标 0.85em、抬 0.45em）
@@ -16,7 +17,7 @@
 % ================= labels (top layer, white backing) =================
 \begin{pgfonlayer}{labels}
   \node[inner sep=1.5pt, fill=white, font=\fontsize{33}{40}\selectfont] at (193.8,149) {\FSubA{\SBfIt{x}}{\hspace*{-2.5pt}\raisebox{-0.5pt}{\SBf{0}}}};
-  \node[inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (255,202) {\SBfIt{U}};
+  \node[inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (255,202) {\contourlength{0.7pt}\contour{black}{\SBfIt{U}}};
   \node[inner sep=1.5pt, fill=white, font=\fontsize{42}{50}\selectfont] at (43,276) {\SBfIt{x}};
   \node[inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (453,99) {\SBfIt{F}};
   \node[inner sep=1.5pt, fill=none, font=\fontsize{31}{37}\selectfont] at (679,139) {\SBfIt{F}\SBf{(}\SBfIt{U}\SBf{)}};
@@ -50,7 +51,9 @@
 \draw[line width=4.5] (552,662) -- (1104,662);
 
 % ================= X arc and U end marks
-\draw[line width=7] ([shift={(286,613)}]234.3:444) arc[start angle=234.3, end angle=279.2, radius=444];
+\draw[line width=3.4] ([shift={(286,613)}]234.3:444) arc[start angle=234.3, end angle=247.9, radius=444];
+\draw[line width=7.5] ([shift={(286,613)}]245.5:444) arc[start angle=245.5, end angle=270.6, radius=444];
+\draw[line width=3.4] ([shift={(286,613)}]268.2:444) arc[start angle=268.2, end angle=279.2, radius=444];
 \draw[line width=5] ([shift={(119,201)}]120:19) arc[start angle=120, end angle=240, radius=19];
 \draw[line width=5] ([shift={(272,169)}]-80:19) arc[start angle=-80, end angle=80, radius=19];
 
@@ -62,7 +65,7 @@
 % ================= arrows
 \draw[line width=4.5, -{Triangle[length=18,width=14]}] (405,130) .. controls (445,112) and (475,112) .. (505,122);
 \draw[line width=4.5, -{Triangle[length=18,width=14]}] (810,590) .. controls (806,608) and (806,620) .. (810,635);
-\draw[line width=4.5, -{Triangle[length=16,width=12]}] (690,352) .. controls (720,346) and (745,339) .. (768,334);
+\draw[line width=4.5, -{Triangle[length=22,width=17]}] (690,352) .. controls (720,346) and (745,339) .. (768,334);
 
 % ================= pin canvas
 \pgfresetboundingbox
