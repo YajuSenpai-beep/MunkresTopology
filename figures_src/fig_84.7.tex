@@ -24,7 +24,10 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newfontfamily\fr{DejaVu Serif}
+\newfontfamily\greekgamma{FreeSans}
 \usepackage{tikz}
+\usepackage{bm}
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
@@ -68,20 +71,20 @@
   \draw[line width=4.3pt] (311,531) circle (13.9);
 
   % ---- 箭头 9 枚（显式实心三角，长 19、底宽 18） ----
-  \fill (169,451) -- (148.0,449.5) -- (156.9,433.8) -- cycle;
-  \fill (353,553) -- (332.0,551.5) -- (340.9,535.8) -- cycle;
-  \fill (489,629) -- (468.0,627.5) -- (476.9,611.8) -- cycle;
-  \fill (417,188) -- (436.9,181.3) -- (434.8,199.2) -- cycle;
-  \fill (629,340) -- (634.2,319.6) -- (648.0,331.1) -- cycle;
-  \fill (661,146) -- (642.2,136.6) -- (656.4,125.5) -- cycle;
-  \fill (180,287) -- (188.9,268.0) -- (200.4,281.8) -- cycle;
-  \fill (704,493) -- (683.3,496.6) -- (688.1,479.2) -- cycle;
-  \fill (701,598) -- (689.5,615.6) -- (680.1,600.3) -- cycle;
+\fill (169.00,451.00) -- (148.00,449.50) -- (156.90,433.80) -- cycle;
+\fill (363.00,561.00) -- (342.00,559.50) -- (350.90,543.80) -- cycle;
+\fill (497.00,637.00) -- (476.00,635.50) -- (484.90,619.80) -- cycle;
+\fill (417.00,188.00) -- (436.90,181.30) -- (434.80,199.20) -- cycle;
+\fill (629.00,340.00) -- (634.20,319.60) -- (648.00,331.10) -- cycle;
+\fill (661.00,146.00) -- (642.20,136.60) -- (656.40,125.50) -- cycle;
+\fill (180.00,287.00) -- (188.90,268.00) -- (200.40,281.80) -- cycle;
+\fill (704.00,493.00) -- (683.30,496.60) -- (688.10,479.20) -- cycle;
+\fill (701.00,598.00) -- (689.50,615.60) -- (680.10,600.30) -- cycle;
 
   % ---- 标签（15 个，每标签一个节点；3–4px 白晕） ----
   \node[anchor=center, inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (577.5,41) {\textsf{\textbf{\textit{x}}}\raisebox{-11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{0}}}};
-  \node[anchor=center, inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (447.5,231.5) {\textsf{\textbf{\textit{γ}}}\raisebox{-11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{0}}}};
-  \node[anchor=center, inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (678.5,340) {\textsf{\textbf{\textit{γ}}}\raisebox{-11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center, inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (447.5,231.5) {{\greekgamma\textbf{\textit{γ}}}\raisebox{-11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{0}}}};
+  \node[anchor=center, inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (678.5,340) {{\greekgamma\textbf{\textit{γ}}}\raisebox{-11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{1}}}};
   \node[anchor=center, inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (215,372.5) {\textsf{\textbf{\textit{D}}}\raisebox{-11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{1}}}};
   \node[anchor=center, inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (365,454) {\textsf{\textbf{\textit{D}}}\raisebox{-11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{2}}}};
   \node[anchor=center, inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (532.5,551) {\textsf{\textbf{\textit{D}}}\raisebox{-11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{3}}}};
