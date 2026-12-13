@@ -1,96 +1,110 @@
-\documentclass[12pt]{standalone}
+% fig_74.6 — two-square edge scheme and half-twisted (Moebius) paper strip
+% Canvas: 1132 x 301 pt, 1 pt = 1 px, origin top-left, y down.
+% Geometry follows spec/spec.json (R0 re-measured 2026-12-13).
+% The visible paper boundary has exactly one occlusion gap LF--V; it is NOT bridged.
+\documentclass[tikz,border=0pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{TeX Gyre Heros}
-\newfontfamily\mfallback{DejaVu Sans}
+\newfontfamily\figfont{Arial}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round]
+% pin the canvas (1132 x 301 pt)
+\path[use as bounding box] (0,0) rectangle (1132,301);
 
-  %% ════ 排线（阴影线族）════
-  % hatch region: left square interior  dir=/ slope=-1.00  spacing=18.5  phase=99.9
-  \begin{scope}
-    \clip (61.5,45.5) rectangle (261.5,249.5);
-    \foreach \k in {0,...,24} {
-      \draw[line width=3.0pt] ({99.9+18.5*\k},0) -- ({-200.1+18.5*\k},300);
-    }
-  \end{scope}
-  % hatch region: band top surface  dir=/ slope=-1.00  spacing=18.5  phase=811.2
-  \begin{scope}
-    \clip (756,92) .. controls (866,39.9) and (976,35.1) .. (1086,65)
-          -- (1086,72)
-          .. controls (1055.7,72.6) and (1025.3,112.2) .. (995,98.5)
-          .. controls (938.3,96.6) and (876.7,98.5) .. (815,118)
-          .. controls (795.3,108) and (775.7,100.2) .. (756,93) --cycle;
-    \foreach \k in {0,...,24} {
-      \draw[line width=3.0pt] ({811.2+18.5*\k},0) -- ({511.2+18.5*\k},300);
-    }
-  \end{scope}
+% ---------------------------------------------------------------- left square hatch
+% '/' family: x+y = 6.6 (mod 18.5), horizontal spacing 18.5 px, stroke 3.0 pt
+\begin{scope}
+  \clip (60,44.5) rectangle (262,250);
+  \foreach \k in {5,...,28} {%
+    \pgfmathsetmacro{\c}{6.6+18.5*\k}%
+    \draw[line width=3.0pt] (0,\c) -- (1132,{\c-1132});
+  }
+\end{scope}
 
-  %% ════ 两个正方形（各一条闭合命令）════
-  % square_count 2
-  \draw[line width=5.0pt] (61,45) -- (262,45) -- (262,250) -- (61,250) --cycle;
-  \draw[line width=5.0pt] (354,45) -- (555,45) -- (555,249) -- (354,249) --cycle;
+% ---------------------------------------------------------------- band printed-face hatch
+% lens bounded by upper_edge (above) and the fold/inner-edge centerline (below); closes at fold_left and TR.
+% '/' family: x+y = 16.2 (mod 18.5), horizontal spacing 18.5 px, stroke 3.0 pt
+\begin{scope}
+  \clip (760,94)
+    .. controls (815.809,59.874) and (883.095,47.425) .. (948,46)
+    .. controls (994.139,44.987) and (1040.328,53.126) .. (1085,63.5)
+    .. controls (1065.000,74.000) and (1040.000,88.000) .. (1019,98)
+    .. controls (1012.000,96.000) and (1000.000,95.000) .. (980,95)
+    .. controls (930.000,94.000) and (868.000,102.000) .. (830,121)
+    .. controls (825.000,119.000) and (804.000,112.000) .. (760,94) --cycle;
+  \foreach \k in {45,...,62} {%
+    \pgfmathsetmacro{\c}{16.2+18.5*\k}%
+    \draw[line width=3.0pt] (0,\c) -- (1132,{\c-1132});
+  }
+\end{scope}
 
-  %% ════ 麦比乌斯带 ════
-  % band_count 1
-  % 外轮廓：上缘 → 右端 → 下缘 → 自由端折线（直线，实测近直）→ 上表面左缘 → 回到左端尖角
-  \draw[line width=5.0pt] (756,92) .. controls (866,39.9) and (976,35.1) .. (1086,65)
-        -- (1086,133)
-        .. controls (1018.7,148.6) and (951.3,143.3) .. (884,139)
-        -- (815,118)
-        .. controls (795.3,108) and (775.7,100.2) .. (756,92) --cycle;
-  % 上表面右缘（排线下边界，815,118 起）
-  \draw[line width=5.0pt] (815,118)
-        .. controls (900,99) and (1000,82) .. (1086,72);
-  % 左端面竖边（自由端）
-  \draw[line width=5.0pt] (756,92) -- (756,169);
-  % 内部隐藏近缘，左端自由（931,126），右端并入上表面右缘
-  \draw[line width=5.0pt] (931,126) .. controls (959,123.1) and (987,115.2) .. (1015,101);
-  % 隐藏下缘，右端自由（859,156）
-  \draw[line width=5.0pt] (757,168) .. controls (800,162) and (835,158) .. (859,156);
+% ---------------------------------------------------------------- two squares
+\draw[line width=5.0pt] (60,44.5) rectangle (262,250);
+\draw[line width=5.0pt] (354,44) rectangle (556.5,250);
 
-  %% ════ 等价号 ≈（中方形与带之间，按 canvas 640-662 / 120-131）════
-  \draw[line width=3.0pt] (641,123.0) .. controls (648,120.0) and (655,124.5) .. (662,121.5);
-  \draw[line width=3.0pt] (641,129.5) .. controls (648,126.5) and (655,131.0) .. (662,128.0);
+% ---------------------------------------------------------------- paper strip boundary
+% outer boundary: LF -> BL -> TL -> upper edge -> TR -> BR -> big arc -> V -> fold_left
+% one path: TL/TR/BR corners are joins (no round-cap nubs); LF stays a round cap
+\draw[line width=5.0pt]
+  (859.5,156.5)
+  .. controls (825.247,160.907) and (790.837,163.978) .. (756.5,167.5)
+  -- (757,94.5)
+  .. controls (758.080,93.980) and (758.976,94.626) .. (760,94)
+  .. controls (815.809,59.874) and (883.095,47.425) .. (948,46)
+  .. controls (994.139,44.987) and (1040.328,53.126) .. (1085,63.5)
+  -- (1085,134)
+  .. controls (1046.923,140.272) and (1008.687,144.993) .. (970,143.5)
+  .. controls (930.000,141.500) and (852.000,131.000) .. (825,119)
+  .. controls (804.000,112.000) and (781.000,97.000) .. (760,94);
 
-  %% ════ 箭头（实心三角，按 canvas 逐支实测：尖端/底边/头宽）════
-  % arrow_count 10
-  % arrow 1 from=- to=- solid
-  \fill (174,45) -- (150,37.6) -- (150,52.4) --cycle;
-  % arrow 2 from=- to=- solid
-  \fill (188,251) -- (164.5,243.5) -- (164.5,258.5) --cycle;
-  % arrow 3 from=- to=- solid
-  \fill (61,94) -- (53,117) -- (69,117) --cycle;
-  % arrow 4 from=- to=- solid
-  \fill (262,96.5) -- (253.5,122) -- (270.5,122) --cycle;
-  % arrow 5 from=- to=- solid
-  \fill (487.5,45) -- (464,36.8) -- (464,53.2) --cycle;
-  % arrow 6 from=- to=- solid
-  \fill (489,249) -- (462,240.6) -- (462,257.4) --cycle;
-  % arrow 7 from=- to=- solid
-  \fill (354,100) -- (345.8,121) -- (362.2,121) --cycle;
-  % arrow 8 from=- to=- solid
-  \fill (555,151.5) -- (546,124) -- (564,124) --cycle;
-  % arrow 9 from=- to=- solid
-  \fill (756,125) -- (748.6,145) -- (763.4,145) --cycle;
-  % arrow 10 from=- to=- solid
-  \fill (1086,96) -- (1079.5,114) -- (1092.5,114) --cycle;
+% fold branch (blue): V(825,119) -> crossing on the inner edge (1019,98), separate strand
+\draw[line width=5.0pt]
+  (830,121)
+  .. controls (868.000,102.000) and (930.000,94.000) .. (980,95)
+  .. controls (1000.000,95.000) and (1012.000,97.000) .. (1019,99.4);
 
-  %% ════ 标签（一个标签 = 一个 node）════
-  % label_count 10
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.5}{38.1}\selectfont] at (160,26)  {\textsf{\textbf{\textit{c}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{31.4}{39.3}\selectfont] at (463,25)  {\textsf{\textbf{\textit{e}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.7}{38.3}\selectfont] at (1114,104){\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.0}{37.5}\selectfont] at (287,137) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{32.0}{40.0}\selectfont] at (577,137) {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{32.9}{41.1}\selectfont] at (26,141)  {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.7}{38.3}\selectfont] at (376,143) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{32.9}{41.1}\selectfont] at (726,142) {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{30.7}{38.3}\selectfont] at (151,283) {\textsf{\textbf{\textit{d}}}};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{29.7}{37.2}\selectfont] at (441,282) {\textsf{\textbf{\textit{f}}}};
+% ---------------------------------------------------------------- short inner-wall edge
+% inner edge (red): free end (931,126) -> crossing (1019,98) -> TR(1085,63.5); continuous
+\draw[line width=5.0pt]
+  (931.00,126.00)
+  .. controls (959.20,115.60) and (996.20,109.70) .. (1019.00,99.50)
+  .. controls (1041.80,89.40) and (1067.30,72.80) .. (1085.00,63.50);
 
-  % 钉死画布 1132 x 301
-  \path[use as bounding box] (0,0) rectangle (1132,301);
+
+% ---------------------------------------------------------------- solid arrowheads
+% tips lie exactly on the edge centre lines; the edge itself is the shaft
+% arrow 1 (left square top c, +x)
+\fill (166,44.5) -- (150,37.5) -- (150,51.5) --cycle;
+% arrow 2 (left square left a, up)
+\fill (60,104) -- (52.6,117) -- (67.4,117) --cycle;
+% arrow 3 (left square right b, up)
+\fill (262,105) -- (253,122) -- (271,122) --cycle;
+% arrow 4 (left square bottom d, +x)
+\fill (186,250) -- (163,242.5) -- (163,257.5) --cycle;
+% arrow 5 (middle square top e, +x)
+\fill (486,44) -- (463,37) -- (463,51) --cycle;
+% arrow 6 (middle square left b, up)
+\fill (354,100) -- (347,121) -- (361,121) --cycle;
+% arrow 7 (middle square right a, down)
+\fill (556.5,146) -- (550,124) -- (563,124) --cycle;
+% arrow 8 (middle square bottom f, +x)
+\fill (482,250) -- (462,242.5) -- (462,257.5) --cycle;
+% arrow 9 (band left end a, up)
+\fill (756,124) -- (748.5,145) -- (763.5,145) --cycle;
+% arrow 10 (band right end b, up)
+\fill (1085,96) -- (1076.5,113.5) -- (1093.5,113.5) --cycle;
+
+% ---------------------------------------------------------------- labels
+\node[inner sep=0pt] at (25.0,137.5) {\figfont\fontsize{31}{31}\selectfont\bfseries a};
+\node[inner sep=0pt] at (285.5,134.5) {\figfont\fontsize{31}{31}\selectfont\bfseries b};
+\node[inner sep=0pt] at (159.5,23.5) {\figfont\fontsize{31}{31}\selectfont\bfseries c};
+\node[inner sep=0pt] at (150.0,279.5) {\figfont\fontsize{31}{31}\selectfont\bfseries d};
+\node[inner sep=0pt] at (373.5,140.0) {\figfont\fontsize{31}{31}\selectfont\bfseries b};
+\node[inner sep=0pt] at (575.0,134.5) {\figfont\fontsize{31}{31}\selectfont\bfseries a};
+\node[inner sep=0pt] at (460.0,22.5) {\figfont\fontsize{31}{31}\selectfont\bfseries e};
+\node[inner sep=0pt] at (440.5,279.0) {\figfont\fontsize{31}{31}\selectfont\bfseries f};
+\node[inner sep=0pt] at (723.5,138.5) {\figfont\fontsize{31}{31}\selectfont\bfseries a};
+\node[inner sep=0pt] at (1110.5,101.5) {\figfont\fontsize{31}{31}\selectfont\bfseries b};
+\node[inner sep=0pt] at (652.0,127.5) {\scalebox{1.38}[0.92]{\figfont\fontsize{31}{31}\selectfont\bfseries ≈}};
 \end{tikzpicture}
 \end{document}
