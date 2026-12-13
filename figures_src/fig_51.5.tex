@@ -3,7 +3,7 @@
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \begin{document}
 \tikzset{
   mydash/.style={line width=3.2pt, dash pattern=on 19.3pt off 13.2pt},
@@ -35,13 +35,14 @@
   \draw (35,169) rectangle (206,337);          % H 的参数方框 I_s x I_t
   \draw (366.5,56) rectangle (543.5,226);      % F 的方框（不排线）
   \draw (364.5,285) rectangle (540.5,450.5);   % G 的方框（全排线）
+  \draw (122,169) -- (122,337);                % 左框内部竖分隔线（源图全高实线）
 
   %% ════ 左方框顶部的 t 轴记号 + 底部的 s 轴延伸 ════
   \draw (35,114) -- (35,169);
   \draw (35,127) -- (55,127);
-  % t 区间上花括号：源图中央有向上小尖（2026-12-10 按 8× 补）
-  \draw (35,152) -- (70,152) -- (78,147) -- (86,152) -- (122,152);
-  \draw (122,152) -- (122,169);
+  % t 区间上花括号：与 15.2 同款 TikZ brace，尖朝上（开口朝下）
+  \draw[decorate, decoration={brace, amplitude=6pt}, line width=4.2pt]
+    (35,152) -- (122,152);
   \draw (206,337) -- (245,337);   % s 轴：底边向右延伸（源 7× 实测 x 206→245, y=337）
 
   %% ════ 水平虚线 t 层（每框 2 条，共 6）════
@@ -113,7 +114,7 @@
 
   %% ════ 同伦中间虚线（每透镜 2 条）════
   \draw[mydash] (742,172) .. controls (765,200) and (812,225) .. (855,237);
-  \draw[mydash] (745,160) .. controls (790,160) and (830,185) .. (858,230);
+  \draw[mydash] (745,160) .. controls (790,145) and (830,162) .. (858,230);
   \draw[mydash] (872,248) .. controls (900,280) and (945,312) .. (982,325);
   \draw[mydash] (870,255) .. controls (872,305) and (925,355) .. (985,330);
 
@@ -122,10 +123,12 @@
   \fill (860.0,145.0) -- (848.7,132.3) -- (864.2,128.5) -- cycle;
   %% dir_fp: 源尖端 src(1415,431) -> canvas(782,240)，方向 21.7°，头长 17 / 宽 15.5
   \fill (782.0,240.0) -- (765.2,242.3) -- (770.7,227.3) -- cycle;
-  %% dir_g : 2026-12-10 移到 g 曲线中段 (940,237)，避开 g 标签白底；方向沿曲线朝左 194.7°，头 15×16
-  \fill (940.0,237.0) -- (956.5,233.1) -- (952.5,248.5) -- cycle;
-  %% dir_gp: 源尖端 src(1668,665) -> canvas(921,367)，方向 -19.9°，头长 16 / 宽 20
-  \fill (921.0,367.0) -- (932.3,354.3) -- (937.8,369.3) -- cycle;
+  %% dir_g : 回源方向（canvas）：沿 g 朝右下，头 15×16（原 12×12 偏小）
+  \draw[line width=4.6pt, -{Triangle[length=15pt, width=16pt]}]
+    (944.0,239.0) -- (962.0,249.0);
+  %% dir_gp: 回源方向（canvas）：沿 g' 朝右上，头 15×16
+  \draw[line width=4.6pt, -{Triangle[length=15pt, width=16pt]}]
+    (904.0,376.0) -- (924.0,368.0);
 
   %% ════ 端点（x0, x1=f(1)=g(0), x2）════
   \fill (733,162) circle (5);
@@ -133,21 +136,19 @@
   \fill (1002,338) circle (4.5);
 
   %% ════ 四个映射箭头 ════
-  \draw[line cap=butt] (87,136) .. controls (160,95) and (270,78) .. (344,80);
-  \draw[line cap=butt] plot[smooth] coordinates {(171,372) (181,376) (191,379) (201,381) (211,384) (221,386) (231,387) (241,388) (251,390) (261,391) (271,393) (281,393) (291,394) (301,395) (311,396) (321,396) (331,396) (341,396) (342,397)};
-  \draw[line cap=butt] (543.5,113.5) .. controls (610,100) and (680,105) .. (744.5,122);
-  \draw[line cap=butt] (540.5,399) .. controls (610,405) and (714,379) .. (750,353);
-  %% 实心三角箭头头（尖端吸附箭杆末端；B 项要求 \fill ... --cycle）
-  \fill (364,80) -- (344,87) -- (344,73) -- cycle;
-  \fill (362,397) -- (343,406) -- (341,392) -- cycle;
-  \fill (755,125) -- (733.9,126.2) -- (737.7,112.8) -- cycle;
-  \fill (766,341) -- (754,359) -- (746,347) -- cycle;
+  \draw (87,136) .. controls (160,95) and (270,78) .. (340.5,80);
+  \draw (171,372) .. controls (230,386) and (300,395) .. (340.5,397);
+  \draw (560,113.5) .. controls (615,100) and (680,105) .. (744.5,122);
+  \draw (557,399) .. controls (615,405) and (714,379) .. (746,354.3);
+  \fill (354.5,80.0) -- (324.3,86.2) -- (324.7,72.2) -- cycle;
+  \fill (354.5,397.0) -- (324.2,402.5) -- (324.9,388.5) -- cycle;
+  \fill (755.0,125.0) -- (724.2,124.1) -- (727.8,110.6) -- cycle;
+  \fill (766.0,341.0) -- (749.9,360.1) -- (742.1,348.5) -- cycle;
 
-  %% ════ s 的下花括号 ════
+%% ════ s 的下花括号 ════
   % s 区间下花括号：源图中央有向下小尖（2026-12-10 按 8× 补）
-  \draw (124,353) .. controls (124,356) and (150,356) .. (160,356)
-                 -- (164,358.5) -- (168,356)
-                 .. controls (178,356) and (205,356) .. (205,353);
+  \draw[decorate, decoration={brace, amplitude=7pt}, line width=4.2pt]
+    (205,356) -- (124,356);
 
   %% ════ 标签（一个标签 = 一个 node；斜体字母、直立撇）════
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (21,132)  {$\mbox{\textsf{\textbf{\textit{t}}}}$};
@@ -156,8 +157,8 @@
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (650,415) {$\mbox{\textsf{\textbf{\textit{G}}}}$};
   \node[anchor=center,inner sep=1pt,font=\fontsize{30}{36}\selectfont] at (874,120) {$\mbox{\textsf{\textbf{\textit{f}}}}$};
   \node[anchor=center,inner sep=1pt,font=\fontsize{30}{36}\selectfont] at (768,262) {\textsf{\textbf{\textit{f}}}{\mfallback\bfseries ′}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (995,250) {$\mbox{\textsf{\textbf{\textit{g}}}}$};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (930,392) {\textsf{\textbf{\textit{g}}}{\mfallback\bfseries ′}};
+  \node[anchor=center,inner sep=1pt,fill=none,font=\fontsize{30}{36}\selectfont] at (995,250) {$\mbox{\textsf{\textbf{\textit{g}}}}$};
+  \node[anchor=center,inner sep=1pt,fill=none,font=\fontsize{30}{36}\selectfont] at (930,394) {\textsf{\textbf{\textit{g}}}{\raisebox{-4pt}{\mfallback\bfseries ′}}};
 
   % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
   \pgfresetboundingbox
