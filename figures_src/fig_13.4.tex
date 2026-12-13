@@ -14,7 +14,7 @@
 %%
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{Arial}
+\setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \begin{document}
@@ -48,7 +48,7 @@
   %% ════ 标签（probe 直接给的 \node 行）════
   %% ⚠ 全部补了 fill=white：文字在最上层，否则与曲线交叉干扰
      \node[anchor=center,inner sep=0pt,font=\fontsize{28.3}{35.4}\selectfont] at (647.5,98.5) {\textsf{\textbf{\textit{x}}}};   % box(636,97,15,17)
-     \node[anchor=center,inner sep=0pt,font=\fontsize{30.3}{37.9}\selectfont] at (695.5,111.0) {\textsf{\textbf{\textit{B}′}}};   % box(682,107,20,22)
+     \node[anchor=center,inner sep=0pt,font=\fontsize{30.3}{37.9}\selectfont] at (695.5,111.0) {\textsf{\textbf{\textit{B}}{\mfallback\bfseries′}}};   % box(682,107,20,22)
      %% ⚠ 这里原本是一个独立的『.』节点（fontsize 42.4）—— 那是 B 的**上标一撇**被
      %%   probe 认成了句点，渲染成一个贴在字母右边的小黑点（用户：『记号错误，还遮住了字母』）。
      %%   已删，改成把撇**直接写进 B 的节点文字**（`B′`）。
@@ -63,7 +63,7 @@
      %%     现在移回 160.3 —— 净空 6.9，与原书 6.69 一致。
      \node[anchor=center,inner sep=0pt,font=\fontsize{30.3}{37.9}\selectfont] at (160.3,136.5) {\textsf{\textbf{\textit{B}}}};   % box(156,132,20,22)
      \node[anchor=center,inner sep=0pt,font=\fontsize{30.3}{37.9}\selectfont] at (843.2,154.1) {\textsf{\textbf{\textit{B}}}};   % box(827,149,20,22)
-     \node[anchor=center,inner sep=0pt,font=\fontsize{30.4}{38.0}\selectfont] at (374.0,154.7) {\textsf{\textbf{\textit{B}′}}};   % box(365,150,21,21)
+     \node[anchor=center,inner sep=0pt,font=\fontsize{30.4}{38.0}\selectfont] at (374.0,154.7) {\textsf{\textbf{\textit{B}}{\mfallback\bfseries′}}};   % box(365,150,21,21)
 
   % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
   \pgfresetboundingbox
