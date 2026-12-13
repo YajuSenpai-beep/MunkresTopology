@@ -56,14 +56,26 @@
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (599.5,588.0) {\textsf{\textbf{\textit{A}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{1}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (153.0,331.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{2}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (330.5,331.0) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{1}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (686.0,330.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{1}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (865.5,332.0) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{2}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (1039.5,333.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{3}}}};
+  % ★ B_1/B_2/B_3 去掉 fill=white（2026-12-14 白底审计）：
+  %   这三个白底矩形分别压住各自圆的顶部弧线（几何墨 1/2/21px；B_3 左缘 1022.8 切掉 3.6px 弧段），
+  %   源图同位置没有白隙——圆弧从字下继续通过。去掉白底即恢复源图。
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (686.0,330.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{1}}}};
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (865.5,332.0) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{2}}}};
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (1039.5,333.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{3}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (404.0,289.5) {\textsf{\textbf{0}}\textsf{\textbf{×}}\textsf{\textbf{1}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (666.0,501.0) {\textsf{\textbf{1}}\textsf{\textbf{×}}\textsf{\textbf{0}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (777.0,855.0) {\textsf{\textbf{\textit{x}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{0}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (529.0,433.5) {$\tilde{\mbox{\textsf{\textbf{\textit{f}}}}}$};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (430.0,388.0) {$\tilde{\mbox{\textsf{\textbf{\textit{g}}}}}$};
+  % ★ f/g 头顶波浪线（2026-12-14 用户要求；按仓库现规范，不用 \tilde）：
+  %   原 \tilde（CMR17, 24.8pt）墨宽仅 7–8px、笔画 1–2px 且发灰；
+  %   源图波浪墨框 16px 宽（笔画约 5–6px，手绘）。坐标取自 canvas 连通域 1:1：
+  %   f 波浪 bbox (521,417)-(536,422)，g bbox (424,370)-(439,376)。
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (526.0,439.3) {\textsf{\textbf{\textit{f}}}};
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (430.0,393.8) {\textsf{\textbf{\textit{g}}}};
+  % 仓库现规范（fig_54.1 L101-104 / fig_54.3 L84-85）：3.4pt 短双控波浪，画在标签之后。
+  % 目标 = 60.1 源图墨框 g 16×7 @(431.5,373)、f 16×6 @(528.5,419.5)；
+  % 圆头半径 1.7pt，故端点跨度取 12.6，墨宽=12.6+3.4≈16；控制点 y±5.5 形成峰/谷。
+  \draw[line width=3.4pt] (522.2,420.0) .. controls (525.6,414.5) and (529.85,425.5) .. (535.8,420.0);
+  \draw[line width=3.4pt] (425.2,373.5) .. controls (428.6,367.5) and (432.85,379.5) .. (438.8,373.5);
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (768.5,681.0) {\textsf{\textbf{\textit{p}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (618.0,916.0) {\textsf{\textbf{\textit{B}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (867.0,917.0) {\textsf{\textbf{\textit{A}}}};

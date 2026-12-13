@@ -5,6 +5,7 @@
 \newfontfamily\fr{DejaVu Serif}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+%% 2026-12-14 agentD：箭头开口杆端帽修正（源图端帽 round；dash 已按线宽补偿）
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
@@ -58,7 +59,7 @@
   %% ════ 直箭头 / 虚线箭头（杆）════
   \draw[line width=5pt] (444,483) -- (530,483);
   \draw[line width=5pt] (880,278) -- (880,341);
-  \draw[line width=5pt, line cap=butt, dash pattern=on 22pt off 10.5pt] (368.5,313.5) .. controls (422.744,271.697) and (486.188,242.104) .. (554,231);
+  \draw[line width=5pt, line cap=round, dash pattern=on 17pt off 15.5pt] (368.5,313.5) .. controls (422.744,271.697) and (486.188,242.104) .. (554,231);
 
   %% ════ 粗杆（β / δ / f∘β）════
   \draw[line width=8pt] (233,460) -- (278,471);

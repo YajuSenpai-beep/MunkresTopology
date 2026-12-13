@@ -4,6 +4,7 @@
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+%% 2026-12-14 agentD：箭头开口杆端帽修正（源图端帽 round；dash 已按线宽补偿）
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round, line width=4.0pt]
 
@@ -73,7 +74,7 @@
                  .. controls (67.6,558) and (31,542) .. (31,519);
 
   %% ════ 映射 p：竖直箭头 ════
-  \draw[line cap=butt] (266.5,408) -- (266.5,486);
+  \draw[line cap=round] (266.5,408) -- (266.5,486);
   \fill (259,486) -- (274,486) -- (266.5,510) --cycle;
 
   % 钉死画布

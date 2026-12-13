@@ -6,6 +6,7 @@
 \newfontfamily\fr{DejaVu Serif}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+%% 2026-12-14 agentD：箭头开口杆端帽修正（源图端帽 round；dash 已按线宽补偿）
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line width=5pt, line cap=round, line join=round]
 
@@ -58,16 +59,16 @@
   %% ════ 左 E：虚线覆盖变换 ════
   % 三条虚线统一按源墨程 on 23 / off 9.5、butt 帽（round 帽会吃掉空长）；相位各自保留
   % k 按源 dash 中心重拟合；划长/间隔按源实测 23/9.5，相位 20.9（源 dash 起点漂移 ±3px）
-  \draw[dashed, line cap=butt, dash pattern=on 23pt off 9.5pt, dash phase=20.9pt]
+  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt, dash phase=20.9pt]
         (136,491) .. controls (76.5,487.0) and (53.1,432.9) .. (47,380)
         .. controls (50.2,340.2) and (63.9,259.4) .. (110,224);
   % h_low：位置按源 dash 中心重拟合，相位 29.5（法向投影 rms 0.4px）
-  \draw[dashed, line cap=butt, dash pattern=on 23pt off 9.5pt, dash phase=29.5pt]
+  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt, dash phase=29.5pt]
         (136,491) .. controls (101.8,478.9) and (97.3,435.8) .. (102,405)
         .. controls (103,392) and (108,384) .. (118,378);
   % h_up：路径按源 dash 中心重拟合（原贝塞尔下段外拱 3–7.5px），改用 51 点 plot 折线；
   % 划长/间隔按源 23/9.5，相位 0（源无规则相位）
-  \draw[dashed, line cap=butt, dash pattern=on 23pt off 9.5pt]
+  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt]
         plot[] coordinates {
       (140.00,198.00) (137.92,196.98) (135.82,196.08) (133.70,195.24) (131.58,194.43) (129.46,193.58)
       (127.37,192.65) (125.30,191.57) (123.28,190.31) (121.31,188.80) (119.40,187.00) (117.50,184.89)

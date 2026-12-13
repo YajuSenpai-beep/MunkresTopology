@@ -31,20 +31,23 @@
   % pi_1(A) x 0  (left)
   \node[anchor=base west, inner sep=0pt, fill=white,
         font=\fontsize{30.8}{37}\selectfont]
-    at (130,542) {\scalebox{0.72}[1]{\mfallback{\textbf{\textit{π}}}}\raisebox{-11.5pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{1}}}\hspace{-0.06em}\textsf{\textbf{(}}\textsf{\textbf{\textit{A}}}\textsf{\textbf{)}}\hspace{0.14em}{\fontsize{40}{48}\selectfont\textsf{\textbf{×}}}\hspace{0.24em}\textsf{\textbf{0}}};
+    at (130,542) {\textsf{\textbf{π}}\raisebox{-11.5pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{1}}}\hspace{-0.06em}\textsf{\textbf{(}}\textsf{\textbf{\textit{A}}}\textsf{\textbf{)}}\hspace{0.14em}{\fontsize{40}{48}\selectfont\textsf{\textbf{×}}}\hspace{0.24em}\textsf{\textbf{0}}};
   % pi_1(A) x 0  (right)
   \node[anchor=base west, inner sep=0pt, fill=white,
         font=\fontsize{30.8}{37}\selectfont]
-    at (799.2,542) {\scalebox{0.72}[1]{\mfallback{\textbf{\textit{π}}}}\hspace*{-3.5pt}\raisebox{-11.0pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{1}}}\hspace{-0.13em}\textsf{\textbf{(}}\textsf{\textbf{\textit{A}}}\textsf{\textbf{)}}\hspace{0.20em}{\fontsize{40}{48}\selectfont\textsf{\textbf{×}}}\hspace{0.20em}\textsf{\textbf{0}}};
+    at (799.2,542) {\textsf{\textbf{π}}\hspace*{-3.5pt}\raisebox{-11.0pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{1}}}\hspace{-0.13em}\textsf{\textbf{(}}\textsf{\textbf{\textit{A}}}\textsf{\textbf{)}}\hspace{0.20em}{\fontsize{40}{48}\selectfont\textsf{\textbf{×}}}\hspace{0.20em}\textsf{\textbf{0}}};
   % b x 0
   \node[anchor=base west, inner sep=0pt, fill=white,
         font=\fontsize{30.8}{37}\selectfont]
     at (1011,487) {\textsf{\textbf{\textit{b}}}\hspace{0.21em}{\fontsize{40}{48}\selectfont\scalebox{1.45}[1]{\textsf{\textbf{×}}}}\hspace{0.12em}\textsf{\textbf{0}}};
 
   %% ================= 框与轴 =================
+  %% 2026-12-14（agent E 返工）：
+  %%   左图竖轴原 (340.5,16.5)--(340.5,525)，下端比下括号横刺低 2.5，
+  %%   5pt 圆端帽又外溢 2.3 ⇒ 交点下方多一个小尾巴。收到 522.5，与下刺底边齐平。
   \draw[line width=4.6pt] (17.5,16.5) rectangle (508.5,502.5);
   \draw[line width=4.6pt] (673,16.5) rectangle (1167,502.5);
-  \draw[line width=4.6pt] (340.5,16.5) -- (340.5,525);
+  \draw[line width=4.6pt] (340.5,16.5) -- (340.5,522.5);
   \draw[line width=4.6pt] (1001.5,16.5) -- (1001.5,502.5);
 
   %% ================= 左图 A：四边形 + 斜线 =================
@@ -95,7 +98,12 @@
 
   % 左图闭区间 [ ]
   \draw[line width=5pt] (83,482.5) -- (68.5,482.5) -- (68.5,523.5) -- (82,523.5);
-  \draw[line width=5pt] (324,483) -- (341,483) (324,522.5) -- (341,522.5);
+  % 右端 "]"：原刺长 17（337.7..320 源图量得约 17.7，但同库 24.2 的括号横刺
+  % 实测 draw 长 8）。用户「线条的突出不能有」——把刺缩到同库约定 8。
+  % 用户 2 次反馈：靠竖轴那一端的 5pt 圆端帽仍外凸。故端点从 340.5 收到
+  % 340.2：圆帽外缘 = 340.2+2.5 = 342.7，比竖轴右缘 342.8 内缩 0.1，
+  % 交点上下无任何外凸墨；圆帽(自由端/靠轴端)保持全图统一的 round 风格。
+  \draw[line width=5pt] (332,483) -- (340.2,483) (332,522.5) -- (340.2,522.5);
 
   % 右图开区间 ( )
   \draw[line width=5pt] (743.5,483.5) arc[start angle=237.6, end angle=121.4, radius=23.7];

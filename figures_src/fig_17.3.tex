@@ -36,10 +36,12 @@
 
   %% ════ 标签（位置 = 原书连通域实测框中心；字符已核过）════
   \node[anchor=center,inner sep=0pt,font=\fontsize{26.1}{32.6}\selectfont] at ( 81.5,130.0) {\textsf{\textbf{\textit{a}}}};
-  % ★ b 用白底：它盖住中央正圆的下缘，形成原书那道"缺口"。
-  %   · 与它上方的实心点**同 x 对齐**（点心 x=160.5）
-  %   · 白底给足 inner sep，**完全遮住**被它盖的那段圆弧（否则弧的端头会露出来）
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{26.1}{32.6}\selectfont] at (160.5,126.5) {\textsf{\textbf{\textit{b}}}};
+  % ★ b 用**圆形**白底（2026-12-14 用户要求；原先 20×23pt 矩形白底过大且方形）。
+  %   圆心/半径按源图实测：源图中央正圆缺失弧段 60.5°–122.0°（0°=+x，90°=+y 向下），
+  %   以 (159.5,126.0) 为圆心、r=14.8pt 的圆恰好切在两端（距 14.5/14.8pt），
+  %   不再遮住点 (160.5,100.5) 或两条内椭圆（最近 29px）。
+  \fill[white] (159.5,126.0) circle (14.8);
+  \node[anchor=center,inner sep=0pt,font=\fontsize{26.1}{32.6}\selectfont] at (160.5,126.5) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,font=\fontsize{26.1}{32.6}\selectfont] at (237.0,129.0) {\textsf{\textbf{\textit{c}}}};
 
   % 钉死画布

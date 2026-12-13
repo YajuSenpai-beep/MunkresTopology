@@ -55,7 +55,8 @@ xelatex 按 `.pdf` 优先于 `.png` 的顺序挑；所以 **PDF 一进 `images\`
 1. **bounding box 就是原图 PNG 的像素框**，六张逐个精确相等
    （如 2.2 是 `(0,0) rectangle (1080,320)`，`images/2.2.png` 正好 1080×320）。
    所以 PDF 顶替 PNG 后**版面尺寸完全不变**。
-2. **依赖**：需要 `fontspec` + `tikz`（标签用 Arial 近似原书那款加重斜体）。
+2. **依赖**：需要 `fontspec` + `tikz`（标签用 **TeX Gyre Heros** 粗斜体；2026-12-14 起全库统一，
+   不再用 Arial。撇号统一 `{\mfallback\bfseries′}`，PDF 为 DejaVuSans-Bold）。
    用 `xelatex` 编，不要用 pdflatex。
 
 ---

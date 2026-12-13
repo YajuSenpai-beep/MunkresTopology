@@ -4,6 +4,7 @@
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+%% 2026-12-14 agentD：箭头开口杆端帽修正（源图端帽 round；dash 已按线宽补偿）
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round, line width=5pt]
 
@@ -37,7 +38,7 @@
 \draw[line cap=butt, dash pattern=on 23pt off 6pt] (157,251) -- (280,296);
 
 %% 虚线 D2（原点经 A2 到 L 上端；末端为实心箭头）
-\draw[line cap=butt, dash pattern=on 23pt off 6pt] (280,296) -- (436.4,114.2);
+\draw[line cap=round, dash pattern=on 18pt off 11pt] (280,296) -- (436.4,114.2);
 \fill (452,96) -- (442.0,119.1) -- (430.7,109.3) -- cycle;
 
 %% 下方水平线

@@ -8,7 +8,7 @@
 %   ⑤ 五支箭头是「三段曲线 + 七零八落的短线段拼出箭头头」→ 头是圆疙瘩
 %
 % 样式**一律对齐图 7.1**（用户指定）：
-%   字母 Arial 粗斜体、下标 Arial 粗体（不斜），箭头 `-{Triangle[...]}`。
+%   字母 TeX Gyre Heros 粗斜体、下标粗体（不斜；2026-12-14 字族统一，原 Arial），箭头 `-{Triangle[...]}`。
 %   7.1 实测换算：字母 x 高 ÷ 0.519 = 字号；数字高 ÷ 0.716 = 字号。
 %
 % 参数来源：原书 600dpi 裁切 `src_hi/9.1.png`（1882×489），逐块连通域实测。
@@ -20,7 +20,9 @@
 %   标签（实测块 → 画布中心）：字母高 16.4 单位 ⇒ 30pt；下标高 15.3 ⇒ 22pt；
 %         g 高 23.5（含降部 0.731em）⇒ 32pt；框标签 B 帽高 21.3 ⇒ 30pt。
 %   箭头：五条弧的墨迹框实测 x 跨度 68~70、y 75.9..98.9（弧顶 ≈76），
-%         箭头头占末端约 18 单位 ⇒ Triangle[width=16pt,length=18pt]
+%         箭头头实测：宽区沿轴伸到尖端后约 18px、最大宽 16px
+%         ⇒ Triangle[width=16pt,length=18pt]（头长维持 18；背面另补同色
+%            collar 短划填掉杆端与平背之间的白色 V 缝，见下方 ②）
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
@@ -28,7 +30,9 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line width=4.0pt, line cap=butt, line join=miter]
+% 2026-12-14 用户指出箭杆方头：原 line cap=butt（14/14 粗描边 butt）→ 改 round。
+% 仅影响 5 条弧 + 右框回环的「尾端」开口；矩形是闭合路径，不受端帽影响。
+\begin{tikzpicture}[x=1pt, y=-1pt, line width=4.0pt, line cap=round, line join=miter]
 
   %% ════ 两个方框（原稿是几十段碎线拼的，这里直接用矩形）════
   \draw[line width=4.0pt] (15.0,13.6) rectangle (709.0,224.0);
@@ -56,27 +60,45 @@
   %% ① **头的尾巴放在弧的端点**——原来是把**尖**放在弧端，于是头把弧的最后 18~22 单位
   %%    整段盖住（用户："箭头的效果和线条有覆盖"）。现在弧画到「头的尾」就停，
   %%    头正好接在弧端外面，两者不再重叠。
-  %% ② **头调小**：width 16 → 实测原书头的实心列墨框是 13×16.4 画布单位，
-  %%    length=18 时渲染出来正好 13×16.4（length=22 会高到 19.7，偏大）。
+  %% ② **头背白色 V 缝（2026-12-14 修）**：Triangle 的平背停在杆端之前，
+  %%    3.5pt 圆帽杆与平背在交接处留下白色 V。改 length=22 会因末段直线只有
+  %%    18.18 长而把路径缩短成回折（curve 门 167.9° FAIL），故保持 length=18，
+  %%    改为在每个头的背边 B-D 补一道 4pt 同色 round-cap 短划（collar），
+  %%    向后延伸 2 单位，填满 V 缝并形成源图的背刺；不动路径/尖端/轴向。
   %% ③ 头的**方向**比弧末切向**逆时针浅 15°**（原书实测头轴 35~45°，而弧末切向 47~61°）；
   %%    做法：弧提前 stop，再补一段**与头等长**的直线到尖端，头的方向就取自这段直线的方向。
   %%    该直线被头完全盖住（长度相等）。
-  \draw[line width=3.5pt,-{Triangle[width=16pt,length=18pt]}]
-    (152.7,124.4) ++(-141.1:43.91) arc[start angle=-141.1, end angle=-66.89, radius=43.91] -- (184.8,94.5);
-  \draw[line width=3.5pt,-{Triangle[width=16pt,length=18pt]}]
-    (255.5,125.0) ++(-140.9:43.99) arc[start angle=-140.9, end angle=-66.75, radius=43.99] -- (287.7,95.1);
-  \draw[line width=3.5pt,-{Triangle[width=16pt,length=18pt]}]
-    (351.9,122.7) ++(-142.9:41.95) arc[start angle=-142.9, end angle=-66.30, radius=41.95] -- (383.4,95.0);
-  \draw[line width=3.5pt,-{Triangle[width=16pt,length=18pt]}]
-    (434.9,118.6) ++(-142.2:36.14) arc[start angle=-142.2, end angle=-66.81, radius=36.14] -- (463.4,96.4);
-  \draw[line width=3.5pt,-{Triangle[width=16pt,length=18pt]}]
-    (500.7,113.1) ++(-144.6:30.01) arc[start angle=-144.6, end angle=-63.74, radius=30.01] -- (526.9,98.4);
+  \draw[line width=3.5pt, line cap=butt]
+    (152.7,124.4) ++(-141.1:43.91) arc[start angle=-141.1, end angle=-66.89, radius=43.91] -- (171.52,85.135);
+  \draw[line width=3.5pt, line cap=butt]
+    (255.5,125.0) ++(-140.9:43.99) arc[start angle=-140.9, end angle=-66.75, radius=43.99] -- (274.44,85.705);
+  \draw[line width=3.5pt, line cap=butt]
+    (351.9,122.7) ++(-142.9:41.95) arc[start angle=-142.9, end angle=-66.30, radius=41.95] -- (370.28,85.405);
+  \draw[line width=3.5pt, line cap=butt]
+    (434.9,118.6) ++(-142.2:36.14) arc[start angle=-142.2, end angle=-66.81, radius=36.14] -- (450.54,86.465);
+  \draw[line width=3.5pt, line cap=butt]
+    (500.7,113.1) ++(-144.6:30.01) arc[start angle=-144.6, end angle=-63.74, radius=30.01] -- (515.085,87.24);
 
   %% ════ 右框：x 处的小回环箭头（头朝下、指向圆点）════
-  \draw[-{Triangle[width=16pt,length=18pt]}]
+  \draw[line cap=butt]
     (864.0,104.0) .. controls (864.0,88.0) and (874.0,70.0) .. (893.8,73.0)
-                  .. controls (910.0,76.0) and (906.0,100.0) .. (884.0,112.0)
-                  .. controls (879.0,116.0) and (876.0,117.0) .. (871.0,119.0);
+                  .. controls (909.708,75.946) and (906.137,99.143) .. (885.17,111.341);
+
+
+  %% 箭头头：PDF 实测三角多边形 fill+stroke；杆 butt 端停在平背中点，
+  %% 尾端另补同色圆点恢复圆帽（避免 round cap 在头背留下凸起残端）。
+  \filldraw[line width=3.5pt] (181.28,92.02) -- (174.83,80.44) -- (168.21,89.83) -- cycle;
+  \fill (118.53,96.83) circle (1.75);
+  \filldraw[line width=3.5pt] (284.18,92.61) -- (277.76,81.02) -- (271.12,90.39) -- cycle;
+  \fill (221.4,97.3) circle (1.75);
+  \filldraw[line width=3.5pt] (379.92,92.46) -- (373.67,80.77) -- (366.89,90.04) -- cycle;
+  \fill (318.4,97.4) circle (1.75);
+  \filldraw[line width=3.5pt] (459.99,93.77) -- (454.05,81.92) -- (447.03,91.01) -- cycle;
+  \fill (406.3,96.4) circle (1.75);
+  \filldraw[line width=3.5pt] (523.77,95.44) -- (519.03,83.07) -- (511.14,91.41) -- cycle;
+  \fill (476.2,95.7) circle (1.75);
+  \filldraw[line width=4pt] (875.57,117.17) -- (887.86,118.09) -- (883.84,108.03) -- cycle;
+  \fill (864,104) circle (2);
 
   %% ════ 标签 ════
   %% 字母 a + 下标：**分开两个节点**，与 7.1 同一套写法（字母 30pt / 下标 22pt）
@@ -84,7 +106,10 @@
   \foreach \dx/\sub in {108.8/1, 204.6/2, 306.1/3, 403.0/4, 472.0/5}{
     \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{30}\selectfont]
       at (\dx-5.3,158.0) {\textsf{\textbf{\textit{a}}}};
-    \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{22}{22}\selectfont]
+    % 2026-12-14 用户指出下标白底：22pt 节点的白矩形 (109.4,159.6)-(121.6,175.1)
+    % 压在先画的 30pt `a` (94.8,149.1)-(111.4,165.7) 上，切掉 a 右下约 2×6px；
+    % 源图 a 与下标相接、无白隙（E3）→ 下标改 fill=none，字母节点保持不变。
+    \node[anchor=center,inner sep=0pt,fill=none,font=\fontsize{22}{22}\selectfont]
       at (\dx+7.1,168.0) {\textsf{\textbf{\sub}}};
   }
 

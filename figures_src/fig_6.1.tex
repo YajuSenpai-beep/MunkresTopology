@@ -20,6 +20,7 @@
 \usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+%% 2026-12-14 agentD：箭头开口杆端帽修正（源图端帽 round；dash 已按线宽补偿）
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line width=3.0pt, line cap=butt, line join=miter]
   %% ════ 标签（probe 直接给的 \node 行）════
@@ -83,11 +84,11 @@
   %% 原稿把头描成了两根倒刺 + 一坨糊块（prims2 没把实心三角识别成 fill），
   %% 这里改用 TikZ 标准箭头 Tip（arrows.meta 的 Triangle），尺寸按原书墨迹剖面量的：
   %%   头宽 14pt、头长 21pt。
-  \draw[line width=4.0pt,-{Triangle[width=14pt,length=21pt]}] (190.0,131.0) -- (190.0,207.0);
-  \draw[line width=4.0pt,-{Triangle[width=14pt,length=21pt]}] (357.0,134.0) -- (357.0,205.0);
+  \draw[line width=4.0pt,line cap=round,-{Triangle[width=14pt,length=21pt]}] (190.0,131.0) -- (190.0,207.0);
+  \draw[line width=4.0pt,line cap=round,-{Triangle[width=14pt,length=21pt]}] (357.0,134.0) -- (357.0,205.0);
   %% ★ 每支箭头**一条整线**（端到端），头在远端 —— 两条线真的相交 ⇒ 交点自然实、线自然直
-  \draw[line width=3.6pt,-{Triangle[width=14pt,length=21pt]}] (751.0,139.0) -- (856.0,210.0);
-  \draw[line width=3.6pt,-{Triangle[width=14pt,length=21pt]}] (857.0,135.0) -- (735.5,209.0);
+  \draw[line width=3.6pt,line cap=round,-{Triangle[width=14pt,length=21pt]}] (751.0,139.0) -- (856.0,210.0);
+  \draw[line width=3.6pt,line cap=round,-{Triangle[width=14pt,length=21pt]}] (857.0,135.0) -- (735.5,209.0);
 
   %% ════ 四个闭合圈 ════
   %% 旧稿每个圈是「多段贝塞尔 + 若干直线段」拼的，粗糙来自两处：
