@@ -56,16 +56,18 @@
   \draw[line width=5.4pt] (250,380) .. controls (262,393) and (276,403) .. (280,406);
 
   % ---- 5 条直线同伦段 + 实心箭头头（方向 f->g）----
-  \draw[line width=4.8pt] (199,192) -- (370.5,323);
-  \fill (305,271.6) -- (292,270.4) -- (300.5,259.3) -- cycle;
-  \draw[line width=4.8pt] (92,260) -- (366.6,372);
-  \fill (217.9,310.8) -- (205.1,313.2) -- (210.4,300.2) -- cycle;
-  \draw[line width=4.8pt] (321,151) -- (403,323);
-  \fill (364.2,240.8) -- (353.2,233.9) -- (365.8,227.8) -- cycle;
-  \draw[line width=4.8pt] (409,180) -- (462,301);
-  \fill (426,216.9) -- (415.2,209.6) -- (428,204) -- cycle;
-  \draw[line width=4.8pt] (171,398) -- (231,401);
-  \fill (208.5,398.4) -- (197.2,404.8) -- (197.9,390.8) -- cycle;
+  % 直线端点取直线与对应曲线中心线的精确交点（圆帽半径 2.4pt < 轮廓半宽 2.7pt，不外探）
+  % 箭头为关于线段中心线左右对称的三角形：W=14.8pt、L=16.0pt，尖端沿线段方向（f->g）
+  \draw[line width=4.8pt] (199,192) -- (370.5,323);  % S1: f(x)->g(x)
+  \fill (307.32,274.74) -- (290.11,270.91) -- (299.09,259.14) -- cycle;  % S1 tip(307.32,274.74) base(294.60,265.02)
+  \draw[line width=4.8pt] (91.85,259.94) -- (363.11,370.57);  % S2: 左轮廓->右下轮廓
+  \fill (221.45,312.80) -- (203.84,313.61) -- (209.43,299.90) -- cycle;  % S2 tip(221.45,312.80) base(206.63,306.75)
+  \draw[line width=4.8pt] (322.93,155.05) -- (401.62,320.11);  % S3: 上 f 轮廓->右下轮廓
+  \fill (365.54,244.43) -- (351.98,233.17) -- (365.33,226.80) -- cycle;  % S3 tip(365.54,244.43) base(358.65,229.98)
+  \draw[line width=4.8pt] (410.64,183.75) -- (460.67,297.95);  % S4: 上 f 轮廓->右 g 轮廓
+  \fill (426.57,220.12) -- (413.38,208.43) -- (426.93,202.50) -- cycle;  % S4 tip(426.57,220.12) base(420.15,205.46)
+  \draw[line width=4.8pt] (164.49,397.67) -- (233.86,401.14);  % S5: 左下轮廓->底部轮廓
+  \fill (212.75,400.09) -- (196.40,406.68) -- (197.14,391.90) -- cycle;  % S5 tip(212.75,400.09) base(196.77,399.29)
 
   % ---- 标记点 ----
   \fill (199,192) circle (6.8);
@@ -73,13 +75,13 @@
   \fill (455.5,195) circle (6.8);
   \fill (250,380) circle (6.8);
 
-  % ---- 标签（一个标签一个 node；字母斜体，数字/括号直立）----
-  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (368,107) {\textit{f}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (477,328) {\textit{g}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (202.5,163) {\textit{f}(\textit{x})};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (402.5,350.5) {\textit{g}(\textit{x})};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (468.5,177) {\textit{x}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\sffamily\bfseries 1}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (277,431) {\textit{x}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\sffamily\bfseries 0}};
+  % ---- 标签（一个标签一个 node；字母斜体，数字/括号直立；源图标签均在空白处，不加白底）----
+  \node[anchor=center,inner sep=0pt,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (368,107) {\textit{f}};
+  \node[anchor=center,inner sep=0pt,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (477,328) {\textit{g}};
+  \node[anchor=center,inner sep=0pt,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (202.5,163) {\textit{f}(\textit{x})};
+  \node[anchor=center,inner sep=0pt,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (402.5,350.5) {\textit{g}(\textit{x})};
+  \node[anchor=center,inner sep=0pt,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (468.5,177) {\textit{x}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\sffamily\bfseries 1}};
+  \node[anchor=center,inner sep=0pt,font=\sffamily\bfseries\fontsize{31.5}{37}\selectfont] at (277,431) {\textit{x}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\sffamily\bfseries 0}};
 
   % 画布钉死
   \pgfresetboundingbox

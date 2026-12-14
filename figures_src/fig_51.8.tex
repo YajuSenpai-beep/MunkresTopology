@@ -13,7 +13,7 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{34}\selectfont] at (487,27) {$\textsf{\textbf{\textit{f}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (126,130) {$\textsf{\textbf{\textit{u}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (443,425) {$\textsf{\textbf{\textit{s}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (420,247) {$\text{\herosls\textbf{\textit{u}}}\text{\herosls\textbf{=}}\text{\herosls\textbf{(}}\text{\herosls\textbf{\textit{i}}}\text{\herosls\textbf{*}}\overline{\textsf{\textbf{\textit{i}}}}\text{\herosls\textbf{)}}\text{\herosls\textbf{(}}\text{\herosls\textbf{\textit{s}}}\text{\herosls\textbf{)}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (420,247) {$\text{\herosls\textbf{\textit{u}}}\text{\herosls\textbf{=}}\text{\herosls\textbf{(}}\text{\herosls\textbf{\textit{i}}}\text{\herosls\textbf{*}}\textsf{\textbf{\textit{i}}}\text{\herosls\textbf{)}}\text{\herosls\textbf{(}}\text{\herosls\textbf{\textit{s}}}\text{\herosls\textbf{)}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (247,459) {$\text{\herosls\textbf{\textit{u}}}\text{\herosls\textbf{=}}\text{\herosls\textbf{\textit{e}}}_{\scalebox{0.8}{\textsf{\textbf{0}}}}\text{\herosls\textbf{(}}\text{\herosls\textbf{\textit{s}}}\text{\herosls\textbf{)}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (883,307) {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{0}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (1110,220) {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{1}}}$};
@@ -62,9 +62,11 @@
   \fill (879,272) circle (7.5);
   \fill (1096,186) circle (7.4);
 
-  %% thick square macron over the i in u=(i*ibar)(s): source 12x5 at y232-236,
-  %% drawn as a butt/square rule (filled rect) so the formula body baseline is untouched
-  \fill (426,232) rectangle (437,236.8);
+  %% thick square macron over the i in u=(i*ibar)(s):
+  %% 2026-12-14：原 426..437 × 232..236.8 压在 i 点上（间距 0）且偏左约 1.3bp；
+  %% 按源图（bar 居中于 i 墨迹 bbox，与 i 点间隙约 2.5 tex）改为 425.7..436.7 × 228.6..233.4，
+  %% 并去掉文本里的 \overline，只保留这一条实心横杠
+  \fill (425.7,228.6) rectangle (436.7,233.4);
 
   %% solid triangle arrowheads (tip -- back-left -- back-right)
   \fill (176,272) -- (171.5,301.1) -- (155.4,293.0) -- cycle;

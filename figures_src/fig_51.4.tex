@@ -53,13 +53,13 @@
   \fill[white] (239,384) circle (8);
   \draw[line width=3.5] (239,384) circle (6.75);
 
-  %% 箭头（贴曲线，实心三角，头长 15）
-  \draw[-{Triangle[length=15,width=10]}, line width=0.4] (307,71.2) -- (293,61.4);   % g 沿拱向左上（随新拱形）
-  \draw[-{Triangle[length=15,width=10]}, line width=0.4] (310,237.7) -- (296,232.4);   % f 沿圆顶向左上
-  \draw[-{Triangle[length=15,width=10]}, line width=0.4] (336.6,513.8) -- (324,521.9); % h 沿圆底向左下
+  %% 箭头（沿曲线中心线重描同宽弧段，实心三角；头长 19、头宽 15 按 src_hi 600dpi 量测 L≈35px W≈27px）
+  \draw[line width=5, -{Triangle[length=19,width=15]}] (308.96,72.79) arc[start angle=294.97, end angle=287.81, x radius=162, y radius=288.48];   % g 沿拱向左上
+  \draw[line width=5, -{Triangle[length=19,width=15]}] (304.00,235.61) arc[start angle=293.65, end angle=285.52, radius=162];   % f 沿圆顶向左上
+  \draw[line width=5, -{Triangle[length=19,width=15]}] (333.88,515.31) arc[start angle=54.15, end angle=62.28, radius=162];     % h 沿圆底向左下
 
   %% 标签（最后画，白底遮线）
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{28}{34}\selectfont] at (318,60) {\textsf{\textbf{\textit{g}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{28}{34}\selectfont] at (325.7,58.0) {\textsf{\textbf{\textit{g}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (294,258) {\textsf{\textbf{\textit{f}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (316,496) {\textsf{\textbf{\textit{h}}}};
 

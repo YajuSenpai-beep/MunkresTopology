@@ -42,6 +42,12 @@
     }
   \end{scope}
 
+  % ════════ x×x 引线（hatch 之上、结构线之下；白色光晕只挖斜线，不擦边界/中线/圆点）════════
+  \draw[white,line width=9.5pt,-{Stealth[length=23.7pt,width=20.3pt,inset=2.5pt]}]
+    (167,456) .. controls (220,452) and (287,475) .. (299,501);
+  \draw[-{Stealth[length=18.7pt,width=15.3pt,inset=2.5pt]},line width=4.5pt]
+    (167,456) .. controls (220,452) and (287,475) .. (299,501);
+
   % ════════ 带边界（描边）════════
   \draw[line width=5pt]
     (59.5,112)
@@ -80,15 +86,13 @@
   \fill (309.5,771) circle (8pt);
 
   % ════════ 箭头 ════════
-  \draw[-{Stealth[length=17pt,width=14pt,inset=2.5pt]},line width=4.5pt]
+  % 2026-12-14：箭头头 17×14→22×18→18.7×15.3（22×18 的 85%）；x×x 引线改为先平后陡落入点（避开与斜线填充≈45°平行）
+  \draw[-{Stealth[length=18.7pt,width=15.3pt,inset=2.5pt]},line width=4.5pt]
     (244,28) .. controls (285,27) and (300,36) .. (309,48);
-  \draw[-{Stealth[length=17pt,width=14pt,inset=2.5pt]},line width=4.5pt]
+  \draw[-{Stealth[length=18.7pt,width=15.3pt,inset=2.5pt]},line width=4.5pt]
     (847,52) .. controls (820,43) and (785,44) .. (771,50);
-  \draw[-{Stealth[length=17pt,width=14pt,inset=2.5pt]},line width=4.5pt]
+  \draw[-{Stealth[length=18.7pt,width=15.3pt,inset=2.5pt]},line width=4.5pt]
     (243,259) .. controls (285,263) and (306,290) .. (307,324);
-  \draw[-{Stealth[length=17pt,width=14pt,inset=2.5pt]},line width=4.5pt]
-    (167,456) .. controls (195,450) and (225,447) .. (238,452)
-              .. controls (252,458) and (285,492) .. (299,504);
 
   % ════════ 标签（最上层，白底）════════
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]

@@ -46,8 +46,12 @@
      %% ★ 2026-10-09：分数**合成一个 node**（`\shortstack` 分子/分数线/分母），
      %%   不再"分子一个 node + 分数线一条 \draw + 分母一个 node"三件手摆（同 18.4 的 ¼）。
      %%   锚点 = 原书整组墨迹框中心；分数线用 `\rule` 写死 68×4.5pt（原书 68×5 @(497,122)）。
+     %% ★ 2026-12-14（用户：分数线太短）：分数线加长并右移，端点对齐高清源图
+     %%   `figpipe/src_hi/18.3.png` 的 x=899..1023（1046×821 帧，长 124px；原 898.35..1020.77 = 122.42px）。
+     %%   68×4.5pt → `\hspace*{1.6pt}\rule{69pt}{4.5pt}`（\shortstack 行居中 ⇒ 净右移 0.8pt：
+     %%   左端 +0.65px、右端 +2.35px）；厚度 4.5pt、行距及其余墨迹不变。
      \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31.0}{38.7}\selectfont] at (533.0,129.5)
-        {\textsf{\textbf{\shortstack{\textit{x}\\[3pt]\rule{68pt}{4.5pt}\\[3.4pt]1\hspace{5pt}\raisebox{-1.0pt}{\fontsize{27.5}{33.0}\selectfont\textsf{\textbf{−}}}\hspace{5pt}\textit{x}\hspace{3pt}\raisebox{10.5pt}{\fontsize{24.7}{30.0}\selectfont\textsf{\textbf{2}}}}}}};
+        {\textsf{\textbf{\shortstack{\textit{x}\\[3pt]\hspace*{1.6pt}\rule{69pt}{4.5pt}\\[3.4pt]1\hspace{5pt}\raisebox{-1.0pt}{\fontsize{27.5}{33.0}\selectfont\textsf{\textbf{−}}}\hspace{5pt}\textit{x}\hspace{3pt}\raisebox{10.5pt}{\fontsize{24.7}{30.0}\selectfont\textsf{\textbf{2}}}}}}};
 
   % 钉死画布（与原稿同尺寸 ⇒ 长宽比不变，书里 \includegraphics[width=0.42\linewidth] 不变）
   \pgfresetboundingbox
