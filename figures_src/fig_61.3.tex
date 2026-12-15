@@ -23,19 +23,19 @@
   %% ── 三个圆：两个球面 + S^1（解析圆）──
   \draw (530.6,162.4) circle (144.5);
   \draw (993.7,163.3) circle (144.5);
-  \draw (216.2,389.2) circle (71.3);
+  \draw (214.1,389.0) ellipse [x radius=67.8, y radius=68.5];
 
   % ── 球面赤道（透视大圆前弧；按 canvas 骨架重拟合，plot[smooth]）──
   \draw plot[smooth] coordinates {
-      (392.0,141.0) (401.3,148.3) (409.8,156.8) (419.1,164.4) (429.6,170.3) (440.4,175.4) (451.4,180.2)
-      (462.6,184.4) (474.1,187.9) (485.7,190.8) (497.5,193.1) (509.1,195.6) (521.0,197.2) (532.9,198.0)
-      (544.8,199.4) (556.8,199.8) (568.8,199.8) (580.8,199.7) (592.7,198.6) (604.7,197.4) (616.5,195.5)
-      (628.2,193.0) (639.7,189.6) (650.8,185.2) (661.3,179.3) (670.0,174.0)};
+      (392.0,142.0) (401.3,149.3) (409.8,157.8) (419.1,165.4) (429.6,171.3) (440.4,176.4) (451.4,181.2)
+      (462.6,185.4) (474.1,188.9) (485.7,191.8) (497.5,194.1) (509.1,196.6) (521.0,198.2) (532.9,199.0)
+      (544.8,200.4) (556.8,200.8) (568.8,200.8) (580.8,200.7) (592.7,199.6) (604.7,197.9) (616.5,196.0)
+      (628.2,193.5) (639.7,190.1) (650.8,185.2) (661.3,179.3) (670.0,174.0)};
   \draw plot[smooth] coordinates {
-      (855.1,141.0) (864.4,148.3) (872.9,156.8) (882.2,164.4) (892.7,170.3) (903.5,175.4) (914.5,180.2)
-      (925.7,184.4) (937.2,187.9) (948.8,190.8) (960.6,193.1) (972.2,195.6) (984.1,197.2) (996.0,198.0)
-      (1007.9,199.4) (1019.9,199.8) (1031.9,199.8) (1043.9,199.7) (1055.8,198.6) (1067.8,197.4) (1079.6,195.5)
-      (1091.3,193.0) (1102.8,189.6) (1113.9,185.2) (1124.4,179.3) (1133.1,174.0)};
+      (855.1,142.0) (864.4,149.3) (872.9,157.8) (882.2,165.4) (892.7,171.3) (903.5,176.4) (914.5,181.2)
+      (925.7,185.4) (937.2,188.9) (948.8,191.8) (960.6,194.1) (972.2,196.6) (984.1,198.2) (996.0,199.0)
+      (1007.9,200.4) (1019.9,200.8) (1031.9,200.8) (1043.9,200.7) (1055.8,199.6) (1067.8,197.9) (1079.6,196.0)
+      (1091.3,193.5) (1102.8,189.6) (1113.9,185.2) (1124.4,179.3) (1133.1,174.0)};
 
   % ── A_1：从 a 到 b 的野弧（源图仅左球 U=S^2−A_1 有 A_1；右球 X=S^2−a−b 无）──
   \draw plot[smooth] coordinates {
@@ -50,7 +50,7 @@
       (582.1,91.1) (585.5,87.4) (588.9,83.8) (592.3,80.2) (594.0,78.0)};
 
   % ── h(S^1) 左球：颈→右腰→顶部钩→气球基→左腰→腰结点→底→x_0 ──
-  \draw (509,209) -- (509,194)
+  \draw (508,212) -- (508.5,194)
         plot[smooth] coordinates {
       (509.0,194.0) (509.6,189.1) (510.4,184.1) (511.3,179.2) (512.2,174.3) (513.4,169.5) (514.9,164.7)
       (516.0,159.9) (517.4,155.1) (519.0,150.3) (521.0,145.8) (523.1,141.2) (525.0,136.6) (527.2,132.1)
@@ -65,8 +65,8 @@
       (479.6,152.5) (475.9,155.8) (472.0,159.0) (468.1,162.1) (464.2,165.1) (460.5,168.5) (457.0,172.1)
       (454.1,176.2) (452.1,180.8) (451.3,185.6) (452.8,190.4) (455.8,194.3) (459.6,197.6) (463.8,200.2)
       (468.5,202.0) (473.4,203.0) (478.3,203.7) (483.3,203.2) (488.2,203.0) (493.2,203.2) (497.9,204.9)
-      (502.2,207.5) (505.0,210.0)}
-        -- (509,209);
+      (502.2,207.5) (505.0,210.5)}
+        -- (508,212);
   % 顶部气球环（细高闭环，基点在体线上）
   \draw plot[smooth cycle] coordinates {
       (494.2,71.2) (490.6,69.6) (487.9,66.6) (485.9,63.2) (484.5,59.5) (484.0,55.5) (484.1,51.5)
@@ -75,7 +75,7 @@
       (498.5,70.0) (495.8,71.2)};
 
   % ── h(S^1) 右球副本（整体 +463.1）──
-  \draw (972.1,209) -- (972.1,194)
+  \draw (970.5,215) -- (972.1,194)
         plot[smooth] coordinates {
       (972.1,194.0) (972.7,189.1) (973.5,184.1) (974.4,179.2) (975.3,174.3) (976.5,169.5) (978.0,164.7)
       (979.1,159.9) (980.5,155.1) (982.1,150.3) (984.1,145.8) (986.2,141.2) (988.1,136.6) (990.3,132.1)
@@ -91,7 +91,7 @@
       (917.2,176.2) (915.2,180.8) (914.4,185.6) (915.9,190.4) (918.9,194.3) (922.7,197.6) (926.9,200.2)
       (931.6,202.0) (936.5,203.0) (941.4,203.7) (946.4,203.2) (951.3,203.0) (956.3,203.2) (961.0,204.9)
       (965.3,207.5) (968.1,210.0)}
-        -- (972.1,209);
+        -- (970.5,215);
   \draw plot[smooth cycle] coordinates {
       (957.3,71.2) (953.7,69.6) (951.0,66.6) (949.0,63.2) (947.6,59.5) (947.1,55.5) (947.2,51.5)
       (948.0,47.6) (949.4,43.9) (951.3,40.4) (954.4,37.9) (958.2,37.0) (962.2,37.2) (965.2,39.8)
@@ -99,10 +99,10 @@
       (961.6,70.0) (958.9,71.2)};
 
   %% ── 四条映射箭头（实心三角头）──
-  \draw[-{Triangle[length=18pt,width=14pt]}] (229,121) .. controls (270,95) and (320,90) .. (363,101);
-  \draw[-{Triangle[length=18pt,width=14pt]}] (128,240) .. controls (133,266) and (151,289) .. (170,303);
-  \draw[-{Triangle[length=18pt,width=14pt]}] (304,328) .. controls (332,318) and (360,292) .. (386,263);
-  \draw[-{Triangle[length=18pt,width=14pt]}] (722,159) -- (808,159);
+  \draw[line width=4pt,-{Triangle[length=25pt,width=13pt]}] (229,121) .. controls (270,95) and (322,90) .. (368.2,104.7);
+  \draw[line width=4pt,-{Triangle[length=25pt,width=13pt]}] (128,240) .. controls (133,266) and (155,291) .. (179,309);
+  \draw[line width=4pt,-{Triangle[length=25pt,width=13pt]}] (304,328) .. controls (332,318) and (362,291) .. (392,259);
+  \draw[line width=4pt,-{Triangle[length=25pt,width=13pt]}] (722,159) -- (814,159);
 
   %% ── 区间 I：一段横线 + 两端竖脊（方头）──
   \draw[line cap=butt] (21,186)--(196,186) (21,173)--(21,199) (196,173)--(196,199);
@@ -110,10 +110,10 @@
   %% ── 实心点 a, b, x_0（两球）与 b_0 ──
   \fill (594,78) circle (6.5);
   \fill (460,256) circle (6.5);
-  \fill (509,209) circle (6.5);
+  \fill (508,212) circle (6.5);
   \fill (1057.1,78) circle (6.5);
   \fill (923.1,256) circle (6.5);
-  \fill (972.1,209) circle (6.5);
+  \fill (970.5,215) circle (6.5);
   \fill (287,396.5) circle (5.5);
 
   %% ── 标签（一个标签一个节点；字母斜体、数字直立）──
@@ -121,17 +121,17 @@
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (125,287) {\textsf{\textbf{\textit{p}}}};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (331,271) {\textsf{\textbf{\textit{h}}}};
   \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (768,135) {\textsf{\textbf{\textit{i}}}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (622.5,148) {\textsf{\textbf{\textit{A}}}\textsubscript{\hspace*{1.0pt}\raisebox{-3.5pt}{\textsf{\textbf{1}}}}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (536,227) {\textsf{\textbf{\textit{x}}}\textsubscript{\textsf{\textbf{0}}}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (1001.5,227){\textsf{\textbf{\textit{x}}}\textsubscript{\hspace*{-1.0pt}\raisebox{-4.5pt}{\textsf{\textbf{0}}}}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (938,271) {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (1077,90) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (170,479) {\textsf{\textbf{\textit{S}}}\textsuperscript{\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (623.5,148) {\textsf{\textbf{\textit{A}}}\textsubscript{\hspace*{1.0pt}\raisebox{-3.5pt}{\textsf{\textbf{1}}}}};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (535.5,224) {\textsf{\textbf{\textit{x}}}\textsubscript{\textsf{\textbf{0}}}};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (1000.5,225){\textsf{\textbf{\textit{x}}}\textsubscript{\hspace*{-1.0pt}\raisebox{-4.5pt}{\textsf{\textbf{0}}}}};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (938,272) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{32}{38}\selectfont] at (1076,91) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (172,480) {\textsf{\textbf{\textit{S}}}\textsuperscript{\textsf{\textbf{1}}}};
   % ★ b_0 去掉 fill=white（2026-12-14 白底审计）：原 33×34pt 白底左缘 (290.8,397.1)
   %   切掉 b_0 实心点右缘 7px（几何墨 bbox (290,397)-(291,400)）；源图黑点完整。
-  \node[anchor=center,inner sep=1pt,font=\fontsize{30}{36}\selectfont] at (307.3,414) {\textsf{\textbf{\textit{b}}}\textsubscript{\hspace*{-0.5pt}\hspace*{1.0pt}\raisebox{-6.0pt}{\textsf{\textbf{0}}}}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (534.5,345) {\textsf{\textbf{\textit{U}}}\hspace{4pt}\textsf{\textbf{=}}\hspace{4pt}\textsf{\textbf{\textit{S}}}\textsuperscript{\textsf{\textbf{2}}}\hspace{2pt}{\mfallback\textbf{−}}\hspace{2pt}\textsf{\textbf{\textit{A}}}\textsubscript{\hspace*{1.0pt}\raisebox{-4.5pt}{\textsf{\textbf{1}}}}};
-  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{30}{36}\selectfont] at (992,342) {\textsf{\textbf{\textit{X}}}\hspace{4pt}\textsf{\textbf{=}}\hspace{4pt}\textsf{\textbf{\textit{S}}}\textsuperscript{\textsf{\textbf{2}}}\hspace{2pt}{\mfallback\textbf{−}}\hspace{2pt}\textsf{\textbf{\textit{a}}}\hspace{2pt}{\mfallback\textbf{−}}\hspace{2pt}\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=1pt,font=\fontsize{30}{36}\selectfont] at (306.3,414) {\textsf{\textbf{\textit{b}}}\textsubscript{\hspace*{-0.5pt}\hspace*{1.0pt}\raisebox{-6.0pt}{\textsf{\textbf{0}}}}};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{32}{38}\selectfont] at (534.5,345) {\textsf{\textbf{\textit{U}}}\hspace{4pt}\textsf{\textbf{=}}\hspace{4pt}\textsf{\textbf{\textit{S}}}\textsuperscript{\textsf{\textbf{2}}}\hspace{2pt}{\mfallback\textbf{−}}\hspace{2pt}\textsf{\textbf{\textit{A}}}\textsubscript{\hspace*{1.0pt}\raisebox{-4.5pt}{\textsf{\textbf{1}}}}};
+  \node[anchor=center,inner sep=1pt,fill=white,font=\fontsize{32}{38}\selectfont] at (992,342) {\textsf{\textbf{\textit{X}}}\hspace{4pt}\textsf{\textbf{=}}\hspace{4pt}\textsf{\textbf{\textit{S}}}\textsuperscript{\textsf{\textbf{2}}}\hspace{2pt}{\mfallback\textbf{−}}\hspace{2pt}\textsf{\textbf{\textit{a}}}\hspace{2pt}{\mfallback\textbf{−}}\hspace{2pt}\textsf{\textbf{\textit{b}}}};
 
   % 钉死画布 1154x503
   \pgfresetboundingbox

@@ -11,10 +11,14 @@
 \begin{tikzpicture}[x=1pt, y=-1pt, line width=6pt, line cap=round, line join=round]
 
   %% ════ 虚线弧 c（球背面的隐藏弧；先画，实线覆盖其上）════
-  \draw[dash pattern=on 20pt off 22pt] (18.8,256.2) .. controls (158.9,338.8) and (346.5,294.6) .. (426.5,210);
+  \draw[dash pattern=on 16.5pt off 15.5pt] plot[smooth] coordinates {
+    (20.2,255.8) (42.9,263.3) (63.7,277.2) (87.0,285.2) (111.1,290.9) (135.5,294.9) (160.1,297.1)
+    (184.7,297.5) (209.4,296.2) (233.9,293.5) (258.3,289.4) (282.5,284.2) (306.2,277.5) (329.3,269.1)
+    (351.6,258.3) (372.7,245.2) (391.9,229.7) (408.9,212.1) (424.5,203.8)
+  };
 
   %% ════ S^2 外圆 ════
-  \draw (225.7,258.3) circle (207.4);
+  \draw (225.8,258.2) ellipse [x radius=205.7, y radius=209.4];
 
   %% ════ 左图 C：θ 曲线（按 canvas 骨架重追；plot[smooth]）════
   % X1=(165.0,253.1)  X2=(289.0,234.0)
@@ -113,21 +117,21 @@
 
   %% ════ 箭头 h ════
   % arrow h from=- to=- solid
-  \draw[-{Triangle[length=20pt,width=14pt]}] (498.6,274.7) .. controls (544,276.9) and (588.4,290.6) .. (628,316.8);
+  \draw[line width=4pt,-{Triangle[length=22pt,width=14pt]}] (498.6,274.5) .. controls (541.7,274.7) and (584.9,274.1) .. (628,317);
 
   %% ════ 点 b ════
   \fill (227.2,72.7) circle (6.6);
 
   %% ════ 标签（一个标签 = 一个节点）════
-  \node[anchor=base west, inner sep=0.5pt, fill=white] at (215.9,38.9) {{\fontsize{30.5}{36}\selectfont\textsf{\textbf{\textit{b}}}}};
+  \node[anchor=base west, inner sep=0.5pt, fill=white] at (215.9,37.9) {{\fontsize{30.5}{36}\selectfont\textsf{\textbf{\textit{b}}}}};
   \node[anchor=base west, inner sep=0.5pt, fill=white] at (366.8,320.6) {{\fontsize{33}{39}\selectfont\textsf{\textbf{\textit{C}}}}};
   \node[anchor=base west, inner sep=0.5pt, fill=white] at (567.8,253.4) {{\fontsize{30.5}{36}\selectfont\textsf{\textbf{\textit{h}}}}};
-  \node[anchor=base west, inner sep=0.5pt, fill=white] at (70.7,358.4) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{U}}}\hspace*{-3.0pt}\raisebox{-9.5pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{1}}}}};
+  \node[anchor=base west, inner sep=0.5pt, fill=white] at (72.7,358.4) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{U}}}\hspace*{-3.0pt}\raisebox{-9.5pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{1}}}}};
   \node[anchor=base west, inner sep=0.5pt, fill=white] at (195.6,202.5) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{U}}}\raisebox{-11.7pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{2}}}}};
   \node[anchor=base west, inner sep=0.5pt, fill=white] at (262.7,363.3) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{U}}}\raisebox{-11.7pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{3}}}}};
-  \node[anchor=base west, inner sep=0.5pt, fill=white] at (963.2,558.1) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{V}}}\hspace*{-3.5pt}\raisebox{-11.1pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{1}}}}};
+  \node[anchor=base west, inner sep=0.5pt, fill=white] at (965.2,558.1) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{V}}}\hspace*{-3.5pt}\raisebox{-11.1pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{1}}}}};
   \node[anchor=base west, inner sep=0.5pt, fill=white] at (918.4,333.2) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{V}}}\subkernVtwo\raisebox{-11.1pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{2}}}}};
-  \node[anchor=base west, inner sep=0.5pt, fill=white] at (814.6,529.6) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{V}}}\subkernVthree\raisebox{-12.8pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{3}}}}};
+  \node[anchor=base west, inner sep=0.5pt, fill=white] at (813.6,529.6) {{\fontsize{31.5}{37}\selectfont\textsf{\textbf{\textit{V}}}\subkernVthree\raisebox{-12.8pt}{\fontsize{23}{27}\selectfont\textsf{\textbf{3}}}}};
 
   % 钉死画布
   \pgfresetboundingbox

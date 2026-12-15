@@ -17,24 +17,31 @@
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{amsmath}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line width=7.0pt, line cap=round, line join=round]
   %% ════ 标签 ════（★ 2026-10-06：**标签一律写在所有几何之前** —— TikZ 按书写顺序绘制，
   %%   先写的在底下；白底先画、底下没东西 ⇒ 白底等于看不见，后画的几何不被直边切。同 10.1/13.1/13.3）
-  \node[anchor=center,inner sep=0pt,fill=white] at (373.5,54)
-    {\fontsize{30}{36}\selectfont
-     $\text{\textsf{\textbf{π}}}_{\text{\textsf{\textbf{1}}}}%
-      ^{\text{\textsf{\textbf{\mfallback −}}}\text{\textsf{\textbf{1}}}}%
-      \text{\textsf{\textbf{(\textit{U})}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white] at (822,360)
-    {\fontsize{30}{36}\selectfont
-     $\text{\textsf{\textbf{π}}}_{\text{\textsf{\textbf{2}}}}%
-      ^{\text{\textsf{\textbf{\mfallback −}}}\text{\textsf{\textbf{1}}}}%
-      \text{\textsf{\textbf{(\textit{V})}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (14.0,363.0) {\textsf{\textbf{\textit{V}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{38.1}{47.6}\selectfont] at (836.3,563.5) {\textsf{\textbf{\textit{x}}}};
+  %% π₁⁻¹(U)：2026-12-15 fix_A6 按源分量中心逐字形定位（原单节点上下标过扁、基字偏高）
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (333.0,61.0) {\scalebox{0.68}[1]{\textsf{\textbf{\textit{π}}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{22}{26}\selectfont] at (348.5,72.0) {\textsf{\textbf{1}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (353.0,43.0) {\rule{12pt}{4pt}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{22}{26}\selectfont] at (367.5,42.0) {\textsf{\textbf{1}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (382.5,60.0) {\textsf{\textbf{(}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (398.0,57.0) {\textsf{\textbf{\textit{U}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (417.0,60.0) {\textsf{\textbf{)}}};
+  %% π₂⁻¹(V)
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (782.0,367.0) {\scalebox{0.68}[1]{\textsf{\textbf{\textit{π}}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{22}{26}\selectfont] at (797.5,378.0) {\textsf{\textbf{2}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (802.0,350.0) {\rule{12pt}{4pt}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{22}{26}\selectfont] at (816.5,350.0) {\textsf{\textbf{1}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (831.5,364.5) {\textsf{\textbf{(}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (846.0,361.0) {\textsf{\textbf{\textit{V}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (865.0,364.0) {\textsf{\textbf{)}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (21.0,362.0) {\textsf{\textbf{\textit{V}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{38.1}{47.6}\selectfont] at (815.3,561.0) {\textsf{\textbf{\textit{x}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (359.0,621.0) {\textsf{\textbf{\textit{U}}}};
 
   %% ── 实测几何 ──
@@ -47,10 +54,10 @@
   \draw (\Yax,0) -- (\Yax,\Xax) -- (925,\Xax);
 
   %% ════ 两个带：**只画两条长边**，短端是开的（原书如此，不是矩形！）════
-  \draw (\HBx,\HBy) -- (\HBr,\HBy);      % π₂⁻¹(V) 上边
-  \draw (\HBx,\HBb) -- (\HBr,\HBb);      % π₂⁻¹(V) 下边
-  \draw (\VBx,\VBy) -- (\VBx,\VBb);      % π₁⁻¹(U) 左边
-  \draw (\VBr,\VBy) -- (\VBr,\VBb);      % π₁⁻¹(U) 右边
+  \draw[line cap=butt] (\HBx,\HBy) -- (\HBr,\HBy);      % π₂⁻¹(V) 上边
+  \draw[line cap=butt] (\HBx,\HBb) -- (\HBr,\HBb);      % π₂⁻¹(V) 下边
+  \draw[line cap=butt] (\VBx,\VBy) -- (\VBx,\VBb);      % π₁⁻¹(U) 左边
+  \draw[line cap=butt] (\VBr,\VBy) -- (\VBr,\VBb);      % π₁⁻¹(U) 右边
 
   %% ════ 阴影：45° 平行线族，每块用 clip 裁进带里（**一条带 = 一个元素**）════
   % ★ 2026-10-06 更正方向（用户指出的事实性错误，4× 放大原书核实）：
@@ -71,14 +78,14 @@
   %  放在区间**里面**：弧的外缘正好落在区间端点上 ⇒ 括起来的范围 = U / V 本身
   %  ★ 尺寸按本项目**既有实测口径**（fig-drawing「brace-shape-not-tikz-decoration」记的 15.1 端帽）：
   %    圆心落在轴线上、半径 ≈26、扫 ≈130°（我初版 R=16、扫 80° ⇒ 用户："括号小了"）
-  \draw[blue, line width=6.5pt] (319,\Xax) ++(115:26) arc[start angle=115, end angle=245, radius=26];   % x 轴左端 (
-  \draw[blue, line width=6.5pt] (411,\Xax) ++(-65:26) arc[start angle=-65, end angle=65, radius=26];    % x 轴右端 )
-  \draw[blue, line width=6.5pt] (\Yax,307) ++(-155:26) arc[start angle=-155, end angle=-25, radius=26]; % y 轴上端
-  \draw[blue, line width=6.5pt] (\Yax,418) ++(25:26) arc[start angle=25, end angle=155, radius=26];     % y 轴下端
+  \draw[blue, line width=4.5pt] (316.5,\Xax) ++(120:20) arc[start angle=120, end angle=240, radius=20];   % x 轴左端 (
+  \draw[blue, line width=4.5pt] (415.8,\Xax) ++(-60:20) arc[start angle=-60, end angle=60, radius=20];    % x 轴右端 )
+  \draw[blue, line width=4.5pt] (\Yax,303.8) ++(-150:20) arc[start angle=-150, end angle=-30, radius=20]; % y 轴上端
+  \draw[blue, line width=4.5pt] (\Yax,422.9) ++(30:20) arc[start angle=30, end angle=150, radius=20];     % y 轴下端
 
   %% ════ 花括号（各一条命令；尖朝**外**）════
-  \draw[decorate,decoration={brace,amplitude=20pt},line width=4.0pt] (51,\HBb) -- (51,\HBy);   % 左：V（尖朝左，31..51；离带边 10px）
-  \draw[decorate,decoration={brace,amplitude=16pt},line width=4.0pt] (\VBr,585) -- (\VBx,585);  % 下：U（尖朝下，585..601）
+  \draw[decorate,decoration={brace,amplitude=18.5pt},line width=4.0pt] (57,445) -- (57,283);   % 左：V（尖朝左，31..51；离带边 10px）
+  \draw[decorate,decoration={brace,amplitude=16.5pt,aspect=0.53},line width=4.0pt] (\VBr,582.5) -- (\VBx,582.5);  % 下：U（尖朝下，585..601）
 
   % ★ 2026-10-06：标签已**挪到文件最前**（见 tikzpicture 开头）。
   %   整条写成一个节点：上下标交给排版引擎（拆成 7 个字形节点会因"数字=帽高/π=x高/括号=括号高"口径不同而错位）。

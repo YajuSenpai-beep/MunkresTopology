@@ -4,9 +4,9 @@
 %
 %   左面板  阴影 = A ∪ (B∩C)        右面板  阴影 = (A∪B) ∩ C
 %   六个圆   实测 r = 92.1~92.7（取 92.6）；圆心见下
-%            左面板少检了一个圆（B），按**右面板的同款偏移**补：
-%            B−A = (88.7,−67.1)、C−A = (88.6,57.1) —— 书里两面板是同一套模板
-%   阴影     45°，间距 8.6，线宽 3.0（族实测）
+%            左面板 B 圆心按源图重新实测（2026-12-15）：源全角拟合圆心 ≈(225.2,108.9)，
+%            不是右面板同款偏移（B−A=(84.8,−71.6)，与右面板 (88.7,−67.1) 不同）
+%   阴影     45°，垂直间距 13.1（源实测 23.9px@设 → 13.08pt；tile=13.08*sqrt(2)=18.50），线宽 3.0
 %   圆周     4.4pt（与 1.1 一致）
 %   标签     A/B/C 的位置取实测框中心并补墨迹偏移；∪/∩ 按几何画（见 cupcap.py）；
 %            括号左右由形状判正（glyphfix.py）—— 识别器原本把 `)` 认成了 `(`
@@ -17,14 +17,14 @@
 \usepackage{tikz}
 \usetikzlibrary{patterns}
 
-% 阴影线：45°，垂直间距 8.6 → 平铺边长 8.6*sqrt(2)=12.163
+% 阴影线：45°，垂直间距 13.08 → 平铺边长 13.08*sqrt(2)=18.50（源实测）
 \pgfdeclarepatternformonly{hatch45b}
-  {\pgfqpoint{-12.163pt}{-12.163pt}}
-  {\pgfqpoint{12.163pt}{12.163pt}}
-  {\pgfqpoint{12.163pt}{12.163pt}}
+  {\pgfqpoint{-18.50pt}{-18.50pt}}
+  {\pgfqpoint{18.50pt}{18.50pt}}
+  {\pgfqpoint{18.50pt}{18.50pt}}
   {\pgfsetlinewidth{3.0pt}\pgfsetstrokecolor{black}%
    \pgfpathmoveto{\pgfqpoint{0pt}{0pt}}%
-   \pgfpathlineto{\pgfqpoint{12.163pt}{12.163pt}}%
+   \pgfpathlineto{\pgfqpoint{18.50pt}{18.50pt}}%
    \pgfusepath{stroke}}
 
 \def\rC{92.6}
@@ -32,8 +32,8 @@
 
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt]
-  % ── 圆心（实测；左面板 B 按右面板偏移补）──
-  \coordinate (A1) at (140.4,180.5); \coordinate (B1) at (229.1,113.4); \coordinate (C1) at (227.7,234.9);
+  % ── 圆心（实测；左面板 B 按源图重新实测）──
+  \coordinate (A1) at (140.4,180.5); \coordinate (B1) at (225.2,108.9); \coordinate (C1) at (227.7,234.9);
   \coordinate (A2) at (624.9,178.8); \coordinate (B2) at (713.6,111.7); \coordinate (C2) at (713.5,235.9);
 
   % ════ 左面板：A ∪ (B∩C) ════
@@ -63,9 +63,9 @@
 
   % ════ 面板内标签（实测框中心 + 墨迹偏移）════
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{27.2}{34.0}\selectfont] at (27.2,187.5) {\textsf{\textbf{\textit{A}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (341.2,118.5) {\textsf{\textbf{\textit{B}}}};
-  % 左面板的 C 识别器漏了，位置按右面板的同款偏移补（C−A 平移）
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{33.0}{41.3}\selectfont] at (314.0,316.5) {\textsf{\textbf{\textit{C}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (339.1,118.1) {\textsf{\textbf{\textit{B}}}};
+  % 左面板 C 标签按源图墨框中心实测校正（原按右面板偏移补，偏右约 5.6pt）
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{33.0}{41.3}\selectfont] at (308.4,316.8) {\textsf{\textbf{\textit{C}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28.8}{36.0}\selectfont] at (512.6,186.5) {\textsf{\textbf{\textit{A}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31.0}{38.8}\selectfont] at (832.8,118.0) {\textsf{\textbf{\textit{B}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{33.7}{42.1}\selectfont] at (800.8,317.3) {\textsf{\textbf{\textit{C}}}};

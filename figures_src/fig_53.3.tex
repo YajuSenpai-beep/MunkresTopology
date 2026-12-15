@@ -43,7 +43,12 @@
   \draw[line width=5pt] (146.5,308.3) circle (134.0);
 
   %% ── U：圆上的加粗开弧（中线 r≈132.9、厚≈8.2）+ 两端向内的小钩 ──
-  \draw[line width=8.2pt] (146.5,308.3) ++(-24.3:132.88) arc[start angle=-24.3, end angle=31.7, radius=132.88];
+  % 2026-12-14：把 U 粗弧裁在 S^1 外轮廓 (r=134+2.5=136.5) 内，并用 butt 端帽
+  % 消除两端圆帽在圆轮廓上/内侧的鼓包突出；上端起点收到与上钩中心线交点角 -23.15°，让厚度过渡藏在钩下
+  \begin{scope}
+    \clip (146.5,308.3) circle (136.5);
+    \draw[line width=8.2pt,line cap=butt] (146.5,308.3) ++(-23.15:132.88) arc[start angle=-23.15, end angle=31.7, radius=132.88];
+  \end{scope}
   \draw[line width=5pt] (275.62,274.69) ++(193:19.88) arc[start angle=193, end angle=315.8, radius=19.88]; % 上端小钩（∩ 开口朝下/朝 U 内）
   \draw[line width=5pt] (283.85,371.78) arc[start angle=41, end angle=180, radius=21];                      % 下端小钩（已正确，保留）
 

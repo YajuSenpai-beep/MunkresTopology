@@ -1,81 +1,77 @@
-% 图 2.3 —— 手工重建（y = f(x) 的抛物线 + 刻度轴）
+% 图 2.3 —— 手工重建（y = f(x) 的曲线 + 刻度轴）
 %
 % 做法：看图定「是什么」，算法在圈定区域内量「是多少」。
 %
-%   抛物线   不是逼近出来的 —— **认出它就是 y = 3x² + 2**：
-%             顶点实测 (356,568) 即数据点 (0,2)；过 (243,229)/(469,229) 即 (±1,5)；
-%             沿曲线逐点验证 |x|≤0.8 处到墨迹距离全是 0.00 ✓
-%             所以用 plot[domain] 解析画，不再拿描摹点做样条（那样会有波纹）。
-%   坐标     原点 (356,794)，比例 **113 px 每单位**（x 刻度实测 124/240/465/577）
-%   刻度     两轴各画短线；数字位置取实测框中心
-%   空心圆点 (±1,5) 与 (0,2)：外径实测 18、描边 4 → 中线半径 7
-%   公式     `y = f(x)` 加**白底**，免得被曲线压住（用户指出）
+%   源 1293×1626；锚定两轴刻度与轴线得 源 px → 画布 ≈ (px+4.3)/1.819
+%   原书语义：f(x)=3x²+2；图上标 (−1,5)、(1,5)、(0,2) 三点与整数刻度。
+%   实测发现原书手绘曲线/刻度并非严格 y=3x²+2：
+%     · x/y 单位不同：x 单位 ≈113.8、y 单位 ≈116.0（源 207px / 211px）
+%     · 原点（两轴交点）≈ (352.4, 792.8)（源取刻度回归；轴线交点 (353,794)）
+%     · 曲线曲率随高度变化（近顶点 K≈0.021、顶部 K≈0.032，画布单位）
+%       → 不再用单 K 抛物线，改为按源中心线逐行取中位、左右臂各自拟合
+%         x = xv ± w(u), y = yv − 500u²（u=√((yv−y)/500)），
+%         w(u) = a·u − b·u² + c·u³，残差 rms≈0.3pt；
+%         两臂顶点 (353.23,559.51)/(355.98,559.60) 都落在顶点圆点（半径 9）内，
+%         由圆点覆盖接口，整体光滑。
+%         L: xv=353.23 yv=559.51 a=176.66  b=77.479 c=22.726
+%         R: xv=355.98 yv=559.60 a=172.563 b=58.134 c=12.764
+%         曲线顶端止于画布 y≈56（源曲线自由端，未到版面顶）。
+%     · 刻度：源只在轴内侧伸出（x 向上 ~17pt，y 向右 ~17–18pt），非跨轴短线；
+%       线宽与轴同（轴源实测 ~8.5–9px → 4.8pt）
+%     · 三点：取源实测圆心（圆半径 9，实心）；左点源在 −1 刻度右侧 ~0.06 单位（手绘）
+%     · 公式 y=f(x) 白底，字号 30pt（源墨框 181×54px ≈ 99.5×29.7pt）
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 
-\def\ox{356}       % 原点
-\def\oy{794}
-\def\U{113}        % 每单位像素
-\def\wAx{4.0}      % 轴线宽（实测）
-\def\wCur{5.5}     % 曲线宽（实测，比轴粗）
+\def\ox{352.4}     % 原点 x（刻度回归）
+\def\oy{792.8}     % 原点 y
+\def\Ux{113.8}     % x 每单位（画布 pt）
+\def\Uy{116.0}     % y 每单位
+\def\wAx{4.8}      % 轴线/刻度宽（源 8.5–9px）
+\def\wCur{5.5}     % 曲线宽
 
-% 抛物线 y = 3x^2 + 2：图像坐标 = (\ox + \U*t, \oy - \U*(3t^2+2))
-% 两臂在 t = ±1.24 处出画框顶（实测端点 y≈45）
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt]
 
-  % ── 两轴 ──
-  \draw[line width=\wAx] (14,794) -- (700,794);     % x 轴
-  \draw[line width=\wAx] (356,10) -- (356,890);     % y 轴
+  % ── 两轴（源横轴 x≈10–705、竖轴 y≈11–890）──
+  \draw[line width=\wAx] (10,\oy) -- (705,\oy);
+  \draw[line width=\wAx] (\ox,10) -- (\ox,890);
 
-  % ── 刻度（短线，长度实测 ≈16）──
-  \foreach \t in {-2,-1,1,2}{ \draw[line width=\wAx] ({\ox+\U*\t},786) -- ({\ox+\U*\t},802); }
-  \foreach \t in {1,2,3,4,5,6}{ \draw[line width=\wAx] (348,{\oy-\U*\t}) -- (364,{\oy-\U*\t}); }
+  % ── 刻度：单向伸出（x 向上 17、y 向右 18.5；源实测 ~30–32px）──
+  \foreach \t in {-2,-1,1,2}{ \draw[line width=\wAx] ({\ox+\Ux*\t},\oy) -- ({\ox+\Ux*\t},{\oy-17}); }
+  \foreach \t in {1,...,6}{ \draw[line width=\wAx] (\ox,{\oy-\Uy*\t}) -- ({\ox+18.5},{\oy-\Uy*\t}); }
 
-  % ── 抛物线（解析）──
-  \draw[line width=\wCur] plot[domain=-1.24:1.24,samples=161]
-       ({\ox+\U*\x},{\oy-\U*(3*\x*\x+2)});
+  % ── 曲线（左右臂分别按源中心线拟合；顶点在圆点内汇合）──
+  \draw[line width=\wCur] plot[domain=0:1.0036,samples=161]
+       ({353.23-(176.66*\x-77.479*\x*\x+22.726*\x*\x*\x)},{559.51-500*\x*\x});
+  \draw[line width=\wCur] plot[domain=0:1.0036,samples=161]
+       ({355.98+(172.563*\x-58.134*\x*\x+12.764*\x*\x*\x)},{559.60-500*\x*\x});
 
-  % ── 三个实心圆点 ──
-  % ⚠ 原来画的是**空心环**（\draw + fill=white + circle(7)）—— 那是错的。
-  %   原书 600dpi 上逐行量墨段：经过标记中心那一行**只有一段墨**（宽 18 单位），
-  %   圆环的话该行必有两段（左右弧）。三个点实测外径 18.3 / 17.2 / 19.4，
-  %   故一律 `\fill ... circle (9)`。
-  %   附带：空心环的 fill=white 还会把穿过它的抛物线**抠掉一块**，
-  %   那正是用户说的「数字 2 挡住曲线、观感不对」的一部分成因。
-  \fill (\ox-\U,\oy-5*\U) circle (9);
-  \fill (\ox+\U,\oy-5*\U) circle (9);
-  \fill (\ox,\oy-2*\U)   circle (9);
+  % ── 三个实心圆点（取源实测圆心；半径 9）──
+  \fill (247.15,212.90) circle (9);   % (−1,5)
+  \fill (466.48,214.44) circle (9);   % (1,5)
+  \fill (354.48,562.38) circle (9);   % (0,2)
 
-  % ── x 轴数字 ──
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (126.0,822.0) {\textsf{\textbf{−2}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (239.5,822.0) {\textsf{\textbf{−1}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (465.0,822.0) {\textsf{\textbf{1}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (579.5,822.0) {\textsf{\textbf{2}}};
+  % ── x 轴数字（墨框中心对源实测中心）──
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (116.1,820.4) {\textsf{\textbf{−2}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (231.5,820.1) {\textsf{\textbf{−1}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (466.6,819.6) {\textsf{\textbf{1}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (580.4,820.4) {\textsf{\textbf{2}}};
 
-  % ── y 轴数字（位置取实测框中心）──
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (337.5, 99.0) {\textsf{\textbf{6}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (337.0,215.5) {\textsf{\textbf{5}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (335.5,332.0) {\textsf{\textbf{4}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (335.5,449.0) {\textsf{\textbf{3}}};
-  % ⚠ 用户两次指出「数字 2 挡住曲线」。**白底是用户要的，不能去掉** ——
-  %   要去掉的是「白底与曲线/圆点相交」这件事，办法是**把数字挪到不相交的位置**。
-  %
-  %   节点方框 = 字形 + inner sep 1.5pt ⇒ 半宽约 9.3、半高约 11.5（画布单位）。
-  %   两处障碍：① 抛物线 —— 其最低点是顶点画布 y=568（数据 y=2），即曲线只存在于
-  %   y≤568；② 顶点圆点 —— 半径 9、圆心 (356,568)，左缘 x=347。
-  %   取 (332,578)：方框 x 322.7..341.3、y 566.5..589.5
-  %     · 曲线在 y=566.5 处已退到 x≥348.5 > 341.3 ✓
-  %     · 圆点左缘 347 > 341.3 ✓
-  %   两处都不相交，白底完整，曲线和圆点也不再被切。
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (332.0,578.0) {\textsf{\textbf{2}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (337.0,676.5) {\textsf{\textbf{1}}};
+  % ── y 轴数字（墨框中心对源实测中心）──
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (336.8, 94.5) {\textsf{\textbf{6}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (336.7,212.2) {\textsf{\textbf{5}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (335.2,329.0) {\textsf{\textbf{4}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (334.6,446.9) {\textsf{\textbf{3}}};
+  % 数字 2：源在顶点左下方（墨框 x≈325–340, y≈560–582），白底不碰曲线与圆点
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (333.5,571.6) {\textsf{\textbf{2}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (337.9,675.7) {\textsf{\textbf{1}}};
 
-  % ── 公式：**加白底**，免得与曲线/刻度叠在一起看不清 ──
-  \node[anchor=center,inner sep=4pt,fill=white,font=\fontsize{26}{32.5}\selectfont] at (533.0,312.0)
+  % ── 公式：白底，font 30pt（源墨框 181×54px），中心对源 ──
+  \node[anchor=center,inner sep=4pt,fill=white,font=\fontsize{30}{37.5}\selectfont] at (535.2,308.7)
        {\textsf{\textbf{\textit{y} = \textit{f}(\textit{x})}}};
 
   \path[use as bounding box] (0,0) rectangle (710,897);

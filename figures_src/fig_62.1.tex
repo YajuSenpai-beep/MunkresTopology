@@ -5,8 +5,8 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \newcommand{\HatchA}{%
-  \foreach \k in {0,...,22}{%
-    \draw[line width=2.2pt] (47+18.2*\k,317) -- (315+18.2*\k,49);%
+  \foreach \a/\b in {323.79/40.77, 342.25/59.24, 360.71/77.70, 379.18/96.16, 397.64/114.62, 416.10/133.08, 434.56/151.54, 453.02/170.01, 471.49/188.47, 489.95/206.93, 508.41/225.39, 526.87/243.85, 545.33/262.32, 563.80/280.78, 582.26/299.24, 600.72/317.70, 619.18/336.16, 637.64/354.63, 656.10/373.09, 674.57/391.55, 693.03/410.01, 711.49/428.47}{%
+    \draw[line width=3.3pt, line cap=butt] (\a,40) -- (\b,325);%
   }%
 }
 \begin{document}
@@ -37,8 +37,8 @@
   \draw[line width=3.2pt] (451,48.5) -- (451,317);
 
   % ── W x I 两条虚线边界 ──
-  \draw[line width=3.2pt, line cap=butt, dash pattern=on 22pt off 9pt] (285.5,48.5) -- (285.5,317);
-  \draw[line width=3.2pt, line cap=butt, dash pattern=on 22pt off 9pt] (480.5,48.5) -- (480.5,317);
+  \draw[line width=3.2pt, line cap=butt, dash pattern=on 22pt off 9.3pt, dash phase=29.8pt] (285.5,48.5) -- (285.5,316.5);
+  \draw[line width=3.2pt, line cap=butt, dash pattern=on 22pt off 9.3pt, dash phase=29.8pt] (480.5,48.5) -- (480.5,316.5);
 
   % ── U 的边界（canvas 骨架重追，plot[smooth]；上端自由，下端落到底边）──
   \draw[line width=3.2pt] plot[smooth] coordinates {
@@ -71,7 +71,7 @@
               .. controls (470,342) and (474,338) .. (475,329);
 
   % ── 右侧 R^n 的坐标轴 ──
-  \draw[line width=3.2pt] (955,32) -- (955,405);
+  \draw[line width=3.2pt] (955,35.5) -- (955,411.5);
   \draw[line width=3.2pt] (923,318) -- (1172,318);
 
   % ── Y ⊂ R^n 的有机闭曲线（canvas 骨架重采样 83 点，plot[smooth cycle]）──
@@ -96,9 +96,9 @@
 
   % ── 标签（一个标签 = 一个节点）──
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont]
-    at (610,29) {\textsf{\textbf{\textit{X}}}\textsf{\textbf{×}}\textsf{\textbf{\textup{1}}}};
+    at (613,29) {\textsf{\textbf{\textit{X}}}\hspace{5pt}{\fontsize{42}{48}\selectfont\textsf{\textbf{×}}}\hspace{7pt}\textsf{\textbf{\textup{1}}}};
   \node[anchor=center,inner sep=9pt,fill=white,font=\fontsize{31}{38}\selectfont]
-    at (382,159) {\textsf{\textbf{\textit{A}}}\ \textsf{\textbf{×}}\ \textsf{\textbf{\textit{I}}}};
+    at (382,159) {\textsf{\textbf{\textit{A}}}\ \hspace{-3pt}{\fontsize{43}{50}\selectfont\textsf{\textbf{×}}}\hspace{-1pt}\ \textsf{\textbf{\textit{I}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont]
     at (605,167) {\textsf{\textbf{\textit{U}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont]
@@ -108,15 +108,15 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont]
     at (1079,128) {\textsf{\textbf{\textit{Y}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont]
-    at (1081,365) {\textsf{\textbf{\textit{R}}}\hspace*{3pt}\raisebox{10pt}{\fontsize{24}{29}\selectfont\textsf{\textbf{\textit{n}}}}};
+    at (1083,367.5) {\textsf{\textbf{\textup{R}}}\hspace*{5pt}\raisebox{11pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{\textup{n}}}}};
 
   % ── 箭头 ──
   % U 箭头：杆 + 显式实心三角（tip 542,166，指向左，长 15 宽 11）
-  \draw[line width=2.8pt] (585,168) -- (557.0,166.7);
-  \fill (567.0,159.5)--(539.6,169.3)--(567.0,176.6)--cycle;
+  \draw[line width=3.4pt] (585,168.5) -- (560,168.2);
+  \fill (566.0,161.8)--(540.5,169.5)--(566.0,177.2)--cycle;
   % G 箭头：弧杆 + 显式实心三角（tip 912,151，长 16 宽 13）
   \draw[line width=2.8pt]
-    (800,154) arc[start angle=-114.7, end angle=-74.7, radius=142.2];
+    (806,152.5) .. controls (832,145.5) and (866,144.5) .. (892,147.5);
   \fill (890.4,155.0)--(916.7,155.0)--(891.6,139.0)--cycle;
 
   % 画布钉死

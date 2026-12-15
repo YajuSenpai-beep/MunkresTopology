@@ -39,18 +39,25 @@
   \draw[line width=2.8pt] (431.9,329.9) -- (356.4,405.4);
 
   %% ── U 标签的白底（源图排线在此中断）──
-  \fill[white] (243,306) rectangle (303,356);
+  \fill[white] (252,309) rectangle (292,348);
 
   %% ── 圆盘边界 = 弧 A（下）+ 弧 B（上）──
   \draw[line width=4pt] (311.5,285) circle (128.5);
 
-  %% ── 弧 C：a 绕外侧至 b（6 段三次贝塞尔）──
-  \draw[line width=4pt] (187,285) .. controls (163,267) and (141,243) .. (126,217)
-    .. controls (114,196) and (114,170) .. (116,146);
-  \draw[line width=4pt] (116,146) .. controls (120,109) and (149,77) .. (178,54)
-    .. controls (225,14) and (290,9) .. (356,20);
-  \draw[line width=4pt] (356,20) .. controls (412,31) and (495,60) .. (508,179);
-  \draw[line width=4pt] (508,179) .. controls (510,222) and (474,264) .. (440,290);
+  %% ── 弧 C：a 绕外侧至 b（按源骨架重拟合，自然三次样条 C2 连续，12 段）──
+  \draw[line width=4pt] (187.0,285.0)
+    .. controls (177.1,279.2) and (167.2,273.4) .. (158.7,266.1)
+    .. controls (148.0,256.9) and (139.4,245.3) .. (132.8,232.7)
+    .. controls (123.6,215.1) and (118.4,195.4) .. (117.3,175.7)
+    .. controls (115.8,150.2) and (121.1,124.5) .. (133.1,102.2)
+    .. controls (147.6,75.0) and (172.1,52.9) .. (199.7,37.8)
+    .. controls (227.3,22.7) and (257.9,14.7) .. (288.7,13.3)
+    .. controls (319.5,11.9) and (350.4,17.0) .. (381.1,25.4)
+    .. controls (411.9,33.8) and (442.5,45.5) .. (464.2,66.4)
+    .. controls (484.0,85.3) and (496.5,111.9) .. (502.9,139.7)
+    .. controls (508.7,164.7) and (509.6,190.7) .. (503.6,215.6)
+    .. controls (498.9,234.9) and (490.0,253.6) .. (475.8,266.9)
+    .. controls (465.7,276.5) and (452.8,283.2) .. (440.0,290.0);
 
   %% ── 端点 a, b（实心点）──
   \fill (187,285) circle (9.5);
@@ -62,7 +69,8 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31.0}{38.7}\selectfont] at (160.5,316.0) {\textsf{\textbf{\textit{a}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.3}\selectfont] at (467.5,327.5) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (273.0,331.0) {\textsf{\textbf{\textit{U}}}};
-  \node[anchor=west,inner sep=0pt,fill=white,font=\fontsize{28.9}{36.1}\selectfont] at (14.0,124.0) {\textsf{\textbf{\textit{U}}}{\mfallback\bfseries ′}};
+  \node[anchor=west,inner sep=0pt,fill=white,font=\fontsize{28.9}{36.1}\selectfont] at (12.0,124.0) {\textsf{\textbf{\textit{U}}}};
+  \draw[line width=3.1pt, line cap=round] (39.7,112.8) -- (38.3,120.3);
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.1}{35.2}\selectfont] at (353.0,434.0) {\textsf{\textbf{\textit{A}}}};
 
   % 钉死画布

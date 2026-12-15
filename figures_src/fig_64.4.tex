@@ -1,5 +1,5 @@
 % 图 64.4 —— theta 空间 A∪B∪C；U/V 排线，W 为外部
-% 拓扑：g=(76,112), w=(279,87); h1=(72,267)∈A, h2=(278,259)∈B, h3=(457,241)∈C
+% 拓扑：g=(76,112), w=(279,87); h1=(72,267)∈A, h2=(278,259)∈B, h3=(459.7,241.6)∈C
 % A: g-h1 竖线 + 左/顶大弧到 w；B: g-h2 直线 + 竖线到 w；C: g-(218,305) + 底弧 + h3-w
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
@@ -19,7 +19,7 @@
 
   %% ════ 排线 U："/" 族，x+y=60+17.5i，clip 到 U=A∪B ════
   \begin{scope}
-    \clip (75,112) -- (72,267) -- (50,234) -- (40,218) -- (19,165) -- (10,109)
+    \clip (75,112) -- (72.5,273) -- (50,234) -- (40,218) -- (19,165) -- (10,109)
           -- (18,68) -- (29,46) -- (48,25) -- (73,13) -- (118,16) -- (170,31)
           -- (227,56) -- (271,82) -- (279,87) -- (278,259) -- cycle;
     % 排线位置按 canvas 逐线实测（x+y=常数；源步长≈18.3，非 17.5）
@@ -30,7 +30,7 @@
 
   %% ════ 排线 V："\" 族，y-x=-230+17.5i，clip 到 V=B∪C ════
   \begin{scope}
-    \clip (75,112) -- (278,259) -- (279,87) -- (457,241) -- (405,286)
+    \clip (75,112) -- (278,259) -- (279,87) -- (459.7,241.6) -- (405,286)
           -- (393,297) -- (370,310) -- (349,322) -- (330,330) -- (302,337)
           -- (277,338) -- (258,334) -- (245,329) -- (230,318) -- (218,305) -- cycle;
     % 排线位置按 canvas 逐线实测（y-x=常数；源步长≈18.5）
@@ -40,8 +40,8 @@
   \end{scope}
 
   %% ════ 主轮廓：A（g-h1 竖线 + 左/顶大弧，顶部极值处拆段）════
-  \draw[line width=4.6pt] (75,112) -- (72,267);
-  \draw[line width=4.6pt] (72,267) .. controls (45,228) and (14,190) .. (10,109)
+  \draw[line width=4.6pt] (75,112) -- (72.5,273);
+  \draw[line width=4.6pt] (72.5,273) .. controls (50,232) and (14,190) .. (10,109)
         .. controls (9,80) and (18,58) .. (29,46)
         .. controls (43,31) and (55,13) .. (75,13);
   \draw[line width=4.6pt] (75,13) .. controls (120,13) and (230,45) .. (279,87);
@@ -54,21 +54,21 @@
   \draw[line width=4.6pt] (76,112) -- (218,305);
   \draw[line width=4.6pt] (218,305) .. controls (233,324) and (255,335) .. (277,338)
         .. controls (320,337) and (370,315) .. (405,286);
-  \draw[line width=4.6pt] (405,286) -- (457,241);
-  \draw[line width=4.6pt] (457,241) -- (279,87);
+  \draw[line width=4.6pt] (405,286) -- (459.7,241.6);
+  \draw[line width=4.6pt] (459.7,241.6) -- (279,87);
 
   %% ════ 实心端点 ════
   \fill (76,112) circle (6.2);
   \fill (279,87) circle (6.2);
-  \fill (72,267) circle (6.2);
+  \fill (72.5,273) circle (7.8);
   \fill (278,259) circle (6.2);
-  \fill (457,241) circle (6.2);
+  \fill (459.7,241.6) circle (8.4);
 
   %% ════ 标签（最后画，白底盖排线；一个标签=一个节点）════
   \node[anchor=center,inner sep=3pt,fill=white,font=\fontsize{30}{36}\selectfont] at (86,82) {$\textsf{\textbf{\textit{g}}}$};
   \node[anchor=center,inner sep=1.2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (291,60) {$\textsf{\textbf{\textit{w}}}$};
   \node[anchor=center,inner sep=3pt,fill=white,font=\fontsize{30}{36}\selectfont] at (184,116) {$\textsf{\textbf{\textit{U}}}$};
-  \node[anchor=center,inner sep=3pt,fill=white,font=\fontsize{30}{36}\selectfont] at (340,226) {$\textsf{\textbf{\textit{V}}}$};
+  \node[anchor=center,inner sep=7pt,fill=white,font=\fontsize{30}{36}\selectfont] at (340,226) {$\textsf{\textbf{\textit{V}}}$};
   \node[anchor=center,inner sep=1.2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (434,146) {$\textsf{\textbf{\textit{W}}}$};
   \node[anchor=center,inner sep=1.2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (78,303) {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{\fontsize{21}{25}\selectfont 1}}}$};
   \node[anchor=center,inner sep=3pt,fill=white,font=\fontsize{30}{36}\selectfont] at (278,297) {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{\fontsize{21}{25}\selectfont 2}}}$};

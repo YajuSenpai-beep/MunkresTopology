@@ -51,11 +51,15 @@
  (818,360) (835,373) (850,388) (861,403) (863,417) (856,431) (841,441) (823,447)
  (803,444) (784,434) (766,425) (748,425) (728,433) (722,434)};
 
+% ================= z0 filled dot on Z apex (source Ø~20px) =================
+\fill (821.5,202) circle (9.6);
+
 % ================= rounded box, divider, axis
 \draw[line width=4.5, rounded corners=130] (825,16) -- (1119,16) -- (1119,578.5) -- (532,578.5) -- (532,16) -- (825,16);
 \draw[line width=5] (717.5,16) -- (717.5,166);
-\draw[line width=5, line cap=butt, dash pattern=on 21pt off 12pt] (717.5,431) -- (717.5,166);
-\draw[line width=5] (717.5,431) -- (717.5,578.5);
+% 2026-12-15：虚线相位/末端与源对齐（源末划 y≈415–436、空隙≈437–441、实线段约 442 起）
+\draw[line width=5, line cap=butt, dash pattern=on 22pt off 11pt, dash phase=27pt] (717.5,442) -- (717.5,166);
+\draw[line width=5] (717.5,442) -- (717.5,578.5);
 \draw[line width=4.5] (552,662) -- (1104,662);
 
 % ================= X arc and U end marks
@@ -67,7 +71,8 @@
 
 % ================= divider hooks and 0 mark
 \draw[line width=5] ([shift={(718,116)}]180:19) arc[start angle=180, end angle=360, radius=19];
-\draw[line width=5] (738.711,498.299) arc[start angle=10, end angle=170, radius=19];
+% 2026-12-15：下钩按源上移（源弧心≈(717.5,466.5)、r≈22、中心线底≈488.5 → 墨底≈491）
+\draw[line width=5] ([shift={(717.5,466.5)}]27:22) arc[start angle=27, end angle=153, radius=22];
 \draw[line width=5] ([shift={(735,662)}]120:19) arc[start angle=120, end angle=240, radius=19];
 
 % ================= arrows

@@ -1,12 +1,11 @@
-% 图 1.3 —— 手工重建（三圆，阴影 = 三圆交集）
+% 图 1.3 —— 手工重建（三圆，阴影 = A ∩ (B∪C)）
 %
 % 做法同 1.1 / 1.2 / 2.1：看图定「是什么」，算法只在圈定区域内量「是多少」。
 %
 %   三个圆    实测 r = 92.4~92.7（取 92.6），圆心见下
-%   阴影 = **A∩B∩C** —— 用墨迹密度验证过：
-%            三圆交集处 0.30（有斜线），A/B/C 单区都是 0.00，
-%            圆外 0.19 只是圆的弧穿过取样窗，不是阴影
-%   阴影线    45.8°，间距 9.3，线宽 3.0
+%   阴影 = **A ∩ (B∪C)** —— 与正文 A∩(B∪C)=(A∩B)∪(A∩C) 一致：
+%            A∩B 透镜、A∩C 透镜及中央均有斜线，B∩C 不在 A 的部分无阴影
+%   阴影线    45°，垂直间距 13.15（源实测 24.0px@设 → 13.15pt；tile=13.15*sqrt(2)=18.60），线宽 3.0
 %   圆周      实测 A 4.4 / B、C 4.0
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
@@ -15,16 +14,14 @@
 \usepackage{tikz}
 \usetikzlibrary{patterns}
 
-% 阴影线：45.8°，垂直间距 9.3 → 平铺边长 9.3*sqrt(2)=13.152
-% ⚠ 本图的角度不是正好 45°，平铺方块边长仍按 间距*sqrt(2) 取（斜向 ±45 时成立；
-%   45.8° 与 45° 差 0.8°，对间距的影响 <0.02%，可忽略）
+% 阴影线：45°，垂直间距 13.15 → 平铺边长 13.15*sqrt(2)=18.60（源实测）
 \pgfdeclarepatternformonly{hatch458}
-  {\pgfqpoint{-13.152pt}{-13.152pt}}
-  {\pgfqpoint{13.152pt}{13.152pt}}
-  {\pgfqpoint{13.152pt}{13.152pt}}
+  {\pgfqpoint{-18.60pt}{-18.60pt}}
+  {\pgfqpoint{18.60pt}{18.60pt}}
+  {\pgfqpoint{18.60pt}{18.60pt}}
   {\pgfsetlinewidth{3.0pt}\pgfsetstrokecolor{black}%
    \pgfpathmoveto{\pgfqpoint{0pt}{0pt}}%
-   \pgfpathlineto{\pgfqpoint{13.152pt}{13.152pt}}%
+   \pgfpathlineto{\pgfqpoint{18.60pt}{18.60pt}}%
    \pgfusepath{stroke}}
 
 \def\rC{92.6}
@@ -50,7 +47,7 @@
 
   % ── 标签（实测框中心 + 墨迹偏移）──
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (26.2,108.5) {\textsf{\textbf{\textit{A}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30.2}{37.8}\selectfont] at (375.3,112.0) {\textsf{\textbf{\textit{B}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30.2}{37.8}\selectfont] at (372.3,110.8) {\textsf{\textbf{\textit{B}}}};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{33.7}{42.1}\selectfont] at (190.8,334.3) {\textsf{\textbf{\textit{C}}}};
 
   \path[use as bounding box] (0,0) rectangle (392,354);

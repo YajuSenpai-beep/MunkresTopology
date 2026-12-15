@@ -15,21 +15,22 @@
   %%        w-h2, w-h3(over), e-h1(outer top-left arc), e-h2(broken), e-h3
 
   %% ---- e-h1 : outer top-left arc (split at left extreme) ----
-  \draw (495.8,117.2) .. controls (380,69) and (270,17) .. (146,14)
-                     .. controls (75,9) and (28,48) .. (17,91);
-  \draw (17,91) .. controls (8,165) and (28,228) .. (78,273)
-                .. controls (95,285) and (103,289) .. (110.0,292.7);
+  \draw (495.8,117.2) .. controls (432.8,91.0) and (378.9,65.7) .. (312.0,45.0)
+        .. controls (245.1,24.3) and (209.8,13.9) .. (140.0,14.0)
+        .. controls (70.2,14.1) and (13.0,57.3) .. (15.0,118.0)
+        .. controls (17.0,178.7) and (41.7,256.6) .. (110.0,292.7);
 
   %% ---- w-h1 : inner top-left arc (split at left extreme) ----
-  \draw (318.0,114.2) .. controls (256,77) and (200,50) .. (123,56);
-  \draw (123,56) .. controls (28.3,79.4) and (41.8,210.4) .. (91,272)
-                .. controls (98,284) and (104,289) .. (110.0,292.7);
+  \draw (318.0,114.2) .. controls (277.3,89.8) and (245.9,75.0) .. (202.0,64.5)
+        .. controls (158.1,54.0) and (119.5,48.9) .. (90.0,70.5)
+        .. controls (60.5,92.1) and (49.4,139.1) .. (53.5,172.0)
+        .. controls (57.6,204.9) and (79.6,274.0) .. (110.0,292.7);
 
   %% ---- g-h1 straight ----
   \draw (113.1,132.5) -- (110.0,292.7);
 
   %% ---- g-h2 straight ----
-  \draw (113.1,132.5) -- (318.2,284.8);
+  \draw (113.1,132.5) .. controls (215.0,212.3) and (214.0,214.4) .. (318.2,284.8);
 
   %% ---- w-h2 straight ----
   \draw (318.0,114.2) -- (318.2,284.8);
@@ -45,25 +46,27 @@
   \draw (399.9,207.7) -- (318.2,284.8);
 
   %% ---- g-h3 : bottom arc (below h2, dips to y~365; split at extremum) ----
-  \draw (113.1,132.5) .. controls (118,143) and (126,154) .. (135,166)
-                      .. controls (193.4,229.0) and (236.8,364.0) .. (335,364);
-  \draw (335,364) .. controls (395.9,364.0) and (437.0,289.4) .. (494.7,271.6);
+  \draw (113.1,132.5) .. controls (122.0,151.7) and (162.5,203.3) .. (183.5,236.0)
+        .. controls (204.5,268.7) and (220.9,289.9) .. (261.5,332.0)
+        .. controls (302.1,374.1) and (340.4,367.3) .. (372.0,351.0)
+        .. controls (403.6,334.7) and (477.0,277.0) .. (494.7,271.6);
 
   %% ---- vertex dots (one fill each) ----
-  \fill (113.1,132.5) circle (5.2);
-  \fill (318.0,114.2) circle (5.2);
-  \fill (495.8,117.2) circle (5.2);
-  \fill (110.0,292.7) circle (5.2);
-  \fill (318.2,284.8) circle (5.2);
-  \fill (494.7,271.6) circle (5.2);
+  \fill (113.1,132.5) circle (8.0);
+  \fill (318.0,114.2) circle (8.0);
+  \fill (496.6,116.5) circle (8.0);
+  \fill (110.6,293.5) circle (8.3);
+  \fill (318.6,286.0) circle (9.0);
+  \fill (494.7,271.6) circle (8.0);
 
   %% ---- labels (one node each; letters italic, digits upright) ----
+  % 下标数字显式小字号（源 1/2/3 高 15/17/17px vs h 高 22/22/21px）
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (116.5,102.5) {$\textsf{\textbf{\textit{g}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (322,90)      {$\textsf{\textbf{\textit{w}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (498.5,88.5)  {$\textsf{\textbf{\textit{e}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (109.2,330)   {$\textsf{\textbf{\textit{h}}}_{\hspace*{2.0pt}\hspace*{-2.5pt}\raisebox{-7.0pt}{\text{\textsf{\textbf{1}}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (316.5,323)     {$\textsf{\textbf{\textit{h}}}_{\hspace*{-1.0pt}\raisebox{-5.0pt}{\text{\textsf{\textbf{2}}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (497.8,306)     {$\textsf{\textbf{\textit{h}}}_{\hspace*{-0.5pt}\raisebox{-4.5pt}{\text{\textsf{\textbf{3}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (325.3,86.0) {$\textsf{\textbf{\textit{w}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (498.5,88.5) {$\textsf{\textbf{\textit{e}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white] at (111.2,331.0) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{h}}}\hspace*{0.8pt}\raisebox{-11pt}{\fontsize{21.5}{25.0}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (317.5,322.0) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{h}}}\hspace*{-0.8pt}\raisebox{-12pt}{\fontsize{23.0}{26.5}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,fill=white] at (497.8,306.0) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{h}}}\hspace*{0.0pt}\raisebox{-11pt}{\fontsize{23.0}{26.5}\selectfont\textsf{\textbf{3}}}};
 
   %% pin canvas
   \pgfresetboundingbox

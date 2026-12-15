@@ -35,19 +35,19 @@
   \draw[line width=5pt] (109.5,171.1) .. controls (155.4,125.9) and (201.3,105.2) .. (247.2,109.0);
   \draw[line width=5pt] (151.7,169.9) .. controls (177.5,147.3) and (203.3,135.5) .. (229.1,134.7);
 
-  %% ── 箭头 g：弯曲箭杆 + 实心三角头 ──
-  \draw[line width=4.5pt] (266.0,89.5) .. controls (299.3,81.2) and (332.7,81.5) .. (367.0,91.2);
-  \fill (369.0,84.5) -- (379.0,94.0) -- (365.0,98.0) -- cycle;
+  %% ── 箭头 g：弯曲箭杆 + 凹背实心头（头长24/宽14.5按源墨实测，尖端到源(390.5,97.5)）──
+  \draw[line width=4.5pt, -{Stealth[length=24pt,width=14.5pt,inset=4pt]}]
+    (268.0,90.5) .. controls (316.3,80.2) and (334.6,80.9) .. (390.5,97.5);
 
-  %% ── 标签（整条一个节点）──
-  \node[anchor=center,inner sep=0pt,fill=white,
-        font=\fontsize{33}{39.6}\selectfont] at (239.0,233.5)
-        {$\textsf{\textbf{\textit{S}}}^{\textsf{\textbf{\textup{2}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,
-        font=\fontsize{33}{39.6}\selectfont] at (493.5,235.0)
-        {$\textsf{\textbf{\textit{S}}}^{\textsf{\textbf{\textup{1}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,
-        font=\fontsize{30}{36}\selectfont] at (328.5,58.5)
+  %% ── 标签（整条一个节点；上标按源 0.70× = 23pt，显式 raisebox 定位；去白底）──
+  \node[anchor=center,inner sep=0pt,
+        font=\fontsize{33}{39.6}\selectfont] at (240.2,235.2)
+        {\textsf{\textbf{\textit{S}}}\raisebox{11.6pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{2}}}};
+  \node[anchor=center,inner sep=0pt,
+        font=\fontsize{33}{39.6}\selectfont] at (496.0,236.6)
+        {\textsf{\textbf{\textit{S}}}\raisebox{11.6pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center,inner sep=0pt,
+        font=\fontsize{30}{36}\selectfont] at (330.0,60.0)
         {$\textsf{\textbf{\textit{g}}}$};
 
   % 钉死画布
