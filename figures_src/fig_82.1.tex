@@ -9,7 +9,7 @@
 % blob_count 2
 % path_count 3
 % arrowhead_count 4
-% dot_count 4
+% dot_count 5
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
 \usepackage{amsmath}
@@ -20,19 +20,9 @@
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
-  % ---- free closed blobs (outline + clip region, one curve each) ----
-  \def\blobTop{plot[smooth cycle, tension=0.6] coordinates {
-    (522,126) (560,127) (596,132) (629,146) (652,163) (663,180) (665,190)
-    (660,203) (646,211) (632,216) (617,225) (605,233) (612,243) (622,247)
-    (608,247) (586,241) (568,229) (548,220) (526,217) (505,221) (484,220)
-    (466,207) (457,192) (455,173) (461,155) (476,142) (495,134) (510,129)}}
-  \def\blobBot{plot[smooth cycle, tension=0.6] coordinates {
-    (443,570) (447,546) (466,532) (489,523) (511,519) (536,519) (560,520)
-    (583,527) (603,534) (623,545) (639,563) (647,586) (646,606) (634,624)
-    (612,637) (596,639) (586,638) (577,635) (569,630) (562,623) (557,619)
-    (548,617) (537,611) (529,610) (521,608) (513,608) (505,608) (497,610)
-    (489,613) (481,614) (473,614) (464,609) (456,605) (449,597) (446,589)
-    (442,578)}}
+  % ---- free closed blobs (2014 矢量 S2/S3：闭合 6 段三次；右下的开口由标签白底 W3 形成) ----
+  \def\blobTop{(638.42,154.70) .. controls (670.60,176.70) and (674.09,231.58) .. (625.51,244.83) .. controls (595.31,253.09) and (584.54,233.77) .. (572.85,227.33) .. controls (561.15,220.89) and (533.13,209.30) .. (510.69,219.09) .. controls (473.69,235.23) and (439.13,180.57) .. (466.27,153.85) .. controls (495.26,125.33) and (544.79,128.01) .. (570.48,129.84) .. controls (596.16,131.68) and (626.29,146.41) .. (638.42,154.70) -- cycle}
+  \def\blobBot{(621.71,547.80) .. controls (653.93,569.76) and (657.55,624.56) .. (609.03,637.80) .. controls (578.86,646.06) and (568.07,626.78) .. (556.37,620.36) .. controls (544.67,613.93) and (516.64,602.37) .. (494.23,612.14) .. controls (457.29,628.27) and (422.63,573.68) .. (449.68,546.98) .. controls (478.56,518.47) and (528.07,521.15) .. (553.74,522.97) .. controls (579.40,524.80) and (609.56,539.52) .. (621.71,547.80) -- cycle}
 
   % ---- hatching: one parallel family per blob, clipped ----
   \begin{scope}
@@ -43,7 +33,7 @@
   \end{scope}
   \begin{scope}
     \clip \blobBot;
-    \foreach \b in {930,948.4,...,1310} {
+    \foreach \b in {925.6,944,...,1310} {
       \draw[line width=3.2pt] (0,\b) -- (811,{\b-811});
     }
   \end{scope}
@@ -52,46 +42,46 @@
   \draw[line width=6pt] \blobTop;
   \draw[line width=6pt] \blobBot;
 
-  % ---- the two spaces ----
-  \draw[line width=6pt] (370,188) ellipse [x radius=350, y radius=177];
-  \draw[line width=6pt] (366,609) ellipse [x radius=350, y radius=177];
+  % ---- the two spaces（2014 矢量 S1 两闭合 4 段三次）----
+  \draw[line width=6pt] (370.49,365.65) .. controls (563.35,365.37) and (719.78,286.38) .. (720.07,188.67) .. controls (720.49,90.97) and (564.56,11.63) .. (371.55,12) .. controls (178.35,12.71) and (21.18,92.39) .. (20.91,189.97) .. controls (20.76,287.6) and (177.43,366.25) .. (370.49,365.65) -- cycle;
+  \draw[line width=6pt] (366.57,785.52) .. controls (559.32,785.15) and (715.62,706.31) .. (715.74,608.81) .. controls (715.83,511.24) and (559.67,431.88) .. (366.83,432.18) .. controls (173.79,432.77) and (17.07,512.44) .. (17.07,610.06) .. controls (17.03,707.64) and (173.6,786.17) .. (366.57,785.52) -- cycle;
 
-  % ---- covering map p ----
-  \draw[line width=6pt] (240,366) -- (240,413);
-  \fill (240,428) -- (231.5,407) -- (248.5,407) -- cycle;
+  % ---- covering map p（S4 竖段）----
+  \draw[line width=3.6pt] (240.09,363.51) -- (240.05,413.78);
 
-  % ---- path alpha (from b0 through U to the delta-loop arrow) ----
-  \draw[line width=6pt] plot[smooth] coordinates {(192,624) (230,657) (270,671) (305,669) (340,655) (380,626)};
-  \draw[line width=6pt] plot[smooth] coordinates {(380,626) (410,595) (440,579) (455,574) (470,569) (490,568) (510,565) (525,565)};
-  \fill (381,625) -- (366,627) -- (376,639) -- cycle;
+  % ---- paths alpha / delta / beta（2014 矢量 S5：一条闭合 7 段三次）----
+  \draw[line width=6pt] (186.16,614.35) .. controls (186.16,614.35) and (242.03,707.84) .. (341.25,656.10) .. controls (397.01,627.03) and (389.07,569.62) .. (526.91,564.80) .. controls (538.61,586.84) and (547.92,580.74) .. (573.74,568.45) .. controls (600.77,555.59) and (610.65,585.00) .. (609.74,598.77) .. controls (535.88,613.48) and (471.89,675.09) .. (410.60,705.50) .. controls (353.60,733.79) and (279.00,717.82) .. (253.76,704.13) .. controls (228.52,690.44) and (192.46,658.42) .. (186.16,614.35) -- cycle;
 
-  % ---- path beta (from b0 into U; its arrowhead sits mid-path at (466,671)) ----
-  \draw[line width=6pt] plot[smooth] coordinates {(192,624) (199,646) (205,661) (215,676) (230,688) (260,706) (295,716) (330,721)};
-  \draw[line width=6pt] plot[smooth] coordinates {(330,721) (370,717) (410,705) (450,683) (485,659) (515,637) (541,624) (555,618) (570,612) (585,606) (598,602) (610,599)};
-  \fill (473,666) -- (457,668) -- (468,680) -- cycle;
+  % ---- 2014 白底 W3（方程标签背景；上缘 213.73 让 blob 右上尖端保留）----
+  \fill[white, rounded corners=8pt] (632.3,213.73) rectangle (812.96,251.9);
+  \fill[white] (724.671,227.677) .. controls (734.052,227.707) and (741.678,221.912) .. (741.702,214.726) .. controls (741.726,207.54) and (734.137,201.69) .. (724.756,201.66) .. controls (715.374,201.632) and (707.746,207.435) .. (707.723,214.621) .. controls (707.7,221.807) and (715.29,227.649) .. (724.671,227.677) -- cycle;  % 2014 W2 白底（方程 )# 上标白晕，清掉椭圆下缘，见 2014 refcache W2）
 
-  % ---- loop delta inside U: from the dot at beta's end, back to alpha's end (arrow points left) ----
-  \draw[line width=5.5pt] plot[smooth] coordinates {(533,572) (537,577) (545,580) (554,576) (562,574) (570,571) (578,567) (586,565) (594,568) (600,573) (605,581) (609,589) (610,597)};
-  \fill (515,564) -- (533,555) -- (534,577) -- cycle;
+  % ---- marked points（2014 矢量 M1..M5，r=7.48）----
+  \fill (622.77,204.39) circle (7.48);
+  \fill (537.30,162.08) circle (7.48);
+  \fill (527.14,564.98) circle (7.48);
+  \fill (186.38,614.76) circle (7.48);
+  \fill (609.96,599.00) circle (7.48);
 
-  % ---- marked points ----
-  \fill (537,162) circle (5.5);
-  \fill (622,204) circle (5.5);
-  \fill (189,621) circle (6);
-  \fill (610,599) circle (6);
-
-  % ---- labels (one node each; white halo) ----
+  % ---- labels (one node each; white halo for glyph gaps only) ----
+  \fill[white, rotate around={-13:(574,167.5)}] (552,147) rectangle (597,188);  % α# 源白晕（斜置，盖住 4 条排线）
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (684,298) {$\textsf{\textbf{E}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (739,618) {$\textsf{\textbf{B}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (262,391) {$\textsf{\textbf{\textit{p}}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (442,246) {$\textsf{\textbf{B}}\textsf{\textbf{(}}\textsf{\textbf{U}}\textsf{\textbf{,}}\textsf{\textbf{α}}\textsf{\textbf{)}}$};
+  \node[anchor=west,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (392.5,246) {$\textsf{\textbf{B}}\hspace*{3pt}\textsf{\textbf{(}}\textsf{\textbf{U}}\textsf{\textbf{,}}\textsf{\textbf{α}}\textsf{\textbf{)}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (638,652) {$\textsf{\textbf{U}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (364,607) {$\textsf{\textbf{α}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (490,690) {$\textsf{\textbf{β}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (562,548) {$\textsf{\textbf{δ}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (163,624) {$\textsf{\textbf{b}}_{\text{\textsf{\textbf{0}}}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (571,168) {$\textsf{\textbf{α}}^{\textsf{\textbf{\#}}}$};
-  \node[anchor=west,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (638,230) {$\textsf{\textbf{(}}\textsf{\textbf{α}}{*}\textsf{\textbf{δ}}\textsf{\textbf{)}}^{\textsf{\textbf{\#}}}\ \textsf{\textbf{=}}\ \textsf{\textbf{β}}^{\textsf{\textbf{\#}}}$};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (364,607) {$\textsf{\textbf{\textit{α}}}$};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (490,690) {$\textsf{\textbf{\textit{β}}}$};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (562,548) {$\textsf{\textbf{\textit{δ}}}$};
+  \node[anchor=center,inner sep=1.0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (163,624) {$\textsf{\textbf{\textit{b}}}_{\textsf{\textbf{0}}}$};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (571,168) {$\textsf{\textbf{\textit{α}}}^{\textsf{\textbf{\#}}}$};
+  \node[anchor=west,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (635,232) {$\textsf{\textbf{(}}\textsf{\textbf{α}}\text{\raisebox{-4.5pt}{\mfallback\bfseries *}}\textsf{\textbf{\fontsize{32}{38}\selectfont δ}}\hspace*{3.3pt}\textsf{\textbf{)}}^{\hspace*{1.6pt}\textsf{\textbf{\#}}}\ \textsf{\textbf{=}}\text{\hspace{3.6pt}}\ \text{\raisebox{2pt}{\textsf{\textbf{β}}}}^{\textsf{\textbf{\#}}}$};
+
+  % ---- 实心箭头头（2014 矢量 A1..A4 的 4 点 stealth）----
+  \fill (240.04,433.48) -- (247.86,406.67) -- (240.05,411.53) -- (232.08,406.99) -- cycle;   % p
+  \fill (389.63,614.02) -- (376.30,641.62) -- (373.53,631.76) -- (363.76,629.39) -- cycle;   % alpha（2014 A2 四点：tip/下倒钩/凹口/上倒钩）
+  \fill (485.26,659.48) -- (465.53,682.73) -- (465.30,672.47) -- (456.45,667.65) -- cycle;   % beta（2014 A3 四点：tip/下倒钩/凹口/上倒钩）
+  \fill (576.45,567.88) -- (553.21,587.45) -- (554.66,577.29) -- (546.72,571.01) -- cycle;   % delta（2014 A4 四点：tip/下倒钩/凹口/上倒钩）
 
   % pin the canvas
   \pgfresetboundingbox

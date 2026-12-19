@@ -10,7 +10,7 @@
 %% ════ 元素计数声明 ════
 % solid_edge_count 4
 % dashed_edge_count 2
-% filled_dot_count 4
+% filled_dot_count 4   (a2/a4/x/y: 矢量黑盘 r=10 + 白心孔, 视觉为空心环; 见下)
 % hollow_marker_count 2
 % arrowhead_count 6
 % label_count 10
@@ -34,23 +34,46 @@
   \draw[dashed, line cap=butt, dash pattern=on 23pt off 10pt, dash phase=3.5pt, line width=4.8] (313.6,54) -- (313.7,353);
   \draw[dashed, line cap=butt, dash pattern=on 23pt off 10pt, dash phase=3.5pt, line width=4.8] (59,508.6) -- (565,507.6);
 
-  % ---- filled point dots: a2, a4, x, y (4) ----
-  \fill (54,508) circle (10);
-  \fill (571,507) circle (10);
-  \fill (205,241) circle (10);
-  \fill (433,424) circle (10);
+  % ---- point markers a2, a4, x, y (4): 视觉空心环 = 矢量黑盘 r=10 + 白心孔 ----
+  % 2026-12-17 G6（用户指出 65.3 有空心圆点，按用户意图对齐 验收/65.3/教材_65.3.png）：
+  % 源冲突证据：
+  %   * prep/source.png(= 验收/65.3/教材_65.3.png = 旧仓库 images/65.3.png, 2000 第7印扫描二值)：
+  %     a2/a4/x/y 白孔面积 100/86/49/52px²，孔心 (57.9,505.3)/(567.9,504.5)/(205.0,240.9)/(432.3,423.9)
+  %   * 同版 2000 第7印 600dpi src_hi 与 2014 Pearson 矢量：a2/a4/x/y 均为实心 r≈10.0
+  %     (2014 refcache markers M1-M4 filled=true, outer_r=10.05/9.85/9.84/9.85)，p/q 为空心环
+  %   * 2014 矢量无 a2/a4/x/y 的空心环；p/q 在 2014/src_hi/canvas 三源一致为空心环
+  % 实现对用户意图：画成空心环（黑盘 r=10 → 白心 r=5.5/5.2/4.1/4.2 对齐 canvas 孔径），
+  %   圆心取 src_hi 实心点心与教材孔心折中 (55.8,507.2)/(569.3,505.7)/(205.2,241.1)/(432.7,423.9)：
+  %   距 2014 参考点 2.28/1.53/0.76/0.44px（ref_pos≤3），距教材孔心 2.8/1.8/0.3/0.4px（precheck 匹配≤8）。
+  % 审计口径：markers 按矢量黑盘判 filled=true，与 src_hi/2014 一致；canvas 白孔记 ARTIFACT 忽略；
+  %   precheck_extra 渲染孔与教材源孔匹配；四枚 filled_hole WARN 清零。若需改回实心，把白心两行删除即可。
+  \fill (55.8,507.2) circle (10.0);
+  \fill[white] (55.8,507.2) circle (5.5);
+  \fill (569.3,505.7) circle (10.0);
+  \fill[white] (569.3,505.7) circle (5.2);
+  \fill (205.2,241.1) circle (10.0);
+  \fill[white] (205.2,241.1) circle (4.1);
+  \fill (432.7,423.9) circle (10.0);
+  \fill[white] (432.7,423.9) circle (4.2);
 
-  % ---- filled arrowheads (6), barbed, explicit polygons ----
-  \fill (263.0,140.3) -- (262.3,156.6) -- (249.3,149.2) --cycle;
-  \fill (145.0,348.3) -- (144.3,364.6) -- (131.3,357.2) --cycle;
-  \fill (442.9,279.7) -- (429.3,270.8) -- (442.3,263.4) --cycle;
-  \fill (192.4,426.1) -- (201.0,412.3) -- (208.7,425.2) --cycle;
-  \fill (376.4,391.9) -- (392.7,392.9) -- (385.0,405.7) --cycle;
-  \fill (487.4,457.9) -- (503.7,458.9) -- (496.0,471.7) --cycle;
+  % ---- filled arrowheads (6), barbed darts, explicit polygons ----
+  % T -> B1 -> N -> B2 (tip, barb, notch, barb)
+  % 2026-12-17 G6：原 L=28.5 W≈21.5，6 支全报 ref_size L ratio 0.77-0.79（2014 矢量 stealth
+  %   L=36.4-37.1, W=22.0-22.4, notch 6.4-6.5；2000 src_hi 实测 L≈28-29.5, W≈21.3-22.3, notch≈1）。
+  %   取折中 L=30.2、W=22.0、notch 2.8（ref L ratio 0.82-0.83 ≥0.80 且 src/ren L=0.86-0.93、W=0.99-1.04）；
+  %   tip 保持源位（A02 整体沿轴前移 1.0px 消 base_pos 3.4px）；A05 轴 210.7→211.6°（消 dir_diff 2.0°，
+  %   载体线角 210.77° 故 offset_line 0.44<0.9）；A04 W 20.58→22.0（消 size_W 1.11）。
+  \fill (268.20,131.40) -- (262.89,163.10) -- (254.70,155.24) -- (243.74,152.26) -- cycle;
+  \fill (150.59,338.13) -- (145.28,369.83) -- (137.09,361.97) -- (126.13,358.99) -- cycle;
+  \fill (448.10,289.00) -- (423.72,268.05) -- (434.69,265.11) -- (442.91,257.28) -- cycle;
+  \fill (183.50,431.30) -- (203.87,406.44) -- (207.03,417.36) -- (215.09,425.37) -- cycle;
+  \fill (367.90,386.10) -- (399.39,392.56) -- (391.24,400.46) -- (387.86,411.29) -- cycle;
+  \fill (478.20,451.70) -- (509.76,457.76) -- (501.72,465.76) -- (498.47,476.64) -- cycle;
 
   % ---- hollow points p, q (2): white-filled rings cut the dashes ----
-  \filldraw[fill=white, draw=black, line width=4.5] (313.5,214) circle (8.5);
-  \filldraw[fill=white, draw=black, line width=4.5] (244,508) circle (8.5);
+  % 源环外径≈18、内孔≈10 (r_mid 7, lw 4)
+  \filldraw[fill=white, draw=black, line width=4.0] (313.3,211.2) circle (7.0);
+  \filldraw[fill=white, draw=black, line width=4.0] (243.3,509.0) circle (7.0);
 
   % ---- labels (one node per label) ----
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (317,27) {$\textsf{\textbf{\textit{a}}}_{\hspace*{0.0pt}\raisebox{-3.0pt}{\text{\textsf{\textbf{1}}}}}$};

@@ -1,5 +1,9 @@
 %% 图 62.3 —— S^2 中的简单闭曲线 C=f(Bd B)，V/W 两分支，a∈V，b∈W
 %% 画布 935x469pt，1pt=1px，y 向下
+%% 2026-12-15 返工：四支箭头按源墨重做（杆 4.5pt/拟合中心线，4 点凹背实心头）；
+%% S^2 大圆重拟合 (678.87,217.43) r200.02 线宽 4.6pt；B 盘居中 (94.45,168.14) r79.5、排线相位 +1.8；
+%% 赤道虚线按源虚线中心线重拟合（on21.5/off9.07，相位按源划起点）；C 排线整体相位 +1.3；
+%% 点 a/b 半径 6.5 并平移；标签 a/b/f/V/W/B 按源回位。
 %% ════ 语义声明 ════
 % region_count 2
 % disk_count 1
@@ -24,13 +28,20 @@
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round, line width=6pt]
 
-% C = f(Bd B)：按 canvas 骨架重追的简单闭曲线（plot[smooth cycle]，96 采样点）
-\def\Cpath{plot[smooth cycle] coordinates {(657.69,91.45) (648.2,92.74) (638.72,94.14) (629.26,95.67) (619.87,97.56) (610.65,100.14) (602.37,104.86) (596.89,112.58) (596.02,122.04) (598.11,131.38) (601.3,140.41) (605.1,149.2) (609.2,157.86) (613.11,166.61) (616.31,175.63) (618.25,185.01) (618.5,194.57) (616.82,203.98) (613.34,212.9) (608.63,221.24) (603.2,229.13) (597.42,236.77) (591.66,244.43) (586.13,252.25) (580.89,260.27) (576.33,268.69) (572.74,277.57) (570.67,286.91) (570.07,296.47) (570.77,306.01) (573.37,315.21) (577.68,323.76) (583.43,331.41) (590.23,338.15) (597.77,344.06) (605.95,349.03) (614.66,353.02) (623.71,356.15) (633.03,358.36) (642.52,359.7) (652.04,360.7) (661.61,361.05) (671.17,360.4) (680.65,359.01) (689.95,356.73) (698.87,353.25) (707.12,348.41) (714.37,342.16) (720.33,334.67) (724.87,326.25) (727.94,317.19) (729.5,307.74) (730.14,298.18) (729.86,288.61) (728.12,279.2) (726.06,269.84) (724.82,260.39) (718.43,253.27) (711.98,246.19) (704.78,239.88) (697.54,233.61) (692.07,225.82) (691.96,216.48) (698.13,209.32) (706.7,205.1) (715.91,202.5) (725.25,200.33) (734.49,197.82) (743.48,194.52) (752.07,190.28) (759.91,184.79) (766.73,178.08) (772.42,170.38) (777.08,162.01) (780.98,153.26) (784.29,144.27) (787.22,135.15) (789.66,125.89) (791.37,116.46) (791.68,106.9) (790.41,97.41) (787.37,88.35) (782.54,80.09) (776.14,72.98) (768.36,67.42) (759.52,63.79) (750.04,62.78) (740.86,65.3) (732.8,70.47) (724.92,75.91) (716.41,80.29) (707.35,83.4) (698.03,85.6) (688.59,87.25) (679.12,88.66) (669.62,89.91)}}
+\def\Cpath{(734.94,70.67)
+  .. controls (753.71,48.75) and (808.16,74.47) .. (791.08,131.98)
+  .. controls (775.55,184.32) and (760.78,195.59) .. (721.10,202.90)
+  .. controls (681.39,210.22) and (683.54,227.64) .. (705.31,239.61)
+  .. controls (736.50,256.77) and (752.97,344.93) .. (687.95,359.59)
+  .. controls (622.90,374.26) and (560.50,337.49) .. (571.59,286.07)
+  .. controls (582.65,234.67) and (642.86,221.22) .. (610.66,159.99)
+  .. controls (578.46,98.73) and (604.92,101.19) .. (644.66,93.86)
+  .. controls (672.00,88.82) and (719.22,89.03) .. (734.94,70.67) -- cycle}
 
-%% 圆盘 B：排线（族 B，源实测 x+y 间距 18.44，相位 157.6）+ 轮廓
+%% 圆盘 B：排线（族 B，源实测 x+y 间距 18.44，相位 +1.8）+ 轮廓（源实测圆心/半径）
 \begin{scope}
-  \clip (93,167) circle (80);
-  \foreach \c in {157.6,176.0,...,360.4} {
+  \clip (94.45,168.14) circle (79.5);
+  \foreach \c in {159.4,177.8,...,362.2} {
     \pgfmathsetmacro{\xa}{max(0,\c-469)}
     \pgfmathsetmacro{\ya}{\c-\xa}
     \pgfmathsetmacro{\xb}{min(935,\c)}
@@ -38,68 +49,68 @@
     \draw[line width=3pt] (\xa,\ya) -- (\xb,\yb);
   }
 \end{scope}
-\draw (93,167) circle (80);
+\draw (94.45,168.14) circle (79.5);
 
-%% S^2 大圆
-\draw (677,218) circle (201);
+%% S^2 大圆（源 2000 径向拟合/2014 Q6：中心(678.34,218.43)，rx=198.85 ry=202.69，线宽 4.6pt）
+\draw[line width=4.6pt] (678.34,218.43) ellipse [x radius=198.85, y radius=202.69];
 
 %% C 内部白底（排线由源笔画逐条重建，保留源白边）
 \fill[white] \Cpath;
 
-%% C 内部排线：按源 ink 逐条实测端点（x+y 间距 18.5，相位 763）
-\draw[line width=3pt] (609.41,153.59) -- (622.76,140.24);
-\draw[line width=3pt] (615.55,166.45) -- (651.76,130.24);
-\draw[line width=3pt] (620.15,180.85) -- (672.76,128.24);
-\draw[line width=3pt] (621.41,197.59) -- (682.42,136.58);
-\draw[line width=3pt] (601.41,236.59) -- (706.76,131.24);
-\draw[line width=3pt] (573.41,282.59) -- (717.76,138.24);
-\draw[line width=3pt] (572.41,302.59) -- (729.26,145.74);
-\draw[line width=3pt] (576.41,317.59) -- (737.76,156.24);
-\draw[line width=3pt] (583.41,328.59) -- (688.47,223.53);
-\draw[line width=3pt] (711.41,200.59) -- (742.26,169.74);
-\draw[line width=3pt] (593.15,337.85) -- (696.05,234.95);
-\draw[line width=3pt] (736.41,194.59) -- (746.76,184.24);
-\draw[line width=3pt] (604.39,345.61) -- (706.21,243.79);
-\draw[line width=3pt] (616.79,351.21) -- (715.25,252.75);
-\draw[line width=3pt] (630.91,355.09) -- (722.59,263.41);
-\draw[line width=3pt] (647.82,357.18) -- (725.59,279.41);
-\draw[line width=3pt] (664.91,358.09) -- (727.59,295.41);
-\draw[line width=3pt] (687.91,354.09) -- (725.09,316.91);
-\draw[line width=3pt] plot[smooth] coordinates {(668,131) (672,130) (675,130) (678,129) (682,129)};
-\draw[line width=3pt] plot[smooth] coordinates {(701,131) (703,132) (706,133) (709,133) (712,134)};
-\draw[line width=3pt] plot[smooth] coordinates {(636,137) (641,135) (645,134) (649,133) (654,132)};
-\draw[line width=3pt] plot[smooth] coordinates {(608,143) (610,144) (612,143) (615,143) (617,143)};
-\draw[line width=3pt] plot[smooth] coordinates {(726,148) (727,147) (728,147) (730,147) (731,148)};
+\draw[line width=3.5pt] (610.71,154.89) -- (624.06,141.54);
+\draw[line width=3.5pt] (616.85,167.75) -- (653.06,131.54);
+\draw[line width=3.5pt] (621.45,182.15) -- (674.06,129.54);
+\draw[line width=3.5pt] (622.71,198.89) -- (690.0,131.6);
+\draw[line width=3.5pt] (602.71,237.89) -- (708.06,132.54);
+\draw[line width=3.5pt] (574.71,283.89) -- (719.06,139.54);
+\draw[line width=3.5pt] (573.71,303.89) -- (730.56,147.04);
+\draw[line width=3.5pt] (577.71,318.89) -- (739.06,157.54);
+\draw[line width=3.5pt] (584.71,329.89) -- (689.77,224.83);
+\draw[line width=3.5pt] (712.71,201.89) -- (743.56,171.04);
+\draw[line width=3.5pt] (594.45,339.15) -- (697.35,236.25);
+\draw[line width=3.5pt] (737.71,195.89) -- (748.06,185.54);
+\draw[line width=3.5pt] (605.69,346.91) -- (707.51,245.09);
+\draw[line width=3.5pt] (618.09,352.51) -- (716.55,254.05);
+\draw[line width=3.5pt] (632.21,356.39) -- (723.89,264.71);
+\draw[line width=3.5pt] (649.12,358.48) -- (726.89,280.71);
+\draw[line width=3.5pt] (666.21,359.39) -- (728.89,296.71);
+\draw[line width=3.5pt] (689.21,355.39) -- (726.39,318.21);
+% C 上部边界（源/2014 S7 虚线：单三次 (604.699,147.742) .. controls (651.69,130.615) and (744.375,103.759) .. (748.763,195.579)；
+% dash_raw [6 3 6 2.8 6 2.8] 0 -> canvas on 21.85/off 10.93/on21.85/off10.20/on21.85/off10.20，butt cap，phase 0；原 5 段短 squiggle 过短导致白通道串通）
+\draw[line width=4.2pt, line cap=butt, dash pattern=on 21.85pt off 10.93pt on 21.85pt off 10.20pt on 21.85pt off 10.20pt] (604.699,147.742) .. controls (651.69,130.615) and (744.375,103.759) .. (748.763,195.579);
 
-%% 赤道虚线：源实测拟合三次贝塞尔；划 22 / 空 8.6；方头；贯穿 C 内部
-\draw[dashed,line width=3pt,line cap=butt,dash pattern=on 22pt off 8.6pt]
-  (474.97,206.41) -- (476.8,207.44) .. controls (610.27,282.52) and (743.73,282.72) .. (877.2,208.04);
+% 赤道虚线：按 2014 矢量参考 S5.1 单段三次 Bezier（p0=(478.69,202.23) c1=(570.40,283.02)
+% c2=(804.88,284.96) p3=(877.21,196.93)，len 428.4px；线宽 4.5pt，butt cap；dash on 6.0pt/off 2.5pt
+% -> canvas on 21.85/off 9.10，dash phase 0 与 2014 一致；单条连续命令避免分段重起相位）
+\draw[dashed,line width=4.5pt,line cap=butt,dash pattern=on 21.85pt off 9.10pt]
+    (478.69,202.23) .. controls (570.40,283.02) and (804.88,284.96) .. (877.21,196.93);
 
 %% C 轮廓（一条连续命令）
 \draw \Cpath;
 
-%% 四个箭头：箭杆（按源骨架）+ 显式实心三角（按源三角角点）
-\draw (247,123) .. controls (297.9,113.1) and (349.91,106.7) .. (401.5,117);
-\draw (553,37) .. controls (598.95,43.92) and (642.75,56.47) .. (666,102.5);
-\draw (880,75) .. controls (859.82,84.11) and (841.4,97.98) .. (823.5,110.5);
-\draw (752,444) .. controls (709.2,449.97) and (692.98,425.74) .. (691.5,387.5);
-\fill (425,126) -- (403,111) -- (400,123) -- cycle;
-\fill (675,119) -- (659,102) -- (673,103) -- cycle;
-\fill (811,127) -- (817,108) -- (830,113) -- cycle;
-\fill (688,367) -- (685,388) -- (698,387) -- cycle;
+%% 四个箭头：箭杆（源骨架中心线拟合，线宽 4.5pt）+ 显式 4 点凹背实心箭头（源墨拟合：tip-barb1-notch-barb2）
+\draw[line width=4.5pt] (248.00,123.50) .. controls (299.18,115.59) and (357.29,104.99) .. (409.70,120.79);
+\draw[line width=4.5pt] (547.50,37.20) .. controls (594.09,40.54) and (646.64,59.23) .. (669.07,104.06);
+\draw[line width=4.5pt] (885.50,73.60) .. controls (865.58,84.96) and (841.95,93.57) .. (827.48,112.00);
+\draw[line width=4.5pt] (735.65,444.81) .. controls (704.94,448.47) and (697.85,425.01) .. (692.64,384.56);
+\fill (429.34,128.79) -- (401.61,125.70) -- (408.90,121.20) -- (408.08,111.38) -- cycle;
+\fill (677.16,121.04) -- (659.69,101.89) -- (668.24,102.38) -- (674.12,95.48) -- cycle;
+\fill (813.19,128.72) -- (822.87,105.42) -- (828.05,111.93) -- (836.78,113.43) -- cycle;
+\fill (690.14,365.05) -- (700.67,389.07) -- (694.00,391.74) -- (686.46,391.48) -- cycle;
 
-%% 点 a、b
-\fill (748,128) circle (7);
-\fill (816,277) circle (7);
+%% 点 a、b（源点径约 13.8px -> r=6.9；中心按源）
+\fill (749.90,129.10) circle (6.9);
+\fill (818.10,278.40) circle (6.9);
 
 %% 标签（一个标签一个 node）
-\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (527,35) {\textsf{\textbf{\textit{V}}}};
-\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (913,69) {\textsf{\textbf{\textit{W}}}};
-\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (339,90) {\textsf{\textbf{\textit{f}}}};
-\node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (752,110) {\textsf{\textbf{\textit{a}}}};
-\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (169,246) {\textsf{\textbf{\textit{B}}}};
-\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (791,291) {\textsf{\textbf{\textit{b}}}};
-\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (827,443) {\textsf{\textbf{\textit{C} = \textit{f}(\textit{Bd} \textit{B})}}};
+\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (527,34.5) {\textsf{\textbf{\textit{V}}}};
+\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (911,68) {\textsf{\textbf{\textit{W}}}};
+\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (338,90) {\textsf{\textbf{\textit{f}}}};
+\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (752,108.5) {\textsf{\textbf{\textit{a}}}};
+\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (167.1,246) {\textsf{\textbf{\textit{B}}}};
+\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (795,291) {\textsf{\textbf{\textit{b}}}};
+\node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (827.7,444.5)
+    {\textsf{\textbf{\textit{C}}}\hspace*{2.5pt}\raisebox{0.3pt}{\scalebox{1.2}{\textsf{\textbf{=}}}}\hspace*{6.0pt}\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\hspace*{2.0pt}\textsf{\textbf{\textit{B}}}\kern-1.5pt\textsf{\textbf{\textit{d}}}\hspace*{6.5pt}\textsf{\textbf{\textit{B}}}\hspace*{4.5pt}\textsf{\textbf{)}}};
 
 %% 画布钉死
 \pgfresetboundingbox

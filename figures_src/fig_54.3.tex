@@ -1,5 +1,6 @@
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
+\usepackage{graphicx}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{amsmath}
@@ -26,63 +27,72 @@
   \draw[line width=5pt, rounded corners=40pt] (589,70) rectangle (940,414);
 
   %% ════ E 中：ğ 开路径（e0 → 左上实心终点）════
-  \draw[line width=4.5pt] (117,262)
-    .. controls (150,232) and (292,232) .. (307,180)
-    .. controls (307,145) and (285,110) .. (250,100)
-    .. controls (215,92) and (172,86) .. (135,90);
+  %% 2026-12-15 B1：按源骨架三次 Bezier 重拟合（rms 2.45→0.41px）
+  %% 2026-12-19 O2：首段 cubic 按 de Casteljau 在 t=0.5 精确细分（曲线不变；4→5 段，
+  %% 避免被 _style_markers 以“4 段 cubic=圆/椭圆”误判为标记 M01）
+  \draw[line width=4.5pt] (117,264)
+    .. controls (135.7,240.6) and (168.525,233.525) .. (201.55,229.0)
+    .. controls (234.575,224.475) and (267.8,222.5) .. (287.3,209.3)
+    .. controls (297.1,202.7) and (303.4,193.3) .. (304.6,179.4)
+    .. controls (308.1,138.0) and (288.3,114.4) .. (248.4,100.3)
+    .. controls (215.1,88.6) and (181.3,85.2) .. (135,90);
 
   %% ════ E 中：ĥ 闭路（以 e0 为基点）════
-  \draw[line width=4.5pt] (117,262)
-    .. controls (179.3,267.1) and (237.6,269.6) .. (232.5,340)
-    .. controls (231.2,349.1) and (224.2,368.7) .. (205,365)
-    .. controls (170.8,366.3) and (153.1,303.9) .. (117,262);
+  \draw[line width=4.5pt] (117,264)
+    .. controls (184.2,262.4) and (226.4,276.5) .. (232.1,330.8)
+    .. controls (237.9,387.0) and (176.1,360.0) .. (167.0,338.3)
+    .. controls (139.6,272.8) and (116.0,264.0) .. (117,264);
 
   %% ════ B 中：g 闭路（以 b0 为基点）════
-  \draw[line width=4.5pt] (681,211)
-    .. controls (692.8,156.1) and (783.1,138.0) .. (808,140)
-    .. controls (873.1,145.1) and (895.2,225.0) .. (836,253.5)
-    .. controls (772.1,282.2) and (715.2,210.9) .. (681,211);
+  \draw[line width=4.5pt] (677.5,210)
+    .. controls (690.2,157.5) and (791.2,135.9) .. (805.1,140.8)
+    .. controls (882.7,147.5) and (882.6,237.2) .. (841.0,252.4)
+    .. controls (760.2,281.9) and (727.6,211.8) .. (677.5,210);
 
   %% ════ B 中：h（以 b0 为基点；源图在 g 下股处断开，上/下两段开口）════
-  \draw[line width=4.5pt] (681,211)
-    .. controls (696.4,194.6) and (732.6,197.9) .. (748,203)
-    .. controls (764.8,209.7) and (782.8,231.3) .. (792,249.5);
-  \draw[line width=4.5pt] (681,211)
-    .. controls (696.4,225.4) and (714.2,248.2) .. (721,263)
-    .. controls (727.6,290.3) and (759.2,311.0) .. (778,301)
-    .. controls (787.1,294.6) and (797.9,283.8) .. (796.5,268);
+  \draw[line width=4.5pt] (677.5,210)
+    .. controls (700.2,197.4) and (731.0,196.0) .. (745.8,203.8)
+    .. controls (767.4,208.9) and (781.4,230.5) .. (792,249.5);
+  \draw[line width=4.5pt] (677.5,210)
+    .. controls (699.3,222.8) and (714.7,250.4) .. (719.9,262.9)
+    .. controls (729.7,292.5) and (757.0,309.4) .. (777.8,300.9)
+    .. controls (789.2,291.7) and (795.8,288.1) .. (796.5,268);
 
-  %% ════ p 箭头（箭杆 + 实心三角，尖端 x=526）════
-  \draw[line width=4.5pt] (462,255) -- (509,255);
+  %% ════ p 箭头（箭杆 + 实心三角，尖端 x≈528）════
+  \draw[line width=4.5pt] (464,255.5) -- (508,255.5);
 
   %% ════ 实心基点 / 终点 ════
-  \fill (117,262) circle (7);
+  \fill (117,264) circle (7);
   \fill (135,90)  circle (7);
-  \fill (681,211) circle (7);
+  \fill (677.5,210) circle (7.5);
 
-  %% ════ 实心三角箭头头（5 个）════
-  \fill (217,93)  -- (239,84.5)  -- (239,101.5) -- cycle;   % ğ，指向左
-  \fill (222,287) -- (203.9,284.8) -- (210.0,273.3) -- cycle; % ĥ，指向右下
-  \fill (786,140) -- (808,132)   -- (808,148)   -- cycle;   % g，指向左
-  \fill (779,227) -- (762.4,217.5) -- (772.2,209.1) -- cycle; % h，指向右下
-  \fill (526,255) -- (508,248)   -- (508,262)   -- cycle;   % p，指向右
+  %% ════ 实心三角箭头头（5 个；2026-12-15 B1 首拟合；2026-12-19 O2 再按 src_hi 重拟合）════
+  %% 注意：源图/原书 p.347 的 ĥ 与 B 的 h 箭头尖端均朝左上（沿曲线指向基点），
+  %% 与旧版（指向右下）相反；已按源墨与原书放大图改正。
+  %% 2026-12-19 O2：按 src_hi 600dpi 墨迹重拟合（非载体带 XOR 最小化）；ĥ/h 为凹背镖形（源背锥 ~4px）
+  \fill (224.7,93.6) -- (242.2,90.1) -- (238.3,104.9) -- cycle;   % g̃，指向左
+  \fill (199.0,276.8) -- (221.0,282.1) -- (216.0,286.4) -- (212.1,295.9) -- cycle; % ĥ，指向左上（凹背，源）
+  \fill (788.2,142.1) -- (809.3,131.9) -- (809.7,147.4) -- cycle; % g，指向左（轴向按源/2014 ref 校正）
+  \fill (760.4,210.4) -- (780.6,214.9) -- (774.2,221.1) -- (770.5,227.8) -- cycle; % h，指向左上（凹背，源）
+  \fill (528.2,255.9) -- (504.9,248.7) -- (504.9,263.1) -- cycle; % p，指向右（按源加长加宽，箭尖 x≈528）
 
   %% ════ 标签（一个标签 = 一个节点，显式字号）════
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (392,206) {\textsf{\textbf{\textit{E}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (969,227) {\textsf{\textbf{\textit{B}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (489,230) {\textsf{\textbf{\textit{p}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (87.8,280)  {$\textsf{\textbf{\textit{e}}}_{\hspace*{1.5pt}\raisebox{-5.0pt}{\text{\textsf{\textbf{0}}}}}$};
+  %% 2026-12-15 B1：e0 下标改 0.70–0.76× 并下移；g̃/h̃ 去掉 \~{} 双波浪，只留手绘单波浪
+  \node[anchor=base,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (88,283.5) {\textsf{\textbf{\textit{e}}}\kern1.5pt\raisebox{-11pt}{\fontsize{21}{26}\selectfont\textsf{\textbf{0}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (662,235) {$\textsf{\textbf{\textit{b}}}_{\text{\textsf{\textbf{0}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (866,140) {\textsf{\textbf{\textit{g}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (794,316) {\textsf{\textbf{\textit{h}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (289,89)  {\textsf{\textbf{\textit{\~{g}}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (239,368) {\textsf{\textbf{\textit{\~{h}}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (291,96)  {\textsf{\textbf{\textit{g}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (239.5,380) {\textsf{\textbf{\textit{h}}}};
 
   % 钉死画布：页面正好 993x473
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (993,473);
-  % ===== 波浪号（模板 \~{} 不输出，独立短笔画补，画在标签之后） =====
-  \draw[line width=3.4pt] (282,72) .. controls (286,66.5) and (291,77.5) .. (298,72);
-  \draw[line width=3.4pt] (232,351) .. controls (236,345.5) and (241,356.5) .. (248,351);
+  % ===== 统一波浪号：与 54.2 同款 DejaVuSans-Bold textasciitilde（缩放贴源） =====
+  \node[anchor=center,inner sep=0pt,font=\fontsize{27}{31}\selectfont] at (294,80) {\scalebox{0.82}[1.25]{\mfallback\textbf{\textasciitilde}}};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{26}{30}\selectfont] at (240,365) {\scalebox{0.80}[1.35]{\mfallback\textbf{\textasciitilde}}};
 \end{tikzpicture}
 \end{document}

@@ -23,8 +23,11 @@
   \draw[line width=5.5pt] (158,14) -- (17,266) -- (307,266) --cycle;
 
   % ════ 面板 2：两 a 边对粘后的锥 ════
-  % 底面：后半背弧为虚线（前半被锥体遮挡）；只画可见背弧，避免整椭圆采样污染
-  \draw[line width=5.5pt, line cap=butt, dash pattern=on 20.5pt off 10pt] (481,227) arc[start angle=180, end angle=360, x radius=111, y radius=33];
+  % 底面：后半背弧为虚线（前半被锥体遮挡）；按 2014 矢量参考重绘为单段三次 Bézier
+  % （2014 S3.1: p0=(482.968,223.92) c1=(536.224,183.557) c2=(651.61,180.705) p3=(702.097,225.581)；
+  %  虚线 on 5.5pt/off 3pt → canvas 20.03/10.93，dash_phase=0 自 p0 起首划为实；与源 600dpi 7 个缺口吻合）
+  \draw[line width=5.5pt, line cap=butt, dash pattern=on 20.03pt off 10.93pt]
+    (482.97,223.92) .. controls (536.224,183.557) and (651.61,180.705) .. (702.097,225.581);
   % 前弧：按源逐列中心线拟合的圆弧（208 点残差均值 0.68px）；源两端比透视椭圆扁 10–13px
   \draw[line width=5.5pt] (703,226.2) arc[start angle=46.0, end angle=135.1, radius=158.2];
   % 两条母线（锥的轮廓；端点按源中心线实测）
@@ -37,14 +40,14 @@
   \draw[line width=5.5pt] (962,173) circle (122.5);
   \draw[line width=5.5pt] (962,173) -- (984.4,293.4);
 
-  % ════ 箭头：显式实心三角，尖端沿路径前进方向 ════
-  \fill (96.4,121.9) -- (95.7,137.5) -- (83.5,130.7) --cycle;      % 三角左边 a，指顶点
-  \fill (222.8,120.3) -- (236.0,128.7) -- (224.0,135.9) --cycle;   % 三角右边 a，指顶点
-  \fill (179.6,266) -- (165.6,259) -- (165.6,273) --cycle;         % 三角底边 b，指右
-  \fill (597.6,128.1) -- (605.8,139.2) -- (591.8,140.6) --cycle;   % 锥缝合母线 a，指顶点
-  \fill (698,240.8) -- (672.8,264.3) -- (665.2,251.3) --cycle;     % 锥底 b，沿前弧指右端
-  \fill (1082.6,151.7) -- (1091.2,164.8) -- (1077.2,166.4) --cycle;% 圆盘边界 b，指上
-  \fill (970.2,216.1) -- (979.7,228.6) -- (965.9,231.2) --cycle;   % 圆盘半径 a，指圆心
+  % ════ 箭头：实心凹背 dart（T->B1->N->B2），按 canvas/600dpi 实测 W≈15, Lb≈20-22 ════
+  \fill (102.0,114.2) -- (97.6,137.5) -- (92.3,131.3) -- (84.3,130.1) --cycle;   % 三角左边 a，指顶点
+  \fill (216.7,113.2) -- (234.3,128.3) -- (226.4,129.7) -- (221.4,136.0) --cycle;% 三角右边 a，指顶点
+  \fill (190.5,266.0) -- (169.0,273.5) -- (171.8,266.0) -- (169.0,258.5) --cycle;% 三角底边 b，指右
+  \fill (596.70,118.60) -- (606.20,140.32) -- (598.49,137.29) -- (591.31,139.72) --cycle;% 锥缝合母线 a，指顶点
+  \fill (687.60,241.70) -- (672.73,258.80) -- (671.92,250.44) -- (665.29,245.44) --cycle;% 锥底 b，沿前弧指右端
+  \fill (1079.32,145.40) -- (1091.58,165.57) -- (1083.36,163.63) -- (1076.04,167.78) --cycle;% 圆盘边界 b，指上
+  \fill (967.60,203.10) -- (979.47,225.83) -- (971.60,224.60) -- (964.73,228.57) --cycle;% 圆盘半径 a，指圆心
 
   % ════ 标签（一个标签 = 一个节点）════
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (58.4,136.3) {\textsf{\textbf{\textit{a}}}};
@@ -54,8 +57,8 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.5}{36.6}\selectfont] at (175.4,299.6) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.5}{36.6}\selectfont] at (693.7,269.1) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.5}{36.6}\selectfont] at (1108.7,183.1) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (388.5,155.2) {{\mfallback ≈}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (758.5,154.5) {{\mfallback ≈}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33}{40}\selectfont] at (388.5,158.5) {{\mfallback\bfseries ≈}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33}{40}\selectfont] at (758.5,157.5) {{\mfallback\bfseries ≈}};
 
   % 钉死画布
   \pgfresetboundingbox

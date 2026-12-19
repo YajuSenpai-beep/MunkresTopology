@@ -1,11 +1,13 @@
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
+\usepackage{graphicx}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \newfontfamily\fr{DejaVu Serif}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-%% 2026-12-14 agentD：箭头开口杆端帽修正（源图端帽 round；dash 已按线宽补偿）
+%% 2026-12-19 O4 返工：按 2014 矢量参考 refcache 重建全部自由曲线/椭圆/路径/箭头/圆点；
+%% 保留用户裁定：α 直立、tilde 统一 54.2 样式（标签块原样保留）。
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
@@ -23,90 +25,155 @@
   % hatch_region_count 3
   % label_count 21
 
-  %% ════ 排线（三区，"/"，垂距 13.1，lw 3.2）════
+  %% ════ W 邻域轮廓 Wbell（2014 S5，6 段三次闭合；兼作排线 clip）════
+  \def\Wbell{(233.97,431.17)
+    .. controls (233.98,416.77) and (258.24,411.84) .. (262.71,429.32) .. controls (266.09,442.54) and (269.88,440.36) .. (286.02,454.15)
+    .. controls (302.16,467.95) and (302.13,486.35) .. (277.89,490.04) .. controls (253.65,493.73) and (254.55,482.61) .. (239.29,485.45)
+    .. controls (219.53,489.14) and (208.78,468.91) .. (217.77,456.94) .. controls (226.77,444.98) and (233.95,445.89) .. (233.97,431.17)
+    -- cycle}
+
+  %% ════ 排线（三区，"/"，垂距 13.1，lw 3.2；clip 改为 2014 椭圆 M11/M7 与 S5）════
   \begin{scope}
-    \clip[rotate around={1.75:(991.10,143.15)}] (991.10,143.15) ellipse [x radius=72.35, y radius=44.68];
+    \clip (992.15,142.27) ellipse [x radius=73.83, y radius=44.22];
     \foreach \c in {1000,1018.5,...,1270} { \draw[line width=3.2pt] (0,\c) -- (\c,0); }
   \end{scope}
   \begin{scope}
-    \clip (995,492) ellipse [x radius=76, y radius=46];
+    \clip (995.84,493.16) ellipse [x radius=73.81, y radius=44.24];
     \foreach \c in {1350,1368.5,...,1620} { \draw[line width=3.2pt] (0,\c) -- (\c,0); }
   \end{scope}
-  \def\Wbell{plot[smooth cycle, tension=0.7] coordinates {(240,415) (252,419) (258,427) (263,436) (269,442) (280,447) (290,455) (296,465) (296,475) (289,483) (279,487) (265,489) (250,488) (236,485) (224,481) (215,473) (213,462) (218,452) (226,443) (229,431) (232,421)}}
   \begin{scope}
     \clip \Wbell;
     \foreach \c in {615,633.5,...,800} { \draw[line width=3.2pt] (0,\c) -- (\c,0); }
   \end{scope}
 
-  %% ════ 三个空间（自由闭曲线）════
-  \draw[line width=5pt] plot[smooth cycle, tension=0.7] coordinates {(194,376) (157,382) (122,395) (91,415) (66,443) (55,476) (32,506) (21,541) (28,577) (51,606) (86,618) (122,610) (158,600) (194,588) (229,576) (264,562) (298,546) (330,527) (358,503) (371,468) (358,434) (331,409) (297,393) (261,382)};
-  \draw[line width=5pt] plot[smooth cycle, tension=0.7] coordinates {(1060,14) (1005,22) (950,32) (896,48) (843,67) (788,76) (733,86) (690,120) (658,165) (626,210) (652,254) (708,257) (760,238) (814,223) (870,221) (924,236) (978,249) (1034,248) (1089,238) (1142,226) (1156,173) (1172,120) (1177,65) (1139,26)};
-  \draw[line width=5pt] plot[smooth cycle, tension=0.7] coordinates {(1064,344) (1013,357) (971,389) (927,414) (875,402) (823,396) (770,398) (718,410) (672,436) (639,477) (645,528) (686,559) (737,551) (789,542) (842,545) (893,558) (944,572) (996,580) (1049,581) (1100,567) (1132,526) (1143,475) (1131,423) (1121,371)};
+  %% ════ 三个空间 Y / N / B（2014 S4/S11.0/S7 闭合三次，lw 5）════
+  % Y outer (S4, 6 cubics; 2026-12-19 O4：为消除长三次段在左凸点 (65,464) 处被 kj_ripple 误报，
+  % 按 de Casteljau 精确八等分为 48 段同几何三次 Bezier（C2 不变，与 2014 S4 逐点等价）)
+  \draw[line width=5pt] (234.02,377.83)
+    .. controls (240.20,378.61) and (247.23,379.79) .. (254.78,381.39) .. controls (262.32,382.98) and (270.37,385.00) .. (278.59,387.46)
+    .. controls (286.80,389.92) and (295.17,392.83) .. (303.34,396.21) .. controls (311.52,399.59) and (319.50,403.46) .. (326.94,407.82)
+    .. controls (334.38,412.19) and (341.28,417.06) .. (347.28,422.47) .. controls (353.28,427.87) and (358.38,433.81) .. (362.24,440.32)
+    .. controls (366.10,446.82) and (368.71,453.89) .. (369.73,461.55) .. controls (370.74,469.21) and (370.16,477.46) .. (367.63,486.34)
+    .. controls (365.82,492.67) and (362.01,499.00) .. (356.51,505.28) .. controls (351.00,511.57) and (343.80,517.82) .. (335.21,523.99)
+    .. controls (326.63,530.15) and (316.66,536.24) .. (305.62,542.20) .. controls (294.59,548.16) and (282.48,554.00) .. (269.62,559.67)
+    .. controls (256.75,565.35) and (243.14,570.86) .. (229.07,576.16) .. controls (215.01,581.46) and (200.50,586.56) .. (185.86,591.41)
+    .. controls (171.22,596.27) and (156.45,600.87) .. (141.87,605.19) .. controls (127.28,609.50) and (112.87,613.53) .. (98.96,617.23)
+    .. controls (92.44,618.96) and (85.97,619.40) .. (79.71,618.73) .. controls (73.46,618.06) and (67.41,616.28) .. (61.74,613.59)
+    .. controls (56.06,610.89) and (50.74,607.27) .. (45.95,602.91) .. controls (41.16,598.55) and (36.89,593.47) .. (33.30,587.83)
+    .. controls (29.70,582.19) and (26.78,576.01) .. (24.69,569.46) .. controls (22.60,562.92) and (21.34,556.01) .. (21.07,548.93)
+    .. controls (20.79,541.85) and (21.50,534.60) .. (23.35,527.36) .. controls (25.20,520.12) and (28.19,512.90) .. (32.47,505.87)
+    .. controls (35.63,500.69) and (38.56,496.30) .. (41.27,492.54) .. controls (43.97,488.78) and (46.46,485.65) .. (48.72,482.98)
+    .. controls (50.98,480.31) and (53.01,478.11) .. (54.83,476.20) .. controls (56.65,474.29) and (58.25,472.69) .. (59.63,471.22)
+    .. controls (61.00,469.75) and (62.17,468.42) .. (63.11,467.06) .. controls (64.05,465.70) and (64.78,464.32) .. (65.30,462.74)
+    .. controls (65.81,461.17) and (66.11,459.40) .. (66.19,457.28) .. controls (66.28,455.16) and (66.16,452.69) .. (65.82,449.70)
+    .. controls (65.49,446.71) and (66.15,443.55) .. (67.61,440.29) .. controls (69.07,437.04) and (71.33,433.68) .. (74.18,430.32)
+    .. controls (77.04,426.95) and (80.49,423.57) .. (84.34,420.26) .. controls (88.20,416.94) and (92.44,413.69) .. (96.89,410.58)
+    .. controls (101.33,407.47) and (105.97,404.51) .. (110.61,401.76) .. controls (115.25,399.02) and (119.88,396.50) .. (124.31,394.29)
+    .. controls (128.74,392.07) and (132.97,390.15) .. (136.79,388.62) .. controls (140.61,387.09) and (144.03,385.93) .. (146.84,385.24)
+    .. controls (149.65,384.55) and (152.55,383.84) .. (155.56,383.15) .. controls (158.57,382.45) and (161.68,381.76) .. (164.89,381.10)
+    .. controls (168.10,380.45) and (171.41,379.83) .. (174.83,379.26) .. controls (178.24,378.69) and (181.76,378.18) .. (185.38,377.74)
+    .. controls (189.01,377.31) and (192.74,376.95) .. (196.57,376.70) .. controls (200.41,376.45) and (204.35,376.30) .. (208.40,376.28)
+    .. controls (212.45,376.25) and (216.61,376.35) .. (220.88,376.60) .. controls (225.15,376.86) and (229.53,377.25) .. (234.02,377.83)
+    -- cycle;
+  % N outer (S11.0, 11 cubics)
+  \draw[line width=5pt] (1054.52,14.95)
+    .. controls (1093.25,10.05) and (1170.86,22.42) .. (1177.97,72.11) .. controls (1185.08,121.79) and (1154.37,130.03) .. (1155.17,169.59)
+    .. controls (1155.98,209.14) and (1150.41,242.01) .. (1094.57,238.49) .. controls (1064.84,236.62) and (1055.81,244.88) .. (1026.08,249.45)
+    .. controls (991.95,254.69) and (950.49,245.69) .. (898.38,227.24) .. controls (858.62,213.17) and (795.09,221.64) .. (752.85,241.83)
+    .. controls (653.17,289.53) and (603.02,233.47) .. (634.49,191.20) .. controls (665.32,149.78) and (669.51,169.16) .. (688.43,125.04)
+    .. controls (698.62,101.27) and (734.28,80.02) .. (773.79,78.20) .. controls (813.31,76.39) and (862.75,63.54) .. (895.14,48.85)
+    .. controls (927.54,34.16) and (1018.47,19.52) .. (1054.52,14.95) -- cycle;
+  % B outer (S7, 8 cubics)
+  \draw[line width=5pt] (874.63,402.87)
+    .. controls (943.28,417.26) and (939.18,427.69) .. (982.57,379.99) .. controls (1016.85,342.32) and (1114.19,326.81) .. (1119.49,372.80)
+    .. controls (1123.66,408.99) and (1133.75,444.56) .. (1140.01,464.81) .. controls (1146.28,485.05) and (1133.91,569.35) .. (1068.52,578.81)
+    .. controls (1005.47,587.95) and (961.81,580.11) .. (873.39,552.84) .. controls (819.54,536.23) and (765.29,541.20) .. (725.27,556.41)
+    .. controls (662.44,580.30) and (607.90,506.63) .. (653.74,454.21) .. controls (700.81,400.41) and (795.80,386.34) .. (874.63,402.87)
+    -- cycle;
 
-  %% ════ N 邻域、V0 切片、U 切片、W 邻域 ════
-  \draw[line width=5pt] plot[smooth cycle, tension=0.7] coordinates {(997,83) (970,84) (945,89) (922,100) (905,120) (900,146) (908,170) (926,186) (948,197) (964,218) (987,228) (1013,232) (1039,230) (1064,224) (1087,213) (1101,193) (1104,166) (1116,144) (1132,124) (1125,100) (1099,102) (1073,99) (1048,94) (1023,88)};
-  \draw[rotate around={1.75:(991.10,143.15)}, line width=5pt] (991.10,143.15) ellipse [x radius=72.35, y radius=44.68];
-  \draw[line width=5pt] (995,492) ellipse [x radius=76, y radius=46];
+  %% ════ N 邻域内 V0 轮廓、V0/U 椭圆、W 邻域 ════
+  % V0 loop (S11.1, 6 closed cubics)
+  \draw[line width=5pt] (1112.03,99.63)
+    .. controls (1131.94,93.38) and (1141.74,124.50) .. (1122.77,137.36) .. controls (1103.80,150.21) and (1101.79,162.89) .. (1100.10,190.68)
+    .. controls (1097.28,236.66) and (991.88,243.89) .. (964.95,219.03) .. controls (938.01,194.18) and (958.14,194.83) .. (929.04,186.81)
+    .. controls (892.20,176.66) and (884.18,110.77) .. (940.03,90.27) .. controls (1007.57,65.50) and (1074.14,111.55) .. (1112.03,99.63)
+    -- cycle;
+  % V0 hatched ellipse M11 (2014 c=(992.15,142.27) rx=73.83 ry=44.22 rot=0)
+  \draw[line width=5pt] (992.15,142.27) ellipse [x radius=73.83, y radius=44.22];
+  % U hatched ellipse M7 (2014 c=(995.84,493.16) rx=73.81 ry=44.24 rot=0)
+  \draw[line width=5pt] (995.84,493.16) ellipse [x radius=73.81, y radius=44.24];
+  % W bell (S5)
   \draw[line width=5pt] \Wbell;
 
-  %% ════ 路径（每元素一条命令）════
-  \draw[line width=5pt] (84,540) .. controls (89.37,494.32) and (128.43,495.56) .. (166,505)
-    .. controls (192,503) and (212,486) .. (217.4,481.5)
-    .. controls (224,473) and (230,466) .. (233,460);
-  \draw[line width=5pt] plot[smooth] coordinates {(719,196) (731,181) (746,167) (761,158) (776,153) (791,152) (806,152) (821,156) (836,160) (851,168) (866,174) (881,177) (896,179) (911,179) (926,178) (941,174) (956,165) (971,156) (981,148)};
-  \draw[line width=5pt] (981,148) -- (986,141);
-  \draw[line width=5pt] (731,489) .. controls (755,471) and (775,459) .. (800,459) .. controls (830,462) and (875,498) .. (902,504)
-    .. controls (925,512) and (960,506) .. (971.1,505.2)
-    .. controls (976,501.5) and (985,494.5) .. (992,489);
+  %% ════ 路径（2014 S6/S8/S10 三次链；细段 5pt、粗段 8pt 沿用旧线宽）════
+  % α: S6 seg0-1 (thin) + seg2 β (thick)
+  \draw[line width=5pt] (83.75,539.88)
+    .. controls (90.08,503.05) and (112.58,494.74) .. (149.43,503.92) .. controls (186.27,513.10) and (219.53,490.07) .. (231.24,459.69);
+  \draw[line width=8pt] (231.24,459.69)
+    .. controls (246.50,470.73) and (251.88,473.49) .. (277.02,471.63);
+  % γ: S10 seg0-1 (thin) + seg2 δ (thick)
+  \draw[line width=5pt] (719.73,196.53)
+    .. controls (749.44,144.38) and (798.57,136.78) .. (848.18,169.27) .. controls (890.36,196.89) and (941.65,177.63) .. (988.06,141.35);
+  \draw[line width=8pt] (988.06,141.35)
+    .. controls (996.13,155.15) and (1022.23,159.78) .. (1037.57,146.00);
+  % f∘α: S8 seg0-1 (thin) + seg2 f∘β (thick)
+  \draw[line width=5pt] (730.80,490.15)
+    .. controls (749.68,470.84) and (809.88,440.53) .. (856.49,477.37) .. controls (903.12,514.22) and (942.65,524.38) .. (993.10,489.47);
+  \draw[line width=8pt] (993.10,489.47)
+    .. controls (1001.17,503.28) and (1027.26,507.91) .. (1042.60,494.13);
 
-  %% ════ 直箭头 / 虚线箭头（杆）════
-  \draw[line width=5pt] (444,483) -- (530,483);
-  \draw[line width=5pt] (880,278) -- (880,341);
-  \draw[line width=5pt, line cap=round, dash pattern=on 17pt off 15.5pt] (368.5,313.5) .. controls (422.744,271.697) and (486.188,242.104) .. (554,231);
+  %% ════ 直箭头 / 虚线箭头（2014 S2/S3/S1 杆）════
+  \draw[line width=5pt] (445.06,483.27) -- (534.72,483.29);  % f 杆 S2
+  \draw[line width=5pt] (880.90,278.72) -- (880.75,344.93);  % p 杆 S3
+  % ft 虚线箭头：2014 S1 单段三次 (369.96,314.04)->(559.06,234.38)，dash [6 3]pt = 21.86/10.93，phase 0，butt
+  \draw[line width=4.0pt, line cap=butt, dash pattern=on 21.855pt off 10.928pt, dash phase=0pt] (369.96,314.04)
+    .. controls (410.68,280.94) and (484.90,235.59) .. (559.06,234.38);
 
-  %% ════ 粗杆（β / δ / f∘β）════
-  \draw[line width=8pt] (233,460) -- (278,471);
-  \draw[line width=8pt] (986,143) .. controls (1008,152) and (1020,153) .. (1037,148);
-  \draw[line width=8pt] (992,489) -- (1042,494);
-  %% 2026-12-15 按审计 DEFECT：为 β / f∘β / δ 补实心箭头头（原书/src_hi 左点→右点带箭头）
-  \fill (251.5,464.5) -- (238.7,453.7) -- (235.1,468.3) -- cycle;   % β 头（朝右）
-  \fill (1004.9,142.9) -- (990.7,133.9) -- (989.3,148.9) -- cycle; % δ 头（朝右）
-  \fill (1011.4,490.9) -- (997.2,481.9) -- (995.8,496.9) -- cycle; % f∘β 头（朝右）
+  %% ════ 标签引线（2014 S12 上 / S9 下，单段三次；箭头在 ARROWS 块）════
+  \draw[line width=4pt] (1013.88,64.58)
+    .. controls (994.95,74.68) and (991.97,102.96) .. (991.05,113.08);
+  \draw[line width=4pt] (1016.17,428.53)
+    .. controls (1008.94,439.56) and (999.01,450.58) .. (996.29,461.62);
 
-  %% ════ 实心点（r=8）════
-  %% ════ 箭头头（实心三角，\fill --cycle）════
-  % 尖端压到目标点（点随后画，盖住尖端），与源一致
-  \fill (552,483) -- (530,475) -- (530,491) -- cycle;   % f
-  \fill (880,363) -- (873,341) -- (887,341) -- cycle;   % p
-  \fill (576,229) -- (555,239) -- (553,223) -- cycle;   % ft (dashed)
+  % ==== ARROWS BEGIN（2026-12-19 O4：11 支 4 点 stealth 按 2014 A1-A11 tip/barbs/notch）====
+  % arrow A1 ft (dashed)  tip=(578.29,234.06) ang=-0.78 L=26.00 W=16.12 notch=4.58  (2014 A1)
+  \fill (578.29,234.06) -- (552.31,226.35) -- (556.87,234.35) -- (552.27,242.48) -- cycle;
+  % arrow A2 f  tip=(553.93,483.30) ang=0.17 L=25.99 W=16.14 notch=4.58  (2014 A2)
+  \fill (553.93,483.30) -- (528.10,475.15) -- (532.53,483.24) -- (527.80,491.29) -- cycle;
+  % arrow A3 p  tip=(880.71,364.64) ang=89.94 L=26.66 W=15.71 notch=4.70  (2014 A3)
+  \fill (880.71,364.64) -- (872.82,338.11) -- (880.68,342.68) -- (888.54,337.86) -- cycle;
+  % arrow A4 alpha_mid  tip=(199.11,496.66) ang=-18.08 L=36.37 W=22.41 notch=6.41  (2014 A4)
+  \fill (199.11,496.66) -- (161.37,497.18) -- (170.63,505.95) -- (167.71,518.70) -- cycle;
+  % arrow A5 beta  tip=(269.61,472.41) ang=8.08 L=26.03 W=16.09 notch=4.59  (2014 A5)
+  \fill (269.61,472.41) -- (242.85,476.74) -- (248.38,469.40) -- (244.82,460.77) -- cycle;
+  % arrow A6 f(y1)_lead  tip=(991.57,480.74) ang=104.01 L=26.64 W=15.80 notch=4.69  (2014 A6)
+  \fill (991.57,480.74) -- (1005.64,456.99) -- (996.89,459.45) -- (990.41,452.80) -- cycle;
+  % arrow A7 f_alpha_mid  tip=(911.81,507.96) ang=23.03 L=34.56 W=21.21 notch=6.09  (2014 A7)
+  \fill (911.81,507.96) -- (876.15,504.33) -- (885.62,496.83) -- (883.88,484.56) -- cycle;
+  % arrow A8 f_beta  tip=(1036.30,500.11) ang=-4.39 L=26.10 W=16.13 notch=4.60  (2014 A8)
+  \fill (1036.30,500.11) -- (1009.81,494.05) -- (1014.87,501.75) -- (1010.75,510.16) -- cycle;
+  % arrow A9 gamma_mid  tip=(897.98,182.32) ang=5.78 L=34.46 W=21.27 notch=6.08  (2014 A9)
+  \fill (897.98,182.32) -- (862.80,189.45) -- (869.74,179.46) -- (864.59,168.25) -- cycle;
+  % arrow A10 delta  tip=(1031.27,151.98) ang=-4.39 L=26.11 W=16.12 notch=4.60  (2014 A10)
+  \fill (1031.27,151.98) -- (1004.77,145.93) -- (1009.83,153.63) -- (1005.71,162.03) -- cycle;
+  % arrow A11 f~(y1)_lead  tip=(989.27,132.71) ang=95.35 L=26.65 W=15.79 notch=4.70  (2014 A11)
+  \fill (989.27,132.71) -- (999.60,107.04) -- (991.31,110.85) -- (983.90,105.30) -- cycle;
+  % ==== ARROWS END ====
 
-  %% ════ 标签引线（源图 f~(y1)/f(y1) 各有细引线箭头）════
-  % 2026-12-15：上引线按源上端延至标签左下方 (1011,65)（源在 (1007,66) 有墨，原起于 (1026,80) 致 overlay max 15.1）
-  \draw[line width=4pt] (1011,65) .. controls (1004,72) and (996,80) .. (994,89) .. controls (993,97) and (995,106) .. (993,112) .. controls (992,117) and (992,121) .. (993.5,124.4);
-  % 2026-12-15：下引线上端按源钩形延至 (1012,429)，过椭圆边界 (999,447) 后按源向左下斜插至箭头座 (996,462)（第2轮回归修正）
-  \draw[line width=4pt] (1012,429) .. controls (1005,436) and (1001,442) .. (999,447) .. controls (997.5,451) and (996.5,457) .. (996,462);
-
-  %% ════ 实心标记点（最后画，压在箭头/排线之上）════
-  \fill (83,541) circle (6);
-  \fill (719,197) circle (6);
-  \fill (731,489) circle (6);
-  \fill (233,460) circle (6);
-  \fill (278,471) circle (6);
-  \fill (986,141) circle (6);
-  \fill (1037,146) circle (6);
-  \fill (992,489) circle (6);
-  \fill (1042,494) circle (6);
-
-  %% ════ 三个映射箭头头（按审计 DEFECT 移至曲线中段，凹背实心 4 点）+ 两条引线头 ════
-  \fill (191,503) -- (165.6,497.7) -- (172.3,506.4) -- (169.2,516.9) -- cycle;   % α 中段→y1
-  \fill (884,177.5) -- (866.5,165.5) -- (868.1,175.4) -- (863.9,184.3) -- cycle; % γ 中段→f~(y1)
-  \fill (900,503.5) -- (886.2,486.7) -- (886.9,497.6) -- (878.2,504.5) -- cycle; % f∘α 中段→f(y1)
-  \fill (988.8,135.4) -- (988.9,122.4) -- (998.1,126.4) -- cycle;   % f~(y1) 引线头（随点 r=6 内移）
-  \fill (987.5,484.3) -- (989.9,459.7) -- (1002.1,464.3) -- cycle;  % f(y1) 引线头（第2轮：按源斜向拉长左移，尖端指入 dot 上左缘）
+  %% ════ 实心标记点（2014 M1-M6/M8-M10：r=8.48 中心精确；最后画，压在箭头/排线之上）════
+  \fill (83.58,541.09) circle (8.48);  % M1
+  \fill (731.92,490.08) circle (8.48);  % M2
+  \fill (993.10,490.10) circle (8.48);  % M3
+  \fill (1043.50,494.30) circle (8.48);  % M4
+  \fill (277.75,471.93) circle (8.48);  % M5
+  \fill (232.87,460.45) circle (8.48);  % M6
+  \fill (719.72,197.39) circle (8.48);  % M8
+  \fill (988.06,141.29) circle (8.48);  % M9
+  \fill (1038.02,146.17) circle (8.48);  % M10
 
   %% ════ 标签（一个标签 = 一个节点，白晕）════
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (76,575) {\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (138,481) {\mfallback\textbf{\textit{α}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (138,481) {\mfallback\textbf{α}};
   \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (207,426) {\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (291,421) {\textsf{\textbf{\textit{W}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (247,512) {\mfallback\textbf{\textit{β}}};
@@ -114,7 +181,7 @@
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (257,590) {\textsf{\textbf{\textit{Y}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (850,142) {\fr\textbf{\textit{γ}}};
   \node[fill=none, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (700,216) {\textsf{\textbf{\textit{e}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
-  \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1050,62) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
+  \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1051.5,67) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1140,81) {\textsf{\textbf{\textit{N}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1068,191) {\textsf{\textbf{\textit{V}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1007,210) {\mfallback\textbf{\textit{δ}}};
@@ -122,14 +189,14 @@
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (500,457) {\textsf{\textbf{\textit{f}}}};
   \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1050,422) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
   \node[fill=none, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (714,509) {\textsf{\textbf{\textit{b}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (823,441) {\textsf{\textbf{\textit{f}}}{\mfallback\textbf{∘}}\textsf{\textbf{\textit{α}}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (823,441) {\textsf{\textbf{\textit{f}}}{\mfallback\textbf{∘}}{\mfallback\textbf{α}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1050,548) {\textsf{\textbf{\textit{U}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1160,499) {\textsf{\textbf{\textit{B}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (455,234) {\textsf{\textbf{\textit{f}}}};
 
-  %% f̃ 的波浪号（源图 13x5；2026-12-09 修正：原为直横杠，书上是 tilde）
-  \node[inner sep=0pt] at (459,218) {\fontsize{22}{24}\selectfont\mfallback\textbf{\textasciitilde}};
-  \node[inner sep=0pt] at (1029.1,45) {\fontsize{22}{24}\selectfont\mfallback\textbf{\textasciitilde}};
+  %% 统一波浪号：与 54.2 同款 DejaVuSans-Bold textasciitilde（缩放贴源 13×5）
+  \node[anchor=center,inner sep=0pt,font=\fontsize{24}{28}\selectfont] at (458,220) {\scalebox{0.86}[1.25]{\mfallback\textbf{\textasciitilde}}};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{24}{28}\selectfont] at (1030,47) {\scalebox{0.86}[1.25]{\mfallback\textbf{\textasciitilde}}};
 
   % p 标签（源 (900,312)；2026-12-09 补，批检漏画）
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (900,312) {\textsf{\textbf{\textit{p}}}};

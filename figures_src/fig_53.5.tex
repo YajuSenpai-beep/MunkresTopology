@@ -12,10 +12,11 @@
 % arrow none   （本图无箭头）
 
 %% ════ 元素计数声明 ════
-% ellipse_count 3        （D 外轮廓 / 孔口远缘 / C1 的 ellipse 命令）
-% solid_arc_count 3      （C2 前半实线弧 / C2 颈右露出段 / 孔口外唇弧）
-% solid_cubic_count 3    （肩线 / 颈部右轮廓 / 左唇→a 短支）
-% dashed_arc_count 4     （C2 后左、后右隐藏弧 + 孔壁左、右隐藏弧）
+% ellipse_count 1        （D 外轮廓）
+% solid_arc_count 3      （孔口远缘上弧 / 外唇弧 / C2 右侧露出段）
+% dashed_arc_count 4     （C2 左隐藏弧 / C2 右隐藏短划 / 孔壁左、右隐藏弧）
+% solid_cubic_count 4    （颈上支 / 左唇→a 短支 / C2 右隐藏实弧段以 arc 计于上）
+% closed_curve_count 1   （C1 闭合回路：肩线 a→f + 右/底/左）
 % axis_line_count 3      （x / y / z 轴）
 % marker_dot_count 4     （a、C1 圆心、b、f(a×b)）
 % label_count 9
@@ -23,52 +24,60 @@
 
 %% ════ 坐标轴 ════
 \draw (361,44) -- (361,317);              % z 轴
-\draw (361,316) -- (760,316);             % y 轴
+\draw (361,317) -- (760,317);             % y 轴
 \draw (361,317) -- (142,586);             % x 轴（末端留出 x 标签空隙）
 
 %% ════ 环面 D 的外轮廓 ════
-\draw (362.05,319.53) ellipse [x radius=346.36, y radius=199.06];
+% 源骨架拟合：cx=360.99 cy=321.02 rx=346.11 ry=199.54（88 点 rms 0.58px）
+\draw (360.99,321.02) ellipse [x radius=346.11, y radius=199.54];
 
-%% ════ 孔口：远缘椭圆 + 外唇椭圆弧 ════
-% 远缘（开口上缘）：源骨架拟合 max 残差 2.5px（2026-12-10 由 295/172/47 微调）
-\draw (367.15,296.27) ellipse [x radius=171.20, y radius=46.64];
-% 外唇（含左边、近缘、右边）：源手绘唇线拟合为单椭圆弧
-% center (362.3,277.3) rx 195.5 ry 65.1；208°→-26°（经底部）
-\draw (189.7,246.8) arc[start angle=208, end angle=-26, x radius=195.5, y radius=65.1];
+%% ════ 孔口：远缘上开弧 + 外唇弧 ════
+% 远缘（只画上半开弧，两端自由止于 (197,294)/(538,292)）；源拟合 rms 0.41px
+\draw (194.25,292.76) .. controls (277.33,236.06) and (463.44,235.50) .. (538.32,291.84);
+% 外唇（左钩经底部、右侧到右上钩端 (531,246)；源拟合 rms 0.67px）
+\draw (188.41,249.65) .. controls (160.47,279.22) and (160.97,299.67) .. (228.05,325.67)
+      .. controls (296.79,352.39) and (429.34,350.92) .. (502.02,323.77)
+      .. controls (574.56,296.72) and (562.52,272.19) .. (529.95,243.99);
 
-%% ════ 正面生成圆 C1 ════
-\draw (379.82,423.28) ellipse [x radius=149.2, y radius=99.7];
+%% ════ 正面生成圆 C1（手绘闭合回路：肩线 a→f + 右侧 + D 底弧 + 左侧）════
+% C1 圆的前上弧（肩线 a→f，2014 S5.3 单三次）
+\draw (246.15,364.80) .. controls (306.42,383.00) and (436.73,383.94) .. (509.22,355.64);
+% C1/管右轮廓：自外唇 (482.49,332.32) 经 f(a×b) 下行至 D 底缘 (499.05,504.09)（2014 S7.1，两段三次）
+\draw (482.49,332.32) .. controls (513.05,337.86) and (523.32,392.51) .. (525.52,410.81)
+      .. controls (527.72,429.10) and (527.42,491.32) .. (499.05,504.09);
+% 左侧轮廓：自外唇 (272.66,337.76) 经 a 下行至 D 底缘 (266.10,514.36)（2014 S5.4，两段三次）
+\draw (272.66,337.76) .. controls (242.53,345.21) and (235.28,400.36) .. (234.04,418.75)
+      .. controls (232.78,437.14) and (236.30,506.30) .. (266.10,514.36);
 
-%% ════ C2：前半实线弧（左端经底部到 b 点）════
-% 起点按源骨架上延到 200°（与后左虚线同端点），覆盖源左段 x[103,114] y[285,316]
-\draw (118.6,284.4) arc[start angle=200, end angle=61, x radius=258, y radius=104];
+%% ════ C2（透视椭圆 cx=360.12 cy=317.29 rx=258.65 ry=111.24）════
+% 前半实线弧：左上端 (112,286) 经左、底到 C1 左缘止（源在 C1 左缘—圆心点之间留缺口）
+\draw (115.97,283.36) .. controls (95.61,310.37) and (76.50,376.51) .. (230.43,415.08);
+% 前弧续段：自 C1 圆心点 (275.5,421.5) 起，经底部到 b 点左侧止
+\draw (273.80,422.31) .. controls (332.87,425.84) and (407.64,436.72) .. (487.37,410.84);
+% 颈右重新露出的可见段：自 C1 右缘 (523,404) 到 (582,375)
+\draw (528.44,399.76) .. controls (546.56,394.85) and (569.52,385.02) .. (581.62,373.98);
+% 后左隐藏短划（两小划，端点 (124,272)→(149,253)）
+\draw[line cap=butt, dash pattern=on 9pt off 14.5pt] (124.2,271.69)
+      arc[start angle=204.2, end angle=215.3, x radius=258.65, y radius=111.24];
+% 后右上方两小划 + 续接实弧（穿过 y 轴，止于 (616.5,332)）
+\draw[line cap=butt, dash pattern=on 9pt off 14.5pt] (549.9,241.71)
+      arc[start angle=-42.8, end angle=-32.8, x radius=258.65, y radius=111.24];
+\draw (615.53,333.51) .. controls (628.90,305.30) and (609.63,283.22) .. (589.14,264.81);
 
-%% ════ C2：颈右在 b 之后重新露出的可见段 ════
-% 源 x[531,570] y[382,397] 为实线，被颈部遮挡出缺口；同椭圆 48°→36°
-\draw (533.6,397.3) arc[start angle=48, end angle=36, x radius=258, y radius=104];
+%% ════ 外唇右端向下的颈轮廓上半段（到 f 点）════
+% 外唇左端向 a 点的短支（到 a 点边缘）
 
-%% ════ C2：后半左、右隐藏弧（虚）════
-\draw[dash pattern=on 8pt off 6pt] (118.6,284.4) arc[start angle=-160, end angle=-130, x radius=258, y radius=104];
-\draw[dash pattern=on 8pt off 6pt] (509.0,234.8) arc[start angle=-55, end angle=-8, x radius=258, y radius=104];
+%% ════ 孔壁隐藏弧（虚，各一条；on 12 off 6 自顶端起划）════
+% 孔壁隐藏弧（2014 S6.1，dash 3pt/2pt -> canvas 10.95/7.30，phase 0）
+\draw[line cap=butt, dash pattern=on 10.95pt off 7.30pt] (278.461,338.47) .. controls (308.001,347.954) and (311.196,403.488) .. (311.032,421.919) .. controls (310.854,440.355) and (300.931,506.115) .. (271.205,515.053);
+% 右孔壁隐藏弧（2014 S6.2；末划延至 (492.286,504.259) 与 D 椭圆相接，源图此处为连通墨团）
+\draw[line cap=butt, dash pattern=on 10.95pt off 7.30pt] (476.646,332.381) .. controls (447.65,343.728) and (446.914,395.363) .. (448.045,413.756) .. controls (449.161,432.156) and (462.188,497.198) .. (492.286,504.259);
 
-%% ════ 前带肩线（过 a 与 f(a×b)）════
-\draw (247,364) .. controls (368.5,388.7) and (469.5,367.9) .. (509,354);
-
-%% ════ 孔口外唇向右下的颈部轮廓（实）════
-% 源 x[491,522] y[334,395]：外唇右端向下汇入 C1 右肩的实线；拟合 max 0.4px
-\draw (490,333) .. controls (506.5,341.0) and (518.4,373.9) .. (522,395);
-% 源 x[252,265] y[339,356]：外唇左端向 a 点的短支；拟合 max 0.1px
-\draw (265,339) .. controls (259.4,344.7) and (254.0,349.3) .. (253,353);
-
-%% ════ 孔壁隐藏弧（虚，各一条）════
-\draw[line cap=butt, dash pattern=on 12pt off 6pt, dash phase=6pt] (296,352) .. controls (312,395) and (308,465) .. (292,493);
-\draw[line cap=butt, dash pattern=on 12pt off 6pt, dash phase=4pt] (460,345) .. controls (444,395) and (455,465) .. (472,487);
-
-%% ════ 实心标记点 ════
-\fill (247,364) circle (6);               % a
-\fill (275,421) circle (6);               % C1 圆心（x 轴 ∩ C2）
-\fill (487,409) circle (6);               % b
-\fill (509,354) circle (6);               % f(a×b)
+%% ════ 实心标记点（源直径约 15px）════
+\fill (247,364.5) circle (7.5);           % a
+\fill (275.5,421.5) circle (7.5);         % C1 圆心（x 轴 ∩ C2）
+\fill (487,409.5) circle (7.5);           % b
+\fill (509,354.5) circle (7.5);           % f(a×b)
 
 %% ════ 标签（一个标签 = 一个节点）════
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (362,25)  {\textsf{\textbf{\textit{z}}}};
@@ -79,7 +88,7 @@
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (614,481) {\textsf{\textbf{\textit{D}}}};
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (226,361) {\textsf{\textbf{\textit{a}}}};
 \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (505,422) {\textsf{\textbf{\textit{b}}}};
-\node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (580,356) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{a}}}\textsf{\textbf{×}}\textsf{\textbf{\textit{b}}}\textsf{\textbf{)}}};
+\node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{30}{36}\selectfont] at (580,356.5) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{a}}}\hspace*{7pt}\raisebox{-2.5pt}{\fontsize{45}{48}\selectfont\textsf{\textbf{×}}}\hspace*{8pt}\textsf{\textbf{\textit{b}}}\textsf{\textbf{)}}};
 
 % 钉死画布
 \pgfresetboundingbox

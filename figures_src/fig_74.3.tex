@@ -9,25 +9,29 @@
 
   %% ── Panel 1: square with oriented edges ──
   %% square outline (one closed element)
-  \draw (44.6,68.9) -- (296.6,68.9) -- (296.6,324.4) -- (44.6,324.4) -- cycle;
+  \draw (46.12,68.60) -- (297.36,68.60) -- (297.36,324.39) -- (46.12,324.39) -- cycle;
   %% dashed folding diagonal BL -> TR (measured on 23pt / off 10.3pt, butt cap)
-  \draw[dashed, line cap=butt, dash pattern=on 23pt off 10.3pt] (44.6,324.4) -- (296.6,68.9);
+  \draw[dashed, line cap=butt, dash pattern=on 23pt off 10.3pt] (46.2,324.3) -- (297.3,69.0);
 
   %% ── Panel 2: folded square (diamond / pillow) ──
-  \draw (595,13) -- (459,190.5) -- (591,327) -- (721,181.5) -- cycle;
-  %% meridian seam T -> B (two cubics, C1 at the join)
-  \draw (595,13) .. controls (593,70) and (579,140) .. (572,200)
-              .. controls (565,240) and (575,285) .. (591,327);
-  %% dashed equator (one closed ellipse)
-  \draw[dashed, line cap=butt, dash pattern=on 22.5pt off 10pt, dash phase=20.3pt] (590,185) ellipse [x radius=125, y radius=40];
+  \draw (597.0,15.8) -- (458.5,185.6) -- (589.9,326.0) -- (720.9,181.4) -- cycle;
+  %% meridian seam T -> B (two cubics, C1 at the join; refit to source centerline 2026-12-17)
+  \draw (597.0,15.8) .. controls (598.58,26.04) and (563.25,208.07) .. (566.69,230.35)
+              .. controls (570.19,253.03) and (588.12,314.51) .. (589.9,326.0);
+  %% dashed equator (2014 vector S4 shape: 4 cubics closed at diamond L/R vertices; dash on 21.85 off 10.9 phase 0.2)
+  \draw[dashed, line cap=butt, dash pattern=on 21.8pt off 10.7pt, dash phase=0.0pt]
+    (459.09,185.85) .. controls (489.62,154.21) and (541.14,145.66) .. (590.64,144.58)
+    .. controls (685.56,142.50) and (719.47,182.40) .. (719.47,182.40)
+    .. controls (693.70,219.59) and (629.27,225.79) .. (589.26,226.49)
+    .. controls (549.25,227.18) and (506.54,223.05) .. (461.12,187.23)
+    -- cycle;
 
   %% ── Panel 3: sphere S^2 ──
-  \draw (994,190) circle (120);
-  %% meridian N-pole dot -> lower silhouette (two cubics, C1 at the join)
-  \draw (997,77) .. controls (985,100) and (963,150) .. (955,230)
-              .. controls (957,270) and (965,295) .. (977,310);
-  %% dashed equator (one closed ellipse, tangent to the silhouette at left/right)
-  \draw[dashed, line cap=butt, dash pattern=on 23pt off 9.8pt, dash phase=22.4pt] (994,190) ellipse [x radius=120, y radius=34];
+  \draw (994.4,189.8) ellipse [x radius=122.0, y radius=124.0];
+  %% meridian N-pole dot -> lower silhouette (2014 vector S6 single cubic)
+  \draw (996.56,77.54) .. controls (949.83,131.98) and (937.74,276.75) .. (990.02,314.14);
+  %% dashed equator (2014 vector S5 ellipse: center 994.75,189.95 rx 121.0 ry 33.16; dash on 21.85 off 10.9 phase 20.1)
+  \draw[dashed, line cap=butt, dash pattern=on 21.8pt off 10.7pt, dash phase=20.8pt] (994.76,189.95) ellipse [x radius=120.99, y radius=33.16];
   %% north-pole dot
   \fill (997,77) circle (7.2);
 
@@ -40,20 +44,21 @@
   % arrow mid_a     from=- to=- solid
   % arrow right_b   from=- to=- solid
   % arrow right_a   from=- to=- solid
-  %% ── orientation arrowheads (solid triangles, tip on the path, pointing along it) ──
+  %% ── orientation darts (T->B1->N->B2, tip along path tangent; W≈15, Lb≈20, notch 2.5) ──
   % square: top b left, bottom a right, left b up, right a down
-  \fill (117,69) -- (130,62) -- (130,76) -- cycle;
-  \fill (223,324.4) -- (207,316.9) -- (207,331.9) -- cycle;
-  \fill (44.6,148) -- (51.1,160) -- (38.1,160) -- cycle;
-  \fill (296.6,252) -- (289.6,238) -- (303.6,238) -- cycle;
-  % middle meridian: b up, a down
-  \fill (584.5,97) -- (589.6,109.9) -- (575.8,107.9) -- cycle;
-  \fill (578.5,280) -- (569.6,269.4) -- (583.4,267.0) -- cycle;
-  % right meridian: b up, a down
-  \fill (974,117) -- (975.7,130.8) -- (962.9,125.3) -- cycle;
-  \fill (973.8,298) -- (963.0,289.3) -- (976.0,284.3) -- cycle;
+  %% 2014 vector arrowheads (4-vertex stealth: tip / barb / notch / barb; L≈25.5 W≈15.2 notch≈4.5)
+  \fill (106.17,68.58) -- (131.55,61.17) -- (126.92,68.76) -- (131.17,76.57) -- cycle;
+  \fill (232.51,324.45) -- (207.42,316.79) -- (211.79,324.62) -- (207.28,332.41) -- cycle;
+  \fill (46.17,135.51) -- (53.74,161.21) -- (46.12,156.55) -- (38.49,160.91) -- cycle;
+  \fill (297.05,263.02) -- (305.25,237.67) -- (297.55,241.90) -- (290.03,237.08) -- cycle;
+  % middle meridian: b up (tangent at tip), a down
+  \fill (586.99,83.77) -- (590.44,110.27) -- (583.67,104.48) -- (575.45,107.59) -- cycle;
+  \fill (581.32,292.08) -- (583.02,265.26) -- (576.63,271.53) -- (568.27,268.96) -- cycle; % 2014 A5 向经线平移 0.35px
+  % right meridian: b up (tangent at tip toward north pole), a down
+  \fill (974.14,119.21) -- (973.30,141.83) -- (967.95,134.63) -- (959.27,135.78) -- cycle; % 2014 A8 + 2000 扫描: 旋转 -1.8 deg, 尖端后收 4.4
+  \fill (973.41,295.29) -- (969.77,268.68) -- (964.76,276.09) -- (956.04,275.29) -- cycle;
 
-  %% ── labels (one glyph per node; source positions) ──
+%% ── labels (one glyph per node; source positions) ──
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (180,45) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (27,176) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (190,342.5) {\textsf{\textbf{\textit{a}}}};

@@ -1,5 +1,6 @@
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
+\usepackage{graphicx}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
@@ -14,93 +15,102 @@
   }
 
   % ================= panel 1 : lift of f =================
-  \draw (22,35) -- (345,35);                                   % real line R
-  \draw (55,35)--(55,19) (142,35)--(142,19)
-        (229,35)--(229,19) (313,35)--(313,19);                 % integer ticks
-  \draw (21,238)--(21,276) (20,255)--(141,255)
-        (139,238)--(139,276);                                  % interval [0,1]
-  \fill (142,35) circle (7.5);                                 % lift start 0
-  \fill (189,35) circle (7);                                   % lift end 1/2
-  \draw[ars] (150,35) -- (176,35);                              % lift direction
-  \draw[arb] (83,240) .. controls (96,175) and (126,92) .. (151,54);   % f~ arrow to R
-  \draw[arb] (137,219) .. controls (160,207) and (185,199) .. (201,195); % f arrow to S1
-  \draw[arb] (270,67) -- (269,151);                             % p arrow
-  \draw (268,255) circle (77);                                 % S1
-  \fill (345,255) circle (7.5);                                % b0 = f(0)
-  \fill (191,255) circle (7.5);                                % f(1)
-  \draw[ars] (268,255) ++(-78:77) arc[start angle=-78, end angle=-98, radius=77]; % CCW head at top
-
-
+  \draw (24,36) -- (343,36);                                   % real line R
+  \draw (55,36)--(55,19) (141,36)--(141,19)
+        (229,36)--(229,19) (313,36)--(313,19);                 % integer ticks
+  \draw (21,241)--(21,279) (20,258)--(141,258)
+        (138,241)--(138,279);                                  % interval [0,1]
+  \fill (141.5,36) circle (7.8);                               % lift start 0
+  \fill (188.5,36) circle (7.8);                               % lift end 1/2
+  \fill (181.0,35.0) -- (156.5,27.6) -- (156.5,42.8) -- cycle;   % lift direction (head on R；2026-12-19 O2 按 2014 ref/源翼缘重定)
+  \draw (83,240) .. controls (94.0,184.8) and (117.4,116.6) .. (139.45,74.0);   % f~ arrow to R（O2：原曲线 de Casteljau 截断至头基；头改显式）
+  \fill (151.7,53.4) -- (134.4,70.7) -- (146.7,78.7) -- cycle;         % f~ head (O2 按 src_hi 重拟合)
+  \draw (139.5,216.5) .. controls (148.2,207.3) and (163.3,195.9) .. (178,196.3); % f arrow to S1 (arc)
+  \fill (201.5,196.4) -- (178,189) -- (178,203.5) -- cycle;    % f arrow head
+  \draw (270,69) -- (270,140);                                 % p shaft
+  \fill (269.6,150.2) -- (261.5,127.8) -- (277.3,127.7) -- cycle;  % p head
+  \draw (268.1,256.0) circle (77.05);                          % S1
+  \fill (344.2,257.5) circle (7.8);                            % b0 = f(0)
+  \fill (191.5,257.5) circle (7.8);                            % f(1)
+  \draw[ars] (268.1,256.0) ++(-92:77.05) arc[start angle=-92, end angle=-106, radius=77.05]; % CCW head at top
 
   % ================= panel 2 : lift of g =================
-  \draw (421,34) -- (743,34);
-  \draw (453,34)--(453,18) (540,34)--(540,18)
-        (626,34)--(626,18) (711,34)--(711,18);
-  \draw (420,238)--(420,276) (419,255)--(539,255)
-        (537,238)--(537,276);
-  \fill (540,34) circle (7.5);                                 % lift start 0
-  \fill (496,34) circle (7);                                   % lift end -1/2
-  \draw[ars] (536,34) -- (509,34);                              % lift direction
-  \draw[arb] (446,240) .. controls (459,175) and (489,92) .. (513,53);   % g~ arrow to R
-  \draw[arb] (535,219) .. controls (558,207) and (583,199) .. (599,196); % g arrow to S1
-  \draw[arb] (668,65) -- (668,151);                             % p arrow
-  \draw (666,255) circle (77);                                 % S1
-  \fill (743,255) circle (7.5);                                % b0 = g(0)
-  \fill (589,255) circle (7.5);                                % g(1)
-  \draw[ars] (666,255) ++(74:77) arc[start angle=74, end angle=92, radius=77]; % CW head at bottom
+  \draw (423,35) -- (742,35);
+  \draw (454.5,35)--(454.5,18) (540.5,35)--(540.5,18)
+        (627,35)--(627,18) (712.5,35)--(712.5,18);
+  \draw (420,241)--(420,279) (419,258)--(539,258)
+        (536,241)--(536,279);
+  \fill (540.5,36) circle (7.8);                               % lift start 0
+  \fill (496,36) circle (7.8);                                 % lift end -1/2
+  \fill (508,35) -- (526.5,27.5) -- (526.5,42) -- cycle;       % lift direction (head on R)
+  \draw (446,240) .. controls (457.0,184.8) and (480.3,116.6) .. (501.83,73.4); % g~ arrow to R（O2：原曲线截断至头基）
+  \fill (515.1,53.1) -- (496.8,69.9) -- (509.8,79.2) -- cycle;        % g~ head (O2 按 src_hi 重拟合)
+  \draw (537.5,216.5) .. controls (548.7,206.1) and (561.5,197.6) .. (576.5,196.3); % g arrow to S1 (arc)
+  \fill (599.5,196.4) -- (576.5,189) -- (576.5,203.5) -- cycle; % g arrow head
+  \draw (669,68) -- (669,140);                                 % p shaft
+  \fill (668.6,153.2) -- (660.5,128.5) -- (675.6,128.8) -- cycle; % p head
+  \draw (666.9,256.3) circle (77.9);                           % S1
+  \fill (744.0,257.3) circle (7.8);                            % b0 = g(0)
+  \fill (589.5,257.3) circle (7.8);                            % g(1)
+  \draw[ars] (666.9,256.3) ++(82:77.9) arc[start angle=82, end angle=100, radius=77.9]; % CW head at bottom
 
   % ================= panel 3 : lift of h =================
-  \draw (830,34) -- (1153,34);
-  \draw (863,34)--(863,18) (950,34)--(950,18)
-        (1036,34)--(1036,18) (1121,34)--(1121,18);
-  \draw (819,238)--(819,276) (817,254)--(938,254)
-        (936,238)--(936,276);
-  \fill (950,34) circle (7.5);                                 % lift start 0
-  \fill (1121,34) circle (7.5);                                % lift end 2
-  \draw[ars] (990,34) -- (1016,34);                             % lift direction
-  \draw[arb] (883,238) .. controls (902.3,175.3) and (950.7,112.7) .. (998,50);  % h~ arrow to R (refit to canvas skeleton)
-  \draw[arb] (923,218) .. controls (946,207) and (971,199) .. (987,195); % h arrow to S1
-  \draw[arb] (1077,65) -- (1078,151);                           % p arrow
-  \draw (1065,257) circle (89);                                % first turn (outer)
-  \draw (1077,257) circle (77);                                % second turn (inner)
-  \fill (1154,257) circle (7.5);                               % b0 = h(0) = h(1)
-  % outer turn: three CCW direction heads (top / left / bottom)
-  \draw[ars] (1065,257) ++(-92:89) arc[start angle=-92, end angle=-106, radius=89];
-  \draw[ars] (1065,257) ++(202:89) arc[start angle=202, end angle=188, radius=89];
-  \draw[ars] (1065,257) ++(110:89) arc[start angle=110, end angle=96, radius=89];
-  % inner turn: three CCW direction heads
-  \draw[ars] (1077,257) ++(-78:77) arc[start angle=-78, end angle=-92, radius=77];
-  \draw[ars] (1077,257) ++(187:77) arc[start angle=187, end angle=173, radius=77];
-  \draw[ars] (1077,257) ++(107:77) arc[start angle=107, end angle=93, radius=77];
+  \draw (833,35) -- (1152,35);
+  \draw (864,35)--(864,18) (951.5,35)--(951.5,18)
+        (1038,35)--(1038,18) (1121.5,35)--(1121.5,18);
+  \draw (819,241)--(819,279) (817,258)--(938,258)
+        (935,241)--(935,279);
+  \fill (951.5,36) circle (7.8);                               % lift start 0
+  \fill (1122,36) circle (7.8);                                % lift end 2
+  \fill (1030.7,33.3) -- (1009.3,27.6) -- (1010.0,42.4) -- cycle;        % lift direction (head on R)
+  \draw (883,238) .. controls (900.4,181.4) and (941.6,124.8) .. (984.29,68.17); % h~ arrow to R（O2：原曲线截断至头基）
+  \fill (1001.2,49.9) -- (979.6,64.1) -- (991.3,75.6) -- cycle;        % h~ head (O2 按 src_hi 重拟合)
+  \draw (927.5,215.8) .. controls (937.9,205.0) and (951.2,197.0) .. (965.5,195.8); % h arrow to S1 (arc)
+  \fill (989.8,196.5) -- (965.9,187.9) -- (965.6,202.9) -- cycle; % h arrow head
+  \draw (1079.5,68) -- (1079.5,140);                           % p shaft
+  \fill (1079.5,151.5) -- (1072.2,128.5) -- (1086.8,128.5) -- cycle; % p head
+  \draw (1066.5,255.2) circle (89.0);                          % outer turn（2026-12-19 O2：按源 600dpi 圆拟合）
+  \draw (1076.6,255.4) circle (77.2);                          % inner turn（同上；内切不交，右端间隙 1.7px）
+  \fill (1154.0,257.5) circle (7.8);                           % b0 = h(0) = h(1)
+  % outer turn: CCW direction heads (top / left / bottom / crossing)
+  % 2026-12-19 O2：圆心/半径换到新圆；弧角按源 tip 偏移（源 tip_shift 沿弧长）校
+  \draw[ars] (1066.5,255.2) ++(-106.2:89.0) arc[start angle=-106.2, end angle=-120.4, radius=89.0];
+  \draw[ars] (1066.5,255.2) ++(190.8:89.0) arc[start angle=190.8, end angle=176.8, radius=89.0];
+  \draw[ars] (1066.5,255.2) ++(105.0:89.0) arc[start angle=105.0, end angle=91.2, radius=89.0];
+  \draw[ars] (1066.5,255.2) ++(41.0:89.0) arc[start angle=41.0, end angle=27.1, radius=89.0]; % crossing head
+  % inner turn: CCW direction heads
+  \draw[ars] (1076.6,255.4) ++(-89.7:77.2) arc[start angle=-89.7, end angle=-103.9, radius=77.2];
+  \draw[ars] (1076.6,255.4) ++(167.6:77.2) arc[start angle=167.6, end angle=153.4, radius=77.2];
+  \draw[ars] (1076.6,255.4) ++(95.6:77.2) arc[start angle=95.6, end angle=81.8, radius=77.2];
 
   % ================= labels =================
   % -- panel 1
   \node[lab] at (48.5,73)  {\textsf{\textbf{\mfallback −}}\textsf{\textbf{1}}};
-  \node[lab] at (125.5,73) {\textsf{\textbf{0}}};   % back to scan glyph centre (was 142)
+  \node[lab] at (125.5,73) {\textsf{\textbf{0}}};
   \node[lab] at (229,73)   {\textsf{\textbf{1}}};
   \node[lab] at (313,73)   {\textsf{\textbf{2}}};
-  \node[lab] at (94.5,162) {\~{\textsf{\textbf{\textit{f}}}}};
+  \node[lab] at (92,162)   {\textsf{\textbf{\textit{f}}}};
   \node[lab] at (157.5,190){\textsf{\textbf{\textit{f}}}};
-  \node[lab] at (295,119)  {\textsf{\textbf{\textit{p}}}};
+  \node[lab] at (295,121)  {\textsf{\textbf{\textit{p}}}};
   % -- panel 2
   \node[lab] at (446.5,73) {\textsf{\textbf{\mfallback −}}\textsf{\textbf{1}}};
-  \node[lab] at (540,73)   {\textsf{\textbf{0}}};
-  \node[lab] at (626,73)   {\textsf{\textbf{1}}};
-  \node[lab] at (711,73)   {\textsf{\textbf{2}}};
-  \node[lab] at (450,156)  {\~{\textsf{\textbf{\textit{g}}}}};
+  \node[lab] at (543.5,74) {\textsf{\textbf{0}}};
+  \node[lab] at (626.5,74) {\textsf{\textbf{1}}};
+  \node[lab] at (714,74)   {\textsf{\textbf{2}}};
+  \node[lab] at (450,157.5){\textsf{\textbf{\textit{g}}}};
   \node[lab] at (558,185)  {\textsf{\textbf{\textit{g}}}};
-  \node[lab] at (693,119)  {\textsf{\textbf{\textit{p}}}};
+  \node[lab] at (694.5,120){\textsf{\textbf{\textit{p}}}};
   % -- panel 3
-  \node[lab] at (855.5,73) {\textsf{\textbf{\mfallback −}}\textsf{\textbf{1}}};
-  \node[lab] at (950,73)   {\textsf{\textbf{0}}};
-  \node[lab] at (1036,73)  {\textsf{\textbf{1}}};
-  \node[lab] at (1121,73)  {\textsf{\textbf{2}}};
-  \node[lab] at (902.5,157){\~{\textsf{\textbf{\textit{h}}}}};
+  \node[lab] at (857.5,74) {\textsf{\textbf{\mfallback −}}\textsf{\textbf{1}}};
+  \node[lab] at (953,74)   {\textsf{\textbf{0}}};
+  \node[lab] at (1035.5,73.5){\textsf{\textbf{1}}};
+  \node[lab] at (1123,73.5){\textsf{\textbf{2}}};
+  \node[lab] at (904.5,157){\textsf{\textbf{\textit{h}}}};
   \node[lab] at (945.5,190){\textsf{\textbf{\textit{h}}}};
-  \node[lab] at (1101,119) {\textsf{\textbf{\textit{p}}}};
-  % ===== 波浪号（模板 \~{} 不输出，独立短笔画补，画在标签之后） =====
-  \draw[line width=3.4pt] (86.5,136) .. controls (90.5,130.5) and (95.5,141.5) .. (102.5,136);
-  \draw[line width=3.4pt] (442,130) .. controls (446,124.5) and (451,135.5) .. (458,130);
-  \draw[line width=3.4pt] (894.5,131) .. controls (898.5,125.5) and (903.5,136.5) .. (910.5,131);
+  \node[lab] at (1103.5,120){\textsf{\textbf{\textit{p}}}};
+  % ===== 统一波浪号：与 54.2 同款 DejaVuSans-Bold textasciitilde（缩放贴源；无 \~{} 重音） =====
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30}{34}\selectfont] at (94,134) {\scalebox{0.82}[1.25]{\mfallback\textbf{\textasciitilde}}};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30}{34}\selectfont] at (453,137) {\scalebox{0.82}[1.25]{\mfallback\textbf{\textasciitilde}}};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30}{34}\selectfont] at (907,130) {\scalebox{0.88}[1.15]{\mfallback\textbf{\textasciitilde}}};
 \end{tikzpicture}
 \end{document}

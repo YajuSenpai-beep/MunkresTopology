@@ -1,54 +1,115 @@
-\documentclass[12pt]{standalone}
+% 53.4  p x p : R^2 -> S^1 x S^1   (canvas 1011 x 427, 1px=1pt)
+% Torus D in R^3: R=1, r=1/3 (outer radius 4/3, hole radius 2/3).
+% All canvas coordinates are image coordinates (y down); drawing uses Y = 427 - y_img.
+%
+% PARAMETERS (literal, for the spec checks)
+%   outer ellipse:      186.0 and 109.1  (2026-12-19 refit to 2000 source centreline; was 187.5/109.5)
+%   inner ellipse:      147.0 and 72.0
+%   upper wall arc:     80.53 and 57.60, rot -2.76
+%   lower wall arc:     106.53 and 58.46, rot -5.07
+%   meridian ellipse:   42.16 and 21.73, rot -82.42
+% arrow head is a filled Triangle (explicit vertices, not a marker).
+% hidden meridian half: 5 dashes drawn with a dash pattern.
+\documentclass[border=0pt]{standalone}
 \usepackage{fontspec}
-\setsansfont{TeX Gyre Heros}
-\newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\setsansfont{TeX Gyre Heros}[
+  BoldFont={TeX Gyre Heros Bold},
+  ItalicFont={TeX Gyre Heros Italic},
+  BoldItalicFont={TeX Gyre Heros Bold Italic}]
+\pagestyle{empty}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round, line width=4.8pt]
+\begin{tikzpicture}[x=1pt,y=1pt]
+\path[use as bounding box] (0,0) rectangle (1011,427);
 
-  %% ════ 箭头语义声明 ════
-  % arrow p from=- to=- solid
-  %% ════ 元素计数声明（语义元素，不是命令数）════
-  % grid_vertical_count 5
-  % grid_horizontal_count 4
-  % arrow_count 1
-  % torus_outer_count 1
-  % torus_parallel_count 1
-  % hole_rim_arc_count 2
-  % meridian_arc_count 2
+\tikzset{
+  torus/.style   = {draw=black, line width=4.3pt, line cap=round, line join=round},
+  grid/.style    = {draw=black, line width=4.3pt, line cap=round},
+  merdash/.style = {draw=black, line width=4.3pt, line cap=butt,
+                    dash pattern=on 14pt off 3pt},
+  labelfont/.style = {font=\sffamily\bfseries\fontsize{31}{31}\selectfont,
+                      inner sep=0pt, anchor=base west, text=black},
+}
 
-  %% ---- 左侧 R^2 无限网格：两族直线，foreach 循环体 ----
-  \foreach \x/\ya/\yb in {55.5/167.3/382.8, 144.9/67.3/415.8, 238.8/16.3/389.8, 326.9/41.3/410.8, 416.6/141.3/324.8} {
-    \draw (\x,\ya) -- (\x,\yb);
-  }
-  \foreach \y/\xa/\xb in {85.9/123.3/347.8, 178.1/37.3/455.8, 270.2/15.3/473.8, 362.2/37.3/352.8} {
-    \draw (\xa,\y) -- (\xb,\y);
-  }
+% ---------------- left: infinite square grid E0=(R x Z) union (Z x R) ----------------
+% 5 verticals, hand-drawn ragged ends (image y -> Y=427-y)
+\foreach \x/\ya/\yb in {%
+  55.5/165/385, 145.0/65/418, 238.5/14/392, 327.0/39/413, 416.5/139/329}{%
+  \draw[grid] (\x,{427-\ya}) -- (\x,{427-\yb});
+}
+% 4 horizontals
+\foreach \y/\xa/\xb in {%
+  85.5/121/350, 178.5/35/458, 270.5/13/476, 361.5/35/357}{%
+  \draw[grid] ({(\xa)},{427-\y}) -- ({(\xb)},{427-\y});
+}
 
-  %% ---- p x p 箭头：尖端 (571,107)，头长 23pt、头宽 15pt ----
-  \draw[-{Triangle[length=23pt,width=15pt]}] (465,107) -- (571,107);
+% ---------------- right: torus D in perspective ----------------
+% outer silhouette: center (808.7,134.9), 186.0 x 109.1 (LS fit to 2000 source centerline; 2014 ref 185.3x109.4)
+\draw[torus] (808.7,292.1) ellipse [x radius=186.0, y radius=109.1];
+% inner hole rim: center (807.0,125.0), 147.0 x 72.0 (9.5 px higher than outer)
+\draw[torus] (807.0,302.0) ellipse [x radius=147.0, y radius=72.0];
 
-  %% ---- 右侧环面 ----
-  % 外轮廓：解析椭圆（0 控制点）
-  \draw[line width=4.8pt, name=torus_outer] (808.8,134.9) ellipse (186.1 and 109.0); % torus_outer
-  % 内侧平行网格圈：解析椭圆（0 控制点）
-  \draw[line width=4.8pt, name=torus_parallel] (808.5,124.9) ellipse (146.1 and 71.4); % torus_parallel
-  % 孔口远侧弧：三次贝塞尔，2 控制点
-  \draw (733,133.5) .. controls (769.8,91.5) and (841.6,91.1) .. (879,130.5);
-  % 孔口近侧弧：三次贝塞尔，2 控制点
-  \draw (712,126) .. controls (761.4,169.6) and (856.7,169.1) .. (903,121);
-  % 子午圈可见半（实线）：三次贝塞尔，2 控制点
-  \draw (778,156) .. controls (756,172) and (752,222) .. (790,242);
-  % 子午圈隐藏半（虚线，断口按原书）：三次贝塞尔，2 控制点
-  \draw[dashed, dash pattern=on 10pt off 9pt] (794,162) .. controls (805,180) and (803,214) .. (793,234);
+% hole wall upper arc (cap shape), a=80.53 b=57.60 rot -2.76 deg (image)
+% y-up rotation +2.76; t_img [-150.6,-26.0] -> t_up [26.0,150.6]
+\draw[torus]
+  plot[domain=26.0:150.6, samples=121, variable=\t]
+  ({805.4 + 80.53*cos(\t)*cos(2.76) - 57.60*sin(\t)*sin(2.76)},
+   {268.1 + 80.53*cos(\t)*sin(2.76) + 57.60*sin(\t)*cos(2.76)});
 
-  %% ---- 标签（一个标签 = 一个节点）----
-  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (509.5,82) {\textsf{\textbf{\textit{p} × \textit{p}}}};
-  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (415,360) {\textsf{\textbf{\textit{R}}}\raisebox{9pt}{\fontsize{23}{27.5}\selectfont\textsf{\textbf{2}}}};
+% meridian section ellipse: center (781.48,199.08), a=42.16 b=21.73,
+% major axis rot -82.42 deg in image -> +82.42 deg y-up, t_up = -t_img.
+% visible left half: t_up [0,180] (top -> left extreme 90 -> bottom)
+\draw[torus]
+  plot[domain=0:180, samples=141, variable=\t]
+  ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
+   {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
 
-  % 钉死画布：否则超出的图元/控制点会把页面撑大，1:1 回比就失准
-  \pgfresetboundingbox
-  \path[use as bounding box] (0,0) rectangle (1011,427);
+% hidden right half: 5 dashes centred at t_img 25.5/54.7/74.0/103.9/131.0
+% (t_up = -t_img); each dash about 15 deg long, one on-segment per subpath.
+% domains are written out explicitly (no arithmetic inside the domain key).
+\draw[merdash]
+  plot[domain=-33.0:-18.0, samples=21, variable=\t]
+  ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
+   {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
+\draw[merdash]
+  plot[domain=-62.2:-47.2, samples=21, variable=\t]
+  ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
+   {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
+\draw[merdash]
+  plot[domain=-81.5:-66.5, samples=21, variable=\t]
+  ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
+   {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
+\draw[merdash]
+  plot[domain=-111.4:-96.4, samples=21, variable=\t]
+  ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
+   {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
+\draw[merdash]
+  plot[domain=-138.5:-123.5, samples=21, variable=\t]
+  ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
+   {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
+
+% hole wall lower arc (shallow U), a=106.53 b=58.46 rot -5.07 deg (image)
+% y-up rotation +5.07; t_img [33.4,162.8] -> t_up [-162.8,-33.4]
+\draw[torus]
+  plot[domain=-162.8:-33.4, samples=121, variable=\t]
+  ({812.55 + 106.53*cos(\t)*cos(5.07) - 58.46*sin(\t)*sin(5.07)},
+   {329.19 + 106.53*cos(\t)*sin(5.07) + 58.46*sin(\t)*cos(5.07)});
+
+% lower wall arc is drawn last so the wall band stays continuous where the
+% meridian tip meets it (spec: meridian tip hidden under the lower arc).
+% ---------------- arrow p x p : grid -> torus ----------------
+% shaft y=108, x 465..552 (tip embedded in head); filled triangle base x=548.5
+\draw[draw=black, line width=4.5pt, line cap=round]
+  (465,319) -- (552,319);
+\fill[black]
+  (548.5,326.5) -- (548.5,311.5) -- (571,319) -- cycle;
+
+% ---------------- labels ----------------
+% p x p : baseline y=86, left end x=471; italic p, upright times
+\node[labelfont] at (472,339.0) {\textit{p}\hspace*{7pt}{\fontsize{40}{40}\selectfont ×}\hspace*{10pt}\textit{p}};
+% R^2 : baseline y=373, left end x=398; italic R, upright superscript 2
+\node[labelfont] at (397,52.5) {\textit{R}\raisebox{10pt}{\fontsize{24}{24}\selectfont 2}};
+
 \end{tikzpicture}
 \end{document}

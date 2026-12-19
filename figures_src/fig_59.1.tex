@@ -3,6 +3,8 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\usepackage{contour}
+\contourlength{0.45pt}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -15,115 +17,87 @@
   % border_count 2
   % path_count 5
   % dot_count 3
-  % arrow_count 3
+  % arrow_count 5
   % label_count 10
 
   %% ════ 箭头语义声明 ════
   % arrow a_f2 from=- to=- solid
   % arrow a_f3 from=- to=- solid
   % arrow a_f1 from=- to=- solid
+  % arrow a_alpha1 from=- to=- solid
+  % arrow a_alpha2 from=- to=- solid
 
   %% ---- U、V：两个开集画成圆角矩形，重叠成 U∩V ----
   \draw[line width=5.2pt, rounded corners=40pt] (19.5,18) rectangle (614.5,403.5);
-  \draw[line width=5.2pt, rounded corners=40pt] (389.5,57) rectangle (1066.5,489.5);
+  % V 框（2026-12-19：其余三角仍为 r40 圆角；右上角按 2000 源实测中心线缓缓内收至 x=1066.5, y≈101 再转竖边）
+  \draw[line width=5.2pt] (429.5,57) -- (880,57.0) -- plot[smooth] coordinates {
+        (890,57.6) (900,58.0) (920,58.6) (940,59.3) (960,60.4) (980,61.4) (1000,62.0)
+        (1020,63.0) (1035,64.7) (1046,67.5) (1054,73.0) (1060,81.0) (1064,89.5) (1066.2,98.0)
+        (1066.5,108.0) (1066.5,120.0)
+      } -- (1066.5,449.5) arc[start angle=0, end angle=90, radius=40]
+      -- (429.5,489.5) arc[start angle=90, end angle=180, radius=40]
+      -- (389.5,97) arc[start angle=180, end angle=270, radius=40] -- cycle;
 
-  %% ---- f_2 ⊂ U ：由 f(a_1) 到 f(a_2)，左侧带一个小自环 ----
-  \draw[line width=4.4pt] (424,350)
-    .. controls (370,357) and (330,355) .. (295,348)
-    .. controls (250,338) and (200,315) .. (162,283);
-  \draw[line width=4.4pt] (162,283)
-    .. controls (148,270) and (138,258) .. (138,242)
-    .. controls (134.3,221.7) and (125.9,179.2) .. (152,174);
-  \draw[line width=4.4pt] (152,174)
-    .. controls (172,169) and (184,171) .. (196,172)
-    .. controls (185.1,155.9) and (219.8,123.7) .. (240,110);
-  \draw[line width=4.4pt] (240,110)
-    .. controls (252,101) and (262,101) .. (272,104)
-    .. controls (292,110) and (300,112) .. (310,114);
-  \draw[line width=4.4pt] (310,114)
-    .. controls (330,124) and (352,136) .. (380,142)
-    .. controls (412,148) and (440,148) .. (457,146);
-  \draw[line width=4.4pt, rotate around={22.1:(203.0,207.6)}] (203.0,207.6) ellipse [x radius=20.6, y radius=33.3];
-
-  %% ---- f_3 ⊂ V ：由 f(a_2) 到 x_0，右上绕一个大环 ----
-  \draw[line width=4.4pt] (457,146)
-    .. controls (510.0,155.3) and (562.6,136.1) .. (614,127);
-  \draw[line width=4.4pt] (614,127)
-    .. controls (655,110) and (700,96) .. (750,91)
-    .. controls (790.2,83.1) and (841.3,102.8) .. (850,146);
-  \draw[line width=4.4pt] (850,146)
-    .. controls (868.6,187.3) and (814.5,223.4) .. (778,203)
-    .. controls (764.1,198.1) and (752.5,186.8) .. (739,181)
-    .. controls (699.1,165.9) and (652.1,175.4) .. (614,188);
-  \draw[line width=4.4pt] (614,188)
-    .. controls (590,200) and (558,210) .. (540,227);
-
-  %% ---- f_1 ⊂ V ：由 x_0 到 f(a_1)，右侧大环 + 小自环 + 底部大弧 ----
-  \draw[line width=4.4pt] (540,227)
-    .. controls (560,219) and (590,217) .. (614,221)
-    .. controls (645,232) and (668,245) .. (690,258);
-  \draw[line width=4.4pt] (690,258)
-    .. controls (725,277) and (755,287) .. (790,288)
-    .. controls (825,288) and (862,267) .. (905,254);
-  \draw[line width=4.4pt] (905,254)
-    .. controls (945,253) and (985,262) .. (1008,290)
-    .. controls (1022,318) and (1008,352) .. (982,374)
-    .. controls (974.2,398.1) and (934.9,401.2) .. (913,395);
-  \draw[line width=4.4pt] (913,395)
-    .. controls (892.8,392.4) and (873.3,374.0) .. (863,358)
-    .. controls (869.4,334.6) and (895.5,344.9) .. (909,338)
-    .. controls (899.2,351.8) and (921.7,377.3) .. (913,395);
-  \draw[line width=4.4pt] (913,395)
-    .. controls (895,418) and (862,435) .. (822,438)
-    .. controls (772,441) and (732,428) .. (702,409)
-    .. controls (685.2,381.3) and (649.1,352.7) .. (617,339);
-  \draw[line width=4.4pt] (617,339)
-    .. controls (598,331) and (578,325) .. (552,322)
-    .. controls (522,318) and (492,319) .. (468,334)
-    .. controls (452,343) and (437,347) .. (424,350);
-
-  %% ---- α_2 ⊂ U∩V ：x_0 到 f(a_2) 的锯齿路 ----
-  \draw[line width=4.4pt] (457,146)
-    .. controls (455,163) and (470,170) .. (484,169)
-    .. controls (480,183) and (472,187) .. (473,196);
-  \draw[line width=4.4pt] (473,196)
-    .. controls (474,208) and (471,216) .. (473,219)
-    .. controls (490,222) and (515,205) .. (535,202)
-    .. controls (540,209) and (541,217) .. (540,227);
-
-  %% ---- α_1 ⊂ U∩V ：x_0 到 f(a_1) 的锯齿路 ----
-  \draw[line width=4.4pt] (540,227)
-    .. controls (534,245) and (536,258) .. (529,262)
-    .. controls (515,262) and (500,258) .. (493,255)
-    .. controls (487,266) and (489,282) .. (488,293);
-  \draw[line width=4.4pt] (488,293)
-    .. controls (480,282) and (468,278) .. (459,282)
-    .. controls (449,286) and (441,291) .. (435,300)
-    .. controls (430,312) and (427,330) .. (424,350);
+  % curve f2
+  \draw[line width=4.4pt] (424.0,350.0) .. controls (421.8,350.7) and (417.2,350.8) .. (412.4,351.2) .. controls (407.5,351.7) and (402.4,352.6) .. (397.4,353.2) .. controls (386.1,354.6) and (375.3,354.8) .. (364.2,355.2) .. controls (359.0,355.4) and (353.7,355.6) .. (348.6,355.5) .. controls (343.5,355.3) and (338.5,354.8) .. (333.5,354.1);
+  \draw[line width=4.4pt] (333.5,354.1) .. controls (326.0,353.2) and (318.4,352.0) .. (310.9,350.6) .. controls (291.4,346.9) and (272.5,341.5) .. (253.6,335.5) .. controls (237.2,330.3) and (220.7,324.7) .. (205.6,316.7) .. controls (186.3,306.5) and (169.0,292.3) .. (156.0,274.6) .. controls (144.5,258.9) and (136.2,240.5) .. (134.4,221.5);
+  \draw[line width=4.4pt] (134.4,221.5) .. controls (133.8,216.1) and (133.8,210.7) .. (133.8,205.2) .. controls (133.8,199.9) and (133.8,194.4) .. (135.3,189.4) .. controls (138.1,179.7) and (146.5,171.9) .. (155.9,168.8) .. controls (165.5,165.7) and (176.3,167.5) .. (186.2,170.7) .. controls (193.5,173.1) and (200.4,176.3) .. (206.6,180.7);
+  \draw[line width=4.4pt] (206.6,180.7) .. controls (214.6,186.5) and (221.5,194.4) .. (224.3,203.9) .. controls (225.7,208.6) and (226.0,213.8) .. (225.8,219.0) .. controls (225.5,224.1) and (224.7,229.2) .. (221.8,232.9) .. controls (218.8,236.8) and (213.7,239.1) .. (208.9,239.1) .. controls (204.1,239.1) and (199.6,236.8) .. (195.8,233.5);
+  \draw[line width=4.4pt] (195.8,233.5) .. controls (190.1,228.6) and (186.0,221.7) .. (183.6,214.6) .. controls (177.0,195.0) and (183.3,174.1) .. (193.8,156.6) .. controls (203.1,141.0) and (215.9,127.9) .. (230.9,117.8) .. controls (239.3,112.2) and (248.4,107.4) .. (258.1,105.3) .. controls (268.1,103.1) and (278.9,103.7) .. (289.0,106.3);
+  \draw[line width=4.4pt] (289.0,106.3) .. controls (305.9,110.6) and (320.9,120.3) .. (336.9,127.0) .. controls (356.4,135.1) and (377.5,138.8) .. (398.5,142.3) .. controls (409.3,144.1) and (420.0,145.8) .. (430.6,146.6) .. controls (438.5,147.1) and (446.3,147.2) .. (457.0,146.0);
+  % curve f3
+  \draw[line width=4.4pt] (457.0,146.0) .. controls (467.1,149.0) and (477.4,147.8) .. (487.6,147.1) .. controls (495.3,146.5) and (502.9,146.2) .. (510.6,145.6) .. controls (528.0,144.2) and (545.5,141.8) .. (562.6,138.5) .. controls (572.2,136.7) and (581.7,134.7) .. (591.4,132.6) .. controls (598.7,131.1) and (606.1,129.6) .. (612.6,127.1);
+  \draw[line width=4.4pt] (612.6,127.1) .. controls (613.8,126.6) and (615.0,126.1) .. (616.3,125.6) .. controls (618.5,124.8) and (620.9,124.3) .. (623.3,123.7) .. controls (625.7,123.1) and (628.1,122.5) .. (630.5,121.8) .. controls (637.6,119.8) and (644.5,117.5) .. (651.5,115.2) .. controls (667.7,110.0) and (684.3,105.0) .. (700.8,100.6);
+  \draw[line width=4.4pt] (700.8,100.6) .. controls (716.1,96.6) and (731.3,93.0) .. (747.1,91.0) .. controls (764.9,88.8) and (783.5,88.6) .. (800.3,94.1) .. controls (814.8,98.8) and (828.1,107.7) .. (837.8,119.6) .. controls (849.0,133.4) and (855.6,151.3) .. (853.0,168.7) .. controls (851.5,178.6) and (847.0,188.4) .. (839.8,195.4);
+  \draw[line width=4.4pt] (839.8,195.4) .. controls (834.3,200.6) and (827.4,204.3) .. (820.1,206.1) .. controls (815.2,207.3) and (810.2,207.8) .. (805.0,207.9) .. controls (799.7,208.1) and (794.3,207.9) .. (789.2,206.9) .. controls (782.0,205.5) and (775.4,202.1) .. (769.0,198.4) .. controls (756.1,190.8) and (743.6,181.5) .. (729.6,176.9);
+  \draw[line width=4.4pt] (729.6,176.9) .. controls (712.6,171.3) and (693.4,172.7) .. (675.5,174.5) .. controls (667.9,175.3) and (660.5,176.2) .. (653.0,177.3) .. controls (645.6,178.4) and (638.0,179.8) .. (630.6,181.6) .. controls (619.8,184.2) and (609.4,187.7) .. (599.0,191.7) .. controls (592.3,194.3) and (585.7,197.2) .. (579.1,200.2);
+  \draw[line width=4.4pt] (579.1,200.2) .. controls (572.6,203.3) and (566.1,206.7) .. (560.1,210.7) .. controls (556.1,213.4) and (552.3,216.4) .. (549.8,220.9) .. controls (548.3,223.5) and (547.2,226.6) .. (540.0,227.0);
+  % curve f1
+  \draw[line width=4.4pt] (540.0,227.0) .. controls (548.1,220.2) and (553.4,221.7) .. (558.8,220.9) .. controls (561.2,220.6) and (563.7,219.8) .. (566.2,219.1) .. controls (573.7,217.2) and (581.5,217.1) .. (589.2,217.2) .. controls (597.2,217.3) and (605.1,217.7) .. (612.7,219.7) .. controls (619.0,221.5) and (625.1,224.4) .. (631.2,227.3);
+  \draw[line width=4.4pt] (631.2,227.3) .. controls (644.7,233.8) and (658.0,240.3) .. (671.0,247.7) .. controls (677.5,251.4) and (683.8,255.3) .. (690.2,259.2) .. controls (694.5,261.8) and (698.8,264.5) .. (703.1,267.0) .. controls (716.0,274.4) and (729.5,280.5) .. (743.8,284.4) .. controls (756.2,287.7) and (769.2,289.3) .. (781.8,288.4);
+  \draw[line width=4.4pt] (781.8,288.4) .. controls (809.1,286.6) and (834.6,273.5) .. (860.1,264.1) .. controls (867.0,261.6) and (873.9,259.3) .. (881.2,257.2) .. controls (886.1,255.8) and (891.2,254.5) .. (896.1,254.6) .. controls (898.1,254.6) and (900.0,254.8) .. (902.0,255.0) .. controls (911.1,255.7) and (920.8,254.2) .. (930.1,254.4);
+  \draw[line width=4.4pt] (930.1,254.4) .. controls (937.6,254.7) and (944.8,256.1) .. (952.1,258.0) .. controls (966.4,262.0) and (980.9,268.3) .. (991.4,278.9) .. controls (1000.3,287.8) and (1006.4,299.7) .. (1007.9,312.0) .. controls (1009.7,326.7) and (1005.0,341.8) .. (998.2,355.6) .. controls (992.5,367.2) and (985.4,377.8) .. (975.6,385.2);
+  \draw[line width=4.4pt] (975.6,385.2) .. controls (963.9,394.1) and (948.2,398.5) .. (933.1,398.0) .. controls (919.9,397.6) and (907.1,393.5) .. (895.2,388.0) .. controls (888.3,384.7) and (881.6,381.0) .. (876.3,375.3) .. controls (870.9,369.5) and (866.7,361.7) .. (868.1,354.3) .. controls (868.9,349.4) and (872.1,344.7) .. (876.7,342.1);
+  \draw[line width=4.4pt] (876.7,342.1) .. controls (879.0,340.9) and (881.6,340.1) .. (884.2,339.9) .. controls (891.9,339.2) and (898.9,343.8) .. (903.9,349.8) .. controls (913.9,361.6) and (916.1,378.8) .. (910.9,393.0) .. controls (906.3,405.6) and (895.9,415.9) .. (884.2,422.7) .. controls (877.9,426.5) and (871.2,429.1) .. (864.2,431.2);
+  \draw[line width=4.4pt] (864.2,431.2) .. controls (857.1,433.3) and (849.7,434.8) .. (842.3,435.9) .. controls (834.7,437.1) and (827.2,438.0) .. (819.6,438.2) .. controls (814.5,438.4) and (809.4,438.3) .. (804.4,438.0) .. controls (789.3,437.3) and (774.2,435.4) .. (759.5,431.6) .. controls (747.7,428.4) and (736.1,423.9) .. (725.5,417.9);
+  \draw[line width=4.4pt] (725.5,417.9) .. controls (712.3,410.5) and (700.5,400.7) .. (689.1,390.7) .. controls (679.4,382.2) and (669.9,373.6) .. (660.0,365.4) .. controls (654.2,360.5) and (648.3,355.8) .. (642.2,351.3) .. controls (636.2,346.8) and (630.0,342.6) .. (623.0,340.1) .. controls (620.6,339.3) and (618.2,338.7) .. (616.5,337.3);
+  \draw[line width=4.4pt] (616.5,337.3) .. controls (615.4,336.4) and (614.7,335.3) .. (613.6,334.5) .. controls (611.6,332.8) and (608.6,332.2) .. (605.7,331.5) .. controls (600.7,330.2) and (596.0,328.5) .. (591.2,327.0) .. controls (563.8,318.8) and (534.6,319.9) .. (506.6,324.9) .. controls (499.1,326.2) and (491.8,327.8) .. (484.5,329.6);
+  \draw[line width=4.4pt] (484.5,329.6) .. controls (477.2,331.4) and (469.9,333.3) .. (462.7,335.6) .. controls (455.5,337.9) and (448.3,340.5) .. (441.5,342.7) .. controls (436.9,344.1) and (432.5,345.3) .. (424.0,350.0);
+  % curve a2
+  \draw[line width=4.4pt] (457.0,146.0) .. controls (456.3,149.7) and (454.6,156.1) .. (456.2,160.2) .. controls (458.0,164.4) and (463.5,166.1) .. (468.7,166.2) .. controls (471.4,166.3) and (474.1,165.9) .. (476.8,166.3) .. controls (479.3,166.7) and (481.8,167.7) .. (483.0,169.5) .. controls (484.1,171.3) and (484.0,173.9) .. (483.1,176.3);
+  \draw[line width=4.4pt] (483.1,176.3) .. controls (482.0,179.0) and (479.9,181.3) .. (478.2,183.8) .. controls (475.3,188.1) and (473.6,192.8) .. (470.5,196.9) .. controls (468.2,199.9) and (465.2,202.7) .. (464.5,206.5) .. controls (464.0,209.2) and (464.7,212.5) .. (466.2,214.5) .. controls (469.0,218.4) and (474.4,218.2) .. (479.3,216.9);
+  \draw[line width=4.4pt] (479.3,216.9) .. controls (484.3,215.7) and (488.7,213.4) .. (493.0,211.1) .. controls (499.5,207.7) and (505.6,204.5) .. (512.9,202.1) .. controls (520.3,199.7) and (529.0,198.2) .. (534.3,202.8) .. controls (537.7,205.8) and (539.8,211.3) .. (540.1,216.8) .. controls (540.3,219.7) and (540.0,222.5) .. (540.0,227.0);
+  % curve a1
+  \draw[line width=4.4pt] (540.0,227.0) .. controls (537.9,232.9) and (536.6,238.2) .. (535.6,244.2) .. controls (534.7,249.1) and (534.0,254.5) .. (530.9,258.2) .. controls (529.5,259.9) and (527.5,261.2) .. (525.2,261.6) .. controls (522.9,262.0) and (520.3,261.3) .. (518.0,260.5) .. controls (513.2,258.9) and (509.5,256.6) .. (504.6,255.1);
+  \draw[line width=4.4pt] (504.6,255.1) .. controls (499.6,253.6) and (493.4,253.0) .. (490.0,255.7) .. controls (486.7,258.4) and (486.2,264.7) .. (486.8,270.0) .. controls (487.4,275.3) and (489.1,279.7) .. (489.1,284.9) .. controls (489.0,287.5) and (488.6,290.3) .. (486.9,291.5) .. controls (485.2,292.8) and (482.1,292.4) .. (479.5,291.7);
+  \draw[line width=4.4pt] (479.5,291.7) .. controls (474.5,290.3) and (471.2,287.6) .. (466.7,285.2) .. controls (462.2,282.7) and (456.5,280.6) .. (451.8,280.9) .. controls (442.3,281.5) and (436.8,292.1) .. (434.3,302.0) .. controls (432.6,309.2) and (432.5,316.1) .. (430.3,323.0) .. controls (428.9,327.7) and (426.5,332.4) .. (426.1,337.2);
+  \draw[line width=4.4pt] (426.1,337.2) .. controls (425.7,341.6) and (427.0,346.0) .. (424.0,350.0);
 
   %% ---- 三个实心端点 ----
   \fill (540,227) circle (7);
   \fill (457,146) circle (7);
   \fill (424,350) circle (7);
 
-  %% ---- 三处方向箭头（沿各自道路方向）----
-  \draw[-{Triangle[length=15pt,width=12pt]}, line width=4.4pt] (176,299) -- (162,283);
-  \draw[-{Triangle[length=15pt,width=12pt]}, line width=4.4pt] (698,101) -- (711,98);
-  \draw[-{Triangle[length=15pt,width=12pt]}, line width=4.4pt] (893,257) -- (907,254);
+  %% ---- 五处方向箭头（按源墨实心平底三角形，逐支锚定 tip/方向）----
+  \fill (154.5,272.4) -- (171.8,283.5) -- (159.1,292.4) -- cycle;  % f2 tip=(154.5,272.4) dir=(-0.58,-0.82) L=19.0 W=15.5
+  \fill (726.44,94.50) -- (707.70,106.70) -- (704.30,91.00) -- cycle;  % f3 tip=(726.44,94.5) dir=(0.98,-0.21) L=20.9 W=16.1（2026-12-19 沿轴前移 2.9px 匹配源/2014 长度）
+  \fill (923.1,254.5) -- (902.3,262.8) -- (901.9,247.3) -- cycle;  % f1 tip=(923.1,254.5) dir=(1.00,-0.03) L=21.0 W=15.5
+  \fill (431.5,318.2) -- (427.7,295.4) -- (444.5,299.1) -- cycle;  % a1 tip=(431.5,318.2) dir=(-0.21,0.98) L=21.5 W=17.2
+  \fill (476.5,186.5) -- (475.7,204.5) -- (461.2,196.1) -- cycle;  % a2 tip=(476.5,186.5) dir=(0.50,-0.86) L=16.0 W=16.8
 
   %% ---- 标签（一个标签 = 一个节点；字母斜体、数字直立）----
-  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (48,439) {\textsf{\textbf{\textit{U}}}};
+  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (47,439.2) {\textsf{\textbf{\textit{U}}}};
   \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (1067,506) {\textsf{\textbf{\textit{V}}}};
 
-  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (498,123) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{a}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}\textsf{\textbf{)}}};
-  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (477,369) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{a}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
+  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (498.8,123.6) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{a}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}\textsf{\textbf{)}}};
+  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (478,369) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{a}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
 
   \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (733,130) {\textsf{\textbf{\textit{f}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{3}}}};
 
   \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (134,315) {\textsf{\textbf{\textit{f}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}};
-  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (890.5,300) {\textsf{\textbf{\textit{f}}}\hspace*{-3.0pt}\raisebox{-10.5pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}};
+  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (892.5,299.2) {\textsf{\textbf{\textit{f}}}\hspace*{-3.0pt}\raisebox{-10.5pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}};
 
-  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (563,250) {\textsf{\textbf{\textit{x}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{0}}}};
+  \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (563.5,251) {\textsf{\textbf{\textit{x}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\contour{black}{\textsf{\textbf{0}}}}};
 
   \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (411.8,297) {\textsf{\textbf{\textit{α}}}\hspace*{-2.5pt}\raisebox{-11.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}};
   \node[anchor=center, inner sep=1pt, fill=white, font=\fontsize{31}{37}\selectfont] at (444,196) {\textsf{\textbf{\textit{α}}}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}};

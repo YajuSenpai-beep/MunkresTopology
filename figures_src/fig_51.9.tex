@@ -1,66 +1,53 @@
-% 图 51.9 —— Figure 51.9: graph of p: I -> I  (Munkres §51, p.329)
-% 结构：u/s 两轴 + 6 个刻度 + 过 O,(a,c),(b,d),(1,1) 的分段线性折线
-%       + 3 个实心方向箭头 + 3 个实心端点 + 9 个标签
-\documentclass[12pt]{standalone}
+\documentclass[border=0bp]{standalone}
 \usepackage{fontspec}
-\setsansfont{TeX Gyre Heros}
-\newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\renewcommand{\familydefault}{\sfdefault}
 \begin{document}
-\begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
+\begin{tikzpicture}[x=1bp,y=-1bp,line cap=round,line join=round]
+% canvas pinned to 596 x 484 (y downward)
+\path[use as bounding box] (0,0) rectangle (596,484);
 
-  %% ════ 元素计数声明 ════
-  % axis_count 2
-  % tick_count 6
-  % path_count 1
-  % arrow_count 3
-  % dot_count 3
-  % label_count 9
+% ---- axes (flat ends, no arrowheads) ----
+\draw[line width=5bp,line cap=butt] (76,25) -- (76,453);
+\draw[line width=6.2bp,line cap=butt] (8,427) -- (563,427);
 
-  %% ════ 箭头语义声明 ════
-  % arrow a1 from=- to=- solid
-  % arrow a2 from=- to=- solid
-  % arrow a3 from=- to=- solid
+% ---- axis ticks, 31 px, crossing the axis ----
+\draw[line width=4bp,line cap=butt] (62,91) -- (93,91);      % u = 1
+\draw[line width=4bp,line cap=butt] (62,212.5) -- (93,212.5); % u = d
+\draw[line width=4bp,line cap=butt] (62,282.5) -- (93,282.5); % u = c
+\draw[line width=4bp,line cap=butt] (136,412) -- (136,443);   % s = a
+\draw[line width=4bp,line cap=butt] (309.5,412) -- (309.5,443); % s = b
+\draw[line width=4bp,line cap=butt] (407,413) -- (407,443);   % s = 1
 
-  %% ════ 标签（一个标签 = 一个节点）════
-  \node[fill=white,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (110,26) {\textsf{\textbf{\textit{u}}}};
-  \node[fill=white,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (45,90) {\textsf{\textbf{1}}};
-  \node[fill=white,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (37,212) {\textsf{\textbf{\textit{d}}}};
-  \node[fill=white,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (37,282) {\textsf{\textbf{\textit{c}}}};
-  \node[fill=white,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (136,469) {\textsf{\textbf{\textit{a}}}};
-  \node[fill=white,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (311,466) {\textsf{\textbf{\textit{b}}}};
-  \node[fill=white,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (408,466) {\textsf{\textbf{1}}};
-  \node[fill=white,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (583,426) {\textsf{\textbf{\textit{s}}}};
-  \node[fill=white,inner sep=0pt,font=\fontsize{29}{35}\selectfont] at (433,229) {\textsf{\textbf{\textit{u} = \textit{p}(\textit{s})}}};
+% ---- graph of p: three positive-slope straight segments ----
+\draw[line width=4bp] (76,427) -- (136,282) -- (310,212) -- (407,94.5);
 
-  %% ════ 坐标轴（2 条）════
-  \draw[line width=4.5pt] (76,25) -- (76,452);
-  \draw[line width=4.5pt] (9,426) -- (562,426);
+% ---- filled vertex dots ----
+\fill (76,427) circle (7.5);  % origin (0,0)
+\fill (136,282) circle (7.5);
+\fill (310,212) circle (7.5);
+\fill (407,94.5) circle (7.5);
 
-  %% ════ 刻度（6 个）════
-  \draw[line width=4.5pt] (63.5,90) -- (90.5,90);
-  \draw[line width=4.5pt] (63.5,212) -- (90.5,212);
-  \draw[line width=4.5pt] (63.5,282) -- (90.5,282);
-  \draw[line width=4.5pt] (136,414) -- (136,442);
-  \draw[line width=4.5pt] (310,414) -- (310,442);
-  \draw[line width=4.5pt] (407,414) -- (407,442);
+% ---- filled barbed arrowheads at mid-segment ----
+% 2026-12-19 返工：旧头 L=17-20 偏短（源 2000 实测 L≈23-24、2014 矢量 L≈31.6-31.9、W≈18.8-19.2）；
+% 按 2014 矢量参照的 tip/barbs/notch 重取四点 stealth（与 2000 源墨叠加一致）。
+% a1: tip (117.50,330.00), barbs (112.93,363.28)/(96.08,354.98), notch (106.86,354.02)
+\fill (117.50,330.00) -- (112.93,363.28) -- (106.86,354.02) -- (96.08,354.98) -- cycle;
+% a2: tip (247.82,237.91), barbs (222.03,258.59)/(215.53,240.46), notch (223.92,247.54)
+\fill (247.82,237.91) -- (222.03,258.59) -- (223.92,247.54) -- (215.53,240.46) -- cycle;
+% a3: tip (369.76,139.29), barbs (357.04,170.10)/(342.68,157.57), notch (353.42,159.55)
+\fill (369.76,139.29) -- (357.04,170.10) -- (353.42,159.55) -- (342.68,157.57) -- cycle;
 
-  %% ════ 图像：一条分段线性折线（一个视觉元素 = 一条命令）════
-  \draw[line width=4.5pt] (76,426) -- (136,284) -- (310,213) -- (405,98);
-
-  %% ════ 方向箭头（实心三角，沿线指向右上）════
-  \fill (114.1,335.7) -- (113.1,354.8) -- (101.1,349.8) --cycle;
-  \fill (239.0,240.6) -- (224.8,253.4) -- (219.8,241.4) --cycle;
-  \fill (364.7,144.9) -- (358.2,162.9) -- (348.2,154.6) --cycle;
-
-  %% ════ 折线顶点实心圆（3 个）════
-  \fill (136,284) circle (7);
-  \fill (310,213) circle (7);
-  \fill (405,98) circle (7);
-
-  % 钉死画布：596 x 484，1pt = 1px，y 向下
-  \pgfresetboundingbox
-  \path[use as bounding box] (0,0) rectangle (596,484);
+% ---- labels: variables italic, digits upright, bold sans ----
+\node[inner sep=0bp] at (107.5,24.5) {\fontsize{29}{29}\selectfont\bfseries\itshape u};
+\node[inner sep=0bp] at (42.5,90) {\fontsize{29}{29}\selectfont\bfseries 1};
+\node[inner sep=0bp] at (34,210) {\fontsize{29}{29}\selectfont\bfseries\itshape d};
+\node[inner sep=0bp] at (36,283.5) {\fontsize{29}{29}\selectfont\bfseries\itshape c};
+\node[inner sep=0bp] at (135,468.5) {\fontsize{29}{29}\selectfont\bfseries\itshape a};
+\node[inner sep=0bp] at (311.5,464) {\fontsize{29}{29}\selectfont\bfseries\itshape b};
+\node[inner sep=0bp] at (407.5,464) {\fontsize{29}{29}\selectfont\bfseries 1};
+\node[inner sep=0bp] at (582,430.5) {\fontsize{29}{29}\selectfont\bfseries\itshape s};
+\node[anchor=base west,inner sep=0bp] at (377,235) {\fontsize{29}{29}\selectfont\bfseries\itshape u\hspace*{4.5bp}\raisebox{1.2bp}{\fontsize{36}{36}\selectfont =}\hspace*{9bp}\itshape p\hspace*{3.5bp}{\upshape (}\hspace*{3bp}\itshape s\hspace*{1bp}{\upshape )}};
 \end{tikzpicture}
 \end{document}

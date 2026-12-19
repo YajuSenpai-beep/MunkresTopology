@@ -1,20 +1,5 @@
-% 图 65.4 —— K4 直线图（两面板：左 D1/alpha，右 D2/beta）
-%% ════ 箭头语义声明 ════
-% arrow L1 from=x to=a_1 solid
-% arrow L2 from=a_1 to=a_4 solid
-% arrow L3 from=a_4 to=y solid
-% arrow R1 from=a_2 to=x solid
-% arrow R2 from=a_3 to=a_2 solid
-% arrow R3 from=y to=a_3 solid
-% arrow DL1 from=D_1 to=- solid
-% arrow DL2 from=D_2 to=- solid
-%% ════ 元素计数声明 ════
-% big_dots_count 8
-% small_dots_count 8
-% bold_segment_count 6
-% thin_segment_count 6
-% dashed_segment_count 8
-% arrowhead_count 8
+% 图 65.4 —— K4 直线图（两面板：左 D1/alpha，右 D2/beta）；2014 矢量几何 + 教材空心圆点（用户裁定）
+%% 元素计数声明: hollow_dots_count 16; thick_segment_count 6; thin_segment_count 10; dashed_segment_count 8; arrowhead_count 8
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
@@ -24,92 +9,96 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
-
-  %% ───── 左面板：粗实线 D1 = p-a3-a2-q ─────
-  \draw[line width=7.5pt] (250,188)--(250,314);
-  \draw[line width=7.5pt] (250,314)--(37,445);
-  \draw[line width=7.5pt] (37,445)--(187,445);
-  %% ───── 左面板：细实线 alpha = x-a1-a4-y ─────
-  \draw[line width=4.5pt] (251,69)--(159,221);
-  \draw[line width=4.5pt] (251,69)--(462,445);
-  \draw[line width=4.5pt] (347,374)--(462,445);
-  %% ───── 左面板：虚线（其余半边） ─────
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 20pt off 11pt, dash phase=23.7pt] (159,221)--(156.8,225.4)--(154.4,229.9)--(152.0,234.3)--(149.6,238.7)--(147.2,243.2)--(144.7,247.6)--(142.3,252.0)--(139.9,256.4)--(137.5,260.9)--(135.1,265.3)--(132.6,269.7)--(130.2,274.1)--(127.8,278.5)--(125.3,283.0)--(122.9,287.4)--(120.5,291.8)--(118.0,296.2)--(115.6,300.6)--(113.1,305.0)--(110.7,309.4)--(108.2,313.8)--(105.8,318.2)--(103.3,322.6)--(100.9,327.0)--(98.4,331.4)--(95.9,335.8)--(93.5,340.2)--(91.0,344.6)--(88.5,349.0)--(86.0,353.4)--(83.6,357.8)--(81.1,362.2)--(78.6,366.6)--(76.1,371.0)--(73.6,375.4)--(71.1,379.8)--(68.6,384.1)--(66.1,388.5)--(63.6,392.9)--(61.1,397.3)--(58.6,401.7)--(56.1,406.0)--(53.6,410.4)--(51.1,414.8)--(48.6,419.2)--(46.1,423.5)--(43.6,427.9)--(41.0,432.3)--(38.5,436.6)--(36.0,441.0)--(37.0,445.0);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 20pt off 11pt, dash phase=5.2pt] (251,69)--(250,188);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 20pt off 11pt, dash phase=26.4pt] (250,314)--(347,374);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 22pt off 10pt, dash phase=26pt] (187,445)--(462,445);
-
-  %% ───── 右面板：粗实线 D2 = p-a1-a4-q ─────
-  \draw[line width=7.5pt] (876,63)--(875,185);
-  \draw[line width=7.5pt] (876,63)--(1092,446);
-  \draw[line width=7.5pt] (1092,447)--(814,447);
-  %% ───── 右面板：细实线 beta = y-a3-a2-x ─────
-  \draw[line width=4.5pt] (783,221)--(656,446);
-  \draw[line width=4.5pt] (874,316)--(656,446);
-  \draw[line width=4.5pt] (874,316)--(973,376);
-  %% ───── 右面板：虚线（其余半边） ─────
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 20pt off 11pt] (876,63)--(783,221);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 20pt off 11pt] (875,185)--(874,316);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 20pt off 11pt] (973,376)--(1092,446);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 20pt off 11pt] (656,446)--(814,447);
-
-  %% ════ 实心点（顶点 r=8）════
-  \fill (251,69) circle (8);
-  \fill (37,445) circle (8);
-  \fill (250,314) circle (8);
-  \fill (462,445) circle (8);
-  \fill (876,63) circle (8);
-  \fill (656,446) circle (8);
-  \fill (874,316) circle (8);
-  \fill (1092,446) circle (8);
-  %% ════ 实心点（p,q,x,y r=6）════
-  \fill (250,188) circle (6);
-  \fill (159,221) circle (6);
-  \fill (187,445) circle (6);
-  \fill (347,374) circle (6);
-  \fill (875,185) circle (6);
-  \fill (783,221) circle (6);
-  \fill (814,447) circle (6);
-  \fill (973,376) circle (6);
-
-  %% ════ 路径箭头（\fill 三角，头长 14，半宽 7）════
-  \fill (214.2,136.6)--(213.6,152.3)--(201.3,145.5)--cycle;
-  \fill (346.4,238.4)--(333.4,229.5)--(345.6,222.7)--cycle;
-  \fill (396.9,404.2)--(412.5,405.6)--(405.1,417.6)--cycle;
-  \fill (730.0,314.3)--(729.1,329.9)--(717.0,322.9)--cycle;
-  \fill (776.8,374.6)--(785.4,361.5)--(792.5,373.6)--cycle;
-  \fill (925.9,349.3)--(941.5,350.5)--(934.3,362.5)--cycle;
-
-  %% ════ D1/D2 引线（细弯杆 + 小实心三角）════
-  \draw[line width=3pt] (104.5,478) .. controls (98.8,501) and (109.7,512) .. (130,515);
-  \fill (104,454)--(96.5,478)--(111.5,478)--cycle;
-  \draw[line width=3pt] (1062,260) .. controls (1051,261) and (1040,263) .. (1030,266);
-  \fill (1008,272)--(1027,256.5)--(1033,271.5)--cycle;
-
+  %% 粗实线（宽 7.6pt，源实测 8px；端点缩至空心圆环带内）
+  \draw[line width=7.6pt] (250.8,190.2) -- (250.6,311.8);
+  \draw[line width=7.6pt] (245.4,321.8) -- (38.8,444.3);
+  \draw[line width=7.6pt] (184.0,447.9) -- (39.4,447.9);
+  \draw[line width=7.6pt] (876.8,67.7) -- (876.3,175.6);
+  \draw[line width=7.6pt] (880.1,66.3) -- (1090.8,442.1);
+  \draw[line width=7.6pt] (822.3,447.3) -- (1088.9,448.0);
+  %% 细实线（宽 4.5pt，源实测 4.5px）
+  \draw[line width=4.5pt] (463.3,444.5) -- (357.6,381.2);
+  \draw[line width=4.5pt] (163.3,216.0) -- (248.3,67.2);
+  \draw[line width=4.5pt] (870.0,321.1) -- (662.4,443.7);
+  \draw[line width=4.5pt] (882.2,321.1) -- (970.2,373.6);
+  \draw[line width=4.5pt] (780.9,227.2) -- (659.8,441.2);
+  \draw[line width=4.5pt] (255.1,67.2) -- (466.3,442.1);  % L a1-a4 (alpha)
+  %% 虚线（教材源实测 on≈23.5 off≈11.0; 端点缩至圆环带内）
+  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (251.9,68.6) -- (251.5,176.4);
+  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (257.6,321.8) -- (345.5,374.0);
+  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (198.0,447.9) -- (464.0,447.8);
+  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (156.4,228.1) -- (36.2,441.8);
+  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (1088.2,444.6) -- (982.3,380.8);
+  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (875.5,189.4) -- (875.2,311.1);
+  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (808.3,447.3) -- (663.0,447.3);
+  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (787.9,215.0) -- (873.3,66.8);
+  %% D1/D2 引线（2014 ref 三次曲线）
+  \draw[line width=3.0pt] (128.0,514.5) .. controls (95.6,514.5) and (103.9,493.4) .. (104.0,473.2);
+  \draw[line width=3.0pt] (1064.8,260.0) .. controls (1049.2,261.2) and (1030.0,263.5) .. (1025.2,266.0);
+  %% 空心圆点 16 个（教材_65.4.png 用户裁定：外径约 16.6、白孔直径约 5.4；2014 ref 圆心）
+  \fill (32.76,447.87) circle (8.3);
+  \draw[white, line width=4.4pt] (32.76,447.87) circle (2.2);
+  \fill (190.66,448.18) circle (8.3);
+  \draw[white, line width=2.7pt] (190.66,448.18) circle (1.35);
+  \fill (250.83,183.24) circle (8.3);
+  \draw[white, line width=2.7pt] (250.83,183.24) circle (1.35);
+  \fill (251.72,61.24) circle (8.3);
+  \draw[white, line width=3.8pt] (251.72,61.24) circle (1.9);
+  \fill (159.85,222.04) circle (8.3);
+  \draw[white, line width=2.7pt] (159.85,222.04) circle (1.35);
+  \fill (468.96,447.21) circle (8.3);
+  \draw[white, line width=2.7pt] (468.96,447.21) circle (1.35);
+  \fill (351.56,377.58) circle (8.3);
+  \draw[white, line width=2.7pt] (351.56,377.58) circle (1.35);
+  \fill (656.35,447.29) circle (8.3);
+  \draw[white, line width=2.7pt] (656.35,447.29) circle (1.35);
+  \fill (814.87,447.54) circle (8.3);
+  \draw[white, line width=2.7pt] (814.87,447.54) circle (1.35);
+  \fill (875.38,316.69) circle (8.3);
+  \draw[white, line width=2.7pt] (875.38,316.69) circle (1.35);
+  \fill (249.61,319.59) circle (8.3);
+  \draw[white, line width=2.7pt] (249.61,319.59) circle (1.35);
+  \fill (875.57,182.41) circle (8.3);
+  \draw[white, line width=2.7pt] (875.57,182.41) circle (1.35);
+  \fill (784.37,221.08) circle (8.3);
+  \draw[white, line width=2.7pt] (784.37,221.08) circle (1.35);
+  \fill (876.52,60.93) circle (8.3);
+  \draw[white, line width=4.4pt] (876.52,60.93) circle (2.2);
+  \fill (1093.81,447.39) circle (8.3);
+  \draw[white, line width=3.8pt] (1093.81,447.39) circle (1.9);
+  \fill (976.25,377.21) circle (8.3);
+  \draw[white, line width=2.7pt] (976.25,377.21) circle (1.35);
+  %% 箭头：5 支路径箭头按 2000/教材源实测拟合；L2 用 2014 ref A4（与源同向同轴）
+  \fill (213.7,128.8) -- (209.6,153.2) -- (204.2,145.7) -- (195.0,145.0) -- cycle;  % L1 x->a1
+  \fill (390.7,401.1) -- (414.7,405.6) -- (406.8,410.9) -- (405.7,420.4) -- cycle;  % L3 a4->y
+  \fill (733.1,311.5) -- (729.1,335.6) -- (723.5,327.7) -- (713.9,326.7) -- cycle;  % R1 a2->x
+  \fill (771.3,379.3) -- (787.4,357.5) -- (789.3,368.1) -- (797.9,374.5) -- cycle;  % R2 a3->a2
+  \fill (922.0,344.7) -- (945.9,349.3) -- (938.1,354.4) -- (937.2,363.6) -- cycle;  % R3 y->a3
+  \fill (355.6,245.8) -- (334.3,225.8) -- (344.1,225.9) -- (348.9,217.3) -- cycle;  % L2 a1->a4 (ref A4)
+  \fill (103.0,454.0) -- (111.4,477.8) -- (96.4,478.3) -- cycle;  % D1 leader
+  \fill (1009.3,274.5) -- (1026.2,257.1) -- (1033.2,270.6) -- cycle;  % D2 leader
   %% ════ 标签（一标签一节点，斜体字母/直立数字）════
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (258.2,31) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{0.5pt}\raisebox{-3.5pt}{\text{\textsf{\textbf{1}}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (30.8,484) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{1.5pt}\raisebox{-3.0pt}{\text{\textsf{\textbf{2}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (258.2,31) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{0.5pt}\raisebox{-3.5pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (30.8,484) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{1.5pt}\raisebox{-3.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (279.8,313) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{-0.5pt}\hspace*{0.0pt}\raisebox{-7.0pt}{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{3}}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (476.5,480) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{-1.0pt}\raisebox{-3.0pt}{\text{\textsf{\textbf{4}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (476.5,480) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{-1.0pt}\raisebox{-3.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{4}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (275,190) {$\text{\textsf{\textbf{\textit{p}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (183,235) {$\text{\textsf{\textbf{\textit{x}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (380,368) {$\text{\textsf{\textbf{\textit{y}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (191,478) {$\text{\textsf{\textbf{\textit{q}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{34}{40}\selectfont] at (387,239) {$\text{{\mfallback\textbf{\textit{α}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (147.8,522) {$\text{\textsf{\textbf{\textit{D}}}}_{\hspace*{-2.0pt}\hspace*{-2.5pt}\raisebox{-3.5pt}{\text{\textsf{\textbf{1}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (147.8,522) {$\text{\textsf{\textbf{\textit{D}}}}_{\hspace*{-2.0pt}\hspace*{-2.5pt}\raisebox{-3.5pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}$};
 
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (880.8,29) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{1.5pt}\raisebox{-4.0pt}{\text{\textsf{\textbf{1}}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (651.8,482) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{1.5pt}\raisebox{-3.0pt}{\text{\textsf{\textbf{2}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (880.8,29) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{1.5pt}\raisebox{-4.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (651.8,482) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{1.5pt}\raisebox{-3.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (901.8,309) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{-0.5pt}\raisebox{-2.5pt}{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{3}}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1105.2,481) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{-1.5pt}\raisebox{-2.5pt}{\text{\textsf{\textbf{4}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1105.2,481) {$\text{\textsf{\textbf{\textit{a}}}}_{\hspace*{-1.5pt}\raisebox{-2.5pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{4}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (900,187) {$\text{\textsf{\textbf{\textit{p}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (810,229) {$\text{\textsf{\textbf{\textit{x}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1003,365) {$\text{\textsf{\textbf{\textit{y}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (816,480) {$\text{\textsf{\textbf{\textit{q}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1085.5,268) {$\text{\textsf{\textbf{\textit{D}}}}_{\hspace*{-2.5pt}\hspace*{-2.5pt}\raisebox{-2.0pt}{\text{\textsf{\textbf{2}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1085.5,268) {$\text{\textsf{\textbf{\textit{D}}}}_{\hspace*{-2.5pt}\hspace*{-2.5pt}\raisebox{-2.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{33}{39}\selectfont] at (832,374) {$\text{{\mfallback\textbf{\textit{β}}}}$};
-
-  % 钉死画布
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1133,547);
 \end{tikzpicture}

@@ -12,17 +12,10 @@
   % arrow C1ptr  from=C1 to=-  solid
   % arrow C2ptr  from=C2 to=-  solid
 
-  % ── 外轮廓 A（斜线带外缘，单闭曲线；顶段取平，顶部小环另画）──
-  % 2026-12-10 返修：顶缘 x≈517-600 按 canvas 骨架重追（源 y30 横段 + x540-600 升至 y31-49）；
-  % 原点列 (626,45)(590,52)(565,50) 的折返是描摹指纹，已去除；点列起点旋到 (517,66)，闭合边与顶缘共线。
-  \def\Apath{plot[smooth cycle, tension=0.72] coordinates {
-    (517,66) (470,96) (451,128) (462,181) (471,243)
-    (476,304) (454,353) (403,369) (376,315) (323,318) (307,377) (313,433)
-    (324,483) (343,541) (395,573) (455,583) (479,610) (434,651) (462,699)
-    (508,703) (566,687) (621,660) (671,624) (719,583) (759,534) (788,481)
-    (806,424) (817,363) (820,299) (812,239) (794,182) (767,128) (728,79)
-    (677,44) (655,40) (625,31) (595,31) (565,38) (540,49)
-  }}
+  % ── 外轮廓 A（斜线带外缘，单闭曲线）──
+  % 2026-12-15：左上段按源逐点重拟合（过 a2 点 (481,108)，左界 x≈461，内体顶谷 (415,378)、
+  % 左瓣峰 (351,301)，a4 所在 C1 边界过 (346,536)）
+  \def\Apath{(462.02,173.26) .. controls (467.26,114.32) and (512.91,24.8) .. (629.09,31.77) .. controls (745.51,38.82) and (813.88,189.68) .. (819.73,276.85) .. controls (825.54,364.02) and (814.12,502.71) .. (704.98,598.36) .. controls (596.17,693.99) and (536.21,698.94) .. (493.07,705.1) .. controls (449.96,711.25) and (398.85,661.1) .. (460.09,620.64) .. controls (518.41,582.11) and (576.45,592.34) .. (617.58,534.68) .. controls (658.73,477) and (708.67,318.13) .. (688.47,247.53) .. controls (667.06,172.72) and (597.7,141.31) .. (562.64,184.03) .. controls (525.32,229.5) and (571.27,250.52) .. (598.28,279.61) .. controls (644.92,329.81) and (624.12,382.1) .. (563,404.79) .. controls (528.33,417.67) and (490.41,428.4) .. (471.75,441.73) .. controls (452.93,455.18) and (455.96,475.41) .. (474,474.82) .. controls (513.54,473.53) and (520.54,466.65) .. (543.58,458.77) .. controls (576.01,447.69) and (603.38,494.24) .. (557.56,539.66) .. controls (506.23,590.56) and (415.26,601.88) .. (359.92,552.14) .. controls (331.31,526.43) and (319.52,478.67) .. (312.49,438.24) .. controls (305.53,398.3) and (300.84,340.23) .. (317.69,321.84) .. controls (334.54,303.44) and (365.74,291.14) .. (380.01,318.08) .. controls (394.29,345.02) and (403.64,405.07) .. (445.73,362.1) .. controls (487.83,319.1) and (477.21,276.21) .. (471.33,246.8) .. controls (465.45,217.39) and (459.52,201.47) .. (462.02,173.26) -- cycle}
 
   % ── 白色通道 B（带内白色缝隙的闭边界）──
   \def\Bpath{plot[smooth cycle, tension=0.68] coordinates {
@@ -34,75 +27,72 @@
     (565,179)
   }}
 
-  % ── 斜线带底 + 排线（方向 “\\”，canvas 系斜率 +1）──
+  % ── 斜线带底 + 排线（源：x−0.98y = 17.63 + 18.39k，线宽 3.2pt）──
   \fill[white] \Apath;
   \begin{scope}
     \clip \Apath;
-    \foreach \c in {-720,-705,...,940} {
-      \draw[line width=2pt] (\c,0) -- (\c+717,717);
+    \foreach \k in {-23,...,45} {
+      \pgfmathsetmacro{\c}{17.63+18.39*\k}
+      \draw[line width=3.2pt] (\c,0) -- ({\c+702.66},717);
     }
   \end{scope}
 
-  % ── 白色通道：白底 + 黑边 ──
-  \fill[white] \Bpath;
-  \draw[line width=4.5pt] \Bpath;
+  % ── 白色通道：2014 S1 闭合曲线已把 S 形白通道作为外部峡湾排除在 A 内，不再叠画旧 Bpath 白底/黑边 ──
 
   % ── 外轮廓 ──
   \draw[line width=4.5pt] \Apath;
 
-  % ── 顶部小环 / 左侧套环（源图手绘接缝处的环）──
-  \draw[line width=4.5pt] (625,32) ellipse [x radius=30, y radius=20];
-  % 左侧套环：按 canvas 骨架追成开口环（两端没入 A 的笔画，右侧由 A 闭合成环）
-  \draw[line width=4.5pt] plot[smooth, tension=0.65] coordinates {
-    (310,384.5) (303,382.8) (295.5,385.8) (288.5,390.5) (282.5,397)
-    (277.5,405) (274.5,414) (274.8,422) (276.5,430) (280,438)
-    (285,445.5) (291.5,452) (299,458) (307,463.5) (314.5,467) (318.5,468.5)
-  };
-  \filldraw[line width=4.5pt, fill=white] (346,516) ellipse [x radius=5, y radius=13];
+  % ── 顶部小环 + 长股（经 0 点）+ 左侧套环 + a4 发卡环：2014 S6 单条 9 段三次曲线
+  %    （2026-12-18 第三轮：之前拆成 顶部小环 plot / 左侧套环 plot / a4 发卡环椭圆 三段手拟，
+  %     与源/2014 偏差 2–4px，a4 处小环变宽产生 extra clusters/holes；改用 2014 S6 原曲线，
+  %     逐段落在 2000 src_hi 墨带中心线（到源墨距离 0））──
+  \draw[line width=4.5pt] (480.242,108.245)
+    .. controls (561.597,139.884) and (575.612,31.758) .. (611.157,17.114)
+    .. controls (647.166,2.286) and (665.05,37.794) .. (654.194,57.446)
+    .. controls (643.338,77.103) and (576.032,125.126) .. (538.713,170.604)
+    .. controls (501.4,216.072) and (499.937,287.197) .. (519.008,314.131)
+    .. controls (490.15,338.718) and (479.459,379.541) .. (456.334,406.21)
+    .. controls (428.653,438.124) and (381.492,445.097) .. (329.426,391.672)
+    .. controls (303.159,364.735) and (266.698,401.787) .. (277.769,429.673)
+    .. controls (288.461,456.625) and (300.405,466.42) .. (335.11,473.757)
+    .. controls (369.805,481.082) and (368.472,512.937) .. (344.426,538.676);
 
   % ── 线段 a1a3 ──
-  \draw[line width=3pt] (472,313) -- (622,313);
+  \draw[line width=3.2pt] (473,314.3) -- (621,314.1);
 
   % ── 曲线 α：a → 下支 → 交点 X → a2 ──
-  \draw[line width=6pt] plot[smooth, tension=0.7] coordinates {
-    (57,222) (86,258) (125,262) (163,245) (200,208) (229,169)
-    (250,145) (268,126) (289,108) (309,93) (329,82) (361,67)
-    (387,62) (413,64) (439,74) (465,92)
-  };
-  \fill (347,70) -- (333,90) -- (323,74) -- cycle;
+  \draw[line width=7.5pt] (55.85,223.57) .. controls (64.22,262.78) and (135.49,300.2) .. (208.91,196.92) .. controls (289.81,82.97) and (400.41,11.94) .. (480.24,108.51);
+  \fill (350.72,72.05) -- (333.34,89.60) -- (335.29,77.86) -- (326.06,70.50) -- cycle;
 
   % ── 曲线 β：a → 上支 → 交点 X → a4 ──
-  \draw[line width=6pt] plot[smooth, tension=0.7] coordinates {
-    (57,222) (93,211) (128,188) (159,154) (194,147) (229,165)
-    (244,198) (244,228) (241,257) (237,287) (232,316) (226,345)
-    (219,383) (211,443) (222,502) (268,554) (330,550)
-  };
-  \fill (227,334) -- (216,315) -- (238,315) -- cycle;
+  \draw[line width=7.5pt] (54.65,221.12) .. controls (92.07,222.47) and (131.17,191.42) .. (150.08,163.81) .. controls (171.86,132) and (229.6,148.19) .. (241.39,184.67) .. controls (255.64,228.76) and (225.15,334.91) .. (213.04,422.3) .. controls (202.02,501.88) and (256.79,603.56) .. (344.42,539.9);
+  \fill (226.97,343.70) -- (221.20,311.28) -- (230.48,320.26) -- (241.56,317.34) -- cycle;
 
-  % ── 标注箭头 C2（向左）、C1（右上）──
-  \draw[line width=2.5pt] (884,282) -- (852,283);
-  \fill (831,283) -- (854,275) -- (854,291) -- cycle;
-  \draw[line width=2.5pt] (336,665) -- (390,609);
-  \fill (401,596) -- (393,617) -- (383,603) -- cycle;
+  % ── 标注箭头 C2（向左）、C1（右上，源为弯杆+倒钩头）──
+  \draw[line width=3.2pt] (883,282.5) -- (853,282.5);
+  \fill (831.0,282.5) -- (856.5,274.9) -- (851.5,282.5) -- (856.5,290.1) -- cycle;
+  \draw[line width=3.0pt] (335,665.8) .. controls (353.4,656.7) and (371.8,646.9) .. (390.2,616.5);
+  \fill (402.36,597.04) -- (396.20,620.41) -- (391.33,614.25) -- (384.27,612.58) -- cycle;
 
-  % ── 实心点 ──
-  \fill (53,221) circle (5.5);
-  \fill (466,313) circle (5.5);
-  \fill (465,94) circle (5.5);
-  \fill (628,313) circle (5.5);
-  \fill (327,551) circle (6);
+  % ── 实心点（按源实测圆心/半径）──
+  \fill (56.1,222.6) circle (8.0);
+  \fill (473.0,314.6) circle (7.1);
+  \fill (481.2,107.6) circle (8.5);
+  \fill (621.1,314.1) circle (7.0);
+  \fill (346.3,535.9) circle (8.5);
+  \fill (518.3,313.7) circle (7.6);   % 原点 0
 
   % ── 标签（白底，一个标签一个节点）──
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (339,37)  {\textsf{\textbf{\textit{α}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (193,340) {\textsf{\textbf{\textit{β}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (338,34.5)  {\textsf{\textbf{\textit{α}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (191.5,339) {\textsf{\textbf{\textit{β}}}};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (23,224)  {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (443,317) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.0pt}\hspace*{0.0pt}\raisebox{-6.0pt}{\textsf{\textbf{1}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (441.5,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.0pt}\hspace*{0.0pt}\raisebox{-6.0pt}{\textsf{\textbf{1}}}}};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (447.4,120) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.5pt}\hspace*{0.5pt}\raisebox{-5.0pt}{\textsf{\textbf{2}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (653.8,318) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.5pt}\raisebox{-2.5pt}{\textsf{\textbf{3}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (386.4,526) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.5pt}\hspace*{0.5pt}\raisebox{-6.0pt}{\textsf{\textbf{4}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (538,346) {\textsf{\textbf{0}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (306.1,673) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-0.5pt}\hspace*{0.5pt}\raisebox{-7.0pt}{\textsf{\textbf{1}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (910.8,291) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-2.5pt}\raisebox{-4.5pt}{\textsf{\textbf{2}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (652.8,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.5pt}\raisebox{-2.5pt}{\textsf{\textbf{3}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (385.4,527.5) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.5pt}\hspace*{0.5pt}\raisebox{-6.0pt}{\textsf{\textbf{4}}}}};
+  \node[anchor=center,inner sep=8pt,fill=white,font=\fontsize{32}{38}\selectfont] at (534.5,345) {\textsf{\textbf{0}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (305.1,672) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-0.5pt}\hspace*{0.5pt}\raisebox{-7.0pt}{\textsf{\textbf{1}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (910.3,288.5) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-2.5pt}\raisebox{-4.5pt}{\textsf{\textbf{2}}}}};
 
   \path[use as bounding box] (0,0) rectangle (937,717);
 \end{tikzpicture}

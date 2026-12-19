@@ -1,11 +1,15 @@
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
+\usepackage{graphicx}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
+% 2026-12-15 返工：坐标轴线宽 7.5pt->5pt（源实测 5.0-5.2px）；10 个切圆按源圆心/半径重拟合（线宽 5pt）；
+% 4 个标记点按源放大到 r=8.3 并回位（源墨实测 r~8.5）；13 枚箭头按源墨 IoU 拟合放大；
+% f~/g~ 波浪线加粗至 4.3pt 并按源对齐；0×1/1×0 的 × 放大 1.45 并按源加空格；个别标签微移。
 % arrow ft from=- to=- solid
 % arrow gt from=- to=- solid
 % arrow p from=- to=x0 solid
@@ -19,66 +23,57 @@
 % arrow B3a from=- to=- solid
 % arrow botBa from=- to=- solid
 % arrow botAa from=- to=- solid
-  \draw[line width=7.5pt] (22,471) -- (1098,471);
-  \draw[line width=7.5pt] (455,20) -- (455,727);
-  \draw[line width=5pt] (520.3,107.1) circle (65.3);
-  \fill (569.58,64.26) -- (582.70,69.61) -- (569.84,77.33) --cycle;
-  \draw[line width=5pt] (520.3,289.0) circle (65.3);
-  \fill (569.58,246.16) -- (582.70,251.51) -- (569.84,259.23) --cycle;
-  \draw[line width=5pt] (520.3,651.7) circle (65.3);
-  \fill (569.58,608.86) -- (582.70,614.21) -- (569.84,621.93) --cycle;
-  \draw[line width=5pt] (92.1,405.7) circle (65.3);
-  \fill (141.75,363.29) -- (154.83,368.75) -- (141.90,376.36) --cycle;
-  \draw[line width=5pt] (269.6,405.7) circle (65.3);
-  \fill (319.62,363.73) -- (332.65,369.30) -- (319.66,376.80) --cycle;
-  \draw[line width=5pt] (637.4,405.7) circle (65.3);
-  \fill (687.05,363.29) -- (700.13,368.75) -- (687.20,376.36) --cycle;
-  \draw[line width=5pt] (815.2,405.7) circle (65.3);
-  \fill (865.22,363.73) -- (878.25,369.30) -- (865.26,376.80) --cycle;
-  \draw[line width=5pt] (991.5,405.7) circle (65.3);
-  \fill (1041.15,363.29) -- (1054.23,368.75) -- (1041.30,376.36) --cycle;
-  \draw[line width=5pt] (681.5,851.9) circle (65.3);
-  \fill (616.26,849.00) -- (610.43,836.09) -- (625.07,839.34) --cycle;
-  \draw[line width=5pt] (812.1,851.9) circle (65.3);
-  \fill (877.38,853.56) -- (883.44,866.36) -- (868.74,863.37) --cycle;
-  \fill (455.0,471.0) circle (6.5);
-  \fill (455.0,289.0) circle (6.5);
-  \fill (637.4,471.0) circle (6.5);
-  \fill (746.8,851.9) circle (6.5);
-  \fill (537,471) -- (515,460) -- (515,482) --cycle;
-  \fill (455,389) -- (445,411) -- (465,411) --cycle;
+  \draw[line width=5pt] (25.4,473.5) -- (1095.6,472.3);
+  \draw[line width=5pt] (456.9,24.5) -- (454.8,725.0);
+  \draw[line width=5pt] (521.56,108.15) circle (65.26);
+  \fill (565.47,63.42) -- (583.49,68.45) -- (571.26,79.75) -- cycle;
+  \draw[line width=5pt] (520.20,289.98) circle (65.37);
+  \fill (562.79,241.84) -- (581.64,249.86) -- (570.13,261.16) -- cycle;
+  \draw[line width=5pt] (519.91,652.66) circle (65.29);
+  \fill (562.26,602.82) -- (582.28,613.01) -- (570.49,624.66) -- cycle;
+  \draw[line width=5pt] (92.00,407.22) circle (65.19);
+  \fill (134.92,361.43) -- (153.77,366.10) -- (142.88,378.96) -- cycle;
+  \draw[line width=5pt] (269.61,406.97) circle (65.56);
+  \fill (312.83,359.87) -- (331.87,366.48) -- (320.43,378.27) -- cycle;
+  \draw[line width=5pt] (637.19,406.27) circle (65.08);
+  \fill (678.40,358.97) -- (697.79,365.68) -- (686.73,378.24) -- cycle;
+  \draw[line width=5pt] (815.13,406.42) circle (65.37);
+  \fill (857.78,361.22) -- (877.21,366.29) -- (864.97,377.74) -- cycle;
+  \draw[line width=5pt] (991.30,406.90) circle (65.06);
+  \fill (1051.04,367.20) -- (1030.90,357.31) -- (1040.59,378.10) -- cycle;
+  \draw[line width=5pt] (681.58,852.74) circle (65.21);
+  \fill (616.66,861.32) -- (609.79,840.31) -- (626.13,839.25) -- cycle;
+  \draw[line width=5pt] (811.65,852.80) circle (65.38);
+  \fill (874.78,845.12) -- (883.72,865.78) -- (867.96,864.65) -- cycle;
+  \fill (456.80,473.20) circle (8.6);
+  \fill (456.40,290.30) circle (8.6);
+  \fill (636.80,472.80) circle (8.6);
+  \fill (746.90,853.30) circle (8.6);
+  \fill (553.64,473.55) -- (518.25,460.64) -- (517.81,484.64) -- cycle;
+  \fill (456.30,377.51) -- (444.21,409.46) -- (466.84,410.34) -- cycle;
   \draw[line width=4pt] (746,617) -- (746,738);
-  \fill (746,762) -- (738.5,738) -- (753.5,738) --cycle;
+  \fill (745.90,761.37) -- (737.59,739.41) -- (753.01,739.14) -- cycle;
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (1124.5,481.5) {\textsf{\textbf{\textit{A}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{0}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (430.0,39.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{0}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (584.0,38.0) {\textsf{\textbf{\textit{A}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{2}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (584.8,222.5) {\textsf{\textbf{\textit{A}}}\hspace*{2.5pt}\raisebox{-9.5pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{1}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (599.5,588.0) {\textsf{\textbf{\textit{A}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{1}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (153.0,331.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{2}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (330.5,331.0) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{1}}}};
-  % ★ B_1/B_2/B_3 去掉 fill=white（2026-12-14 白底审计）：
-  %   这三个白底矩形分别压住各自圆的顶部弧线（几何墨 1/2/21px；B_3 左缘 1022.8 切掉 3.6px 弧段），
-  %   源图同位置没有白隙——圆弧从字下继续通过。去掉白底即恢复源图。
-  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (686.0,330.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{1}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (601.5,588.0) {\textsf{\textbf{\textit{A}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{1}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (152.0,331.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{2}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (331.5,331.0) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \mfallback\textbf{−}\textsf{\textbf{1}}}};
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (687.0,330.5) {\textsf{\textbf{\textit{B}}}\hspace*{2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{1}}}};
   \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (865.5,332.0) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{2}}}};
   \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (1039.5,333.5) {\textsf{\textbf{\textit{B}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{3}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (404.0,289.5) {\textsf{\textbf{0}}\textsf{\textbf{×}}\textsf{\textbf{1}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (666.0,501.0) {\textsf{\textbf{1}}\textsf{\textbf{×}}\textsf{\textbf{0}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (777.0,855.0) {\textsf{\textbf{\textit{x}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{0}}}};
-  % ★ f/g 头顶波浪线（2026-12-14 用户要求；按仓库现规范，不用 \tilde）：
-  %   原 \tilde（CMR17, 24.8pt）墨宽仅 7–8px、笔画 1–2px 且发灰；
-  %   源图波浪墨框 16px 宽（笔画约 5–6px，手绘）。坐标取自 canvas 连通域 1:1：
-  %   f 波浪 bbox (521,417)-(536,422)，g bbox (424,370)-(439,376)。
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (405.2,289.5) {\textsf{\textbf{0}}\hspace*{6.5pt}\scalebox{1.40}{\textsf{\textbf{×}}}\hspace*{7.5pt}\textsf{\textbf{1}}};
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (664.0,501.0) {\textsf{\textbf{1}}\hspace*{8.5pt}\scalebox{1.40}{\textsf{\textbf{×}}}\hspace*{8.0pt}\textsf{\textbf{0}}};
+  \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (777.0,854.5) {\textsf{\textbf{\textit{x}}}\raisebox{-10pt}{\fontsize{21}{25}\selectfont \textsf{\textbf{0}}}};
   \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (526.0,439.3) {\textsf{\textbf{\textit{f}}}};
   \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (430.0,393.8) {\textsf{\textbf{\textit{g}}}};
-  % 仓库现规范（fig_54.1 L101-104 / fig_54.3 L84-85）：3.4pt 短双控波浪，画在标签之后。
-  % 目标 = 60.1 源图墨框 g 16×7 @(431.5,373)、f 16×6 @(528.5,419.5)；
-  % 圆头半径 1.7pt，故端点跨度取 12.6，墨宽=12.6+3.4≈16；控制点 y±5.5 形成峰/谷。
-  \draw[line width=3.4pt] (522.2,420.0) .. controls (525.6,414.5) and (529.85,425.5) .. (535.8,420.0);
-  \draw[line width=3.4pt] (425.2,373.5) .. controls (428.6,367.5) and (432.85,379.5) .. (438.8,373.5);
+  % f~/g~ 统一波浪号：与 54.2 同款 DejaVuSans-Bold textasciitilde（缩放贴源 16×7）
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30}{34}\selectfont] at (529,425) {\scalebox{0.84}[1.35]{\mfallback\textbf{\textasciitilde}}};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{30}{34}\selectfont] at (431,379) {\scalebox{0.84}[1.35]{\mfallback\textbf{\textasciitilde}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (768.5,681.0) {\textsf{\textbf{\textit{p}}}};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (618.0,916.0) {\textsf{\textbf{\textit{B}}}};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (867.0,917.0) {\textsf{\textbf{\textit{A}}}};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{30}{36}\selectfont] at (868.0,917.0) {\textsf{\textbf{\textit{A}}}};
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1158,940);
 \end{tikzpicture}

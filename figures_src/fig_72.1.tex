@@ -8,9 +8,9 @@
 % contour_count 2
 % lens_arc_count 4
 % ring_count 8
-% dot_count 2
+% dot_count 3
 % label_count 11
-% arrow_count 2
+% arrow_count 4
 % note: source has 8 collar rings plus the end-face near-rim arc (N), which v1 miscounted as a 9th ring
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
@@ -21,97 +21,102 @@
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round, line width=4.2pt]
 
-  %% ---- B2 disk: shading (clipped line family, phase/spacing fitted on canvas) ----
+  %% ---- B2 disk: shading (clipped line family, angle/spacing/phase fitted on 2000 source ink) ----
   \begin{scope}
     \clip (520,115) circle (95);
-    \foreach \s in {-95.13,-85.75,-76.37,-66.99,-57.61,-48.23,-38.85,-29.47,-20.09,-10.71,-1.33,8.05,17.43,26.81,36.19,45.57,54.95,64.33,73.71,83.09,92.47} {
-      \draw[line width=2.8pt]
-        ({520+0.731*\s+95.5},{115+0.682*\s-102.3}) --
-        ({520+0.731*\s-95.5},{115+0.682*\s+102.3});
-    }
+      \draw[line width=2.8pt] (692.5,131.2) -- (537.6,287.4);
+      \draw[line width=2.8pt] (685.7,124.5) -- (530.8,280.7);
+      \draw[line width=2.8pt] (678.9,117.8) -- (524.0,273.9);
+      \draw[line width=2.8pt] (672.1,111.0) -- (517.2,267.2);
+      \draw[line width=2.8pt] (665.4,104.3) -- (510.4,260.4);
+      \draw[line width=2.8pt] (658.6,97.5) -- (503.6,253.7);
+      \draw[line width=2.8pt] (651.8,90.8) -- (496.8,246.9);
+      \draw[line width=2.8pt] (645.0,84.0) -- (490.0,240.2);
+      \draw[line width=2.8pt] (638.2,77.3) -- (483.2,233.5);
+      \draw[line width=2.8pt] (631.4,70.5) -- (476.4,226.7);
+      \draw[line width=2.8pt] (624.6,63.8) -- (469.6,220.0);
+      \draw[line width=2.8pt] (617.8,57.1) -- (462.8,213.2);
+      \draw[line width=2.8pt] (611.0,50.3) -- (456.0,206.5);
+      \draw[line width=2.8pt] (604.2,43.6) -- (449.2,199.7);
+      \draw[line width=2.8pt] (597.4,36.8) -- (442.4,193.0);
+      \draw[line width=2.8pt] (590.6,30.1) -- (435.6,186.3);
+      \draw[line width=2.8pt] (583.8,23.3) -- (428.8,179.5);
+      \draw[line width=2.8pt] (577.0,16.6) -- (422.0,172.8);
+      \draw[line width=2.8pt] (570.2,9.9) -- (415.2,166.0);
+      \draw[line width=2.8pt] (563.4,3.1) -- (408.5,159.3);
+      \draw[line width=2.8pt] (556.6,-3.6) -- (401.7,152.5);
+      \draw[line width=2.8pt] (549.8,-10.4) -- (394.9,145.8);
+      \draw[line width=2.8pt] (543.0,-17.1) -- (388.1,139.0);
+      \draw[line width=2.8pt] (536.2,-23.9) -- (381.3,132.3);
+      \draw[line width=2.8pt] (529.4,-30.6) -- (374.5,125.6);
+      \draw[line width=2.8pt] (522.6,-37.3) -- (367.7,118.8);
+      \draw[line width=2.8pt] (515.8,-44.1) -- (360.9,112.1);
+      \draw[line width=2.8pt] (509.0,-50.8) -- (354.1,105.3);
+      \draw[line width=2.8pt] (502.2,-57.6) -- (347.3,98.6);
   \end{scope}
   \draw[line width=4.2pt] (520,115) circle (97.5);
+  % white halo behind 0/dot (2014 ref W3; source ink has white gap around centre dot and label 0)
+  \fill[white] (519.9,133.0) ellipse [x radius=20.8, y radius=30.6];
 
-  %% ---- left handlebody A: silhouette + mouth + lens hole (traced centreline) ----
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (244,268) (208,275) (171,279) (136,287) (103,301) (73,319) (44,344)
-    (24,373) (15,408) (18,445) (30,479) (51,507) (82,523) (118,528)
-    (153,521) (186,508) (217,489) (246,467) (271,439) (291,409) (313,380) };
+  %% ---- left handlebody A: silhouette + mouth + lens hole (2014 ref cubics S3.1/S3.2/S3.3; traced centreline) ----
+  %% A outline S3.1
+  \draw[line width=4.2pt] (242.22,270.80) .. controls (205.56,280.97) and (168.86,277.39) .. (132.33,290.32) .. controls (95.86,303.25) and (26.78,342.82) .. (19.96,397.82) .. controls (12.96,452.86) and (35.94,506.63) .. (76.54,519.80) .. controls (135.95,539.03) and (188.42,509.14) .. (231.75,477.37) .. controls (275.69,445.15) and (293.64,391.86) .. (315.15,376.21);
   \draw[line width=4.2pt, rotate around={-56.3:(279,325)}]
     (279,325) ellipse [x radius=65, y radius=19.5];
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (64.0,437.5) (84.0,431.5) (95.8,415.7) (108.8,401.2) (123.5,388.5) (139.6,377.7)
-    (157.0,369.0) (175.1,362.2) (194.0,358.0) (212.8,353.4) (228.0,348.0) (231.0,346.5) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (64.0,437.5) (84.6,442.7) (105.6,444.9) (126.7,442.3) (147.1,436.6) (166.4,427.8)
-    (184.0,416.0) (200.0,402.0) (211.4,384.2) (221.2,365.3) (228.0,352.0) (231.0,346.5) };
+  %% left lens upper S3.3
+  \draw[line width=4.2pt] (85.67,433.50) .. controls (105.18,391.26) and (167.46,354.44) .. (216.60,356.19);
+  %% left lens lower S3.2
+  \draw[line width=4.2pt] (64.36,437.20) .. controls (127.42,466.48) and (222.04,414.01) .. (229.98,341.48);
 
-  %% ---- right space X: closed silhouette (incl. far half of end rim) ----
-  \draw[line width=4.2pt] plot[smooth cycle] coordinates {
-    (892,113) (839,140) (796,185) (758,234) (705,263) (646,275) (584,284)
-    (528,306) (478,341) (448,394) (451,457) (482,509) (538,528) (599,517)
-    (652,489) (698,448) (733,398) (775,350) (829,323) (887,306) (943,285)
-    (981,238) (986,178) (952,128) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (494.0,438.0) (516.0,429.0) (527.0,418.1) (539.8,403.0) (555.0,390.1) (571.5,378.9)
-    (589.4,370.3) (607.9,362.7) (627.2,358.1) (646.6,354.2) (661.0,349.0) (665.0,346.5) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (494.0,438.0) (514.9,443.6) (536.3,446.0) (557.8,443.7) (578.6,437.8) (598.1,428.5)
-    (616.0,416.5) (632.4,402.5) (644.7,384.8) (654.8,365.6) (661.0,354.0) (665.0,346.5) };
+  %% ---- right space X: closed silhouette S5 + sleeve outline S7 (2014 ref cubics) ----
+  %% right lobe silhouette S5 (closed; left edge passes g/a)
+  \draw[line width=4.2pt] (675.36,272.09) .. controls (673.64,309.43) and (706.75,367.54) .. (748.14,377.90) .. controls (758.00,366.89) and (763.22,359.75) .. (777.93,345.40) .. controls (796.73,327.04) and (862.53,311.16) .. (911.34,297.71) .. controls (957.75,284.91) and (987.22,251.03) .. (987.71,197.85) .. controls (988.48,129.96) and (920.92,109.89) .. (889.46,115.99) .. controls (850.42,123.57) and (809.78,165.50) .. (778.47,214.16) .. controls (756.04,249.00) and (703.22,269.32) .. (675.36,272.09);
+  %% sleeve outline S7
+  \draw[line width=4.2pt] (748.36,377.52) .. controls (726.81,393.14) and (708.90,446.37) .. (664.77,478.54) .. controls (621.15,510.31) and (568.16,540.21) .. (507.86,521.04) .. controls (466.60,507.90) and (443.28,454.09) .. (450.54,398.97) .. controls (457.70,343.86) and (527.80,304.28) .. (564.67,291.38) .. controls (601.53,278.49) and (638.43,282.13) .. (675.28,272.01);
+  %% right lens upper S4.2 / lower S4.1
+  \draw[line width=4.2pt] (517.09,434.69) .. controls (536.91,392.43) and (599.88,355.62) .. (649.37,357.41);
+  \draw[line width=4.2pt] (495.49,438.40) .. controls (559.37,467.69) and (654.85,415.24) .. (662.84,342.71);
 
-  %% ---- end face: near-rim arc N + inner arcs (traced on canvas) ----
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (940.0,123.0) (932.0,128.0) (922.0,134.0) (914.0,143.0) (908.0,150.0) (905.0,156.0)
-    (900.0,168.0) (896.0,180.0) (893.0,195.0) (892.0,210.0) (893.0,228.0) (896.0,246.0)
-    (901.0,258.0) (909.0,270.0) (921.0,282.0) (934.0,288.0) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (921.0,190.0) (922.0,203.0) (925.0,220.0) (929.0,240.0) (934.0,255.0) (941.0,263.0)
-    (948.0,268.0) (955.0,270.0) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (974.0,150.0) (975.0,156.0) (966.0,162.0) (959.0,168.0) (952.0,178.0) (947.0,195.0)
-    (944.0,210.0) (946.0,222.0) (950.0,230.0) (956.0,238.0) (963.0,244.0) (970.0,248.0) };
-
-  %% ---- collar: 8 transverse rings (traced; ends snapped to silhouette) ----
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (679.6,266.7) (674.5,275.0) (677.0,290.0) (684.0,304.0) (688.0,318.0) (694.0,330.0)
-    (696.5,335.0) (703.5,345.0) (707.5,350.0) (715.0,357.0) (722.0,366.0) (731.0,373.0) (741.1,382.6) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (700.9,261.3) (696.5,275.0) (690.5,290.0) (690.0,304.0) (692.0,318.0) (700.0,326.0)
-    (710.0,330.0) (722.0,333.0) (730.0,340.0) (736.0,347.0) (741.0,353.0) (748.0,360.0)
-    (753.0,366.0) (754.0,367.0) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (725.2,250.5) (722.5,275.0) (719.0,290.0) (718.5,305.0) (721.0,320.0) (727.0,328.0)
-    (736.0,333.0) (748.0,336.0) (760.0,339.0) (770.0,343.0) (777.0,346.0) (777.6,344.8) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (753.4,233.0) (754.5,245.0) (750.0,260.0) (748.5,275.0) (749.5,290.0) (753.0,305.0)
-    (757.0,314.0) (763.0,322.0) (771.0,328.0) (781.0,331.0) (791.0,333.0) (801.0,334.0) (808.0,329.2) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (776.1,205.7) (777.5,230.0) (774.5,245.0) (774.5,260.0) (775.5,275.0) (780.0,290.0)
-    (788.0,305.0) (795.0,312.0) (803.0,318.0) (812.0,322.0) (821.0,324.0) (830.0,323.0) (834.5,318.8) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (844.0,138.9) (829.0,155.0) (818.0,170.0) (811.0,185.0) (807.0,200.0) (804.0,215.0) (802.0,230.0)
-    (802.0,245.0) (804.5,260.0) (808.5,275.0) (815.5,290.0) (823.0,300.0) (830.0,307.0)
-    (837.0,312.0) (846.0,315.0) (855.0,316.0) (862.6,310.9) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (864.8,126.7) (857.0,140.0) (848.0,155.0) (841.0,170.0) (836.0,185.0) (833.5,200.0) (831.5,215.0) (831.0,230.0)
-    (832.0,245.0) (834.5,260.0) (840.0,275.0) (848.5,290.0) (856.0,297.0) (865.0,302.0)
-    (875.0,305.0) (885.0,306.0) (892.4,302.1) };
-  \draw[line width=4.2pt] plot[smooth] coordinates {
-    (909.2,118.1) (895.0,128.0) (885.0,140.0) (876.5,155.0) (870.5,170.0) (865.5,185.0) (863.5,200.0) (862.0,215.0)
-    (862.0,230.0) (863.5,245.0) (867.0,260.0) (873.5,275.0) (885.5,290.0) (895.0,296.0)
-    (905.0,300.0) (915.0,300.0) (922.7,292.4) };
+  %% ---- collar: transverse rings + end-face arcs (2014 ref cubics; 8 rings S8.1-S8.3,S6,S8.4-S8.6) ----
+  %% ring 2 S8.3
+  \draw[line width=4.2pt] (706.93,349.11) .. controls (679.87,313.32) and (687.91,290.37) .. (699.54,267.41);
+  %% ring 3 S8.2
+  \draw[line width=4.2pt] (761.19,363.72) .. controls (732.12,354.90) and (700.56,316.07) .. (730.07,254.55);
+  %% ring 4 S8.1
+  \draw[line width=4.2pt] (784.64,338.74) .. controls (747.63,329.20) and (736.38,263.73) .. (763.24,231.60);
+  %% ring 5 S6
+  \draw[line width=4.2pt] (818.86,324.29) .. controls (771.25,314.51) and (762.39,249.04) .. (788.61,200.08);
+  %% ring 6 S8.4
+  \draw[line width=4.2pt] (847.52,314.50) .. controls (790.06,302.27) and (785.29,184.16) .. (845.31,138.28);
+  %% ring 7 S8.5
+  \draw[line width=4.2pt] (873.78,306.56) .. controls (816.36,294.32) and (816.36,166.43) .. (876.34,120.57);
+  %% ring 8 S8.6
+  \draw[line width=4.2pt] (901.20,299.23) .. controls (837.82,277.20) and (856.65,137.07) .. (914.48,116.34);
+  %% end face near-rim arc S8.7
+  \draw[line width=4.2pt] (933.94,288.25) .. controls (870.63,266.20) and (884.69,140.48) .. (940.06,124.96);
+  %% end face inner arc S8.8
+  \draw[line width=4.2pt] (956.50,272.38) .. controls (911.14,252.16) and (907.05,164.07) .. (961.47,138.47);
+  %% end face inner arc S8.9
+  \draw[line width=4.2pt] (974.83,247.96) .. controls (938.50,239.35) and (929.39,175.73) .. (978.71,156.25);
 
   %% ---- arrows (shaft + explicit filled head) ----
+  % f: B^2 外圆顶部沿圆周顺时针的实心箭头（源墨约 (561..577,24..35)）
+  \fill (547.70,21.68) -- (574.72,25.03) -- (567.40,30.53) -- (568.51,39.82) -- cycle;
+  % h: B^2 -> X
   \draw[line width=4.2pt] (667,104) .. controls (718,103) and (745,124) .. (756,133);
-  \fill (773,147) -- (752,138) -- (760,128) -- cycle;
+  \fill (774.88,149.94) -- (749.99,139.02) -- (758.47,135.82) -- (759.93,126.58) -- cycle;
+  % i: A -> X
   \draw[line width=4.2pt] (322,443) .. controls (348,450) and (370,442) .. (396,441);
-  \fill (414,435) -- (398,447) -- (394,435) -- cycle;
+  \fill (417.37,434.63) -- (390.28,433.93) -- (396.67,440.48) -- (394.21,449.52) -- cycle;
+  % g: 颈环（第1环）上的方向箭头，沿曲线指向 a（右下）
+  \fill (677.06,291.73) -- (692.81,314.32) -- (683.92,312.52) -- (677.97,319.62) -- cycle;
 
   %% ---- points ----
   \fill (520,115) circle (7.4);
-  \fill (712,358) circle (5.2);
-  \draw[line width=3.0pt] (940,149) circle (4.2);
-  \draw[line width=3.0pt] (944,145) -- (957,137);
+  \fill (615.5,113.5) circle (7.5);
+  \fill (715.5,358.5) circle (6.8);
+  \draw[line width=5.2pt] (938.1,149.1) circle (5.5);
+  \draw[line width=3.0pt] (944.9,144.7) -- (957,137);
 
   %% ---- labels (last, white background) ----
   \node[fill=white,inner sep=1.5pt,font=\fontsize{30}{36}\selectfont] at (435,27) {\textsf{\textbf{\textit{f}}}};
@@ -120,10 +125,12 @@
   \node[fill=white,inner sep=1.5pt,font=\fontsize{30}{36}\selectfont] at (723,86) {\textsf{\textbf{\textit{h}}}};
   \node[fill=white,inner sep=1.5pt,font=\fontsize{30}{36}\selectfont] at (356,476) {\textsf{\textbf{\textit{i}}}};
   
-ode[fill=white,inner sep=1.5pt,font=  \node[fill=white,inner sep=1.5pt,font=\fontsize{30}{36}\selectfont] at (945,182) {$\textsf{\textbf{\textit{x}}}_{\fontsize{23}{28}\selectfont\textsf{\textbf{0}}}$};
+  \fill[white] (941.97,181.03) ellipse [x radius=20.83, y radius=24.33];
+  \node[inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (936.5,175.0) {\textsf{\textbf{\textit{x}}}};
+  \node[inner sep=0pt,font=\fontsize{23}{28}\selectfont] at (950.5,187.0) {\textsf{\textbf{0}}};
   \node[fill=white,inner sep=1.5pt,font=\fontsize{30}{36}\selectfont] at (651,316) {\textsf{\textbf{\textit{g}}}};
   \node[fill=white,inner sep=1.5pt,font=\fontsize{32}{38}\selectfont] at (704,383) {\textsf{\textbf{\textit{a}}}};
-  \node[fill=white,inner sep=1.5pt,font=\fontsize{30}{36}\selectfont] at (1024.8,334)
+  \node[fill=white,inner sep=1.5pt,font=\fontsize{30}{36}\selectfont] at (1023.3,337.5)
     {$\textsf{\textbf{\textit{U}}}\hspace{6pt}\textsf{\textbf{=}}\hspace{16pt}\textsf{\textbf{\textit{X}}}\hspace{3pt}\textsf{\textbf{\mfallback −}}\hspace{12pt}\textsf{\textbf{\textit{x}}}_{\hspace*{-2.5pt}\raisebox{-6.5pt}{\fontsize{23}{28}\selectfont\textsf{\textbf{0}}}}$};
   \node[fill=white,inner sep=1.5pt,font=\fontsize{31}{37}\selectfont] at (893,464) {\textsf{\textbf{\textit{X}}}};
   \node[fill=white,inner sep=1.5pt,font=\fontsize{31}{37}\selectfont] at (230,510) {\textsf{\textbf{\textit{A}}}};

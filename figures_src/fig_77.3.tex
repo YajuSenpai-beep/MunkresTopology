@@ -15,7 +15,7 @@
   \begin{scope}
     \clip (44,65.5) -- (44,244) -- (322,244) -- cycle;
     \foreach \c in {126.8,145.18,...,549.6} {
-      \draw[line width=4pt] ({\c-244},244) -- ({\c-65.5},65.5);
+      \draw[line width=3.6pt] ({\c-244},244) -- ({\c-65.5},65.5);
     }
   \end{scope}
   %% 右：三角形 B(831,57.5)-F(831,233)-C(1124,233)，45° "/"
@@ -23,122 +23,123 @@
   \begin{scope}
     \clip (831,57.5) -- (831,233) -- (1124,233) -- cycle;
     \foreach \c in {897,915.57,...,1342.7} {
-      \draw[line width=4pt] ({\c-233},233) -- ({\c-57.5},57.5);
+      \draw[line width=3.6pt] ({\c-233},233) -- ({\c-57.5},57.5);
     }
   \end{scope}
 
   % ═══════════════════════ 左边界：6 条波边 + 2 条直边 + 两竖 a + 割线 c ═══════════════════════
-  \draw[line width=5pt] plot[smooth] coordinates {(44.0,65.5) (48.0,64.0) (52.0,66.7) (56.0,69.6) (60.0,70.3) (64.0,68.2) (68.0,65.0) (72.0,63.4) (76.0,64.6) (80.0,67.7) (84.0,70.1) (88.0,69.9) (92.0,67.2) (96.0,64.3) (100.0,63.4) (104.0,65.4) (108.0,68.6) (112.0,70.4) (116.0,69.3) (120.0,66.2) (124.0,63.7) (128.0,63.8) (132.0,66.4) (136.0,69.4) (140.0,70.4) (144.0,68.5) (148.0,65.3) (151.0,65.5)};   % y3
+  \draw[line width=5pt] plot[domain=44:151, samples=110] (\x, {67.56+-0.01452*(\x-104.0)+3.73*cos((\x-44)*12.9835+179.77)});  % L_y3 (sinusoid fit, rms=0.49)
   \draw[line width=5pt] (151,65.5) -- (277,65.5);                                              % b
-  \draw[line width=5pt] plot[smooth] coordinates {(277.0,65.5) (281.0,67.3) (285.0,64.1) (289.0,62.9) (293.0,64.6) (297.0,68.0) (301.0,70.1) (305.0,69.4) (309.0,66.3) (313.0,63.4) (317.0,63.1) (321.0,65.6) (325.0,68.8) (329.0,70.2) (333.0,68.6) (337.0,65.3) (341.0,63.0) (345.0,63.6) (349.0,66.6) (353.0,69.6) (357.0,70.1) (361.0,67.7) (365.0,64.4) (369.0,62.8) (373.0,64.3) (377.0,67.6) (381.0,70.0) (385.0,69.6) (389.0,66.7) (392.0,65.5)}; % y2
-  \draw[line width=5pt] plot[smooth] coordinates {(44.0,244.0) (48.0,245.4) (52.0,244.0) (56.0,244.7) (60.0,246.6) (64.0,247.5) (68.0,246.3) (72.0,244.4) (76.0,244.2) (80.0,245.8) (84.0,247.4) (88.0,246.9) (92.0,245.1) (96.0,244.0) (100.0,245.0) (104.0,246.9) (108.0,247.4) (109.0,244.0)};   % y4
+  \draw[line width=5pt] plot[domain=277:392, samples=110] (\x, {67.64+0.00046*(\x-335.4)+3.33*cos((\x-277)*13.6321+-0.22)});  % L_y2 (sinusoid fit, rms=0.51)
+  \draw[line width=5pt] plot[domain=44:109, samples=110] (\x, {246.27+0.01818*(\x-74.5)+4.03*cos((\x-44)*13.0587+177.57)});  % L_y4 (sinusoid fit, rms=0.30)
   \draw[line width=5pt] (109,244) -- (182,244);                                                % b
-  \draw[line width=5pt] plot[smooth] coordinates {(182.0,244.0) (186.0,242.3) (190.0,244.0) (194.0,246.5) (198.0,247.1) (202.0,245.3) (206.0,242.9) (210.0,242.4) (214.0,244.3) (218.0,246.7) (222.0,247.0) (226.0,245.1) (230.0,242.8) (234.0,242.5) (238.0,244.6) (242.0,246.8) (246.0,246.9) (250.0,244.8) (251.0,244.0)}; % y5
-  \draw[line width=5pt] plot[smooth] coordinates {(251.0,244.0) (255.0,249.2) (259.0,244.9) (263.0,242.0) (267.0,243.4) (271.0,247.7) (275.0,250.5) (279.0,248.8) (283.0,244.5) (287.0,241.9) (291.0,243.8) (295.0,248.1) (299.0,250.5) (303.0,248.5) (307.0,244.1) (311.0,241.9) (315.0,244.2) (319.0,248.5) (322.0,244.0)}; % w0
-  \draw[line width=5pt] plot[smooth] coordinates {(322.0,244.0) (326.0,244.6) (330.0,247.7) (334.0,248.4) (338.0,246.0) (342.0,242.9) (346.0,242.4) (350.0,244.9) (354.0,247.9) (358.0,248.3) (362.0,245.6) (366.0,242.7) (370.0,242.5) (374.0,245.2) (378.0,248.1) (382.0,248.1) (386.0,245.3) (390.0,242.5) (392.0,244.0)}; % y1
+  \draw[line width=5pt] plot[domain=182:251, samples=110] (\x, {245.81+-0.00372*(\x-218.0)+3.23*cos((\x-182)*13.2950+-163.76)});  % L_y5 (sinusoid fit, rms=0.51)
+  \draw[line width=5pt] plot[domain=251:322, samples=110] (\x, {246.04+-0.03062*(\x-283.2)+3.80*cos((\x-251)*13.5620+18.10)});  % L_w0 (sinusoid fit, rms=0.61)
+  \draw[line width=5pt] plot[domain=322:392, samples=110] (\x, {246.20+0.00716*(\x-358.6)+3.17*cos((\x-322)*14.1958+-122.19)});  % L_y1 (sinusoid fit, rms=0.44)
   \draw[line width=5pt] (44,65.5) -- (44,244);                                                 % a
-  \draw[line width=5pt] (392,65.5) -- (392,244);                                               % a
+  \draw[line width=5pt] (393.5,63.1) -- (392.9,244.6);                                        % a（2014 S1.2 端点；原 392 竖直偏左 ~1.3px）
   % c cut：源为虚线，实测 on 24.2 / off 9.4（周期 33.6），相位自 TL(44,65.5) 起算；方头
   \draw[line width=5pt, dash pattern=on 24.2pt off 9.4pt, line cap=butt] (44,65.5) -- (322,244);
 
   % ═══════════════════════ 右边界：6 条波边 + 2 条直边 + 竖 a + 两 c ═══════════════════════
-  \draw[line width=5pt] plot[smooth] coordinates {(472.0,57.5) (476.0,59.4) (480.0,58.3) (484.0,55.3) (488.0,52.6) (492.0,52.3) (496.0,54.6) (500.0,57.8) (504.0,59.4) (508.0,58.3) (512.0,55.3) (516.0,52.6) (520.0,52.3) (524.0,54.6) (528.0,57.8) (532.0,59.4) (536.0,58.3) (540.0,55.3) (544.0,52.6) (548.0,52.3) (552.0,54.6) (556.0,57.8) (560.0,59.4) (564.0,58.3) (568.0,55.3) (572.0,52.6) (576.0,52.3) (580.0,54.6) (584.0,57.5)};  % y3
+  \draw[line width=5pt] plot[domain=478:584, samples=110] (\x, {56.56+-0.00091*(\x-531.2)+3.47*cos((\x-472)*12.9379+-72.04)});  % R_y3 (sinusoid fit, rms=0.51; 起点收至 2014 顶点 478)
   \draw[line width=5pt] (584,57.5) -- (710,57.5);                                               % b
-  \draw[line width=5pt] plot[smooth] coordinates {(710.0,57.5) (717.6,52.5) (725.1,57.5) (732.7,62.5) (740.2,57.5) (747.8,52.5) (755.4,57.5) (762.9,62.5) (770.5,57.5) (778.1,52.5) (785.6,57.5) (793.2,62.5) (800.8,57.5) (808.3,52.5) (815.9,57.5) (823.4,62.5) (831.0,57.5)};  % y2
-  \draw[line width=5pt] plot[smooth] coordinates {(776.0,233.0) (780.0,236.6) (784.0,238.7) (788.0,239.1) (792.0,237.7) (796.0,235.4) (800.0,233.6) (804.0,233.6) (808.0,235.4) (812.0,237.8) (816.0,239.2) (820.0,238.6) (824.0,236.6) (828.0,234.3) (831.0,233.0)};  % y1
-  \draw[line width=5pt] plot[smooth] coordinates {(831.0,233.0) (835.0,234.3) (839.0,235.8) (843.0,238.1) (847.0,239.5) (851.0,238.7) (855.0,236.5) (859.0,234.6) (863.0,234.6) (867.0,236.5) (871.0,238.7) (875.0,239.5) (879.0,238.1) (883.0,235.8) (887.0,234.3) (891.0,235.0) (895.0,237.2) (899.0,239.2) (903.0,239.3) (907.0,237.4) (911.0,233.0)};  % y4
+  \draw[line width=5pt] plot[domain=710:831, samples=200] (\x, {55.8663+0.0025*(\x-770.7)+3.3198*cos((\x-710)*13.6852+161.50)});  % R_y2 (refit 20261218: 按源中心线灰度过心重拟合 1harm, rms 0.42→0.38)
+  \draw[line width=5pt] plot[domain=776:831, samples=110] (\x, {237.09+0.01240*(\x-802.8)+2.84*cos((\x-776)*13.2716+173.66)});  % R_y1 (sinusoid fit, rms=0.28)
+  \draw[line width=5pt] plot[domain=831:911, samples=110] (\x, {236.84+0.02271*(\x-871.8)+2.92*cos((\x-831)*12.1271+-154.95)});  % R_y4 (sinusoid fit, rms=0.84)
   \draw[line width=5pt] (911,233) -- (984,233);                                                 % b
-  \draw[line width=5pt] plot[smooth] coordinates {(984.0,233.0) (988.0,239.1) (992.0,236.8) (996.0,234.3) (1000.0,234.2) (1004.0,236.6) (1008.0,239.0) (1012.0,239.1) (1016.0,236.8) (1020.0,234.3) (1024.0,234.2) (1028.0,236.6) (1032.0,239.0) (1036.0,239.1) (1040.0,236.8) (1044.0,234.3) (1048.0,234.2) (1052.0,236.6) (1056.0,233.0)}; % y5
-  \draw[line width=5pt] plot[smooth] coordinates {(1056.0,233.0) (1060.0,239.2) (1064.0,239.3) (1068.0,236.5) (1072.0,233.3) (1076.0,232.4) (1080.0,234.8) (1084.0,238.2) (1088.0,239.7) (1092.0,237.9) (1096.0,234.4) (1100.0,232.4) (1104.0,233.5) (1108.0,236.9) (1112.0,239.5) (1116.0,239.0) (1120.0,235.8) (1124.0,233.0)};% w0
+  \draw[line width=5pt] plot[domain=984:1056, samples=110] (\x, {236.88+0.01679*(\x-1019.3)+2.93*cos((\x-984)*13.0764+30.77)});  % R_y5 (sinusoid fit, rms=1.13)
+  \draw[line width=5pt] plot[domain=1056:1124, samples=110] (\x, {236.78+0.02205*(\x-1089.5)+2.86*cos((\x-1056)*14.3147+-121.10)});  % R_w0 (sinusoid fit, rms=0.42)
   \draw[line width=5pt] (831,57.5) -- (831,233);                                                % a chord
-  \draw[line width=5pt] (472,59) -- (776,233);                                                  % c
-  \draw[line width=5pt] (831,57.5) -- (1124,233);                                               % c
+  \draw[line width=5pt] (479.0,63.1) -- (774.0,234.2);                                          % c（2014 S4.5 线段端点）
+  \draw[line width=5pt] (831.1,60.6) -- (1126.2,232.5);                                         % c（2014 S4.3 线段端点）
 
   % ═══════════════════════ 顶点圆点 r=7 ═══════════════════════
-  \fill (44,65) circle (7);    \fill (151,65) circle (7);   \fill (277,65) circle (7);
-  \fill (392,65) circle (7);   \fill (44,244) circle (7);   \fill (109,244) circle (7);
-  \fill (182,244) circle (7);  \fill (251,244) circle (7);  \fill (322,244) circle (7);
-  \fill (392,244) circle (7);  \fill (472,59) circle (7);   \fill (584,58) circle (7);
+  \fill (44,65) circle (7);    \fill (151,65) circle (7);   \fill (277.7,67.2) circle (7);
+  \fill (393.7,67.4) circle (7);   \fill (44,244) circle (7);   \fill (109,244) circle (7);
+  \fill (182,244) circle (7);  \fill (251,244) circle (7);  \fill (323.7,246.2) circle (7);
+  \fill (392,244) circle (7);  \fill (478.0,60.5) circle (7);   \fill (584,58) circle (7);
   \fill (710,58) circle (7);   \fill (831,58) circle (7);   \fill (776,233) circle (7);
-  \fill (831,233) circle (7);  \fill (911,233) circle (7);  \fill (984,233) circle (7);
-  \fill (1056,233) circle (7); \fill (1124,233) circle (7);
+  \fill (831,233) circle (7);  \fill (911,233) circle (7);  \fill (984.3,235.4) circle (7);
+  \fill (1056.9,235.3) circle (7); \fill (1126.5,233.5) circle (7.2);
 
-  % ═══════════════════════ 箭头（源为开口 V 倒钩；Straight Barb 宽 23 / 沿边 13.8，笔宽 4.6） ═══════════════════════
-  % arrow ar01 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (93,69.0) -- (87,69.0);      % y3 左向
-  % arrow ar02 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (211,65.5) -- (205,65.5);    % b 左向
-  % arrow ar03 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (331,70.0) -- (325,70.0);    % y2 左向
-  % arrow ar04 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (74,243.5) -- (68,243.5);        % y4 左向
-  % arrow ar05 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (143,244) -- (137,244);      % b 左向
-  % arrow ar06 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (214,247.0) -- (208,247.0);      % y5 左向
-  % arrow ar07 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (284,247.0) -- (278,247.0);      % w0 左向
-  % arrow ar08 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (354,247.0) -- (348,247.0);      % y1 左向
-  % arrow ar09 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (44,142) -- (44,136);        % 左 a 上向
-  % arrow ar10 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (392,129) -- (392,123);      % 右 a 上向（源尖端 y≈123）
-  % arrow ar11 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (512,53.0) -- (506,53.0);    % 右 y3 左向
-  % arrow ar12 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (644,57.5) -- (638,57.5);    % 右 b 左向
-  % arrow ar13 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (747,56.0) -- (741,56.0);    % 右 y2 左向
-  % arrow ar14 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (800,229.0) -- (794,229.0);      % 右 y1 左向
-  % arrow ar15 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (868,236.0) -- (862,236.0);      % 右 y4 左向
-  % arrow ar16 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (944,233) -- (938,233);      % 右 b 左向
-  % arrow ar17 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (1017,236.0) -- (1011,236.0);    % 右 y5 左向
-  % arrow ar18 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (1087,236.0) -- (1081,236.0);    % 右 w0 左向
-  % arrow ar19 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (831,127) -- (831,121);      % 右 a 上向
-  % arrow ar20 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (171.5,145.6) -- (176.6,148.9); % 左 c 右下
-  % arrow ar21 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (580.4,122.0) -- (575.2,119.0); % 右 c 左上
-  % arrow ar22 from=- to=- solid
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (951.5,130.0) -- (956.6,133.1); % 右 c 右下
-  % arrow ar23 from=- to=- solid（图间箭头：杆 + 倒钩一条命令）
-  \draw[line width=4.6pt, -{Straight Barb[length=13.8pt,width=23pt]}] (448,163) -- (522,163);      % 图间右向
+  % ═══════════════════════ 中箭头杆（头在 ARROWS 块拟合） ═══════════════════════
+  \draw[line width=4.6pt] (448,163.5) -- (519,163.5);
 
-  % ═══════════════════════ c 箭头尾部白孔（源图实测） ═══════════════════════
-  \fill[white] (161,140) circle (1.9);
-  \fill[white] (591.5,128.3) circle (1.9);
-  \fill[white] (940.7,123.7) circle (1.9);
 
   % ═══════════════════════ 标签（22 个，一个标签一个节点） ═══════════════════════
-  \node[label] at (114.8,37) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-10.0pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 3}}}};
-  \node[label] at (227,32) {\textsf{\textbf{\textit{b}}}};
-  \node[label] at (356.8,37) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 2}}}};
-  \node[label] at (21,144) {\textsf{\textbf{\textit{a}}}};
-  \node[label] at (417,145) {\textsf{\textbf{\textit{a}}}};
-  \node[label] at (187,128) {\textsf{\textbf{\textit{c}}}};
-  \node[label] at (74.8,284) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-12.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 4}}}};
-  \node[label] at (146,282) {\textsf{\textbf{\textit{b}}}};
-  \node[label] at (222,284) {\textsf{\textbf{\textit{y}}}\hspace*{-4.0pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 5}}}};
-  \node[label] at (297.2,284) {\textsf{\textbf{\textit{w}}}\hspace*{-3.5pt}\raisebox{-10.0pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}};
-  \node[label] at (367.5,285) {\textsf{\textbf{\textit{y}}}\hspace*{-3.0pt}\raisebox{-11.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 1}}}};
+  \node[label] at (117.8,37) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-10.0pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 3}}}};
+  \node[label] at (225,30) {\textsf{\textbf{\textit{b}}}};
+  \node[label] at (358.8,37) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 2}}}};
+  \node[label] at (22,141) {\textsf{\textbf{\textit{a}}}};
+  \node[label] at (416,142) {\textsf{\textbf{\textit{a}}}};
+  \node[label] at (186,126) {\textsf{\textbf{\textit{c}}}};
+  \node[label] at (76.8,284) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-12.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 4}}}};
+  \node[label] at (144,280) {\textsf{\textbf{\textit{b}}}};
+  \node[label] at (223,283) {\textsf{\textbf{\textit{y}}}\hspace*{-4.0pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 5}}}};
+  \node[label] at (294.2,283) {\textsf{\textbf{\textit{w}}}\hspace*{-3.5pt}\raisebox{-10.0pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}};
+  \node[label] at (366.5,284) {\textsf{\textbf{\textit{y}}}\hspace*{-3.0pt}\raisebox{-11.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 1}}}};
   \node[label] at (551.2,32) {\textsf{\textbf{\textit{y}}}\hspace*{-3.5pt}\raisebox{-11.0pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 3}}}};
-  \node[label] at (649,27) {\textsf{\textbf{\textit{b}}}};
-  \node[label] at (777.8,32) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-12.0pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 2}}}};
-  \node[label] at (809,158) {\textsf{\textbf{\textit{a}}}};
-  \node[label] at (586,160) {\textsf{\textbf{\textit{c}}}};
-  \node[label] at (983,120) {\textsf{\textbf{\textit{c}}}};
-  \node[label] at (809.8,275) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 1}}}};
-  \node[label] at (880.2,275) {\textsf{\textbf{\textit{y}}}\hspace*{-3.5pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 4}}}};
-  \node[label] at (952,270) {\textsf{\textbf{\textit{b}}}};
-  \node[label] at (1024.5,275) {\textsf{\textbf{\textit{y}}}\hspace*{-3.0pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 5}}}};
-  \node[label] at (1107,276) {\textsf{\textbf{\textit{w}}}\hspace*{-4.0pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}};
+  \node[label] at (647,26) {\textsf{\textbf{\textit{b}}}};
+  \node[label] at (775.8,32) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-12.0pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 2}}}};
+  \node[label] at (808,156) {\textsf{\textbf{\textit{a}}}};
+  \node[label] at (585,157) {\textsf{\textbf{\textit{c}}}};
+  \node[label] at (982,118) {\textsf{\textbf{\textit{c}}}};
+  \node[label] at (808.8,272) {\textsf{\textbf{\textit{y}}}\hspace*{-2.5pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 1}}}};
+  \node[label] at (879.2,272) {\textsf{\textbf{\textit{y}}}\hspace*{-3.5pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 4}}}};
+  \node[label] at (950,269) {\textsf{\textbf{\textit{b}}}};
+  \node[label] at (1023.5,272) {\textsf{\textbf{\textit{y}}}\hspace*{-3.0pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 5}}}};
+  \node[label] at (1102,272) {\textsf{\textbf{\textit{w}}}\hspace*{-4.0pt}\raisebox{-10.5pt}{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}};
+
+  % ==== ARROWS BEGIN ====
+  % arrow ar01_y3L  tip=(83.2,70.4) ang=177.8 L=16.1 W=28.6 inset=5.0 skew=-3.0  xor=90/169
+  \fill (83.2,70.4) -- (98.9,58.5) -- (94.4,73.0) -- (99.9,87.1) -- cycle;
+  % arrow ar02_bL  tip=(206.0,66.0) ang=180.0 L=16.0 W=28.0 inset=5.0 skew=0.0  xor=130/239
+  \fill (206.0,66.0) -- (222.0,52.0) -- (217.0,66.0) -- (222.0,80.0) -- cycle;
+  % arrow ar03_y2L  tip=(326.0,71.0) ang=180.0 L=16.0 W=28.0 inset=5.0 skew=0.0  xor=71/159
+  \fill (326.0,71.0) -- (342.0,57.0) -- (337.0,71.0) -- (342.0,85.0) -- cycle;
+  % arrow ar04_y4L  tip=(76.0,245.5) ang=194.7 L=16.3 W=26.9 inset=5.0 skew=-0.0  xor=312/344
+  \fill (76.0,245.5) -- (95.2,236.6) -- (87.0,248.3) -- (79.5,262.5) -- cycle;
+  % arrow ar05_bL2  tip=(132.5,244.9) ang=183.0 L=15.7 W=28.6 inset=5.1 skew=-0.0  xor=278/374
+  \fill (132.5,244.9) -- (149.0,231.4) -- (143.2,245.5) -- (147.5,260.0) -- cycle;
+  % arrow ar06_y5L  tip=(210.2,245.2) ang=182.6 L=16.1 W=28.5 inset=5.0 skew=3.0  xor=208/249
+  \fill (210.2,245.2) -- (227.0,228.7) -- (221.4,242.7) -- (215.2,262.5) -- cycle;
+  % arrow ar07_w0L  tip=(285.1,241.8) ang=184.1 L=15.9 W=27.8 inset=5.1 skew=0.0  xor=231/256
+  \fill (285.1,241.8) -- (302.0,229.0) -- (295.9,242.5) -- (291.0,264.0) -- cycle;
+  % arrow ar08_y1R  tip=(365.5,247.9) ang=-0.0 L=16.1 W=28.2 inset=5.0 skew=0.0  xor=76/175
+  \fill (365.5,247.9) -- (349.4,262.0) -- (354.4,247.9) -- (349.4,233.8) -- cycle;
+  % arrow ar09_aL  tip=(43.1,133.5) ang=-90.4 L=17.6 W=16.0 inset=4.0 skew=0.0  xor=163/221
+  \fill (43.1,133.5) -- (51.3,151.0) -- (43.2,147.1) -- (35.3,151.1) -- cycle;
+  % arrow ar10_aR  tip=(393.3,116.5) ang=268.5 L=26.6 W=15.8 inset=4.7  xor=186/264
+  \fill (393.34,119.49) -- (401.94,142.85) -- (393.93,138.38) -- (386.17,143.27) -- cycle;  % ar10_aR（tip 下移 3px 贴 2000 源短头；2014 A2 原 tip 116.49 偏长）
+  % arrow ar11_y3R  tip=(531.0,60.0) ang=180.0 L=16.0 W=28.0 inset=5.0 skew=0.0  xor=58/144
+  \fill (531.0,60.0) -- (547.0,46.0) -- (542.0,60.0) -- (547.0,74.0) -- cycle;
+  % arrow ar12_bR  tip=(633.8,59.0) ang=179.5 L=16.0 W=28.2 inset=5.1 skew=0.0  xor=165/274
+  \fill (633.8,59.0) -- (649.7,44.7) -- (644.7,58.9) -- (650.0,73.0) -- cycle;
+  % arrow ar13_y2R  tip=(758.1,55.3) ang=173.4 L=16.0 W=28.0 inset=5.0 skew=-0.0  xor=67/163
+  \fill (758.1,55.3) -- (772.4,39.5) -- (769.0,54.0) -- (775.6,67.3) -- cycle;
+  % arrow ar14_y1R  tip=(811.0,234.9) ang=0.0 L=16.0 W=29.2 inset=5.0 skew=-0.0  xor=77/178
+  \fill (811.0,234.9) -- (795.0,249.5) -- (800.0,234.9) -- (795.0,220.3) -- cycle;
+  % arrow ar15_y4R  tip=(894.7,233.3) ang=0.0 L=16.6 W=28.1 inset=5.0 skew=0.0  xor=209/301
+  \fill (894.7,233.3) -- (878.1,247.3) -- (883.1,233.3) -- (878.1,219.3) -- cycle;
+  % arrow ar16_bR2  tip=(945.0,235.0) ang=180.2 L=16.0 W=28.3 inset=5.0 skew=0.0  xor=353/490
+  \fill (945.0,235.0) -- (961.1,220.9) -- (956.0,235.1) -- (961.0,249.2) -- cycle;
+  % arrow ar17_y5R  tip=(1034.0,236.0) ang=0.0 L=16.1 W=28.6 inset=5.1 skew=0.0  xor=151/243
+  \fill (1034.0,236.0) -- (1017.9,250.3) -- (1023.0,236.0) -- (1017.9,221.7) -- cycle;
+  % arrow ar18_w0R  tip=(1102.1,235.9) ang=0.0 L=16.0 W=29.4 inset=5.0 skew=0.0  xor=143/226
+  \fill (1102.1,235.9) -- (1086.1,250.6) -- (1091.1,235.9) -- (1086.1,221.2) -- cycle;
+  % arrow ar19_aR  tip=(830.6,117.9) ang=-93.6 L=17.1 W=16.1 inset=4.0 skew=0.0  xor=142/196
+  \fill (830.6,117.9) -- (839.7,134.5) -- (831.5,131.0) -- (823.7,135.5) -- cycle;
+  % arrow ar20_cL  tip=(153.4,135.0) ang=214.7 L=26.2 W=15.9 inset=4.6  xor=145/168
+  \fill (153.42,135.00) -- (179.54,143.38) -- (171.20,147.30) -- (170.47,156.49) -- cycle;  % ar20_cL
+  % arrow ar21_cR1  tip=(567.5,114.9) ang=210.9 L=26.3 W=16.0 inset=4.6  xor=145/187
+  \fill (567.49,114.88) -- (594.15,121.50) -- (586.07,125.99) -- (585.95,135.22) -- cycle;  % ar21_cR1
+  % arrow ar22_cR2  tip=(931.4,119.2) ang=210.4 L=26.3 W=16.0 inset=4.6  xor=248/253
+  \fill (931.42,119.18) -- (958.15,125.58) -- (950.11,130.14) -- (950.07,139.38) -- cycle;  % ar22_cR2
+  % arrow ar23_map  tip=(523.3,163.0) ang=359.9 L=26.2 W=16.1 inset=4.6  xor=32/88
+  \fill (523.28,162.96) -- (497.13,171.04) -- (501.72,163.00) -- (497.09,154.99) -- cycle;  % ar23_map
+  % ==== ARROWS END ====
+  \fill[white] (172.4,151.8) circle (1.4); % source white spot inside left c arrow
 
   % ═══════════════════════ 声明 ═══════════════════════
   % vertex_dot_count 20

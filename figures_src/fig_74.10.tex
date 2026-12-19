@@ -29,87 +29,85 @@
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
-  %% hatch disk1: one parallel family, slope -1.02 (canvas), perpendicular spacing 13.0
+  %% hatch disk1: one parallel family, 源墨拟合 normal angle 44.45°, spacing 13.045, phase 3.97
+  %% 端点按解析圆 (683.72,183.22) r=122.72 裁切（源墨相位）
   \foreach \ax/\ay/\bx/\by in {
-    574.0/126.3/624.8/74.4, 563.4/155.7/654.0/63.2, 560.6/177.1/675.4/59.9,
-    561.2/195.1/693.4/60.1, 563.9/210.9/709.2/62.5, 568.2/225.1/723.5/66.6,
-    573.9/237.9/736.4/71.9, 580.7/249.5/748.2/78.5, 588.5/260.1/758.9/86.1,
-    597.3/269.7/768.7/94.7, 607.1/278.3/777.5/104.3, 617.8/285.9/785.3/114.9,
-    629.6/292.5/792.1/126.5, 642.5/297.8/797.8/139.3, 656.8/301.9/802.1/153.5,
-    672.6/304.3/804.8/169.3, 690.6/304.5/805.4/187.3, 712.0/301.2/802.6/208.7,
-    741.2/290.0/792.0/238.1}
+    624.9/75.5/574.7/126.8, 654.3/64.1/563.9/156.5, 675.8/60.8/561.1/178.1,
+    693.9/60.9/561.7/196.1, 709.8/63.3/564.4/212.0, 724.1/67.3/568.8/226.2,
+    737.1/72.7/574.4/239.1, 748.9/79.3/581.3/250.8, 759.7/86.9/589.1/261.4,
+    769.5/95.5/598.0/271.0, 778.4/105.1/607.8/279.6, 786.2/115.7/618.6/287.2,
+    793.0/127.4/630.4/293.8, 798.7/140.3/643.4/299.1, 803.0/154.5/657.7/303.2,
+    805.8/170.4/673.7/305.5, 806.3/188.5/691.8/305.7, 803.5/210.1/713.3/302.3,
+    793.5/240.8/743.8/291.8}
     { \draw[line width=3] (\ax,\ay) -- (\bx,\by); }
 
-  %% hatch disk2: same family
+  %% hatch disk2: 源墨拟合 normal angle 44.70°, spacing 13.11, phase -1.21
+  %% 端点按解析圆 (978.47,184.08) r=123.19 裁切（源墨相位）
   \foreach \ax/\ay/\bx/\by in {
-    867.5/128.6/921.5/73.5, 857.6/157.3/950.0/62.9, 855.0/178.6/971.2/59.9,
-    855.6/196.5/989.1/60.2, 858.4/212.2/1004.9/62.6, 862.8/226.3/1019.1/66.7,
-    868.5/239.1/1032.0/72.1, 875.3/250.7/1043.8/78.7, 883.1/261.3/1054.5/86.3,
-    891.9/270.9/1064.3/94.9, 901.7/279.5/1073.1/104.5, 912.4/287.1/1080.9/115.1,
-    924.2/293.7/1087.7/126.7, 937.1/299.1/1093.4/139.5, 951.3/303.2/1097.8/153.6,
-    967.1/305.6/1100.6/169.3, 985.0/305.9/1101.2/187.2, 1006.2/302.9/1098.6/208.5,
-    1034.7/292.3/1088.7/237.2}
+    915.8/77.8/871.4/122.8, 947.7/65.5/859.5/155.0, 969.8/61.8/856.1/177.1,
+    988.2/61.8/856.4/195.6, 1004.4/64.0/858.9/211.7, 1018.9/68.0/863.1/226.1,
+    1032.0/73.3/868.6/239.2, 1044.0/80.0/875.3/251.0, 1054.9/87.5/883.0/261.8,
+    1064.8/96.1/891.8/271.6, 1073.7/105.8/901.6/280.4, 1081.6/116.5/912.3/288.2,
+    1088.5/128.2/924.1/294.9, 1094.3/141.0/937.0/300.4, 1098.7/155.2/951.3/304.7,
+    1101.5/171.0/967.1/307.2, 1102.2/189.0/985.1/307.7, 1099.6/210.2/1006.4/304.8,
+    1090.9/240.4/1036.4/295.7}
     { \draw[line width=3] (\ax,\ay) -- (\bx,\by); }
 
   %% 挖洞 = 画全 + 白底盖（透镜形：两段三次贝塞尔 + 圆帽）
-  \fill[white] (697,207) arc[start angle=90, end angle=270, radius=22.5]
-    .. controls (725,157) and (775,166) .. (805,182)
-    .. controls (775,198) and (735,210) .. (697,207);
-  \fill[white] (964,164) arc[start angle=-90, end angle=90, radius=21.5]
-    .. controls (930,212) and (888,201) .. (855,183)
-    .. controls (890,164) and (930,157) .. (964,164);
+  \fill[white] (805.4,183.6) .. controls (751.2,150.3) and (674.7,155.2) .. (672.7,183.8) .. controls (670.0,220.4) and (757.9,215.2) .. (805.4,183.6);
+  \fill[white] (856.3,184.5) .. controls (910.7,151.3) and (987.2,156.2) .. (989.1,184.9) .. controls (991.5,221.5) and (903.7,216.2) .. (856.3,184.5);
 
-  %% 左：方形区域 + 对角线 c
-  \draw[line width=4.5] (54,48) -- (304,48) -- (304,303.5) -- (54,303.5) -- cycle;
-  \draw[line width=4.5, line cap=butt, dash pattern=on 23pt off 10.5pt] (54,303.5) -- (304,48);
+  %% 左：方形区域 + 对角线 c（源墨直线拟合四角与对角线 y=-1.011x+358.3）
+  \draw[line width=4.5] (55.1,50.5) -- (305.0,49.5) -- (304.1,304.2) -- (54.6,305.1) -- cycle;
+  \draw[line width=4.5, line cap=butt, dash pattern=on 22.8pt off 10.5pt] (54.8,302.9) -- (304.2,50.8);
 
-  %% 等价号 ~= （两条波浪短横）
-  \draw[line width=4.5, line cap=butt] (428,186) .. controls (436,181) and (442,189) .. (450,184);
-  \draw[line width=4.5, line cap=butt] (428,193) .. controls (436,188) and (442,196) .. (450,191);
+  %% 等价号 ~= （源墨：扁平粗体双波，宽 22，高 12，笔画 3.2）
+  \draw[line width=3.2, line cap=butt]
+    (429,185.5) .. controls (431.5,184.2) and (436.5,184.0) .. (440,185.5)
+    .. controls (442.5,186.6) and (446,187.2) .. (450,184.6)
+    (429,192.5) .. controls (431.5,191.2) and (436.5,191.0) .. (440,192.5)
+    .. controls (442.5,193.6) and (446,194.2) .. (450,191.6);
 
-  %% 圆盘轮廓
-  \draw[line width=4.5] (683,182) circle (122.5);
-  \draw[line width=4.5] (978,183) circle (123.2);
+  %% 圆盘轮廓（源墨拟合）
+  \draw[line width=4.5] (684.1,183.7) ellipse [x radius=121.8, y radius=124.5];
+  \draw[line width=4.5] (978.74,184.12) ellipse [x radius=122.97, y radius=124.61];
 
   %% 透镜孔轮廓（尖点在圆上，圆帽在另一端）
-  \draw[line width=4.5] (697,207) arc[start angle=90, end angle=270, radius=22.5]
-    .. controls (725,157) and (775,166) .. (805,182)
-    .. controls (775,198) and (735,210) .. (697,207);
-  \draw[line width=4.5] (964,164) arc[start angle=-90, end angle=90, radius=21.5]
-    .. controls (930,212) and (888,201) .. (855,183)
-    .. controls (890,164) and (930,157) .. (964,164);
+  \draw[line width=4.5] (805.4,183.6) .. controls (751.2,150.3) and (674.7,155.2) .. (672.7,183.8) .. controls (670.0,220.4) and (757.9,215.2) .. (805.4,183.6);
+  \draw[line width=4.5] (856.3,184.5) .. controls (910.7,151.3) and (987.2,156.2) .. (989.1,184.9) .. controls (991.5,221.5) and (903.7,216.2) .. (856.3,184.5);
 
   %% 实心点（圆与透镜尖点）
-  \fill (560.5,182) circle[radius=6.5];
-  \fill (805,182) circle[radius=6.5];
-  \fill (855,183) circle[radius=6.5];
-  \fill (1101,183) circle[radius=6.5];
+  \fill (562.0,184.5) circle[radius=6.8];
+  \fill (805.9,184.3) circle[radius=6.8];
+  \fill (855.2,184.7) circle[radius=6.8];
+  \fill (1099.4,184.7) circle[radius=6.8];
 
-  %% 实心箭头三角（尖端沿路径前进方向）
-  \fill (206,303.5) -- (194,309.5) -- (194,297.5) -- cycle;
-  \fill (304,152) -- (310,164) -- (298,164) -- cycle;
-  \fill (120,48) -- (132,42) -- (132,54) -- cycle;
-  \fill (54,188) -- (48,176) -- (60,176) -- cycle;
-  \fill (191,167) -- (184.8,181.9) -- (176.2,173.5) -- cycle;
-  \fill (633.2,70.3) -- (623.7,81.1) -- (618.9,70.1) -- cycle;
-  \fill (724.9,297.3) -- (735.1,287.2) -- (739.2,298.5) -- cycle;
-  \fill (733,207.5) -- (745.2,200.7) -- (746.6,210.5) -- cycle;
-  \fill (995.9,61.0) -- (982.2,65.1) -- (983.9,53.2) -- cycle;
-  \fill (1018.2,299.4) -- (1028.5,289.5) -- (1032.5,300.8) -- cycle;
-  \fill (925,162) -- (937.4,155.7) -- (938.4,165.7) -- cycle;
+  %% 方形/对角线实心凹背箭头（dart；按源墨：L≈20-23,W≈14-15,浅凹口 2.5）
+  \fill (220.5,304.8) -- (194.7,296.5) -- (199.0,304.7) -- (194.2,312.7) -- cycle;   % ref A2
+  \fill (305.0,139.2) -- (312.7,165.6) -- (304.9,161.1) -- (297.1,165.8) -- cycle;   % ref A4
+  \fill (106.0,50.1) -- (131.9,41.6) -- (127.4,49.8) -- (132.2,57.8) -- cycle;  % ref A1
+  \fill (55.0,202.7) -- (47.7,176.1) -- (55.6,180.8) -- (63.5,176.1) -- cycle;   % ref A3
+  \fill (192.8,163.3) -- (180.5,187.8) -- (177.9,179.0) -- (168.9,176.9) -- cycle;  % ref A5
+  % 圆盘箭头保持原实心三角（方向/尺寸已与源一致）
+  \fill (609.6,88.9) -- (624.7,66.1) -- (626.3,75.1) -- (634.9,78.5) -- cycle;  % ref A6 rot -1.0
+  \fill (755.8,284.4) -- (729.5,290.6) -- (737.3,295.4) -- (737.1,304.7) -- cycle;   % ref A7
+  \fill (767.2,201.3) -- (740.2,200.1) -- (746.5,206.8) -- (743.9,215.7) -- cycle;   % ref A8
+  \fill (957.3,61.2) -- (982.8,51.8) -- (978.7,60.1) -- (983.7,67.9) -- cycle;  % ref A9
+  \fill (1043.5,289.0) -- (1016.8,294.0) -- (1024.5,299.1) -- (1023.9,308.4) -- cycle;   % ref A10
+  \fill (952.3,162.8) -- (926.6,154.2) -- (930.9,162.4) -- (926.0,170.3) -- cycle;   % ref A11
 
   %% 标签（一个标签 = 一个节点）
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (175,331.5) {$\textsf{\textbf{\textit{a}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (176,27) {$\textsf{\textbf{\textit{b}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (332,159.5) {$\textsf{\textbf{\textit{a}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (26,174) {$\textsf{\textbf{\textit{b}}}$};
-  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (190,192) {$\textsf{\textbf{\textit{c}}}$};
+  \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (192.5,208.0) {$\textsf{\textbf{\textit{c}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (683.5,35.5) {$\textsf{\textbf{\textit{a}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (683,330.5) {$\textsf{\textbf{\textit{a}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{31}{37}\selectfont] at (715,244.5) {$\textsf{\textbf{\textit{c}}}$};
+  \node[anchor=center, inner sep=8.0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (717.0,241.5) {$\textsf{\textbf{\textit{c}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (1002,37) {$\textsf{\textbf{\textit{b}}}$};
   \node[anchor=center, inner sep=0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (1002,333) {$\textsf{\textbf{\textit{b}}}$};
-  \node[anchor=center, inner sep=1.8pt, fill=white, font=\fontsize{31}{37}\selectfont] at (988,144) {$\textsf{\textbf{\textit{c}}}$};
+  \node[anchor=center, inner sep=8.0pt, fill=white, font=\fontsize{31}{37}\selectfont] at (985.0,143.0) {$\textsf{\textbf{\textit{c}}}$};
 
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1124,354);

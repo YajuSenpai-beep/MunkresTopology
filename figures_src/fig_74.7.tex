@@ -26,62 +26,73 @@
 
   % ── 标签（先放，白底）──
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (149,22) {\textsf{\textbf{\textit{c}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (27,147) {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (267,141.5) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (23,149.5) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (272,147.5) {\textsf{\textbf{\textit{a}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (129,284) {\textsf{\textbf{\textit{d}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (444.5,25) {\textsf{\textbf{\textit{e}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (364,135.5) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (569,135) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (431.5,282.5) {\textsf{\textbf{\textit{f}}}};
 
-  % ── 左方形排线（45°，间距 18.4）──
+  % ── 左方形排线（45°，源实测周期 18.44、相位 x+y≈201+18.44n）──
   \begin{scope}
-    \clip (48,48) rectangle (250,254);
-    \foreach \k in {-145.42,-126.68,...,250} {
-      \draw[line width=4.5pt] (\k,254) -- (\k+206,48);
+    \clip (47.3,48.2) -- (250.7,48.1) -- (250.2,254.9) -- (46.6,255.0) -- cycle;
+    \foreach \k in {-145.2,-126.76,...,260} {
+      \draw[line width=3.5pt] (\k,254) -- (\k+206,48);
     }
   \end{scope}
 
-  % ── 两个正方形 ──
-  \draw[line width=5.5pt] (48,48) rectangle (250,254);
-  \draw[line width=5.5pt] (342,47) rectangle (545,253);
+  % ── 两个正方形（2014 S1/S2 四边形，逐点取 2014 refcache）──
+  \draw[line width=5.5pt] (47.3,48.2) -- (250.7,48.1) -- (250.2,254.9) -- (46.6,255.0) -- cycle;
+  \draw[line width=5.5pt] (342.1,48.0) -- (545.2,47.9) -- (544.9,254.6) -- (341.7,254.8) -- cycle;
 
-  % ── 边箭头（实心三角，尖端沿边前进方向）──
-  \fill (155,41.5) -- (155,55.5) -- (171,48) -- cycle;      % topL →
-  \fill (147,247) -- (147,262.5) -- (175,254.5) -- cycle;   % botL →（canvas：底边 x147，尖端 x≈171,y254.5）
-  \fill (47,126) -- (40,139) -- (54,139) -- cycle;          % leftL ↑
-  \fill (249,116) -- (242,131) -- (256,131) -- cycle;       % rightL ↑
-  \fill (451,40.5) -- (451,54.5) -- (465,47) -- cycle;      % topR →
-  \fill (450,247) -- (450,261) -- (464,254) -- cycle;       % botR →
-  \fill (342,112) -- (335,125) -- (349,125) -- cycle;       % leftR ↑
-  \fill (545,117) -- (538,130) -- (552,130) -- cycle;       % rightR ↑
+  % ── 边箭头（2014 矢量 refcache A2/A1/A4/A3/A6/A5/A8/A7，4 点 stealth）──
+  \fill (181.42,48.08) -- (155.27,40.32) -- (159.80,48.30) -- (155.10,56.39) -- cycle; % topL →
+  \fill (173.42,255.04) -- (147.23,247.18) -- (151.79,255.27) -- (147.09,263.45) -- cycle; % botL →
+  \fill (47.06,113.48) -- (38.83,139.90) -- (46.82,135.40) -- (54.71,140.29) -- cycle; % leftL ↑
+  \fill (250.47,104.49) -- (258.16,131.05) -- (250.30,126.42) -- (242.35,131.18) -- cycle; % rightL ↑
+  \fill (476.04,47.89) -- (449.96,40.10) -- (454.45,48.12) -- (449.71,56.23) -- cycle; % topR →
+  \fill (475.46,254.73) -- (449.27,246.93) -- (453.87,254.97) -- (449.24,263.12) -- cycle; % botR →
+  \fill (341.77,98.85) -- (349.50,125.40) -- (341.62,120.79) -- (333.69,125.56) -- cycle; % leftR ↑
+  \fill (544.70,104.38) -- (552.35,130.97) -- (544.50,126.33) -- (536.55,131.09) -- cycle; % rightR ↑
 
-  % ── 左圆环（带孔、排线）──
+  % ── 左圆环（带孔、排线）：2014 S4 顶后弧 + S5 闭合前壁 + C6 孔弧 ──
+  % 顶面排线 clip = S4 后弧 + S5 前缘（反向）
   \begin{scope}
-    \clip (750,110) arc[start angle=180, end angle=360, x radius=70, y radius=26]
-          -- (890,145) arc[start angle=0, end angle=180, x radius=70, y radius=18] -- cycle;
+    \clip (751.8,105.7) .. controls (789.7,78.1) and (859.8,83.1) .. (889.7,104.9)
+          -- (889.4,106.8) .. controls (855.8,131.0) and (780.0,129.7) .. (752.4,107.6) -- cycle;
+    \foreach \k in {698,716.5,735,753.5,772,790.5,809,827.5,846} {
+      \draw[line width=3.5pt] (\k,170) -- (\k+100,70);
+    }
+  \end{scope}
+  % 前壁排线 clip = S5 闭合前壁
+  \begin{scope}
+    \clip (752.4,107.6) -- (752.2,149.2) .. controls (791.4,166.7) and (856.1,167.1) .. (889.2,143.9)
+          -- (889.4,106.8) .. controls (855.8,131.0) and (780.0,129.7) .. (752.4,107.6) -- cycle;
     \foreach \k in {711,729.5,748,766.5,785,803.5,822,840.5,859,877.5} {
-      \draw[line width=4.5pt] (\k,170) -- (\k+100,70);
+      \draw[line width=3.5pt] (\k,170) -- (\k+100,70);
     }
   \end{scope}
-  \draw[line width=5.5pt] (820,110) ellipse [x radius=70, y radius=26];
-  \draw[line width=5.5pt] (750,110) -- (750,145) arc[start angle=180, end angle=0, x radius=70, y radius=18] -- (890,110);
-  \draw[line width=5.5pt] (750,110) arc[start angle=180, end angle=0, x radius=70, y radius=12];
-  \fill[white] (822,112) ellipse [x radius=30, y radius=6];
-  \draw[line width=4.5pt] (822,112) ellipse [x radius=30, y radius=6];
+  % 孔洞白底（C6 孔弧 + 前缘子段，盖住顶面排线）
+  \fill[white] (789.6,122.0) (794.8,119.4) (800.3,117.5) (806.0,116.2) (811.8,115.4) (817.6,115.0) (823.5,115.0) (829.3,115.3) (835.1,116.0) (840.8,117.1) (846.4,118.8) (851.7,121.2) -- (851.7,121.5) (845.5,122.6) (839.3,123.4) (833.1,124.0) (826.9,124.4) (820.7,124.6) (814.4,124.5) (808.2,124.2) (802.0,123.8) (795.8,123.0) (789.6,122.1) -- cycle;
+  % 顶后弧 + 闭合前壁 + 孔弧描边（2014 矢量原 cubic）
+  \draw[line width=5.0pt] (751.8,105.7) .. controls (789.7,78.1) and (859.8,83.1) .. (889.7,104.9);
+  \draw[line width=5.0pt] (752.4,107.6) -- (752.2,149.2) .. controls (791.4,166.7) and (856.1,167.1) .. (889.2,143.9)
+        -- (889.4,106.8) .. controls (855.8,131.0) and (780.0,129.7) .. (752.4,107.6);
+  \draw[line width=4.2pt] (789.6,122.0) .. controls (806.2,111.9) and (838.5,113.5) .. (851.7,121.2);
 
-  % ── 右圆环（同一形体，不排线）──
-  \draw[line width=5.5pt] (1046,111) ellipse [x radius=70, y radius=26];
-  \draw[line width=5.5pt] (976,111) -- (976,143) arc[start angle=180, end angle=0, x radius=70, y radius=18] -- (1116,111);
-  \draw[line width=5.5pt] (976,111) arc[start angle=180, end angle=0, x radius=70, y radius=12];
-  \fill[white] (1046.85,118.7) ellipse [x radius=22, y radius=5.4];
-  \draw[line width=4.5pt] (1046.85,118.7) ellipse [x radius=22, y radius=5.4];
+  % ── 右圆环（同一形体，不排线）：2014 S3 顶后弧 + 闭合前壁 + C3 孔弧 ──
+  \fill[white] (1015.4,121.2) (1020.6,118.6) (1026.2,116.7) (1031.8,115.4) (1037.6,114.6) (1043.4,114.2) (1049.3,114.2) (1055.1,114.5) (1060.9,115.2) (1066.6,116.4) (1072.2,118.1) (1077.5,120.5) -- (1077.5,120.9) (1071.3,121.9) (1065.1,122.7) (1058.9,123.3) (1052.7,123.6) (1046.5,123.8) (1040.2,123.7) (1034.0,123.4) (1027.8,122.9) (1021.6,122.2) (1015.4,121.2) -- cycle;
+  \draw[line width=5.0pt] (977.6,104.8) .. controls (1015.6,77.3) and (1085.8,82.4) .. (1115.7,104.2);
+  \draw[line width=5.0pt] (978.2,106.7) -- (978.0,148.3) .. controls (1017.2,165.9) and (1082.0,166.4) .. (1115.1,143.2)
+        -- (1115.3,106.2) .. controls (1081.7,130.3) and (1005.8,128.8) .. (978.2,106.7);
+  \draw[line width=4.2pt] (1015.4,121.2) .. controls (1032.1,111.1) and (1064.3,112.7) .. (1077.5,120.5);
 
-  % ── ≈（两段波浪，一个视觉元素）──
-  \draw[line width=3.5pt] (642,133) .. controls (647,129) and (652,129) .. (653.5,133)
-        .. controls (657,137) and (661,137) .. (663,133);
-  \draw[line width=3.5pt] (642,140) .. controls (647,136) and (652,136) .. (653.5,140)
-        .. controls (657,144) and (661,144) .. (663,140);
+  % ── ≈（两段平缓细波浪，平头；源高约 11px）──
+  \draw[line width=2.8pt, line cap=butt] (642,133.3) .. controls (647,131.5) and (651,131.5) .. (653,132.5)
+        .. controls (655,133.8) and (659,133.8) .. (663,132.2);
+  \draw[line width=2.8pt, line cap=butt] (642,140.3) .. controls (647,138.5) and (651,138.5) .. (653,139.5)
+        .. controls (655,140.8) and (659,140.8) .. (663,139.2);
 
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1135,304);

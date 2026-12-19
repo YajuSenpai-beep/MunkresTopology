@@ -25,95 +25,38 @@
   % solid_path_count 3
   % dashed_arrow_count 3
 
-  %% ════ 左 E：三条道路 ════
-  % γ：e0 -> 下弧 -> 右尖 -> 上弧 -> e1
-  % 下弧按 canvas 骨架重追（2026-12-10），6 段 cubic 拆 2 条 draw，残差 ≤1.2px
-  \draw (136,491) .. controls (158.2,489.7) and (179.5,488.1) .. (200.1,483.0)
-        .. controls (220.2,480.2) and (238.4,472.7) .. (255.1,460.9)
-        .. controls (267.1,451.6) and (281.4,440.3) .. (284.0,425.1);
-  \draw (284.0,425.1) .. controls (285.7,420.6) and (284.1,412.3) .. (285.2,410.0)
-        .. controls (284.0,407.2) and (280.7,399.1) .. (281.0,397.0)
-        .. controls (276.9,396.9) and (275.0,392.1) .. (276.0,389.0);
-  \draw (143,345) .. controls (196,349) and (263,356) .. (276,389);
-  % δ：e0 -> 内部斜线 + 上方箭头段 -> 小卷 -> 上弧 -> e2
-  % 内斜线源为轻微内凹，3 段 cubic（残差 ≤0.3px）
-  \draw (238,386) .. controls (229.5,398.4) and (221.4,411.5) .. (208.5,420.0)
-        .. controls (193.7,428.7) and (180.2,439.2) .. (167.0,450.0)
-        .. controls (154.5,459.6) and (146.0,472.7) .. (138.0,486.0);
-  \draw (255,351) .. controls (266,335) and (280,312) .. (286,288);
-  \draw (283,236) .. controls (294,250) and (293,275) .. (286,288);
-  % 上弧按 canvas 骨架重追（2026-12-10），3 段 cubic，残差 ≤1.0px
-  \draw (140,198) .. controls (164.3,180.2) and (188.3,167.3) .. (216,161)
-        .. controls (243.6,156.5) and (270.3,165.5) .. (287,190)
-        .. controls (288.9,202.5) and (289.1,216.0) .. (283,227.5);
-  \draw (272,231.5) circle (11.7);
-  % h∘δ：e1 -> 内部斜线 + 右侧箭头段 -> 小卷 -> 顶弧 -> e3
-  % 内斜线源为轻微外拱，3 段 cubic（残差 ≤1.5px）
-  \draw (143,345) .. controls (148,336) and (160,320) .. (174.5,300)
-        .. controls (190.0,283.2) and (206.4,267.2) .. (221.5,250.0)
-        .. controls (236.3,230.7) and (254.6,211.9) .. (261,188);
-  \draw (279.5,80.5) -- (283,130) -- (275,160);
-  \draw (279.8,74) .. controls (292,20) and (195,0) .. (136,64);
-  \draw (266.5,76.5) circle (13.5);
+  %% ════ 左 E：三条道路（2014 矢量 S2：3 子路径一条命令，含 δ/h∘δ 的泪滴卷）════
+  \draw (262.69,186.5) .. controls (258.18,208.59) and (232.12,235.3) .. (215.04,257.41) .. controls (197.96,279.51) and (150.35,319.16) .. (143.12,345.84) .. controls (170.03,344.86) and (254.44,352.02) .. (280.4,395.21) .. controls (301.94,431.02) and (265.06,460.47) .. (230.01,475.22) .. controls (194.95,489.98) and (138.38,491.01) .. (138.38,491.01);
+  \draw (138.38,491.01) .. controls (145.6,461.62) and (181.55,437.66) .. (199.52,426.6) .. controls (217.5,415.54) and (233.69,396.21) .. (239.09,383.33);
+  \draw (255.85,351.6) .. controls (259.4,339.18) and (300.27,283.95) .. (294.02,251.77) .. controls (287.77,219.59) and (265.34,217.78) .. (260.84,228.82) .. controls (256.33,239.87) and (267.99,248.13) .. (277.87,240.75) .. controls (287.76,233.38) and (298.56,207.62) .. (285.12,188.32) .. controls (272.59,170.31) and (233.23,129.5) .. (139.94,198.67);
+  \draw (275.3,155.21) .. controls (286.1,134.97) and (294.67,85.58) .. (272.77,70.59) .. controls (259.35,61.4) and (251.83,71.54) .. (252.16,77.04) .. controls (253.02,91.76) and (287.04,104.61) .. (282.63,64.14) .. controls (278.24,23.68) and (234.44,12.66) .. (207.59,22.8) .. controls (180.76,32.95) and (151.23,50.47) .. (136.89,63.37);
 
-  %% ════ 左 E：虚线覆盖变换 ════
-  % 三条虚线统一按源墨程 on 23 / off 9.5、butt 帽（round 帽会吃掉空长）；相位各自保留
-  % k 按源 dash 中心重拟合；划长/间隔按源实测 23/9.5，相位 20.9（源 dash 起点漂移 ±3px）
-  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt, dash phase=20.9pt]
-        (136,491) .. controls (76.5,487.0) and (53.1,432.9) .. (47,380)
-        .. controls (50.2,340.2) and (63.9,259.4) .. (110,224);
-  % h_low：位置按源 dash 中心重拟合，相位 29.5（法向投影 rms 0.4px）
-  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt, dash phase=29.5pt]
-        (136,491) .. controls (101.8,478.9) and (97.3,435.8) .. (102,405)
-        .. controls (103,392) and (108,384) .. (118,378);
-  % h_up：路径按源 dash 中心重拟合（原贝塞尔下段外拱 3–7.5px），改用 51 点 plot 折线；
-  % 划长/间隔按源 23/9.5，相位 0（源无规则相位）
-  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt]
-        plot[] coordinates {
-      (140.00,198.00) (137.92,196.98) (135.82,196.08) (133.70,195.24) (131.58,194.43) (129.46,193.58)
-      (127.37,192.65) (125.30,191.57) (123.28,190.31) (121.31,188.80) (119.40,187.00) (117.50,184.89)
-      (115.57,182.51) (113.64,179.90) (111.73,177.11) (109.88,174.17) (108.12,171.13) (106.48,168.02)
-      (105.00,164.89) (103.69,161.77) (102.60,158.70) (101.70,155.62) (100.94,152.46) (100.33,149.22)
-      (99.87,145.94) (99.54,142.63) (99.35,139.32) (99.29,136.03) (99.36,132.78) (99.57,129.60)
-      (99.90,126.50) (100.46,123.38) (101.31,120.15) (102.39,116.88) (103.62,113.63) (104.94,110.44)
-      (106.28,107.39) (107.57,104.54) (108.75,101.93) (109.75,99.63) (110.50,97.70) (111.02,96.19)
-      (111.38,95.08) (111.62,94.29) (111.76,93.76) (111.82,93.41) (111.84,93.17) (111.84,92.98)
-      (111.85,92.77) (111.89,92.47) (112.00,92.00)};
+  %% ════ 左 E：虚线覆盖变换（2014 矢量 S3/S4/S5；相位按源首缺口重标）════
+  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt, dash phase=-1.9]
+        (121.31,497.48) .. controls (84.54,491.14) and (56.3,438.55) .. (50.73,388.36) .. controls (44.65,333.21) and (69.06,263.24) .. (108.54,224.5);
+  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt, dash phase=-1.6]
+        (132.09,491.95) .. controls (107.89,476.4) and (84.66,434.21) .. (115.96,375.57);
+  \draw[dashed, line cap=round, dash pattern=on 18pt off 14.5pt, dash phase=-2.1]
+        (128.33,193.17) .. controls (106.01,185.85) and (86.59,134.34) .. (111.76,94.71);
 
-  %% ════ 右 B：8 字形 ════
-  % β 外弧 + 上弧 + 小卷 + curl 下续段
-  \draw (646,521) .. controls (622,480) and (628,420) .. (638,378);
-  % β 上弧按 canvas 骨架重追（2026-12-10），4 段 cubic 拆 2 条 draw，残差 ≤1.4px
-  \draw (639,378) .. controls (646.7,336.2) and (662.6,292.2) .. (700.1,265.9)
-        .. controls (712.7,257.2) and (726.5,250.0) .. (741.7,248.0);
-  \draw (741.7,248.0) .. controls (769.7,243.8) and (790.6,271.1) .. (788.0,296.0)
-        .. controls (794.6,314.0) and (783.8,339.1) .. (764.0,344.0);
-  \draw (754,342.5) circle (10.4);
-  % β curl 下续段
-  \draw (762,351) .. controls (766,358) and (765,369) .. (761,380);
-  % α 上弧按 canvas 骨架重追（2026-12-10）：6 段 cubic 拆 2 条 draw，残差 ≤1.2px
-  \draw (646,521) .. controls (659.4,486.8) and (671.4,450.8) .. (697.5,425.5)
-        .. controls (717.0,407.2) and (740.1,392.7) .. (767.7,394.0)
-        .. controls (785.3,391.8) and (802.8,402.7) .. (808.4,419.4);
-  \draw (808.4,419.4) .. controls (813.1,428.9) and (812.2,441.0) .. (810.0,452.0)
-        .. controls (808.4,459.1) and (806.1,465.9) .. (802.0,472.0)
-        .. controls (797.3,477.0) and (792.9,488.1) .. (788.0,483.0);
-  \draw (645,523) .. controls (700,527) and (765,518) .. (790,484);
-  \draw (645,523) -- (741,425);
+  %% ════ 右 B：8 字形（2014 矢量 S6：β 含卷 / α 闭合轮廓 / α 内斜线）════
+  \draw (760.5,382.2) .. controls (773.0,365.81) and (765.6,349.25) .. (762.05,340.97) .. controls (757.71,330.89) and (746.9,329.93) .. (745.02,338.19) .. controls (742.29,350.13) and (756.6,360.27) .. (771.89,344.67) .. controls (794.94,321.15) and (794.44,303.34) .. (786.46,276.67) .. controls (778.45,250) and (742.31,230.3) .. (688.62,275.6) .. controls (641.85,315.09) and (613.74,445.6) .. (643.07,524.65)
+        (645.76,523.73) .. controls (697.7,521.97) and (760.34,513.81) .. (791.79,485.38) .. controls (823.23,456.94) and (819.98,402.69) .. (780.64,395.25) .. controls (745.25,388.58) and (716.1,408.02) .. (693.61,430.05) .. controls (671.12,452.08) and (645.76,523.73) .. (645.76,523.73) -- cycle
+        (742.91,423.69) .. controls (723.98,453.07) and (661.03,513.64) .. (645.76,523.73);
 
   %% ════ 映射箭头 p ════
-  \draw (447,298) -- (546,353);
+  \draw[line width=3.6pt] (447,297.5) -- (553,356.5);
 
-  %% ════ 实心箭头头（显式三角）════
-  \fill (263,377) -- (280.2,383.4) -- (270.8,393.6) -- cycle;      % γ
-  \fill (289,271) -- (294.3,288.6) -- (280.3,287.2) -- cycle;      % δ
-  \fill (282,114) -- (288.1,131.4) -- (274.1,130.6) -- cycle;      % h∘δ
-  \fill (122,210) -- (111,233) -- (99,222) -- cycle;      % k（源尖端位置按 canvas 重定位）
-  \fill (126,364) -- (123.6,382.4) -- (111.8,374.8) -- cycle;      % h lower
-  \fill (124,76) -- (117.6,96.2) -- (106.4,87.8) -- cycle;         % h upper
-  \fill (800,471) -- (794.5,488.6) -- (783.7,479.6) -- cycle;      % α
-  \fill (789,280) -- (798,297) -- (783,297) -- cycle;      % β（源实心核下移约 8px）
-  \fill (560,360) -- (541.7,357.8) -- (548.5,345.6) -- cycle;      % p
+  %% ════ 实心箭头头（按源墨轮廓显式多边形）════
+  \fill (267.3,381.5) -- (285.5,389.0) -- (277.9,392.3) -- (274.5,399.8) -- cycle;      % gamma
+  \fill (292.66,270.78) -- (279.85,289.52) -- (287.84,289.32) -- (294.75,293.38) -- cycle;      % delta（2000/2014 折中 L=21.35, W=15.4）
+  \fill (284.72,116.73) -- (276.06,132.25) -- (283.93,131.20) -- (291.54,136.17) -- cycle;      % hdelta（轴 273.0°，2000/2014 折中）
+  \fill (124.5,209.8) -- (98.0,222.3) -- (105.7,227.1) -- (109.8,235.2) -- cycle;      % k
+  \fill (127.70,356.75) -- (120.66,385.27) -- (115.16,377.21) -- (105.48,375.97) -- cycle;      % h lower
+  \fill (122.5,77.0) -- (100.0,96.3) -- (109.8,98.0) -- (115.5,106.5) -- cycle;      % h upper
+  \fill (803.5,470.5) -- (783.5,482.5) -- (791.4,484.9) -- (795.5,492.0) -- cycle;      % alpha
+  \fill (786.44,278.16) -- (783.95,300.69) -- (790.66,296.47) -- (798.56,297.31) -- cycle;      % beta（2014 A5 轴 257°, L21.4, W15.0）
+  \fill (562.78,362.52) -- (547.84,345.70) -- (545.73,352.76) -- (540.16,357.90) -- cycle;      % p
 
   %% ════ 底点 ════
   \fill (136,491) circle (6.8);
@@ -123,16 +66,16 @@
   \fill (645,523) circle (6.8);
 
   %% ════ 标签（一个标签 = 一个节点）════
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (157.8,94) {$\mbox{\textsf{\textbf{\textit{e}}}}_{\hspace*{-0.5pt}\raisebox{-4.0pt}{\text{\textsf{\textbf{3}}}}}$};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (157.2,227) {$\mbox{\textsf{\textbf{\textit{e}}}}_{\hspace*{-1.5pt}\raisebox{-3.5pt}{\text{\textsf{\textbf{2}}}}}$};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (154,378) {$\mbox{\textsf{\textbf{\textit{e}}}}_{\text{\textsf{\textbf{1}}}}$};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (144.8,524) {$\mbox{\textsf{\textbf{\textit{e}}}}_{\hspace*{-0.5pt}\raisebox{-4.0pt}{\text{\textsf{\textbf{0}}}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (157.8,93.2) {$\mbox{\textsf{\textbf{\textit{e}}}}_{\hspace*{-2.0pt}\raisebox{-5.5pt}{\text{\textsf{\textbf{\fontsize{22}{26}\selectfont 3}}}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (157.5,226.7) {$\mbox{\textsf{\textbf{\textit{e}}}}_{\hspace*{-2.0pt}\raisebox{-5.5pt}{\text{\textsf{\textbf{\fontsize{22}{26}\selectfont 2}}}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (154.5,377.8) {$\mbox{\textsf{\textbf{\textit{e}}}}_{\hspace*{-2.0pt}\raisebox{-5.0pt}{\text{\textsf{\textbf{\fontsize{22}{26}\selectfont 1}}}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (145.0,523.8) {$\mbox{\textsf{\textbf{\textit{e}}}}_{\hspace*{-2.0pt}\raisebox{-6.5pt}{\text{\textsf{\textbf{\fontsize{22}{26}\selectfont 0}}}}}$};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (74,129) {$\mbox{\textsf{\textbf{\textit{h}}}}$};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (83,403) {$\mbox{\textsf{\textbf{\textit{h}}}}$};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (28,330) {$\mbox{\textsf{\textbf{\textit{k}}}}$};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (333,126) {$\mbox{\textsf{\textbf{\textit{h}}}}\mbox{\mfallback\textbf{∘}}\mbox{\textsf{\textbf{\textit{δ}}}}$};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (315,295) {$\mbox{\textsf{\textbf{\textit{δ}}}}$};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (316,394) {$\mbox{\fr\textbf{\textit{γ}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (316,394) {$\mbox{\mfallback\textbf{γ}}$};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (511,301) {$\mbox{\textsf{\textbf{\textit{p}}}}$};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (833,461) {$\mbox{\textsf{\textbf{\textit{α}}}}$};
   \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (817,317) {$\mbox{\textsf{\textbf{\textit{β}}}}$};

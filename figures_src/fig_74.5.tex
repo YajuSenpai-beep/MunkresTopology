@@ -2,6 +2,9 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+% 2026-12-17 G6：p 用 Helvetica-Black 风格粗斜体（Swis721 Blk BT + 伪斜），
+% 源 2000 扫描 p 字碗白孔仅 20px²；原 TeX Gyre Heros BoldItalic 白孔 60px² 被 precheck 判 new hole
+\newfontfamily\swisblk{Swis721 Blk BT}[Path=C:/Windows/Fonts/,Extension=.ttf,UprightFont={Swis721 Blk BT Black}]
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -23,37 +26,45 @@
   % arrow ci_b_left from=- to=- solid
   % arrow ci_b_right from=- to=- solid
 
-  % ── 左：正方形边界（一条闭合命令）──
-  \draw[line width=5.0, line join=miter] (54,43) -- (305,43) -- (305,298) -- (54,298) -- cycle;
+  % ── 左：正方形边界（一条闭合命令；源墨拟合 54.2..305.5 × 43.5..298.8）──
+  \draw[line width=5.0, line join=miter] (54.2,43.5) -- (305.5,43.5) -- (305.5,298.8) -- (54.2,298.8) -- cycle;
 
   % ── 右：圆（解析圆）──
   \draw[line width=5.0] (728.4,175.3) circle (122.6);
 
-  % ── 圆上四个实心点 ──
-  \fill (630,101) circle (5.4);
-  \fill (804,79) circle (5.4);
-  \fill (648,268) circle (5.4);
-  \fill (831,242) circle (5.4);
+  % ── 圆上四个实心点（源墨径向实测 r≈6.4）──
+  \fill (632.7,101.4) circle (6.4);
+  \fill (803.9,78.5) circle (6.4);
+  \fill (648.3,269.3) circle (6.4);
+  \fill (830.0,242.5) circle (6.4);
 
-  % ── 左方框上的四个实心箭头（逆时针）──
-  \fill (121,43) -- (138.5,35.5) -- (138.5,50.5) -- cycle;
-  \fill (200,298) -- (182.5,290.5) -- (182.5,305.5) -- cycle;
-  \fill (54,162) -- (46.5,144.5) -- (61.5,144.5) -- cycle;
-  \fill (305,138) -- (297.5,155.5) -- (312.5,155.5) -- cycle;
+  % ── 左方框上的四个实心箭头（逆时针；实心凹背 dart，按源墨量）──
+  % 2026-12-17 G6：8 支箭头按 src_hi 剖面与 2014 矢量 stealth（L=26.0-26.6, W=15.7-16.1）重定：
+  %   L=21.4-22.5（ref L ratio≥0.80 且 src/ren L≈0.92-1.00）、W=15.0-16.6（src/ren W≈0.98-1.01）、notch 3.2；
+  %   A03 轴 92.1°消 dir_diff 2.1°；A01/A03/A05/A07/A08 基中点移到载体/圆上（offset 1.0-1.9→≤0.7），
+  %   A06/A07/A08 L 加大消 ref_size 0.74/0.63/0.74；A02 W 15.0、A04 轴 271.2°+tip 305.5 保 ok；audit 0 FAIL/0 WARN。
+  \fill (114.00,43.40) -- (135.28,34.84) -- (132.29,42.92) -- (135.70,50.83) -- cycle;
+  \fill (209.80,298.60) -- (187.60,306.10) -- (190.80,298.60) -- (187.60,291.10) -- cycle;
+  \fill (53.61,168.89) -- (46.41,147.01) -- (54.28,150.50) -- (62.39,147.59) -- cycle;
+  \fill (305.50,128.00) -- (312.63,150.65) -- (305.10,147.30) -- (297.43,150.34) -- cycle;
 
-  % ── 圆上的四个实心箭头（逆时针）──
-  \fill (687,57) -- (700.9,44.6) -- (705.5,58.9) -- cycle;
-  \fill (610,200) -- (599.7,184.6) -- (614.4,182.0) -- cycle;
-  \fill (776,290) -- (763.1,303.3) -- (757.4,289.4) -- cycle;
-  \fill (839,127) -- (851.9,140.4) -- (837.8,145.6) -- cycle;
+  % ── 圆上的四个实心箭头（逆时针；沿圆切向，实心凹背 dart）──
+  \fill (680.03,62.28) -- (698.19,47.27) -- (697.87,56.05) -- (703.59,62.71) -- cycle;
+  \fill (610.96,204.92) -- (599.54,185.33) -- (607.51,187.05) -- (614.26,182.49) -- cycle;
+  \fill (784.24,284.45) -- (768.53,300.53) -- (768.07,291.65) -- (761.77,285.37) -- cycle;
+  \fill (837.61,120.50) -- (853.13,137.34) -- (844.37,137.40) -- (837.99,143.40) -- cycle;
 
-  % ── 两个同胚符号（各一条命令，双笔画）──
-  \draw[line width=3.4, line cap=butt]
-    (430,155) .. controls (437,151) and (445,159) .. (452,155)
-    (430,163) .. controls (437,159) and (445,167) .. (452,163);
-  \draw[line width=3.4, line cap=butt]
-    (941,156) .. controls (947,153) and (955,160) .. (961,156)
-    (941,164) .. controls (947,161) and (955,168) .. (961,164);
+  % ── 两个同胚符号（按源墨：扁平粗体双波，宽 22/21，笔画 3.0，单波幅约 1.5px）──
+  \draw[line width=3.0, line cap=butt]
+    (430,156.0) .. controls (433.5,154.6) and (437.5,154.2) .. (441,155.7)
+    .. controls (443.5,156.7) and (447.5,157.3) .. (451,154.8)
+    (430,162.6) .. controls (433.5,161.2) and (437.5,160.8) .. (441,162.3)
+    .. controls (443.5,163.3) and (447.5,163.9) .. (451,161.4);
+  \draw[line width=3.0, line cap=butt]
+    (941,155.8) .. controls (944.5,153.8) and (948,154.2) .. (951.5,156.0)
+    .. controls (954.5,157.6) and (958,157.2) .. (961,154.6)
+    (941,163.4) .. controls (944.5,161.4) and (948,161.8) .. (951.5,163.6)
+    .. controls (954.5,165.2) and (958,164.8) .. (961,162.2);
 
   % ── 标签 ──
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont] at (172,22) {\textsf{\textbf{\textit{a}}}};
@@ -64,7 +75,12 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont] at (752,327) {\textsf{\textbf{\textit{a}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (583,206) {\textsf{\textbf{\textit{b}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{38}\selectfont] at (871,141) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1009,151) {\textsf{\textbf{\textit{p}}}\raisebox{5pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{2}}}};
+  % p² 标签（保留小写 p；2026-12-17 G6）：原 \textsf{\textbf{\textit{p}}} 31pt 字碗白孔 60px²，
+  %   源 2000 扫描 p 白孔仅 20px²、2014 为 Helvetica-BoldOblique 8pt（白孔 41px² 于 canvas 尺度），
+  %   precheck_extra 将渲染新白孔 60px 判 WARN/legacy FAIL。改用 Swis721 Blk BT（Helvetica Black 风）+ xslant 0.22，
+  %   28pt：p bbox 20x21、白孔 28px²(<30)，位置对齐源 p (990-1009,144-164)；2 仍为 21pt 粗体直立。
+  \node[anchor=center,inner sep=0pt,fill=white,transform shape,xslant=0.22] at (1000.5,154.5) {\swisblk\fontsize{28.0}{34.0}\selectfont p};
+  \node[anchor=center,inner sep=0pt,fill=white] at (1019.0,146.0) {\fontsize{21.0}{25.0}\selectfont\textsf{\textbf{2}}};
 
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1040,349);
