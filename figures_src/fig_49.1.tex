@@ -57,9 +57,12 @@
   \draw[line width=4.5pt] (179.85,36) -- (272,339.9);
 
   % ===== dashed verticals =====
-  \draw[line width=4.5pt, dash pattern=on 26pt off 9pt, line cap=butt] (131,71.9) -- (131,403.5);
-  \draw[line width=4.5pt, dash pattern=on 26pt off 9pt, line cap=butt] (190,77.5) -- (190,403.5);
-  \draw[line width=4.5pt, dash pattern=on 26pt off 9pt, line cap=butt] (249,272) -- (249,403.5);
+  % 2026-12-20：用户口径虚线圆帽；w=4.5 补偿 on'=26−4.5=21.5 / off'=9+4.5=13.5、phase'=0−2.25=−2.25，取等价正相位 35−2.25=32.75
+  %   （周期 35 不变）。前两条末端落在 on 段内部 → 末端沿切向内缩 r=2.25（y 403.5→401.25）；
+  %   第三条 L=131.5 在旧 on 段结束(131)之后 0.5pt，无截断，末端不动。
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 21.5pt off 13.5pt, dash phase=32.75pt] (131,71.9) -- (131,401.25);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 21.5pt off 13.5pt, dash phase=32.75pt] (190,77.5) -- (190,401.25);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 21.5pt off 13.5pt, dash phase=32.75pt] (249,272) -- (249,403.5);
 
   % ===== ticks =====
   \draw[line width=5pt] (43.5,43) -- (62,43);

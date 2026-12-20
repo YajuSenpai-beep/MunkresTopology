@@ -24,14 +24,18 @@
   \draw[line width=4.5pt] (780.9,227.2) -- (659.8,441.2);
   \draw[line width=4.5pt] (255.1,67.2) -- (466.3,442.1);  % L a1-a4 (alpha)
   %% 虚线（教材源实测 on≈23.5 off≈11.0; 端点缩至圆环带内）
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (251.9,68.6) -- (251.5,176.4);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (257.6,321.8) -- (345.5,374.0);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (198.0,447.9) -- (464.0,447.8);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (156.4,228.1) -- (36.2,441.8);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (1088.2,444.6) -- (982.3,380.8);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (875.5,189.4) -- (875.2,311.1);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (808.3,447.3) -- (663.0,447.3);
-  \draw[line width=4.5pt, line cap=butt, dash pattern=on 21.6pt off 10.9pt, dash phase=6.4pt] (787.9,215.0) -- (873.3,66.8);
+  %% 2026-12-20 R3 圆帽统一：line cap=butt -> round；w=4.5pt，r=2.25pt；
+  %% on'=21.6-4.5=17.1，off'=10.9+4.5=15.4（周期 32.5 不变）。8 条路径起端均落在 on 段中间（phase=6.4），
+  %% 起端内缩 r=2.25pt、相位保持 6.4（划起点坐标 32.5k-6.4 不变）；止端在 on 段中间的第 1/2/3/8 条
+  %% 末端同样内缩 2.25pt，其余 4 条止于 off 段（不截断）不缩。可见划长/空长/位置与 butt 版一致。
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 17.1pt off 15.4pt, dash phase=6.4pt] (251.892,70.85) -- (251.508,174.15);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 17.1pt off 15.4pt, dash phase=6.4pt] (259.535,322.949) -- (343.565,372.851);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 17.1pt off 15.4pt, dash phase=6.4pt] (200.25,447.899) -- (461.75,447.801);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 17.1pt off 15.4pt, dash phase=6.4pt] (155.297,230.061) -- (36.2,441.8);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 17.1pt off 15.4pt, dash phase=6.4pt] (1086.273,443.439) -- (982.3,380.8);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 17.1pt off 15.4pt, dash phase=6.4pt] (875.494,191.65) -- (875.2,311.1);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 17.1pt off 15.4pt, dash phase=6.4pt] (806.05,447.3) -- (663.0,447.3);
+  \draw[line width=4.5pt, line cap=round, dash pattern=on 17.1pt off 15.4pt, dash phase=6.4pt] (789.023,213.051) -- (872.177,68.749);
   %% D1/D2 引线（2014 ref 三次曲线）
   \draw[line width=3.0pt] (128.0,514.5) .. controls (95.6,514.5) and (103.9,493.4) .. (104.0,473.2);
   \draw[line width=3.0pt] (1064.8,260.0) .. controls (1049.2,261.2) and (1030.0,263.5) .. (1025.2,266.0);

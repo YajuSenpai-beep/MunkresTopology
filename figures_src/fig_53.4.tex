@@ -10,6 +10,9 @@
 %   meridian ellipse:   42.16 and 21.73, rot -82.42
 % arrow head is a filled Triangle (explicit vertices, not a marker).
 % hidden meridian half: 5 dashes drawn with a dash pattern.
+% 2026-12-20: round caps; nominal pattern compensated on'=14-4.3=9.7pt,
+% off'=3+4.3=7.3pt (period 17pt unchanged) and each dash domain trimmed 2.15pt
+% (0.5*line width) inward at both ends so visible extent/gap/position stay as butt.
 \documentclass[border=0pt]{standalone}
 \usepackage{fontspec}
 \usepackage{tikz}
@@ -26,8 +29,8 @@
 \tikzset{
   torus/.style   = {draw=black, line width=4.3pt, line cap=round, line join=round},
   grid/.style    = {draw=black, line width=4.3pt, line cap=round},
-  merdash/.style = {draw=black, line width=4.3pt, line cap=butt,
-                    dash pattern=on 14pt off 3pt},
+  merdash/.style = {draw=black, line width=4.3pt, line cap=round,
+                    dash pattern=on 9.7pt off 7.3pt},
   labelfont/.style = {font=\sffamily\bfseries\fontsize{31}{31}\selectfont,
                       inner sep=0pt, anchor=base west, text=black},
 }
@@ -68,24 +71,29 @@
 % hidden right half: 5 dashes centred at t_img 25.5/54.7/74.0/103.9/131.0
 % (t_up = -t_img); each dash about 15 deg long, one on-segment per subpath.
 % domains are written out explicitly (no arithmetic inside the domain key).
+% Round-cap compensation: round caps extend 0.5*w=2.15pt past each stroke end, so
+% each domain is trimmed inward by 2.15pt of arc length at both ends (t_up values
+% solved numerically on the meridian ellipse); centres are unchanged. Each trimmed
+% subpath (2.71..6.48pt) is shorter than on'=9.7pt, so it renders as one round-capped
+% on-dash; dash phase stays 0. Visible on/gap/period/position match the butt version.
 \draw[merdash]
-  plot[domain=-33.0:-18.0, samples=21, variable=\t]
+  plot[domain=-28.686:-22.900, samples=21, variable=\t]
   ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
    {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
 \draw[merdash]
-  plot[domain=-62.2:-47.2, samples=21, variable=\t]
+  plot[domain=-58.979:-50.734, samples=21, variable=\t]
   ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
    {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
 \draw[merdash]
-  plot[domain=-81.5:-66.5, samples=21, variable=\t]
+  plot[domain=-78.545:-69.585, samples=21, variable=\t]
   ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
    {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
 \draw[merdash]
-  plot[domain=-111.4:-96.4, samples=21, variable=\t]
+  plot[domain=-108.345:-99.342, samples=21, variable=\t]
   ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
    {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
 \draw[merdash]
-  plot[domain=-138.5:-123.5, samples=21, variable=\t]
+  plot[domain=-134.765:-126.860, samples=21, variable=\t]
   ({781.48 + 42.16*cos(\t)*cos(82.42) - 21.73*sin(\t)*sin(82.42)},
    {227.92 + 42.16*cos(\t)*sin(82.42) + 21.73*sin(\t)*cos(82.42)});
 

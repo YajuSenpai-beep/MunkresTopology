@@ -37,25 +37,27 @@
   % chord_count 3
   % fan_ray_count 10
   % 2026-12-15 B1：弦延伸到两箭尖（源即如此，旧版两端各缩 ~25–30px 丢划）；butt 帽
-  \draw[line width=4pt,line cap=butt, dash pattern=on 22pt off 6.7pt] (114.5,56.4) -- (249.5,56.0);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 22pt off 6.8pt] (399.8,169.6) -- (701.3,150.5);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 22pt off 7.0pt] (217.2,427.4) -- (501.5,618.6);
+  % 2026-12-20 R2 统一 round（w=4）：每对 on'=on-4、off'=off+4（周期不变）、phase 0；每段路径起点沿直线内缩 r=2pt，且当旧末划触及路径末端时末端也内缩 2pt（圆帽外延回原可见区间）
+  \draw[line width=4pt,line cap=round, dash pattern=on 18pt off 10.7pt] (116.5,56.394) -- (247.5,56.006);
+  \draw[line width=4pt,line cap=round, dash pattern=on 18pt off 10.8pt] (401.796,169.474) -- (699.304,150.626);
+  \draw[line width=4pt,line cap=round, dash pattern=on 18pt off 11pt] (218.86,428.516) -- (501.5,618.6);
 
   % ════ 同伦虚线：x 处扇形射线 2 条（按源直线重拟合，相位/起止对齐源）════
-  \draw[line width=4pt,line cap=butt, dash pattern=on 23.5pt off 6.75pt] (255.6,169.9) -- (168.3,56.1);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 24.0pt off 7.25pt] (253.8,166.6) -- (209.8,56.1);
+  \draw[line width=4pt,line cap=round, dash pattern=on 19.5pt off 10.75pt] (254.383,168.313) -- (169.517,57.687);
+  \draw[line width=4pt,line cap=round, dash pattern=on 20pt off 11.25pt] (253.06,164.742) -- (209.8,56.1);
 
   % ════ 同伦虚线：y 处扇形射线 4 条（2026-12-19 O2：首/末两条按源可见 on/off 校正）════
-  \draw[line width=4pt,line cap=butt, dash pattern=on 23.2pt off 6.0pt] (538.2,208.0) -- (470.6,165.1);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 23.5pt off 8.0pt] (543.9,216.4) -- (630.0,155.0);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 24.0pt off 7.25pt] (549.9,208.4) -- (577.0,158.4);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 20.6pt off 7.2pt] (545.5,210.0) -- (533.6,161.1);
+  \draw[line width=4pt,line cap=round, dash pattern=on 19.2pt off 10pt] (536.511,206.928) -- (472.289,166.172);
+  \draw[line width=4pt,line cap=round, dash pattern=on 19.5pt off 12pt] (545.528,215.239) -- (628.372,156.161);
+  \draw[line width=4pt,line cap=round, dash pattern=on 20pt off 11.25pt] (550.853,206.642) -- (577.0,158.4);
+  \draw[line width=4pt,line cap=round, dash pattern=on 16.6pt off 11.2pt] (545.027,208.057) -- (533.6,161.1);
 
   % ════ 同伦虚线：z 处扇形射线 4 条（2026-12-19 O2：第二条按源可见空长 7.3-7.8 校正）════
-  \draw[line width=4pt,line cap=butt, dash pattern=on 22.0pt off 7.0pt] (460.2,454.1) -- (263.1,458.2);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 20.8pt off 7.6pt] (451.0,453.1) -- (325.6,500.3);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 22.0pt off 7.0pt] (449.2,458.9) -- (398.6,549.4);
-  \draw[line width=4pt,line cap=butt, dash pattern=on 21.5pt off 7.75pt] (454.4,466.9) -- (454.6,587.1);
+  \draw[line width=4pt,line cap=round, dash pattern=on 18pt off 11pt] (458.2,454.142) -- (263.1,458.2);
+  \draw[line width=4pt,line cap=round, dash pattern=on 16.8pt off 11.6pt] (449.128,453.805) -- (327.472,499.595);
+  \draw[line width=4pt,line cap=round, dash pattern=on 18pt off 11pt] (448.224,460.646) -- (399.576,547.654);
+  % 2026-12-20 R2：前 4 划按 on'=17.5/off'=11.75、phase 0、起点内缩 r=2；原末划残段仅 3.2pt<w=4（圆帽最小可见长=4pt），改为直径 4pt 圆点（划心 s=118.6 不变，可见 [116.6,120.6]）：第 5 个 on 起于 s=118.55（off 11.30）、路径末端内缩至 s=118.6；数组补尾 off 11.75 成偶数（PDF 解析一致，_style_lines 不误判 odd 数组）
+  \draw[line width=4pt,line cap=round, dash pattern=on 17.5pt off 11.75pt on 17.5pt off 11.75pt on 17.5pt off 11.75pt on 17.5pt off 11.30pt on 8.75pt off 11.75pt] (454.403,468.9) -- (454.597,585.5);
 
   % ════ 三个基点 ════
   \fill (255.1,168.4) circle (7.8);  % 2026-12-19 O2：按源/2014 ref 实测中心与半径

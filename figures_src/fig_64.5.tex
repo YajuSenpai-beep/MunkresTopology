@@ -35,7 +35,11 @@
   \draw[line width=5pt] (312,333) -- (567,483);
 
   % ---- 虚线弧 a2a4（落在 W 内）----
-  \draw[line width=5pt,line cap=butt,dashed,dash pattern=on 22pt off 10pt] (55,484) -- (567,483);
+  % 2026-12-20 R3 圆帽统一：line cap=butt -> round；w=5pt，r=2.5pt；
+  % on'=22-5=17，off'=10+5=15（周期 P=32 不变），phase'=0-2.5=-2.5pt，取正等价相位 P-2.5=29.5pt
+  % （PDF 相位 mod P 等价；实测 MuPDF 对负相位会在路径起点多画一个圆帽）。
+  % L=512=16P，起于 on 起点、止于末 off 段末（无端点截断），路径不动。
+  \draw[line width=5pt,line cap=round,dashed,dash pattern=on 17pt off 15pt,dash phase=29.5pt] (55,484) -- (567,483);
 
   % ---- 四个顶点实心圆 ----
   \fill (313,29) circle (10);

@@ -31,8 +31,11 @@
   \draw[line width=8.0] (314,354) -- (571,507);
 
   % ---- dashed theta edges a1a3 and a2a4 (2) ----
-  \draw[dashed, line cap=butt, dash pattern=on 23pt off 10pt, dash phase=3.5pt, line width=4.8] (313.6,54) -- (313.7,353);
-  \draw[dashed, line cap=butt, dash pattern=on 23pt off 10pt, dash phase=3.5pt, line width=4.8] (59,508.6) -- (565,507.6);
+  % 2026-12-20 R3 圆帽统一：line cap=butt -> round；w=4.8pt，r=2.4pt；
+  % on'=23-4.8=18.2，off'=10+4.8=14.8（周期 33 不变）；两路径起/止端均落在 on 段中间（phase=3.5），
+  % 故两端各沿切向内缩 r=2.4pt、相位保持 3.5（段起点坐标不变：内缩端圆帽外延到原端点，可见墨迹区间与 butt 版一致）。
+  \draw[dashed, line cap=round, dash pattern=on 18.2pt off 14.8pt, dash phase=3.5pt, line width=4.8] (313.601,56.4) -- (313.699,350.6);
+  \draw[dashed, line cap=round, dash pattern=on 18.2pt off 14.8pt, dash phase=3.5pt, line width=4.8] (61.4,508.595) -- (562.6,507.605);
 
   % ---- point markers a2, a4, x, y (4): 视觉空心环 = 矢量黑盘 r=10 + 白心孔 ----
   % 2026-12-17 G6（用户指出 65.3 有空心圆点，按用户意图对齐 验收/65.3/教材_65.3.png）：

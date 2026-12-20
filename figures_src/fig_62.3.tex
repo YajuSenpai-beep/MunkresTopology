@@ -77,13 +77,15 @@
 \draw[line width=3.5pt] (689.21,355.39) -- (726.39,318.21);
 % C 上部边界（源/2014 S7 虚线：单三次 (604.699,147.742) .. controls (651.69,130.615) and (744.375,103.759) .. (748.763,195.579)；
 % dash_raw [6 3 6 2.8 6 2.8] 0 -> canvas on 21.85/off 10.93/on21.85/off10.20/on21.85/off10.20，butt cap，phase 0；原 5 段短 squiggle 过短导致白通道串通）
-\draw[line width=4.2pt, line cap=butt, dash pattern=on 21.85pt off 10.93pt on 21.85pt off 10.20pt on 21.85pt off 10.20pt] (604.699,147.742) .. controls (651.69,130.615) and (744.375,103.759) .. (748.763,195.579);
+% 2026-12-20 R2 统一 round（w=4.2）：逐对 on'=on-4.2 / off'=off+4.2（周期 96.88 不变）、phase 0；起点沿三次内缩 r=2.1pt（de Casteljau t=0.013822，起点→(606.6734,147.0266)）；末划止 s=183.56 < L=185.708，末端不内缩
+\draw[line width=4.2pt, line cap=round, dash pattern=on 17.65pt off 15.13pt on 17.65pt off 14.40pt on 17.65pt off 14.40pt] (606.6734,147.0266) .. controls (654.2353,129.8953) and (744.4357,105.0281) .. (748.763,195.579);
 
 % 赤道虚线：按 2014 矢量参考 S5.1 单段三次 Bezier（p0=(478.69,202.23) c1=(570.40,283.02)
 % c2=(804.88,284.96) p3=(877.21,196.93)，len 428.4px；线宽 4.5pt，butt cap；dash on 6.0pt/off 2.5pt
 % -> canvas on 21.85/off 9.10，dash phase 0 与 2014 一致；单条连续命令避免分段重起相位）
-\draw[dashed,line width=4.5pt,line cap=butt,dash pattern=on 21.85pt off 9.10pt]
-    (478.69,202.23) .. controls (570.40,283.02) and (804.88,284.96) .. (877.21,196.93);
+% 2026-12-20 R2 统一 round（w=4.5）：on'=21.85-4.5=17.35、off'=9.10+4.5=13.60、phase 0；起点沿三次内缩 r=2.25pt（de Casteljau t=0.006120，起点→(480.3896,203.7043)）；末划止 s=424.2 < L=428.426，末端不内缩
+\draw[dashed,line width=4.5pt,line cap=round,dash pattern=on 17.35pt off 13.60pt]
+    (480.3896,203.7043) .. controls (573.2637,283.0404) and (805.3226,284.4213) .. (877.21,196.93);
 
 %% C 轮廓（一条连续命令）
 \draw \Cpath;

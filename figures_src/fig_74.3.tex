@@ -11,7 +11,8 @@
   %% square outline (one closed element)
   \draw (46.12,68.60) -- (297.36,68.60) -- (297.36,324.39) -- (46.12,324.39) -- cycle;
   %% dashed folding diagonal BL -> TR (measured on 23pt / off 10.3pt, butt cap)
-  \draw[dashed, line cap=butt, dash pattern=on 23pt off 10.3pt] (46.2,324.3) -- (297.3,69.0);
+  %% 2026-12-20 圆帽统一：line cap=round；w=5 → on'=18 / off'=15.3（周期 33.3 不变），phase'=P−r=30.8（=−2.5 mod 33.3，首划可见起点不变）
+  \draw[dashed, line cap=round, dash pattern=on 18pt off 15.3pt, dash phase=30.8pt] (46.2,324.3) -- (297.3,69.0);
 
   %% ── Panel 2: folded square (diamond / pillow) ──
   \draw (597.0,15.8) -- (458.5,185.6) -- (589.9,326.0) -- (720.9,181.4) -- cycle;
@@ -19,7 +20,8 @@
   \draw (597.0,15.8) .. controls (598.58,26.04) and (563.25,208.07) .. (566.69,230.35)
               .. controls (570.19,253.03) and (588.12,314.51) .. (589.9,326.0);
   %% dashed equator (2014 vector S4 shape: 4 cubics closed at diamond L/R vertices; dash on 21.85 off 10.9 phase 0.2)
-  \draw[dashed, line cap=butt, dash pattern=on 21.8pt off 10.7pt, dash phase=0.0pt]
+  %% 2026-12-20 圆帽统一：line cap=round；w=5 → on'=16.8 / off'=15.7（周期 32.5 不变），phase'=P−r=30.0（首划可见起点/末段截断位置不变；接缝两帽在 L 顶点相接）
+  \draw[dashed, line cap=round, dash pattern=on 16.8pt off 15.7pt, dash phase=30.0pt]
     (459.09,185.85) .. controls (489.62,154.21) and (541.14,145.66) .. (590.64,144.58)
     .. controls (685.56,142.50) and (719.47,182.40) .. (719.47,182.40)
     .. controls (693.70,219.59) and (629.27,225.79) .. (589.26,226.49)
@@ -31,7 +33,8 @@
   %% meridian N-pole dot -> lower silhouette (2014 vector S6 single cubic)
   \draw (996.56,77.54) .. controls (949.83,131.98) and (937.74,276.75) .. (990.02,314.14);
   %% dashed equator (2014 vector S5 ellipse: center 994.75,189.95 rx 121.0 ry 33.16; dash on 21.85 off 10.9 phase 20.1)
-  \draw[dashed, line cap=butt, dash pattern=on 21.8pt off 10.7pt, dash phase=20.8pt] (994.76,189.95) ellipse [x radius=120.99, y radius=33.16];
+  %% 2026-12-20 圆帽统一：line cap=round；w=5 → on'=16.8 / off'=15.7，phase'=phase−r=18.3（首段名义 1pt 残划落在球轮廓实线内，圆帽后为完整 gap，可见划位置不变）
+  \draw[dashed, line cap=round, dash pattern=on 16.8pt off 15.7pt, dash phase=18.3pt] (994.76,189.95) ellipse [x radius=120.99, y radius=33.16];
   %% north-pole dot
   \fill (997,77) circle (7.2);
 

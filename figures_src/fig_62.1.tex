@@ -37,8 +37,11 @@
   \draw[line width=3.2pt] (451,48.5) -- (451,317);
 
   % ── W x I 两条虚线边界 ──
-  \draw[line width=3.2pt, line cap=butt, dash pattern=on 22pt off 9.3pt, dash phase=29.8pt] (285.5,48.5) -- (285.5,316.5);
-  \draw[line width=3.2pt, line cap=butt, dash pattern=on 22pt off 9.3pt, dash phase=29.8pt] (480.5,48.5) -- (480.5,316.5);
+  % 2026-12-20：用户口径全库虚线两端必须 line cap=round；圆帽每端外延 w/2=1.6pt，按
+  %   on'=on−w=18.8pt、off'=off+w=12.5pt（周期 31.3pt 不变）、phase'=phase−w/2=28.2pt 补偿，
+  %   可见划长/空长/相位与 butt 版一致（下端端帽落在上下边界实线内，不可见）。
+  \draw[line width=3.2pt, line cap=round, dash pattern=on 18.8pt off 12.5pt, dash phase=28.2pt] (285.5,48.5) -- (285.5,316.5);
+  \draw[line width=3.2pt, line cap=round, dash pattern=on 18.8pt off 12.5pt, dash phase=28.2pt] (480.5,48.5) -- (480.5,316.5);
 
   % ── U 的边界（canvas 骨架重追，plot[smooth]；上端自由，下端落到底边）──
   \draw[line width=3.2pt] plot[smooth] coordinates {

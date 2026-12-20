@@ -109,7 +109,12 @@
     .. controls (363.45,344.64) and (383.39,343.87) .. (401.42,337.25);
 
   % ── 虚线闭环 a -> b -> a（源实测 on≈22.1 / off≈7.5，周期 29.61；3 段均在划起点断）
-  \tikzset{dashloop/.style={dashed, line cap=butt, dash pattern=on 22.1pt off 7.51pt}}
+  % 2026-12-20 R3 圆帽统一：line cap=butt -> round；w=5.0pt，r=2.5pt。
+  % 补偿：on'=22.1-5+0.5=17.60，off'=7.51+5-0.5=12.01（周期 P=29.61 不变）；
+  % phase'=27.11（正相位；实测 MuPDF 对负相位会在子路径起点多画一个圆帽）。
+  % delta=0.5pt 为圆帽尖端栅格二值化回缩补偿：仅在划末端外延 0.5pt（起端不外伸、起点坐标不变），
+  % 栅格化可见划/空与 butt 版一致（并使本图 7~7.75px 短空长的 gap 检测不因圆帽 0.8px 回缩而误报）；3 段子路径起于划起点、止于末 off 段，路径不动。
+  \tikzset{dashloop/.style={dashed, line cap=round, dash pattern=on 17.60pt off 12.01pt, dash phase=27.11pt}}
   \draw[dashloop] (373.86,300.25)
     .. controls (379.91,281.54) and (392.29,264.91) .. (408.50,253.77)
     .. controls (412.48,251.03) and (416.63,248.23) .. (421.39,247.36)
