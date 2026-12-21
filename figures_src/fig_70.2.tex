@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
@@ -33,33 +34,54 @@
   \draw[line width=5pt] (957.96,409.79) .. controls (963.96,398.77) and (981.91,393.89) .. (992.71,374.30) .. controls (1003.51,354.70) and (1006.50,345.28) .. (1004.78,317.94) .. controls (1003.62,299.55) and (1020.40,287.32) .. (1033.57,287.33);
 
   % ================= 右侧排线区（F(R_i)） =================
-  % hatch segments: fitted line family angle 134.24 / spacing 12.992, extent = source ink runs (pockets/halo gaps faithful)
-  \draw[line width=3.2pt] (997.5,369.2) -- (952.6,415.3);
-  \draw[line width=3.2pt] (1009.1,338.7) -- (939.7,410.0);
-  \draw[line width=3.2pt] (1006.4,322.8) -- (927.9,403.4);
-  \draw[line width=3.2pt] (1035.5,274.3) -- (909.7,403.5);
-  \draw[line width=3.2pt] (1032.4,258.8) -- (906.5,388.1);
-  \draw[line width=3.2pt] (1030.4,242.2) -- (896.7,379.6);
-  \draw[line width=3.2pt] (1028.5,225.7) -- (884.6,373.4);
-  \draw[line width=3.2pt] (1022.5,213.2) -- (880.1,359.3);
-  \draw[line width=3.2pt] (1016.5,200.7) -- (873.6,347.4);
-  \draw[line width=3.2pt] (1007.2,191.7) -- (868.5,334.1);
-  \draw[line width=3.2pt] (994.9,185.6) -- (863.6,320.5);
-  \draw[line width=3.2pt] (979.5,182.8) -- (856.2,309.5);
-  \draw[line width=3.2pt] (962.5,181.7) -- (878.6,267.8);
-  \draw[line width=3.2pt] (944.5,181.6) -- (922.7,203.9);
-  \draw[line width=3.2pt] (900.3,226.9) -- (875.6,252.3);
-  \draw[line width=3.2pt] (926.3,181.6) -- (917.5,190.6);
+  % 2026-12-21 L2 返工：原 16 条为自拟全线段，上端按自估边界裁切，多数超出 2014/源墨实际墨段
+  % （off=-931.66..-814.71 六条上端超出 31..57px，在右边界/波边外形成成片突出；另有 1 条 off=-788.78 源中不存在）。
+  % 现逐条替换为 2014 refcache H1 右区实测墨段（角度 134.41、spacing 13.04、phase 3.283；与 2000 源墨段一致）；
+  % off=-802.78 条在 β_{i-1} 曲线处按 2014/源保留两段断开。
+  % 2026-12-21 R2-C 返工（用户截图 170 三支绿箭头；均以 600dpi 源 + 2014 矢量/裁切多边形复核）：
+  %  ① L00 上端原 (995.5,373.1) 在 β_i 曲线 S5.7 中心线外侧 2.2px，round cap 伸出曲线右缘
+  %     ~1.2px（源/2014 在曲线外无此凸起，2014 由区域裁切截断）；改为 L00 与 S5.7 中心线
+  %     交点 (990.02,378.69)，cap 半径 1.6px 全部落在 5pt 曲线笔画内。
+  \draw[line width=3.2pt] (990.0,378.7) -- (954.3,415.1);
+  %  ② L01 上端原 (1008.0,341.6) 在 S5.7 中心线外侧 3.3px，round cap 伸至 x≈1009.6，
+  %     在 β_i 箭头右翼上方露出 ~1–2px 小凸起（源中该处为 2014 箭头右翼轮廓，无独立凸起）；
+  %     改为 L01 与 S5.7 中心线交点 (1004.13,345.56)，cap 被 5pt 曲线笔画完全覆盖。
+  \draw[line width=3.2pt] (1004.1,345.6) -- (941.8,409.3);
+  \draw[line width=3.2pt] (1005.8,325.2) -- (930.0,402.6);
+  \draw[line width=3.2pt] (1023.0,289.0) -- (912.5,401.8);
+  % off=-919.91 条：2014 refcache 墨段早截于 (1013.9,279.6)；2000 源与 2014 渲染均延至边界曲线 S5.4，
+  % 实测交点为 (1031.62,261.49)（与源 y=267 处 (1023,1028) 墨段吻合），补足上端。
+  \draw[line width=3.2pt] (1031.6,261.5) -- (908.7,387.0);
+  \draw[line width=3.2pt] (1029.1,245.4) -- (898.4,378.8);
+  \draw[line width=3.2pt] (1026.5,229.4) -- (886.2,372.5);
+  \draw[line width=3.2pt] (1022.0,215.3) -- (881.7,358.5);
+  \draw[line width=3.2pt] (1015.9,202.9) -- (875.2,346.4);
+  \draw[line width=3.2pt] (1006.4,193.9) -- (869.5,333.5);
+  \draw[line width=3.2pt] (994.2,188.3) -- (865.3,319.8);
+  \draw[line width=3.2pt] (979.4,184.8) -- (858.1,308.5);
+  \draw[line width=3.2pt] (962.3,183.6) -- (879.9,267.6);
+  %  ③ L13（off=-802.78 上段）原按 2014 refcache 只画 (932.2,195.6)--(924.6,203.3)，
+  %     上端悬空、与顶边界 S5.4 之间缺 ~9.6px（2014 PDF 该长线在此处被拆成两笔，refcache 只取了
+  %     下笔；2014 渲染与 600dpi 源均为从 S5.6 曲线连续到顶边界 S5.4 的整段弦）；
+  %     按 600dpi 源补足至 S5.4 中心线交点 (943.51,184.14)，cap 落在 5pt 顶边界笔画内。
+  \draw[line width=3.2pt] (943.5,184.1) -- (924.6,203.3);
+  \draw[line width=3.2pt] (899.4,229.0) -- (876.9,252.0);
 
   % ================= 箭头（显式 4 点凹背 stealth，按源墨） =================
+  % 2026-12-21 L2 返工：A4(β_i) 重建为关于 β_i 曲线对称的完整箭头（tip/轴线/尺寸按 2014 A9：
+  %   tip=(1004.84,324.20)、L=26.64、W=15.70、notch=4.70；轴线改取 tip→曲线 y=350.9 处中心 (1002.98,350.90)，
+  %   两倒钩 (1010.82,351.32)/(995.16,350.23) 关于曲线中心线等距、两翼各露出曲线外 ~5.3px；
+  %   原 4 点/2014 6 点均沿 tip 处切线导致左翼被 5pt 曲线吞没只剩右翼）。
+  % 其余 8 支及 F 映射箭头保持 4 点凹背（tip/barbs/notch 与 2014 一致，误差 <=0.3px；
+  %   2014 6 顶点中的两腰点与直边差 <=1.1px，且 _style_arrows measure_fill_head 对 6 点浅凹 stealth 会误判轴，故不采用）。
   % A1 g（左上，β1 前）
   \fill (874.58,177.41) -- (847.76,173.77) -- (855.11,168.35) -- (854.11,159.04) -- cycle;
   % A2 β_{i-1}（向左）
   \fill (914.25,228.49) -- (887.44,224.71) -- (893.08,231.95) -- (889.67,240.67) -- cycle;
   % A3 g_i（右上下降段，向下）
   \fill (1027.77,241.47) -- (1013.93,217.68) -- (1022.62,220.18) -- (1029.12,213.56) -- cycle;
-  % A4 β_i（向上）
-  \fill (1004.84,324.20) -- (1013.82,350.35) -- (1005.78,346.13) -- (998.15,351.28) -- cycle;
+  % A4 β_i（向上，对称重建）
+  \fill (1004.84,324.20) -- (1010.82,351.32) -- (1003.31,346.09) -- (995.16,350.23) -- cycle;
   % A5 f（左端，向右）
   \fill (832.63,285.49) -- (809.04,289.16) -- (814.33,281.99) -- (811.79,273.31) -- cycle;
   % A6 g（右端，向 y）
@@ -154,9 +176,9 @@
   \node[anchor=center,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (1136.5,271.5) {$\text{\textsf{\textbf{\textit{y}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (1052,204) {$\text{\textsf{\textbf{\textit{g}}}}_{\text{\textsf{\textbf{\textit{i}}}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (864,378) {$\text{\textsf{\textbf{\textit{f}}}}_{\hspace*{-2.5pt}\raisebox{-2.5pt}{\text{\fontsize{24}{29}\selectfont\textsf{\textbf{\textit{i}}}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{35}{42}\selectfont] at (731,229.5) {$\scalebox{0.72}[1]{\text{\textsf{\textbf{\textit{β}}}}}_{\raisebox{-4pt}{\text{\fontsize{24}{29}\selectfont\textsf{\textbf{1}}}}}$};
-  \node[anchor=center,inner sep=0pt,font=\fontsize{35}{42}\selectfont] at (885,202.5) {$\scalebox{0.74}[1]{\text{\textsf{\textbf{\textit{β}}}}}_{\raisebox{-1.5pt}{\text{\fontsize{24}{29}\selectfont\textsf{\textbf{\textit{i}}}}\hspace*{-1.5pt}\text{\fontsize{24}{29}\selectfont\mfallback\textbf{−}}\hspace*{-1pt}\text{\fontsize{24}{29}\selectfont\textsf{\textbf{1}}}}}$};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{35}{42}\selectfont] at (1030.5,357.5) {$\scalebox{0.74}[1]{\text{\textsf{\textbf{\textit{β}}}}}_{\raisebox{-1.5pt}{\text{\fontsize{24}{29}\selectfont\textsf{\textbf{\textit{i}}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{35}{42}\selectfont] at (730.0,232.0) {$\text{\fontsize{32.7}{39}\selectfont\FG{b}}_{\raisebox{-4pt}{\text{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{35}{42}\selectfont] at (883.5,204.4) {$\text{\fontsize{32.7}{39}\selectfont\FG{b}}_{\raisebox{-2.6pt}{\hspace*{1.4pt}\text{\fontsize{22}{26}\selectfont\textsf{\textbf{i}}}\hspace*{1pt}\text{\fontsize{25.4}{30}\selectfont\FG{-}}\hspace*{1pt}\text{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{35}{42}\selectfont] at (1029.7,359.6) {$\text{\fontsize{32.7}{39}\selectfont\FG{b}}_{\raisebox{-2.6pt}{\hspace*{1.4pt}\text{\fontsize{22}{26}\selectfont\textsf{\textbf{i}}}}}$};
 
 \end{tikzpicture}
 \end{document}
