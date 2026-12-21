@@ -3,6 +3,7 @@
 \usepackage{graphicx}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \newfontfamily\fr{DejaVu Serif}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
@@ -105,29 +106,33 @@
   % W bell (S5)
   \draw[line width=5pt] \Wbell;
 
-  %% ════ 路径（2014 S6/S8/S10 三次链；细段 5pt、粗段 8pt 沿用旧线宽）════
-  % α: S6 seg0-1 (thin) + seg2 β (thick)
+  %% ════ 路径（2014 S6/S8/S10 三次链；2026-12-21 L3：2014 矢量三段同宽 1.5pt=5.45px 候选 → 短段 8pt→5pt 与全链一致）════
+  % α: S6 seg0-1 + seg2 β
   \draw[line width=5pt] (83.75,539.88)
     .. controls (90.08,503.05) and (112.58,494.74) .. (149.43,503.92) .. controls (186.27,513.10) and (219.53,490.07) .. (231.24,459.69);
-  \draw[line width=8pt] (231.24,459.69)
+  \draw[line width=5pt] (231.24,459.69)
     .. controls (246.50,470.73) and (251.88,473.49) .. (277.02,471.63);
-  % γ: S10 seg0-1 (thin) + seg2 δ (thick)
+  % γ: S10 seg0-1 + seg2 δ
   \draw[line width=5pt] (719.73,196.53)
     .. controls (749.44,144.38) and (798.57,136.78) .. (848.18,169.27) .. controls (890.36,196.89) and (941.65,177.63) .. (988.06,141.35);
-  \draw[line width=8pt] (988.06,141.35)
+  \draw[line width=5pt] (988.06,141.35)
     .. controls (996.13,155.15) and (1022.23,159.78) .. (1037.57,146.00);
-  % f∘α: S8 seg0-1 (thin) + seg2 f∘β (thick)
+  % f∘α: S8 seg0-1 + seg2 f∘β
   \draw[line width=5pt] (730.80,490.15)
     .. controls (749.68,470.84) and (809.88,440.53) .. (856.49,477.37) .. controls (903.12,514.22) and (942.65,524.38) .. (993.10,489.47);
-  \draw[line width=8pt] (993.10,489.47)
+  \draw[line width=5pt] (993.10,489.47)
     .. controls (1001.17,503.28) and (1027.26,507.91) .. (1042.60,494.13);
 
   %% ════ 直箭头 / 虚线箭头（2014 S2/S3/S1 杆）════
   \draw[line width=5pt] (445.06,483.27) -- (534.72,483.29);  % f 杆 S2
   \draw[line width=5pt] (880.90,278.72) -- (880.75,344.93);  % p 杆 S3
-  % ft 虚线箭头：2014 S1 单段三次 (369.96,314.04)->(559.06,234.38)，dash [6 3]pt = 21.86/10.93，phase 0，butt
-  \draw[line width=4.0pt, line cap=butt, dash pattern=on 21.855pt off 10.928pt, dash phase=0pt] (369.96,314.04)
-    .. controls (410.68,280.94) and (484.90,235.59) .. (559.06,234.38);
+  % ft 虚线箭头：2014 S1 单段三次 (369.96,314.04)->(559.06,234.38)，dash [6 3]pt = 21.86/10.93，phase 0；
+  % 2026-12-20 统一 round cap（R2 方案，dash phase 保持 0）：on'=21.855−4=17.855 / off'=10.928+4=14.928；
+  % 起点按 de Casteljau 在 ta=0.012602874 处切分取右段（内缩 r=2pt，起点 369.96,314.04→371.515,312.783），圆帽回伸到原起点，避免负 phase 首划外伸；
+  % 原末划在路径末端 L=208.706 截断（可见 12.008pt），末端在 tb=0.991012531 处再切分（内缩 2pt，终点→557.060,234.423）；
+  % 子弧 [ta,tb] 与原曲线逐点重合（L'=204.706=L−2r），圆帽顶点恰到原端点 (559.06,234.38)（且该端位于箭头 A1 内部）。α 直立、tilde 统一未动。
+  \draw[line width=4.0pt, line cap=round, dash pattern=on 17.855pt off 14.928pt, dash phase=0pt] (371.515,312.783)
+    .. controls (412.177,280.104) and (484.503,236.379) .. (557.060,234.423);
 
   %% ════ 标签引线（2014 S12 上 / S9 下，单段三次；箭头在 ARROWS 块）════
   \draw[line width=4pt] (1013.88,64.58)
@@ -173,23 +178,23 @@
 
   %% ════ 标签（一个标签 = 一个节点，白晕）════
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (76,575) {\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (138,481) {\mfallback\textbf{α}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (138,481) {{\fontsize{32.7}{39}\selectfont\FG{a}}};
   \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (207,426) {\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (291,421) {\textsf{\textbf{\textit{W}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (247,512) {\mfallback\textbf{\textit{β}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (247,512) {{\fontsize{32.7}{39}\selectfont\FG{b}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (313,491) {\textsf{\textbf{\textit{y}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (257,590) {\textsf{\textbf{\textit{Y}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (850,142) {\fr\textbf{\textit{γ}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (850,142) {{\fontsize{32.7}{39}\selectfont\FG{g}}};
   \node[fill=none, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (700,216) {\textsf{\textbf{\textit{e}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
   \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1051.5,67) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1140,81) {\textsf{\textbf{\textit{N}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1068,191) {\textsf{\textbf{\textit{V}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1007,210) {\mfallback\textbf{\textit{δ}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1007,210) {{\fontsize{32.7}{39}\selectfont\FG{d}}};
   \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1179,160) {\textsf{\textbf{\textit{E}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (500,457) {\textsf{\textbf{\textit{f}}}};
   \node[fill=none, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1050,422) {\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{1}}}\textsf{\textbf{)}}};
   \node[fill=none, inner sep=1.5pt, font=\fontsize{30}{36}\selectfont] at (714,509) {\textsf{\textbf{\textit{b}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};
-  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (823,441) {\textsf{\textbf{\textit{f}}}{\mfallback\textbf{∘}}{\mfallback\textbf{α}}};
+  \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (823,441) {\textsf{\textbf{\textit{f}}}{\mfallback\textbf{∘}}{\fontsize{32.7}{39}\selectfont\FG{a}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1050,548) {\textsf{\textbf{\textit{U}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (1160,499) {\textsf{\textbf{\textit{B}}}};
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (455,234) {\textsf{\textbf{\textit{f}}}};

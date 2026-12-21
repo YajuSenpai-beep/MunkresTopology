@@ -1,3 +1,31 @@
+% 图 74.11  Klein bottle K（Munkres §74 Exercises 3–4, Figure 74.11）
+% ── 原文依据（chapters/Chapter_12_Classification_of_Surfaces.tex 只读，§74 Exercises）──
+%   Ex.3: "The Klein bottle K is the space obtained from a square by means of the labelling scheme
+%          ab a^{-1} b. Figure 74.11 indicates how K can be pictured as an immersed surface in R^3."
+%   Ex.4(a) hint: "Split the square in Figure 74.11 along a diagonal, flip one of the resulting
+%          triangular pieces over, and paste the two pieces together along the edge labelled b."
+% ── 拓扑与几何意义 ──
+%   P1 正方形：底边 a→、顶边 a→、左边 b↓、右边 b↑。沿边界逆时针（左下起）：a(+1) b(+1) a^{-1} b(+1)
+%      = ab a^{-1} b。上/下 a 边同向粘贴（→ 对 →）成圆柱；左/右 b 边反向粘贴（↓ 对 ↑，反射）
+%      闭合圆柱两端 = Klein 瓶。
+%   P2 圆柱：左端圆 b↓（A2）、右端圆 b↑（A3）为同一圆的两端（定向相反）；中线 a→（A1）为 a 边接缝。
+%      沿 b 以反射 (0,y)↔(1,1−y) 把两端粘合即得 K（管口翻转 = 反射粘合）。
+%   P3 K 浸入 R^3：单根管绕成上环：左端管口（左侧轮廓 (821,255)→(842.5,315) 一段）与从上方绕回的
+%      颈端以反射方式粘合（管口翻转）。颈从背后贴到左端（隐藏虚线 S4.1/S4.2），右上方环洞
+%      （S3.1 洞左缘+颈上缘；S3.3 颈下缘+带内边）形成的"自穿孔"：过壁接缝 S5.1 从颈上缘
+%      (1032.16,168.69) 穿过颈下缘 S3.3（交点 (1038.65,190.04)）落到外轮廓 S3.2 (1071.39,207.4)，
+%      接缝末端即 b 箭头 A8（沿 S5.1 指向右下：b 方向沿管截面穿过自交）。a 箭头 A9 沿内圈边缘向下
+%      （a 方向沿管长绕行）；下体肩部隐藏段 S4.3 连到底部轮廓。自交线 = 颈管穿透体表处：
+%      前片可见颈边 S3.1/S3.3 与体表轮廓交叉，后片隐藏边为虚线 S4.1–S4.3。
+%      （2000 扫描 src_hi 与 2014 矢量中该图均为黑白线图，无原书彩色示意；"3 色曲线示意"仅作
+%        理解拓扑的参照，未照抄其画法，仍按原书 Figure 74.11 的构图还原。）
+% ── 几何来源与线宽 ──
+%   全部几何取自 2014 Pearson 全矢量 PDF：refcache/74.11.json（edition=2014_Pearson, fallback=false；
+%   diff_vs_2000：1.5px 容差 prec=0.9987 / rec=0.9999，2014-only 连通域 ≥8px 为 0 → 2000/2014 一致；
+%   旧稿"2000 源短三角/短 a 箭头"系误读，2000 源即 2014 的长 stealth 箭头 L≈26px）。
+%   线宽 4.8pt（按 2000 扫描实测 ~4.75–5.0px）；K 三段实线+接缝按 2014 用 butt 端帽（自由端不超出源墨）；虚线 2014 [5 3]pt×3.6427 = on 18.21 / off 10.93px，
+%   周期 29.14；round 帽补偿 on'=13.41 / off'=15.73，phase'=P−r=26.74，末划路径端内缩 r=2.4。
+%   旧稿三处伪实线（"嘴口短鳍/短枝"）实为 S4.1/S4.2 的前两段虚线，已按 2014 恢复为虚线。
 \documentclass[12pt]{standalone}
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
@@ -9,140 +37,62 @@
   % 画布钉死 1130x396
   \path[use as bounding box] (0,0) rectangle (1130,396);
 
-  %% ════ 箭头语义声明 ════
-% arrow a1 from=a to=a solid
-% arrow a2 from=a to=a solid
-% arrow b1 from=b to=b solid
-% arrow b2 from=b to=b solid
-% arrow a3 from=a to=a solid
-% arrow b3 from=b to=b solid
-% arrow b4 from=b to=b solid
-% arrow a4 from=a to=a solid
-% arrow b5 from=b to=b solid
+  %% ════ 箭头语义声明（9 枚，与 2014 arrowheads A1–A9 一一对应）════
+% arrow sq_a_top    from=left to=right solid (A4)
+% arrow sq_a_bottom from=left to=right solid (A5)
+% arrow sq_b_left   from=top to=bottom solid (A6)
+% arrow sq_b_right  from=bottom to=top solid (A7)
+% arrow cyl_a       from=left to=right solid (A1, seam of a-edges on cylinder)
+% arrow cyl_b_left  from=top to=bottom solid (A2, left end circle b)
+% arrow cyl_b_right from=bottom to=top solid (A3, right end circle b)
+% arrow K_a         from=top to=bottom solid (A9, along inner rim of loop)
+% arrow K_b         from=upper-left to=lower-right solid (A8, end of through-wall seam S5.1)
 
-%% ===== P1 方形（aba^{-1}b）=====
-  \draw (49.5,44) -- (300.5,44) -- (300.5,299.5) -- (49.5,299.5) --cycle;
-  % 箭头：上 a→ / 下 a→ / 右 b↑ / 左 b↓（实心凹背 dart，按源墨量）
-  \fill (206.5,44.2) -- (183.5,51.5) -- (186.3,44.2) -- (183.5,37.0) --cycle;
-  \fill (203.30,299.50) -- (182.30,307.00) -- (185.30,299.50) -- (182.30,292.00) -- cycle;  % a02
-  \fill (300.5,128.0) -- (308.1,152.5) -- (300.5,149.7) -- (292.9,152.5) --cycle;
-  \fill (49.3,207.0) -- (42.0,185.5) -- (49.3,188.3) -- (56.5,185.5) --cycle;
+%% ===== P1 正方形（ab a^{-1} b）=====
+  \draw (50.59,44.84) -- (301.75,44.68) -- (300.25,300.48) -- (49.3,300.7) -- (50.59,44.84) -- cycle;
+  \fill (209.57,44.9) -- (183.86,36.11) -- (188.02,44.29) -- (182.96,52.09) -- cycle;  % A4 tip=(209.57,44.9) L=26.2 W=16.0 notch=4.6
+  \fill (208.61,300.74) -- (182.45,293.14) -- (187.06,301.24) -- (182.44,309.41) -- cycle;  % A5 tip=(208.61,300.74) L=26.2 W=16.3 notch=4.6
+  \fill (49.67,210.45) -- (41.38,183.97) -- (49.41,188.42) -- (57.17,183.45) -- cycle;  % A6 tip=(49.67,210.45) L=26.7 W=15.8 notch=4.7
+  \fill (300.91,126.74) -- (309.14,153.1) -- (301.11,148.67) -- (293.35,153.62) -- cycle;  % A7 tip=(300.91,126.74) L=26.6 W=15.8 notch=4.7
 
-  %% ===== P2 圆柱（按 2014 矢量 S0 九段：左椭圆 4 段三次 + 顶/中/底直线 + 右端弧 2 段三次）=====
+%% ===== P2 圆柱（2014 S1：左椭圆 S1.1 四段三次 + 身 S1.2 顶线/右端弧/底线 + 中线 S1.3）=====
   \draw (457.18,234.72) .. controls (470.55,235.09) and (482.06,213.79) .. (482.88,187.17) .. controls (483.71,160.58) and (473.56,138.75) .. (460.18,138.39) .. controls (446.8,138.02) and (435.26,159.26) .. (434.43,185.85) .. controls (433.61,212.47) and (443.8,234.36) .. (457.18,234.72) -- cycle;
-  \draw (460.18,138.32) -- (705.52,138.26);  % 体身顶边（切两端椭圆顶）
+  \draw (460.18,138.32) -- (705.52,138.26) .. controls (722.5,141.66) and (727.81,164.63) .. (728.1,183.13) .. controls (728.39,201.62) and (723.2,232.15) .. (702.55,234.47) -- (457.18,234.72);
   \draw (481.94,166.31) -- (726.21,166.28);
-  \draw (457.18,234.72) -- (702.55,234.47);
-  \draw (705.52,138.26) .. controls (722.5,141.66) and (727.81,164.63) .. (728.1,183.13) .. controls (728.39,201.62) and (723.2,232.15) .. (702.55,234.47);
-  % 箭头：纵向 a→ / 左环 b↓ / 右环 b↑
-  \fill (651.80,166.15) -- (634.00,173.75) -- (636.80,166.15) -- (634.00,158.55) -- cycle;  % a05（2000 源：base≈634, tip≈652, L≈17.8；2014 A1 更长 L≈26，版次差）
-  \fill (476.55,217.88) -- (474.91,192.24) -- (481.31,198.66) -- (489.96,195.96) -- cycle;  % a06
-  \fill (726.99,170.35) -- (735.92,196.54) -- (727.79,192.31) -- (720.18,197.47) -- cycle;  % a07（2014 A3：tip/右倒钩/凹口/左倒钩）
+  \fill (660.49,166.16) -- (634.46,158.29) -- (638.97,166.38) -- (634.27,174.43) -- cycle;  % A1 tip=(660.49,166.16) L=26.1 W=16.1 notch=4.6
+  \fill (476.55,217.88) -- (490.6,194.01) -- (481.77,196.51) -- (475.32,189.9) -- cycle;  % A2 tip=(476.55,217.88) L=26.7 W=15.8 notch=4.7
+  \fill (726.99,170.35) -- (735.92,196.54) -- (727.79,192.31) -- (720.18,197.47) -- cycle;  % A3 tip=(726.99,170.35) L=26.7 W=15.8 notch=4.7
 
-    %% ===== P3 浸入 R^3 的 Klein 瓶 K =====
-  % 外轮廓（按 2000/2014 中心线重标：右肩与右侧外扩 1–4px）
-  \draw plot[smooth] coordinates {
-    (1064.5,208.0) (1076.6,200.3) (1085.5,190.8) (1092.6,180.7)
-    (1098.4,169.8) (1104.0,158.6) (1108.5,146.2) (1111.6,133.3)
-    (1114.0,120.1) (1114.3,106.9) (1113.8,93.9) (1111.0,81.4)
-    (1107.1,69.3) (1101.0,58.1) (1093.5,47.8) (1083.9,39.5)
-    (1073.4,32.4) (1061.5,28.0) (1049.2,25.0) (1036.3,23.0)
-    (1023.2,22.5) (1010.0,23.7) (997.4,27.1) (985.6,32.2)
-    (975.1,39.3) (966.0,48.0) (957.2,57.0) (950.6,67.7)
-    (944.4,78.5) (939.9,90.3) (936.1,102.3) (932.0,114.4)
-    (928.4,126.7) (923.0,138.2) (916.0,149.0) (908.5,159.2)
-    (899.4,168.3) (890.0,177.7) (879.8,186.6) (869.3,194.7)
-    (858.6,201.8) (847.7,208.6) (837.4,216.9) (829.6,227.5)
-    (824.2,239.0) (821.0,250.8) (821.0,262.5) (821.4,274.4)
-    (824.5,286.7) (830.3,298.3) (839.6,307.9) (845.9,319.3)
-    (854.6,328.9) (863.5,338.0) (873.4,346.0) (883.8,353.6)
-    (894.9,360.4) (906.6,366.4) (919.0,370.9) (931.7,373.1)
-    (944.3,374.0) (956.6,372.0) (968.5,369.1) (979.2,363.6)
-    (988.5,355.6) (997.7,347.0) (1005.5,336.4) (1010.6,324.0)
-    (1014.3,311.0) (1016.0,297.8) (1016.6,284.9) (1015.4,272.3)
-    (1013.0,260.3)
-  };
-  % 带宽内边 B（嘴底 → 内顶环 → 右侧 → V 交点 (1038,186)；按 2000/2014 中心线重标）
-  \draw plot[smooth] coordinates {
-    (839.6,307.6) (841.0,294.1) (843.0,281.2) (846.4,269.0)
-    (851.2,257.5) (856.6,246.3) (863.1,235.3) (870.7,224.9)
-    (879.3,214.8) (888.7,205.5) (898.9,196.8) (908.9,188.1)
-    (919.0,179.6) (927.4,169.7) (935.0,159.5) (941.5,148.6)
-    (947.6,137.5) (951.4,125.3) (955.6,113.3) (959.4,101.0)
-    (963.5,89.0) (969.5,78.0) (976.5,67.2) (986,58.4)
-    (996.7,51.4) (1008.8,47.7) (1020.8,45.4) (1033.3,45.0)
-    (1045.8,47.5) (1057.9,52.0) (1068.0,60.2) (1075.4,70.5)
-    (1080.1,82.3) (1081.8,95.1) (1081.8,108.4) (1080.0,121.8)
-    (1076.5,134.9) (1071.0,147.1) (1064.4,158.5) (1057.0,168.9)
-    (1048.6,178.3) (1039.1,185.6)
-  };
-  % 环洞 U（左下端 → 顶 → 穿过交点至 (1035,186)；按 2000/2014 中心线重标）
-  \draw plot[smooth] coordinates {
-    (989.9,190.9) (989.0,179.0) (989.0,167.4) (990.0,156.2)
-    (991.0,145.1) (993.0,134.4) (995.3,123.8) (998.6,113.5)
-    (1002.4,103.2) (1007.9,93.4) (1014.3,83.7) (1022.7,77.2)
-    (1032.0,74.0) (1041.9,76.9) (1050.5,84.1) (1055.9,94.4)
-    (1057.5,105.8) (1057.1,117.3) (1054.0,128.4) (1049.9,138.8)
-    (1045.5,148.9) (1039.4,157.7) (1033.0,166.1) (1032.9,175.9)
-    (1035.2,186.5)
-  };
-  % 颈管上边 N1（源止于 (937,229)，其后为虚线段 D1）
-  \draw plot[smooth] coordinates {
-    (1028.7,171) (1020.6,179) (1012.1,186.1) (1003.2,192.5)
-    (994,198.3) (984.6,203.7) (975.1,208.7) (965.5,213.7)
-    (955.9,218.6) (946.4,223.6) (937,228.8)
-  };
-  % 颈管下边 N2（源止于 (950,249)，其后为虚线段 D2）
-  \draw plot[smooth] coordinates {
-    (1036,190) (1027.1,198.1) (1018,205.7) (1008.7,212.9)
-    (999.2,219.6) (989.6,226) (979.8,232.1) (969.9,237.8)
-    (959.9,243.4) (949.9,248.7)
-  };
-  % 过壁接缝 S（V → 体表交点 (1065,207)，b 箭头所在；6 点避免 4 段开放曲线被 marker 门误判）
-  \draw plot[smooth] coordinates {
-    (1036.9,190.3) (1043.5,195.4) (1050.2,200.4) (1057.4,204.4)
-    (1061.6,205.8) (1065.2,206.6)
-  };
-  % 体肩 L3（体表交点 → 隐入点 (966,272)，接 D3）
-  \draw plot[smooth] coordinates {
-    (1066.3,207.7) (1056.4,216.9) (1045.8,225) (1034.8,232.3)
-    (1023.4,239) (1011.7,245.3) (1000,251.5) (988.4,257.8)
-    (977,264.4) (966,271.7)
-  };
-  % 隐藏颈 D1/D2/D3：源墨连通域实测（中心线位置/段长/间隙/相位），butt cap
-  \draw[line cap=butt, dash pattern=on 14.1pt off 10.3pt on 19.4pt off 9.7pt on 18.9pt off 10.3pt]
-    (929.6,233.9) -- (868.3,272.4);
-  \draw[line cap=butt, dash pattern=on 19.4pt off 9.1pt on 19.4pt off 10.3pt on 18.9pt off 9.1pt]
-    (935.2,263.4) -- (871.3,306.6);
-  \draw[line cap=butt, dash pattern=on 7pt off 9pt on 19pt off 10pt on 17.5pt off 9pt]
-    plot[smooth] coordinates {
-      (961.5,284) (960.5,290) (955.5,299.5) (955,310) (955.5,319)
-      (956.5,330) (959,338) (962.5,347) };
-  % 底部小钩（隐藏颈末段接体底）
-  \draw plot[smooth] coordinates { (974,352) (979.4,353.8) (985.1,354.8) };
-  % 嘴口：远缘在 O 段内；近缘 = B 下段 + 上/下短鳍 + 外轮廓侧短枝（开口朝右）
-  \draw (843.5,276.2) -- (858.5,276.2);
-  \draw (843,311.3) -- (859.5,309.4);
-  % 外轮廓侧短枝（源墨：自外轮廓 (821,258.5) 向右下 (828.6,268.4)）
-  \draw (821,258.5) -- (828.6,268.4);
+%% ===== P3 浸入 R^3 的 Klein 瓶 K（2014 S3 实线三段 + S5 过壁接缝 + S4 隐藏虚线三段）=====
+  % S3.1：环洞左缘 → 洞顶 → 右侧 → 颈上缘（前片），止于 (936.23,230.81)
+  \draw[line cap=butt] (989.47,192.24) .. controls (983.47,120.47) and (1014.45,63.39) .. (1040.51,76.36) .. controls (1066.5,89.29) and (1061.22,124.83) .. (1043.62,152.77) .. controls (1016.48,195.96) and (982.23,204.19) .. (936.23,230.81);
+  % S3.2：体右肩 (1012.77,258.46) → 底 → 左侧管口轮廓 → 上环外轮廓 → 右侧 → 体肩，止于 (965.89,275.88)
+  \draw[line cap=butt] (1012.77,258.46) .. controls (1023.53,300.71) and (1013.5,359.38) .. (959.34,372.24) .. controls (905.15,385.13) and (853.06,333.76) .. (831.53,299.75) .. controls (809.98,265.71) and (823.61,224.3) .. (847.99,209.59) .. controls (871.6,195.34) and (921.12,161.8) .. (932.17,116.73) .. controls (943.34,71.66) and (971.02,17.4) .. (1035.74,22.95) .. controls (1094.5,28.03) and (1120.67,69.12) .. (1113.06,125.29) .. controls (1105.71,181) and (1073.18,212.61) .. (1029.01,237.35) .. controls (984.83,262.11) and (969.5,267.61) .. (965.89,275.88);
+  % S3.3：颈下缘 (948.81,251.05) → 右侧 → 内圈上缘 → 左侧 → 带内边 → 管口下缘 (842.75,314.92)
+  \draw[line cap=butt] (948.81,251.05) .. controls (998.4,225.36) and (1061.15,183.4) .. (1077.01,135.34) .. controls (1091.68,91.17) and (1079.49,49.24) .. (1036.33,45.97) .. controls (995.94,42.92) and (970.45,61.56) .. (957.44,108.47) .. controls (944.56,155.38) and (926.47,177.45) .. (902.09,194.9) .. controls (877.71,212.37) and (833.88,263.41) .. (842.75,314.92);
+  % S5.1：过壁接缝（颈上缘 T 交点 → 穿过 S3.3 → 外轮廓 S3.2；b 箭头 A8 所在）
+  \draw[line cap=butt] (1032.16,168.69) .. controls (1032.1,191.39) and (1050.38,206.13) .. (1071.39,207.4);
+  % 隐藏颈/体后段（2014 S4.1–S4.3 虚线；round 帽补偿 on 13.41 / off 15.73，phase 26.74；末划内缩 2.4）
+  \draw[line cap=round, dash pattern=on 13.41pt off 15.73pt, dash phase=26.74pt] (822.03,254.97) .. controls (830.41,269.69) and (837.4,288.46) .. (871.87,270.32) .. controls (906.47,252.11) and (912.87,246.29) .. (927.13,235.04);
+  \draw[line cap=round, dash pattern=on 13.41pt off 15.73pt, dash phase=26.74pt] (843.51,312.01) .. controls (867.42,314.98) and (914.63,280.43) .. (935,262.15);
+  \draw[line cap=round, dash pattern=on 13.41pt off 15.73pt, dash phase=26.74pt] (990.67,354.81) .. controls (965.8,361.43) and (943.38,330.76) .. (961.64,286.05);
+  % 瓶上箭头（2014 A9 / A8，6 顶点实心 stealth，L≈26px）
+  \fill (1078.01,131.89) -- (1090.9,107.4) -- (1082.22,110.31) -- (1075.47,104.03) -- cycle;  % A9 tip=(1078.01,131.89) L=26.7 W=15.8 notch=4.7
+  \fill (1070.78,210.15) -- (1052.07,191.87) -- (1051.22,201.15) -- (1042.87,204.98) -- cycle;  % A8 tip=(1070.78,210.15) L=26.1 W=15.8 notch=4.6
 
-  % 瓶上箭头：a↓ / b↙；8× 判源均为实心三角
-  \fill (1077.37,131.76) -- (1074.67,104.72) -- (1081.50,110.86) -- (1090.17,107.79) -- cycle;  % a08（2014 A9 + 微调 -0.65px 贴 2000 壁线）
-  \fill (1061.65,207.20) -- (1043.72,203.89) -- (1052.15,191.72) -- cycle;  % a09（2000 源短三角：按源墨重拟合 tip/双倒钩，L≈16.4 贴源；2014 A8 为长 stealth 版次差）
-
-%% ===== 标签（整条一个 node，白底）=====
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (155.1,27.1)  {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (152.1,326.6) {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (30.8,169.8)  {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (327.8,170.2) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{34}{40}\selectfont] at (379.5,187)   {\mfallback\textbf{≈}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (595.5,189.5) {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (502.8,206.2) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (749.8,198.2) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{34}{40}\selectfont] at (809,168)     {\mfallback\textbf{≈}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1097.1,132.1) {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1100.8,209.2) {\textsf{\textbf{\textit{b}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1039.2,374.1) {\textsf{\textbf{\textit{K}}}};
+%% ===== 标签（整条一个 node，白底；2014 Symbol ≈ / Helvetica-BoldOblique a,b,K）=====
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (154.1,26.1)  {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (151.1,325.1) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (29.8,168.8)  {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (326.8,169.7) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{34}{40}\selectfont] at (378.5,188.0) {\mfallback\textbf{≈}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (595.0,188.5) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (501.8,205.7) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (748.8,197.7) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{34}{40}\selectfont] at (808.5,169.0) {\mfallback\textbf{≈}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1096.1,131.1) {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1099.8,208.7) {\textsf{\textbf{\textit{b}}}};
+  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{31}{37}\selectfont] at (1038.7,375.1) {\textsf{\textbf{\textit{K}}}};
 
 \end{tikzpicture}
 \end{document}
