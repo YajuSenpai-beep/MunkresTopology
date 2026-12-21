@@ -626,7 +626,7 @@ p \times i : \mathbb{R} \times {\mathbb{R}}_{ + } \rightarrow {S}^{1} \times {\m
 \index{Covering space!topologicalproperties@topological properties}\index{Covering space!kfold@k-fold}The study of covering spaces of a space \(X\) is intimately related to the study of the fundamental group of \(X\). In this section, we establish the crucial links between the two concepts, and compute the fundamental group of the circle.
 
 \index{Composite:!coveringmaps@of covering maps}\index{Composite:!coveringmaps@of covering maps}\begin{definition}
-Let \(p : E \rightarrow B\) be a map. If \(f\) is a continuous mapping of some space \(X\) into \(B\), a \textbf{\textsl{lifting}} of \(f\) is a map \(\bar{f} : X \rightarrow E\) such that \(p \circ \bar{f} = f\).
+Let \(p : E \rightarrow B\) be a map. If \(f\) is a continuous mapping of some space \(X\) into \(B\), a \textbf{\textsl{lifting}} of \(f\) is a map \(\tilde{f} : X \rightarrow E\) such that \(p \circ \tilde{f} = f\).
 \end{definition}
 
 % 交换图 com_54_0：几何取自原书实测（坐标 = 墨迹宽/1000，原书 y 向下故取负）
@@ -637,7 +637,7 @@ Let \(p : E \rightarrow B\) be a map. If \(f\) is a continuous mapping of some s
 		\node (E) at (843.0,  -84.9) {$E$};
 		\node (X) at ( 91.4, -814.5) {$X$};
 		\node (B) at (843.0, -814.5) {$B$};
-		\draw[->] (X) -- node[inner sep=0pt,above left=3pt,pos=.5] {$\bar{f}$} (E);
+		\draw[->] (X) -- node[inner sep=0pt,above left=3pt,pos=.5] {$\tilde{f}$} (E);
 		\draw[->] (E) -- node[inner sep=0pt,right=3pt] {$p$} (B);
 		\draw[->] (X) -- node[inner sep=0pt,below=3.5pt,pos=.5] {$f$} (B);
 	}
@@ -650,7 +650,7 @@ The existence of liftings when \(p\) is a covering map is an important tool in s
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-Consider the covering \(p : \mathbb{R} \rightarrow {S}^{1}\) of \hyperref[thm:53.1]{Theorem 53.1}. The path \(f : [ {0,1}] \rightarrow {S}^{1}\) beginning at \(b_{0} = ( {1,0})\) given by \(f\mkern3.7mu( s) = ( {\cos {\pi s},\sin {\pi s}})\) lifts to the path \(\bar{f}( s) = s/2\) beginning at 0 and ending at \(\frac{1}{2}\). The path \(g( s) = ( {\cos {\pi s}, - \sin {\pi s}})\) lifts to the path \(\bar{g}( s) = - s/2\) beginning at 0 and ending at \(- \frac{1}{2}\). The path \(h( s) = ( {\cos {4\pi s},\sin {4\pi s}})\) lifts to the path \(\bar{h}( s) = {2s}\) beginning at 0 and ending at 2. Intuitively, \(h\) wraps the interval \([ {0,1}]\) around the circle twice; this is reflected in the fact that the lifted path \(\bar{h}\) begins at zero and ends at the number 2. These paths are pictured in \hyperref[fig:54.1]{Figure 54.1}.
+Consider the covering \(p : \mathbb{R} \rightarrow {S}^{1}\) of \hyperref[thm:53.1]{Theorem 53.1}. The path \(f : [ {0,1}] \rightarrow {S}^{1}\) beginning at \(b_{0} = ( {1,0})\) given by \(f\mkern3.7mu( s) = ( {\cos {\pi s},\sin {\pi s}})\) lifts to the path \(\tilde{f}( s) = s/2\) beginning at 0 and ending at \(\frac{1}{2}\). The path \(g( s) = ( {\cos {\pi s}, - \sin {\pi s}})\) lifts to the path \(\tilde{g}( s) = - s/2\) beginning at 0 and ending at \(- \frac{1}{2}\). The path \(h( s) = ( {\cos {4\pi s},\sin {4\pi s}})\) lifts to the path \(\tilde{h}( s) = {2s}\) beginning at 0 and ending at 2. Intuitively, \(h\) wraps the interval \([ {0,1}]\) around the circle twice; this is reflected in the fact that the lifted path \(\tilde{h}\) begins at zero and ends at the number 2. These paths are pictured in \hyperref[fig:54.1]{Figure 54.1}.
 
 \munkresfig[1.0]{54.1}[Figure 54.1]
 \end{example}
@@ -658,34 +658,34 @@ Consider the covering \(p : \mathbb{R} \rightarrow {S}^{1}\) of \hyperref[thm:53
 
 \index{Lifting lemma:!paths@for paths}\begin{lemma}
 \label{lem:\thetheorem}
-\index{Lifting}Let \(p : E \rightarrow B\) be a covering map, let \(p( e_{0}) = b_{0}\). Any path \(f : [ {0,1}] \rightarrow B\) beginning at \(b_{0}\) has a unique lifting to a path \(\bar{f}\) in \(E\) beginning at \(e_{0}\).
+\index{Lifting}Let \(p : E \rightarrow B\) be a covering map, let \(p( e_{0}) = b_{0}\). Any path \(f : [ {0,1}] \rightarrow B\) beginning at \(b_{0}\) has a unique lifting to a path \(\tilde{f}\) in \(E\) beginning at \(e_{0}\).
 \end{lemma}
 
 \begin{proof}
-Cover \(B\) by open sets \(U\) each of which is evenly covered by \(p\). Find a subdivision of \([ {0,1}]\), say \(s_{0},\ldots ,s_{n}\), such that for each \(i\) the set \(f\mkern3.7mu( [ {s_{i},s_{i + 1}}] )\) lies in such an open set \(U\). (Here we use the Lebesgue number lemma.) We define the lifting \(\bar{f}\) step by step.
-First, define \(\bar{f}( 0) = e_{0}\). Then, supposing \(\bar{f}( s)\) is defined for \(0 \leq s \leq {s}_{i}\), we define \(\bar{f}\) on \([ {s_{i},s_{i + 1}}]\) as follows: The set \(f\mkern3.7mu( [ {s_{i},s_{i + 1}}] )\) lies in some open set \(U\) that is evenly covered by \(p\). Let \(\{ V_{\alpha }\}\) be a partition of \(p\mkern1.5mu^{-1}( U)\) into slices; each set \(V_{\alpha }\) is mapped homeomorphically onto \(U\) by \(p\). Now \(\bar{f}( s_{i})\) lies in one of these sets, say in \(V_{0}\). Define \(\bar{f}( s)\) for \(s \in [ {s_{i},s_{i + 1}}]\) by the equation
+Cover \(B\) by open sets \(U\) each of which is evenly covered by \(p\). Find a subdivision of \([ {0,1}]\), say \(s_{0},\ldots ,s_{n}\), such that for each \(i\) the set \(f\mkern3.7mu( [ {s_{i},s_{i + 1}}] )\) lies in such an open set \(U\). (Here we use the Lebesgue number lemma.) We define the lifting \(\tilde{f}\) step by step.
+First, define \(\tilde{f}( 0) = e_{0}\). Then, supposing \(\tilde{f}( s)\) is defined for \(0 \leq s \leq {s}_{i}\), we define \(\tilde{f}\) on \([ {s_{i},s_{i + 1}}]\) as follows: The set \(f\mkern3.7mu( [ {s_{i},s_{i + 1}}] )\) lies in some open set \(U\) that is evenly covered by \(p\). Let \(\{ V_{\alpha }\}\) be a partition of \(p\mkern1.5mu^{-1}( U)\) into slices; each set \(V_{\alpha }\) is mapped homeomorphically onto \(U\) by \(p\). Now \(\tilde{f}( s_{i})\) lies in one of these sets, say in \(V_{0}\). Define \(\tilde{f}( s)\) for \(s \in [ {s_{i},s_{i + 1}}]\) by the equation
 
 \[
-\bar{f}( s) = {( p \mid {V}_{0}) }^{-1}( {f\mkern3.7mu( s) }).
+\tilde{f}( s) = {( p \mid {V}_{0}) }^{-1}( {f\mkern3.7mu( s) }).
 \]
-Because \(p \mid {V}_{0} : V_{0} \rightarrow U\) is a homeomorphism, \(\bar{f}\) will be continuous on \([ {s_{i},s_{i + 1}}]\).
+Because \(p \mid {V}_{0} : V_{0} \rightarrow U\) is a homeomorphism, \(\tilde{f}\) will be continuous on \([ {s_{i},s_{i + 1}}]\).
 
-Continuing in this way, we define \(\bar{f}\) on all of \([ {0,1}]\). Continuity of \(\bar{f}\) follows from the pasting lemma; the fact that \(p \circ \bar{f} = f\) is immediate from the definition of \(\bar{f}\).
+Continuing in this way, we define \(\tilde{f}\) on all of \([ {0,1}]\). Continuity of \(\tilde{f}\) follows from the pasting lemma; the fact that \(p \circ \tilde{f} = f\) is immediate from the definition of \(\tilde{f}\).
 
-The uniqueness of \(\bar{f}\) is also proved step by step. Suppose that \(\tilde{f}\) is another lifting of \(f\) beginning at \(e_{0}\). Then \(\tilde{f}( 0) = e_{0} = \bar{f}( 0)\). Suppose that \(\tilde{f}( s) = \bar{f}( s)\) for all \(s\) such that \(0 \leq s \leq {s}_{i}\). Let \(V_{0}\) be as in the preceding paragraph; then for \(s \in [ {s_{i},s_{i + 1}}]\), \(\bar{f}( s)\) is defined as \({( p \mid {V}_{0}) }^{-1}( {f\mkern3.7mu( s) })\). What can \(\tilde{f}( s)\) equal? Since \(\tilde{f}\) is a lifting of \(f\), it must carry the interval \([ {s_{i},s_{i + 1}}]\) into the set \(p\mkern1.5mu^{-1}( U) = \bigcup {V}_{\alpha }\). The slices \(V_{\alpha }\) are open and disjoint; because the set \(\tilde{f}( [ {s_{i},s_{i + 1}}] )\) is connected, it must lie entirely in one of the sets \(V_{\alpha }\). Because \(\tilde{f}( s_{i}) = \bar{f}( s_{i})\), which is in \(V_{0},\tilde{f}\) must carry all of \([ {s_{i},s_{i + 1}}]\) into the set \(V_{0}\). Thus, for \(s\) in \([ {s_{i},s_{i + 1}}] ,\tilde{f}( s)\) must equal some point \(y\) of \(V_{0}\) lying in \(p\mkern1.5mu^{-1}( {f\mkern3.7mu( s) })\). But there is only \textit{one} such point \(y\), namely, \({( p \mid {V}_{0}) }^{-1}( {f\mkern3.7mu( s) })\). Hence \(\tilde{f}( s) = \bar{f}( s)\) for \(s \in [ {s_{i},s_{i + 1}}]\).
+The uniqueness of \(\tilde{f}\) is also proved step by step. Suppose that \(\tilde{\tilde{f}}\) is another lifting of \(f\) beginning at \(e_{0}\). Then \(\tilde{\tilde{f}}( 0) = e_{0} = \tilde{f}( 0)\). Suppose that \(\tilde{\tilde{f}}( s) = \tilde{f}( s)\) for all \(s\) such that \(0 \leq s \leq {s}_{i}\). Let \(V_{0}\) be as in the preceding paragraph; then for \(s \in [ {s_{i},s_{i + 1}}]\), \(\tilde{f}( s)\) is defined as \({( p \mid {V}_{0}) }^{-1}( {f\mkern3.7mu( s) })\). What can \(\tilde{\tilde{f}}( s)\) equal? Since \(\tilde{\tilde{f}}\) is a lifting of \(f\), it must carry the interval \([ {s_{i},s_{i + 1}}]\) into the set \(p\mkern1.5mu^{-1}( U) = \bigcup {V}_{\alpha }\). The slices \(V_{\alpha }\) are open and disjoint; because the set \(\tilde{\tilde{f}}( [ {s_{i},s_{i + 1}}] )\) is connected, it must lie entirely in one of the sets \(V_{\alpha }\). Because \(\tilde{\tilde{f}}( s_{i}) = \tilde{f}( s_{i})\), which is in \(V_{0},\tilde{\tilde{f}}\) must carry all of \([ {s_{i},s_{i + 1}}]\) into the set \(V_{0}\). Thus, for \(s\) in \([ {s_{i},s_{i + 1}}] ,\tilde{\tilde{f}}( s)\) must equal some point \(y\) of \(V_{0}\) lying in \(p\mkern1.5mu^{-1}( {f\mkern3.7mu( s) })\). But there is only \textit{one} such point \(y\), namely, \({( p \mid {V}_{0}) }^{-1}( {f\mkern3.7mu( s) })\). Hence \(\tilde{\tilde{f}}( s) = \tilde{f}( s)\) for \(s \in [ {s_{i},s_{i + 1}}]\).
 \end{proof}
 \index{Lifting lemma:!pathhomotopies@for path homotopies}\begin{lemma}
 \label{lem:\thetheorem}
 Let \(p : E \rightarrow B\) be a covering map; let \(p( e_{0}) = b_{0}\). Let the map \(F : I \times I \rightarrow B\) be continuous, with \(F\mkern1.55mu( {0,0}) = b_{0}\). There is a unique lifting of \(F\) to a continuous map
 
 \[
-\bar{F} : I \times I \rightarrow E
+\tilde{F} : I \times I \rightarrow E
 \]
-such that \(\bar{F}( {0,0}) = e_{0}\). If \(F\) is a path homotopy, then \(\bar{F}\) is a path homotopy.
+such that \(\tilde{F}( {0,0}) = e_{0}\). If \(F\) is a path homotopy, then \(\tilde{F}\) is a path homotopy.
 \end{lemma}
 
 \begin{proof}
-Given \(F\), we first define \(\bar{F}( {0,0}) = e_{0}\). Next, we use the preceding lemma to extend \(\bar{F}\) to the left-hand edge \(0 \times I\) and the bottom edge \(I \times 0\) of \(I \times I\). Then we extend \(\bar{F}\) to all of \(I \times I\) as follows:
+Given \(F\), we first define \(\tilde{F}( {0,0}) = e_{0}\). Next, we use the preceding lemma to extend \(\tilde{F}\) to the left-hand edge \(0 \times I\) and the bottom edge \(I \times 0\) of \(I \times I\). Then we extend \(\tilde{F}\) to all of \(I \times I\) as follows:
 Choose subdivisions
 
 \[
@@ -700,41 +700,41 @@ of \(I\) fine enough that each rectangle
 \[
 I_{i} \times {J}_{j} = [ {s_{i - 1},s_{i}}] \times [ {t_{j - 1},t_{j}}]
 \]
-is mapped by \(F\) into an open set of \(B\) that is evenly covered by \(p\). (Use the Lebesgue number lemma.) We define the lifting \(\bar{F}\) step by step, beginning with the rectangle \(I_{1} \times {J}_{1}\), continuing with the other rectangles \(I_{i} \times {J}_{1}\) in the ``bottom row,'' then with the rectangles \(I_{i} \times {J}_{2}\) in the next row, and so on.
+is mapped by \(F\) into an open set of \(B\) that is evenly covered by \(p\). (Use the Lebesgue number lemma.) We define the lifting \(\tilde{F}\) step by step, beginning with the rectangle \(I_{1} \times {J}_{1}\), continuing with the other rectangles \(I_{i} \times {J}_{1}\) in the ``bottom row,'' then with the rectangles \(I_{i} \times {J}_{2}\) in the next row, and so on.
 
-In general, given \(i_{0}\) and \(j_{0}\), assume that \(\bar{F}\) is defined on the set \(A\) which is the union of \(0 \times I\) and \(I \times 0\) and all the rectangles ``previous'' to \(I_{i_{0}} \times {J}_{j_{0}}\) (those rectangles \(I_{i} \times {J}_{j}\) for which \(j < j_{0}\) and those for which \(j = j_{0}\) and \(i < i_{0}\) ). Assume also that \(\bar{F}\) is a continuous lifting of \(F \mid A\). We define \(\bar{F}\) on \(I_{i_{0}} \times {J}_{j_{0}}\). Choose an open set \(U\) of \(B\) that is evenly covered by \(p\) and contains the set \(F\mkern1.55mu( {I_{i_{0}} \times {J}_{j_{0}}})\). Let \(\{ V_{\alpha }\}\) be a partition of \(p\mkern1.5mu^{-1}( U)\) into slices; each set \(V_{\alpha }\) is mapped homeomorphically onto \(U\) by \(p\). Now \(\bar{F}\) is already defined on the set \(C = A \cap ( {I_{i_{0}} \times {J}_{j_{0}}})\). This set is the union of the left and bottom edges of the rectangle \(I_{i_{0}} \times {J}_{j_{0}}\), so it is connected. Therefore, \(\bar{F}( C)\) is connected and must lie entirely within one of the sets \(V_{\alpha }\). Suppose it lies in \(V_{0}\). Then, the situation is as pictured in \hyperref[fig:54.2]{Figure 54.2}.
+In general, given \(i_{0}\) and \(j_{0}\), assume that \(\tilde{F}\) is defined on the set \(A\) which is the union of \(0 \times I\) and \(I \times 0\) and all the rectangles ``previous'' to \(I_{i_{0}} \times {J}_{j_{0}}\) (those rectangles \(I_{i} \times {J}_{j}\) for which \(j < j_{0}\) and those for which \(j = j_{0}\) and \(i < i_{0}\) ). Assume also that \(\tilde{F}\) is a continuous lifting of \(F \mid A\). We define \(\tilde{F}\) on \(I_{i_{0}} \times {J}_{j_{0}}\). Choose an open set \(U\) of \(B\) that is evenly covered by \(p\) and contains the set \(F\mkern1.55mu( {I_{i_{0}} \times {J}_{j_{0}}})\). Let \(\{ V_{\alpha }\}\) be a partition of \(p\mkern1.5mu^{-1}( U)\) into slices; each set \(V_{\alpha }\) is mapped homeomorphically onto \(U\) by \(p\). Now \(\tilde{F}\) is already defined on the set \(C = A \cap ( {I_{i_{0}} \times {J}_{j_{0}}})\). This set is the union of the left and bottom edges of the rectangle \(I_{i_{0}} \times {J}_{j_{0}}\), so it is connected. Therefore, \(\tilde{F}( C)\) is connected and must lie entirely within one of the sets \(V_{\alpha }\). Suppose it lies in \(V_{0}\). Then, the situation is as pictured in \hyperref[fig:54.2]{Figure 54.2}.
 
 \munkresfig[0.9]{54.2}[Figure 54.2]
-Let \(p_{0} : V_{0} \rightarrow U\) denote the restriction of \(p\) to \(V_{0}\). Since \(\bar{F}\) is a lifting of \(F \mid A\), we know that for \(x \in C\),
+Let \(p_{0} : V_{0} \rightarrow U\) denote the restriction of \(p\) to \(V_{0}\). Since \(\tilde{F}\) is a lifting of \(F \mid A\), we know that for \(x \in C\),
 
 \[
-p_{0}( {\bar{F}(x) }) = p( {\bar{F}(x) }) = F\mkern1.55mu(x),
+p_{0}( {\tilde{F}(x) }) = p( {\tilde{F}(x) }) = F\mkern1.55mu(x),
 \]
-so that \(\bar{F}(x) = p_0^{-1}( {F\mkern1.55mu(x) })\). Hence we may extend \(\bar{F}\) by defining
+so that \(\tilde{F}(x) = p_0^{-1}( {F\mkern1.55mu(x) })\). Hence we may extend \(\tilde{F}\) by defining
 
 \[
-\bar{F}(x) = p_0^{-1}( {F\mkern1.55mu(x) })
+\tilde{F}(x) = p_0^{-1}( {F\mkern1.55mu(x) })
 \]
 for \(x \in {I}_{i_{0}} \times {J}_{j_{0}}\). The extended map will be continuous by the pasting lemma.
 
-Continuing in this way, we define \(\bar{F}\) on all of \(I^{2}\).
+Continuing in this way, we define \(\tilde{F}\) on all of \(I^{2}\).
 
-To check uniqueness, note that at each step of the construction of \(\bar{F}\), as we extend \(\bar{F}\) first to the bottom and left edges of \(I^{2}\), and then to the rectangles \(I_{i} \times {J}_{j}\), one by one, there is only one way to extend \(\bar{F}\) continuously. Thus, once the value of \(\bar{F}\) at (0,0) is specified, \(\bar{F}\) is completely determined.
+To check uniqueness, note that at each step of the construction of \(\tilde{F}\), as we extend \(\tilde{F}\) first to the bottom and left edges of \(I^{2}\), and then to the rectangles \(I_{i} \times {J}_{j}\), one by one, there is only one way to extend \(\tilde{F}\) continuously. Thus, once the value of \(\tilde{F}\) at (0,0) is specified, \(\tilde{F}\) is completely determined.
 
-Now suppose that \(F\) is a path homotopy. We wish to show that \(\bar{F}\) is a path homotopy. The map \(F\) carries the entire left edge \(0 \times I\) of \(I^{2}\) into a single point \(b_{0}\) of \(B\). Because \(\bar{F}\) is a lifting of \(F\), it carries this edge into the set \(p\mkern1.5mu^{-1}( b_{0})\). But this set has the discrete topology as a subspace of \(E\). Since \(0 \times I\) is connected and \(\bar{F}\) is continuous, \(\bar{F}( {0 \times I})\) is connected and thus must equal a one-point set. Similarly, \(\bar{F}( {1 \times I})\) must be a one-point set. Thus \(\bar{F}\) is a path homotopy.
+Now suppose that \(F\) is a path homotopy. We wish to show that \(\tilde{F}\) is a path homotopy. The map \(F\) carries the entire left edge \(0 \times I\) of \(I^{2}\) into a single point \(b_{0}\) of \(B\). Because \(\tilde{F}\) is a lifting of \(F\), it carries this edge into the set \(p\mkern1.5mu^{-1}( b_{0})\). But this set has the discrete topology as a subspace of \(E\). Since \(0 \times I\) is connected and \(\tilde{F}\) is continuous, \(\tilde{F}( {0 \times I})\) is connected and thus must equal a one-point set. Similarly, \(\tilde{F}( {1 \times I})\) must be a one-point set. Thus \(\tilde{F}\) is a path homotopy.
 \end{proof}
 \begin{theorem}
 \label{thm:\thetheorem}
-Let \(p : E \rightarrow B\) be a covering map; let \(p( e_{0}) = b_{0}\). Let \(f\) and \(g\) be two paths in \(B\) from \(b_{0}\) to \(b_{1}\), let \(\bar{f}\) and \(\bar{g}\) be their respective liftings to paths in \(E\) beginning at \(e_{0}\). If \(f\) and \(g\) are path homotopic, then \(\bar{f}\) and \(\bar{g}\) end at the same point of \(E\) and are path homotopic.
+Let \(p : E \rightarrow B\) be a covering map; let \(p( e_{0}) = b_{0}\). Let \(f\) and \(g\) be two paths in \(B\) from \(b_{0}\) to \(b_{1}\), let \(\tilde{f}\) and \(\tilde{g}\) be their respective liftings to paths in \(E\) beginning at \(e_{0}\). If \(f\) and \(g\) are path homotopic, then \(\tilde{f}\) and \(\tilde{g}\) end at the same point of \(E\) and are path homotopic.
 \end{theorem}
 \begin{proof}
-\index{s1@$S^{1}$!fundamentalgroup@fundamental group}Let \(F : I \times I \rightarrow B\) be the path homotopy between \(f\) and \(g\). Then \(F\mkern1.55mu( {0,0}) =\) \(b_{0}\). Let \(\bar{F} : I \times I \rightarrow E\) be the lifting of \(F\) to \(E\) such that \(\bar{F}( {0,0}) = e_{0}\). By the preceding lemma, \(\bar{F}\) is a path homotopy, so that \(\bar{F}( {0 \times I}) = \{ e_{0}\}\) and \(\bar{F}( {1 \times I})\) is a one-point set \(\{ e_{1}\}\).
+\index{s1@$S^{1}$!fundamentalgroup@fundamental group}Let \(F : I \times I \rightarrow B\) be the path homotopy between \(f\) and \(g\). Then \(F\mkern1.55mu( {0,0}) =\) \(b_{0}\). Let \(\tilde{F} : I \times I \rightarrow E\) be the lifting of \(F\) to \(E\) such that \(\tilde{F}( {0,0}) = e_{0}\). By the preceding lemma, \(\tilde{F}\) is a path homotopy, so that \(\tilde{F}( {0 \times I}) = \{ e_{0}\}\) and \(\tilde{F}( {1 \times I})\) is a one-point set \(\{ e_{1}\}\).
 
-The restriction \(\bar{F} \mid I \times 0\) of \(\bar{F}\) to the bottom edge of \(I \times I\) is a path on \(E\) beginning at \(e_{0}\) that is a lifting of \(F \mid I \times 0\). By uniqueness of path liftings, we must have \(\bar{F}( {s,0}) =\) \(\bar{f}( s)\). Similarly, \(\bar{F} \mid I \times 1\) is a path on \(E\) that is a lifting of \(F \mid I \times 1\), and it begins at \(e_{0}\) because \(\bar{F}( {0 \times I}) = \{ e_{0}\}\). By uniqueness of path liftings, \(\bar{F}( {s,1}) = \bar{g}( s)\). Therefore, both \(\bar{f}\) and \(\bar{g}\) end at \(e_{1}\), and \(\bar{F}\) is a path homotopy between them.
+The restriction \(\tilde{F} \mid I \times 0\) of \(\tilde{F}\) to the bottom edge of \(I \times I\) is a path on \(E\) beginning at \(e_{0}\) that is a lifting of \(F \mid I \times 0\). By uniqueness of path liftings, we must have \(\tilde{F}( {s,0}) =\) \(\tilde{f}( s)\). Similarly, \(\tilde{F} \mid I \times 1\) is a path on \(E\) that is a lifting of \(F \mid I \times 1\), and it begins at \(e_{0}\) because \(\tilde{F}( {0 \times I}) = \{ e_{0}\}\). By uniqueness of path liftings, \(\tilde{F}( {s,1}) = \tilde{g}( s)\). Therefore, both \(\tilde{f}\) and \(\tilde{g}\) end at \(e_{1}\), and \(\tilde{F}\) is a path homotopy between them.
 \end{proof}
 
 \begin{definition}
-Let \(p : E \rightarrow B\) be a covering map; let \(b_{0} \in B\). Choose \(e_{0}\) so that \(p( e_{0}) = b_{0}\). Given an element \([ f]\) of \({\pi }_{1}( {B,b_{0}})\), let \(\bar{f}\) be the lifting of \(f\) to a path in \(E\) that begins at \(e_{0}\). Let \(\phi ( [ f] )\) denote the end point \(\bar{f}(1)\) of \(\bar{f}\). Then \(\phi\) is a well-defined set map
+Let \(p : E \rightarrow B\) be a covering map; let \(b_{0} \in B\). Choose \(e_{0}\) so that \(p( e_{0}) = b_{0}\). Given an element \([ f]\) of \({\pi }_{1}( {B,b_{0}})\), let \(\tilde{f}\) be the lifting of \(f\) to a path in \(E\) that begins at \(e_{0}\). Let \(\phi ( [ f] )\) denote the end point \(\tilde{f}(1)\) of \(\tilde{f}\). Then \(\phi\) is a well-defined set map
 
 \[
 \phi : {\pi }_{1}( {B,b_{0}}) \rightarrow {p}^{-1}( b_{0}).
@@ -753,9 +753,9 @@ is surjective. If \(E\) is simply connected, it is bijective.
 \end{theorem}
 
 \begin{proof}
-If \(E\) is path connected, then, given \(e_{1} \in {p}^{-1}( b_{0})\), there is a path \(\bar{f}\) in \(E\) from \(e_{0}\) to \(e_{1}\). Then \(f = p \circ \bar{f}\) is a loop in \(B\) at \(b_{0}\), and \(\phi ( [ f] ) = e_{1}\) by definition.
+If \(E\) is path connected, then, given \(e_{1} \in {p}^{-1}( b_{0})\), there is a path \(\tilde{f}\) in \(E\) from \(e_{0}\) to \(e_{1}\). Then \(f = p \circ \tilde{f}\) is a loop in \(B\) at \(b_{0}\), and \(\phi ( [ f] ) = e_{1}\) by definition.
 
-Suppose \(E\) is simply connected. Let \([ f]\) and \([ g]\) be two elements of \({\pi }_{1}( {B,b_{0}})\) such that \(\phi ( [ f] ) = \phi ( [ g] )\). Let \(\bar{f}\) and \(\bar{g}\) be the liftings of \(f\) and \(g\), respectively, to paths in \(E\) that begin at \(e_{0}\), then \(\bar{f}(1) = \bar{g}(1)\). Since \(E\) is simply connected, there is a path homotopy \(\bar{F}\) in \(E\) between \(\bar{f}\) and \(\bar{g}\). Then \(p \circ \bar{F}\) is a path homotopy in \(B\) between \(f\) and \(g\)
+Suppose \(E\) is simply connected. Let \([ f]\) and \([ g]\) be two elements of \({\pi }_{1}( {B,b_{0}})\) such that \(\phi ( [ f] ) = \phi ( [ g] )\). Let \(\tilde{f}\) and \(\tilde{g}\) be the liftings of \(f\) and \(g\), respectively, to paths in \(E\) that begin at \(e_{0}\), then \(\tilde{f}(1) = \tilde{g}(1)\). Since \(E\) is simply connected, there is a path homotopy \(\tilde{F}\) in \(E\) between \(\tilde{f}\) and \(\tilde{g}\). Then \(p \circ \tilde{F}\) is a path homotopy in \(B\) between \(f\) and \(g\)
 \end{proof}
 \index{Fundamental group!szz1@of $S^{1}$}\begin{theorem}
 \label{thm:\thetheorem}
@@ -769,12 +769,12 @@ Let \(p : \mathbb{R} \rightarrow {S}^{1}\) be the covering map of \hyperref[thm:
 \]
 is bijective. We show that \(\phi\) is a homomorphism, and the theorem is proved.
 
-Given \([ f]\) and \([ g]\) in \({\pi }_{1}( {B,b_{0}})\), let \(\bar{f}\) and \(\bar{g}\) be their respective liftings to paths on \(\mathbb{R}\) beginning at 0 . Let \(n = \bar{f}(1)\) and \(m = \bar{g}(1)\); then \(\phi ( [ f] ) = n\) and \(\phi ( [ g] ) = m\), by definition. Let \(\bar{\bar{g}}\) be the path
+Given \([ f]\) and \([ g]\) in \({\pi }_{1}( {B,b_{0}})\), let \(\tilde{f}\) and \(\tilde{g}\) be their respective liftings to paths on \(\mathbb{R}\) beginning at 0 . Let \(n = \tilde{f}(1)\) and \(m = \tilde{g}(1)\); then \(\phi ( [ f] ) = n\) and \(\phi ( [ g] ) = m\), by definition. Let \(\tilde{\tilde{g}}\) be the path
 
 \[
-\bar{\bar{g}}( s) = n + \bar{g}( s)
+\tilde{\tilde{g}}( s) = n + \tilde{g}( s)
 \]
-on \(\mathbb{R}\). Because \(p( {n + x}) = p(x)\) for all \(x \in \mathbb{R}\), the path \(\bar{\bar{g}}\) is a lifting of \(g\); it begins at \(n\). Then the product \(\bar{f} * \bar{\bar{g}}\) is defined, and it is the lifting of \(f * g\) that begins at 0, as you can check. The end point of this path is \(\bar{\bar{g}}(1) = n + m\). Then by definition,
+on \(\mathbb{R}\). Because \(p( {n + x}) = p(x)\) for all \(x \in \mathbb{R}\), the path \(\tilde{\tilde{g}}\) is a lifting of \(g\); it begins at \(n\). Then the product \(\tilde{f} * \tilde{\tilde{g}}\) is defined, and it is the lifting of \(f * g\) that begins at 0, as you can check. The end point of this path is \(\tilde{\tilde{g}}(1) = n + m\). Then by definition,
 
 \[
 \phi ( {[ f] * [ g] }) = n + m = \phi ( [ f] ) + \phi ( [ g] ).
@@ -807,13 +807,13 @@ of the collection of right cosets of \(H\) into \(p\mkern1.5mu^{-1}( b_{0})\), w
 \end{theoremstar}
 
 \begin{proof}
-(a) Suppose \(\bar{h}\) is a loop in \(E\) at \(e_{0}\), and \(p_{ * }( [ \bar{h}] )\) is the identity element. Let \(F\) be a path homotopy between \(p \circ \bar{h}\) and the constant loop. If \(\bar{F}\) is the lifting of \(F\) to \(E\) such that \(\bar{F}( {0,0}) = e_{0}\), then \(\bar{F}\) is a path homotopy between \(\bar{h}\) and the constant loop at \(e_{0}\).
-(b) Given loops \(f\) and \(g\) in \(B\), let \(\bar{f}\) and \(\bar{g}\) be liftings of them to \(E\) that begin at \(e_{0}\). Then \(\phi ( [ f] ) = \bar{f}(1)\) and \(\phi ( [ g] ) = \bar{g}(1)\). We show that \(\phi ( [ f] ) = \phi ( [ g] )\) if and only if \([ f] \in H * [ g]\).
+(a) Suppose \(\tilde{h}\) is a loop in \(E\) at \(e_{0}\), and \(p_{ * }( [ \tilde{h}] )\) is the identity element. Let \(F\) be a path homotopy between \(p \circ \tilde{h}\) and the constant loop. If \(\tilde{F}\) is the lifting of \(F\) to \(E\) such that \(\tilde{F}( {0,0}) = e_{0}\), then \(\tilde{F}\) is a path homotopy between \(\tilde{h}\) and the constant loop at \(e_{0}\).
+(b) Given loops \(f\) and \(g\) in \(B\), let \(\tilde{f}\) and \(\tilde{g}\) be liftings of them to \(E\) that begin at \(e_{0}\). Then \(\phi ( [ f] ) = \tilde{f}(1)\) and \(\phi ( [ g] ) = \tilde{g}(1)\). We show that \(\phi ( [ f] ) = \phi ( [ g] )\) if and only if \([ f] \in H * [ g]\).
 
-First, suppose that \([ f] \in H * [ g]\). Then \([ f] = [ {h * g}]\), where \(h = p \circ \bar{h}\) for some loop \(\bar{h}\) in \(E\) based at \(e_{0}\). Now the product \(\bar{h} * \bar{g}\) is defined, and it is a lifting of \(h * g\). Because \([ f] = [ {h * g}]\), the liftings \(\bar{f}\) and \(\bar{h} * \bar{g}\), which begin at \(e_{0}\), must end at the same point of \(E\). Then \(\bar{f}\) and \(\bar{g}\) end at the same point of \(E\), so that \(\phi ( [ f] ) = \phi ( [ g] )\). See \hyperref[fig:54.3]{Figure 54.3}.
+First, suppose that \([ f] \in H * [ g]\). Then \([ f] = [ {h * g}]\), where \(h = p \circ \tilde{h}\) for some loop \(\tilde{h}\) in \(E\) based at \(e_{0}\). Now the product \(\tilde{h} * \tilde{g}\) is defined, and it is a lifting of \(h * g\). Because \([ f] = [ {h * g}]\), the liftings \(\tilde{f}\) and \(\tilde{h} * \tilde{g}\), which begin at \(e_{0}\), must end at the same point of \(E\). Then \(\tilde{f}\) and \(\tilde{g}\) end at the same point of \(E\), so that \(\phi ( [ f] ) = \phi ( [ g] )\). See \hyperref[fig:54.3]{Figure 54.3}.
 
 \munkresfig[0.9]{54.3}[Figure 54.3]
-Now suppose that \(\phi ( [ f] ) = \phi ( [ g] )\). Then \(\bar{f}\) and \(\bar{g}\) end at the same point of \(E\). The product of \(\bar{f}\) and the reverse of \(\bar{g}\) is defined, and it is a loop \(\bar{h}\) in \(E\) based at \(e_{0}\). By direct computation, \([ {\bar{h} * \bar{g}}] = [ \bar{f}]\). If \(\bar{F}\) is a path homotopy in \(E\) between the loops \(\bar{h} * \bar{g}\) and \(\bar{f}\), then \(p \circ \bar{F}\) is a path homotopy in \(B\) between \(h * g\) and \(f\), where \(h = p \circ \bar{h}\). Thus \([ f] \in H * [ g]\), as desired.
+Now suppose that \(\phi ( [ f] ) = \phi ( [ g] )\). Then \(\tilde{f}\) and \(\tilde{g}\) end at the same point of \(E\). The product of \(\tilde{f}\) and the reverse of \(\tilde{g}\) is defined, and it is a loop \(\tilde{h}\) in \(E\) based at \(e_{0}\). By direct computation, \([ {\tilde{h} * \tilde{g}}] = [ \tilde{f}]\). If \(\tilde{F}\) is a path homotopy in \(E\) between the loops \(\tilde{h} * \tilde{g}\) and \(\tilde{f}\), then \(p \circ \tilde{F}\) is a path homotopy in \(B\) between \(h * g\) and \(f\), where \(h = p \circ \tilde{h}\). Thus \([ f] \in H * [ g]\), as desired.
 
 If \(E\) is path connected, then \(\phi\) is surjective, so that \(\Phi\) is surjective as well.
 
@@ -822,10 +822,10 @@ If \(E\) is path connected, then \(\phi\) is surjective, so that \(\Phi\) is sur
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item What goes wrong with the ``path-lifting lemma'' (\hyperref[lem:54.1]{Lemma 54.1}) for the local homeomorphism of \exrefs{53}{2}?
-\item In defining the map \(\bar{F}\) in the proof of \hyperref[lem:54.2]{Lemma 54.2}, why were we so careful about the order in which we considered the small rectangles?
-\item Let \(p : E \rightarrow B\) be a covering map. Let \(\alpha\) and \(\beta\) be paths in \(B\) with \(\alpha (1) = \beta ( 0)\); let \(\bar{\alpha }\) and \(\bar{\beta }\) be liftings of them such that \(\bar{\alpha }(1) = \bar{\beta }( 0)\). Show that \(\bar{\alpha } * \bar{\beta }\) is a lifting of \(\alpha * \beta\).
+\item In defining the map \(\tilde{F}\) in the proof of \hyperref[lem:54.2]{Lemma 54.2}, why were we so careful about the order in which we considered the small rectangles?
+\item Let \(p : E \rightarrow B\) be a covering map. Let \(\alpha\) and \(\beta\) be paths in \(B\) with \(\alpha (1) = \beta ( 0)\); let \(\tilde{\alpha }\) and \(\tilde{\beta }\) be liftings of them such that \(\tilde{\alpha }(1) = \tilde{\beta }( 0)\). Show that \(\tilde{\alpha } * \tilde{\beta }\) is a lifting of \(\alpha * \beta\).
 \item Consider the covering map \(p : \mathbb{R} \times {\mathbb{R}}_{ + } \rightarrow {\mathbb{R}}^{2} - 0\) of \exrefs{53}{6}. Find liftings of the paths \[ f\mkern3.7mu( t) = ( {2 - t,0}), \] \[ g( t) = ( {( {1 + t}) \cos {2\pi t},( {1 + t}) \sin {2\pi t}}) \] \[ h( t) = f * g. \] Sketch these paths and their liftings.
-\item Consider the covering map \(p \times p : \mathbb{R} \times \mathbb{R} \rightarrow {S}^{1} \times {S}^{1}\) of \exrefs{53}{4}. Consider the path \[ f\mkern3.7mu( t) = ( {\cos {2\pi t},\sin {2\pi t}}) \times ( {\cos {4\pi t},\sin {4\pi t}}) \] in \(S^{1} \times {S}^{1}\). Sketch what \(f\) looks like when \(S^{1} \times {S}^{1}\) is identified with the doughnut surface \(D\). Find a lifting \(\bar{f}\) of \(f\) to \(\mathbb{R} \times \mathbb{R}\), and sketch it.
+\item Consider the covering map \(p \times p : \mathbb{R} \times \mathbb{R} \rightarrow {S}^{1} \times {S}^{1}\) of \exrefs{53}{4}. Consider the path \[ f\mkern3.7mu( t) = ( {\cos {2\pi t},\sin {2\pi t}}) \times ( {\cos {4\pi t},\sin {4\pi t}}) \] in \(S^{1} \times {S}^{1}\). Sketch what \(f\) looks like when \(S^{1} \times {S}^{1}\) is identified with the doughnut surface \(D\). Find a lifting \(\tilde{f}\) of \(f\) to \(\mathbb{R} \times \mathbb{R}\), and sketch it.
 \item Consider the maps \(g,h : S^{1} \rightarrow {S}^{1}\) given \(g( z) = z^{n}\) and \(h( z) = 1/z^{n}\). (Here we represent \(S^{1}\) as the set of complex numbers \(z\) of absolute value 1 .) Compute the induced homomorphisms \(g_{ * },h_{ * }\) of the infinite cyclic group \({\pi }_{1}( {S^{1},b_{0}})\) into itself. [{\ThmHead Hint}: Recall the equation \({( \cos \theta + i\sin \theta ) }^{n} = \cos {n\theta } + i\sin {n\theta }\).]
 \item Generalize the proof of \hyperref[thm:54.5]{Theorem 54.5} to show that the fundamental group of the torus is isomorphic to the group \(\mathbb{Z} \times \mathbb{Z}\).
 \item Let \(p : E \rightarrow B\) be a covering map, with \(E\) path connected. Show that if \(B\) is simply connected, then \(p\) is a homeomorphism.
@@ -1144,9 +1144,9 @@ Let \(b_{0}\) be the point (1,0) of \(S^{1}\). Let \(\rho : S^{1} \rightarrow {S
 \end{center}
 \par\nopagebreak 
 
-Second, we note that if \(\bar{f}\) is any path in \(S^{1}\) from \(b_{0}\) to \(- b_{0}\), then the loop \(f = q \circ \bar{f}\) represents a nontrivial element of \({\pi }_{1}( {S^{1},b_{0}})\). For \(\bar{f}\) is a lifting of \(f\) to \(S^{1}\) that begins at \(b_{0}\) and does not end at \(b_{0}\).
+Second, we note that if \(\tilde{f}\) is any path in \(S^{1}\) from \(b_{0}\) to \(- b_{0}\), then the loop \(f = q \circ \tilde{f}\) represents a nontrivial element of \({\pi }_{1}( {S^{1},b_{0}})\). For \(\tilde{f}\) is a lifting of \(f\) to \(S^{1}\) that begins at \(b_{0}\) and does not end at \(b_{0}\).
 
-Finally, we show \(k_{ * }\) is nontrivial. Let \(\bar{f}\) be a path in \(S^{1}\) from \(b_{0}\) to \(- b_{0}\), and let \(f\) be the loop \(q \circ \bar{f}\). Then \(k_{ * }[ f]\) is not trivial, for \(k_{ * }[ f] = [ {k \circ ( {q \circ \bar{f}}) }] = [ {q \circ ( {h \circ \bar{f}}) }]\); the latter is nontrivial because \(h \circ \bar{f}\) is a path in \(S^{1}\) from \(b_{0}\) to \(- b_{0}\).
+Finally, we show \(k_{ * }\) is nontrivial. Let \(\tilde{f}\) be a path in \(S^{1}\) from \(b_{0}\) to \(- b_{0}\), and let \(f\) be the loop \(q \circ \tilde{f}\). Then \(k_{ * }[ f]\) is not trivial, for \(k_{ * }[ f] = [ {k \circ ( {q \circ \tilde{f}}) }] = [ {q \circ ( {h \circ \tilde{f}}) }]\); the latter is nontrivial because \(h \circ \tilde{f}\) is a path in \(S^{1}\) from \(b_{0}\) to \(- b_{0}\).
 
 \textit{Step 3.} Finally, we show that the homomorphism \(h_{ * }\) is nontrivial, so that \(h\) cannot be nulhomotopic.
 
@@ -1301,7 +1301,7 @@ is a deformation retraction; it gradually collapses each line parallel to the \(
 \index{Homotopy!effectonh@effect on $h_{*}$}Another deformation retract of \(\mathbb{R}^{2} - p - q\) is the ``\idxit[theta space]{Theta space}''
 
 \[
-\theta = S^{1} \cup ( {0 \times [ {-1,1}] })
+\theta = S^{1} \cup ( {0 \times [ {-1,1}] });
 \]
 we leave it to you to sketch the maps involved. As a result, the figure eight and the theta space have isomorphic fundamental groups, even though neither is a deformation retract of the other.
 \end{example}
@@ -1750,7 +1750,7 @@ The projection map \(p : E \rightarrow X\) wraps the \(x\)-axis around the circl
 
 We could write this description down in equations if we wished, but the informal description seems to us easier to follow.
 
-Now let \(\bar{f} : I \rightarrow E\) be the path \(\bar{f}( s) = s \times 0\), going along the \(x\)-axis from the origin to the point \(1 \times 0\). Let \(\bar{g} : I \rightarrow E\) be the path \(\bar{g}( s) = 0 \times s\), going along the \(y\)-axis from the origin to the point \(0 \times 1\). Let \(f = p \circ \bar{f}\) and \(g = p \circ \bar{g}\); then \(f\) and \(g\) are loops in the figure eight based at \(x_{0}\), going around the circles \(A\) and \(B\), respectively. See \hyperref[fig:60.1]{Figure 60.1}.
+Now let \(\tilde{f} : I \rightarrow E\) be the path \(\tilde{f}( s) = s \times 0\), going along the \(x\)-axis from the origin to the point \(1 \times 0\). Let \(\tilde{g} : I \rightarrow E\) be the path \(\tilde{g}( s) = 0 \times s\), going along the \(y\)-axis from the origin to the point \(0 \times 1\). Let \(f = p \circ \tilde{f}\) and \(g = p \circ \tilde{g}\); then \(f\) and \(g\) are loops in the figure eight based at \(x_{0}\), going around the circles \(A\) and \(B\), respectively. See \hyperref[fig:60.1]{Figure 60.1}.
 
 We assert that \(f * g\) and \(g * f\) are not path homotopic, so that the fundamental group of the figure eight is not abelian.
 
