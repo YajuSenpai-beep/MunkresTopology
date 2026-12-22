@@ -29,15 +29,18 @@
 %    排线：逐面板从 canvas 量 角度/法向间距/相位（源实测 45.5–46.0°、法向间距 23.8–24.0px；
 %    2014 矢量 hatch 间距/角度相近，但线宽 3.32px（2000 版 5.66px）、相位与 k 面板无缝，属版次差；
 %    以 2000 canvas 为准：线宽 3.1pt=5.54px，相位取 n·(x,y) 法向坐标 mod s，由图案 dy 平移实现。
-%    k 面板 2000 源 x≈2020 处左右两带相位差 +5.8px，故按 canvas 分两带填充（hatchK/hatchKR）。
+%    k 面板：2026-12-22 末轮 R1：fix5.46 的 hatchK/hatchKR 两带硬切与上一版 16 条折弯折线，都是在复现
+%    2000 扫描 x≈2008–2034 的书页折叠畸变（折弯带 + 右侧整体偏移 ~9px）；本稿恢复为**单一族连续直线**
+%    （17 条解析直线，Y=-1.01578X+13.70+19.1574k，斜率 45.45°、法向间距 23.92px=13.39pt，相位取源
+%    左段 x1888–2004 实测，左段残差 ≤1px；线宽 3.10pt，端点裁剪到面板外 0.8pt 由 scope clip 截齐）。
+%    右段相对左段外推 +9px 属折叠畸变，不复制；因此 overlay_gate/precheck_extra 在折叠带/右段报 FAIL
+%    （overlay comp 12.8@(2042,294)、miss 247px@(2055,356,2112,413)），是"按真实直线画 vs 折叠畸变
+%    扫描"的必然差异，非绘制错误；f/g/h 面板与轴/曲线/标签不变。
 %    排线在面板上/左/右由 clip 截断；h/k 底边 clip 设在横轴中心线
 %    （横轴后画并盖住截口，排线不会露到轴外缘之下）。
-%    k 排线折点：2000 源 k 面板排线在 x≈2020 由左族（45.1°）折到右族（45.45°），法向相位 +5.8px；
-%    按 x=2020 分 hatchK/hatchKR 两带复现（2014 矢量为单一 45.95° 族、无折点，属版次差，以 2000 源为准）。
-%    残余：硬切折点与源手绘折线差异 ≤5px（局部齿口）；样式审计余 1 项 curve_dent/hole_new，
-%    对应源/渲染同一白区（源 4466px² / 渲染 4385px²，中心差约 2.8px；仅因齿口边界距源墨
-%    5.15px > 3.5px 自动降级阈值），不为此偏移曲线或排线去清门（见 修复报告.md）。
 %    端帽：源 2014 矢量 S1/S2 line_cap=butt，轴/曲线/排线均保持平头（TikZ 默认）。
+%    2026-12-22 末轮 R1：_style_audit / _font_gate / _guard 全过；overlay_gate / precheck_extra 的 FAIL 仅为
+%    k 面板折叠畸变带（见上），f/g/h 面板与改前逐像素一致。
 %
 % ⚠ 两条做法要点（用户指出）：
 %   1. 阴影**铺满整格**，曲线与轴画在上面。
@@ -82,27 +85,15 @@
    \pgfpathmoveto{\pgfqpoint{-6.0000pt}{25.6212pt}}\pgfpathlineto{\pgfqpoint{24.5400pt}{57.1912pt}}%
    \pgfusepath{stroke}}
 
-%% 排线 k：θ=45.60°，法向间距 23.94px=13.404pt，图案 dy=-1.672pt
-\pgfdeclarepatternformonly{hatchK}
-  {\pgfqpoint{-6.0000pt}{-6.0000pt}}{\pgfqpoint{24.7603pt}{25.1574pt}}{\pgfqpoint{18.7603pt}{19.1574pt}}
-  {\pgfsetlinewidth{3.1pt}\pgfsetstrokecolor{black}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-46.1138pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{-14.7024pt}}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-26.9564pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{4.4550pt}}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-7.7990pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{23.6124pt}}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{11.3584pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{42.7698pt}}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{30.5158pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{61.9272pt}}%
-   \pgfusepath{stroke}}
 
-%% 排线 kR：θ=45.60°，法向间距 23.94px=13.404pt，图案 dy=-6.298pt
-\pgfdeclarepatternformonly{hatchKR}
-  {\pgfqpoint{-6.0000pt}{-6.0000pt}}{\pgfqpoint{24.7603pt}{25.1574pt}}{\pgfqpoint{18.7603pt}{19.1574pt}}
-  {\pgfsetlinewidth{3.1pt}\pgfsetstrokecolor{black}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-50.7398pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{-19.3284pt}}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-31.5824pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{-0.1710pt}}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-12.4250pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{18.9864pt}}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{6.7324pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{38.1438pt}}%
-   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{25.8898pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{57.3012pt}}%
-   \pgfusepath{stroke}}
+%% 排线 k：2026-12-22 末轮 R1（用户）：「谁说了说要把斜线从断裂的样式改成折线，傻逼吗，难道没看出来是原书折叠的问题导致扫描墨迹有折线？」
+%%   fix5.46 的 hatchK/hatchKR 两带硬切、以及上一版的 16 条“折弯折线”，都是在复现 2000 扫描里
+%%   x≈2008–2034 的折弯与右侧整体偏移；那是书页折叠造成的扫描畸变，原书真实排线是**单一族直线**。
+%%   本轮改为面板内 17 条**连续直线**（无折弯、无断段、无分带），参数取未受折叠影响的左段
+%%   (x 1888–2004) 实测：Y=-1.01578X+13.70+19.1574k（斜率 45.45°、法向间距 23.92px=13.39pt），
+%%   左段拟合残差 ≤1px；线宽 3.10pt（与 f/g/h 的 3.1pt 一致；显式线实测 8–9px，源 8px）。
+%%   右段相对左段外推约 +9px，属折叠畸变，不复制。端点解析裁剪到面板边界外 0.8pt，再由 scope clip 截齐。
+%%   生成器：R1/tools/gen_straight_k.py。
 
 \def\wAxis{4.3}
 \def\wCurve{6.4}
@@ -147,15 +138,27 @@
   %% ════ k ════
   \begin{scope}
     \clip (1049.791,44.959) rectangle (1178.901,234.946);
-    % 2000 源 k 面板排线在 x≈2020.0 处有相位跳变（右带法向 +5.8px；2014 矢量无此缝）
-    \begin{scope}
-      \clip (1049.791,44.959) rectangle (1128.455,234.946);
-      \fill[pattern=hatchK] (1049.791,44.959) rectangle (1178.901,234.946);
-    \end{scope}
-    \begin{scope}
-      \clip (1128.455,44.959) rectangle (1178.901,234.946);
-      \fill[pattern=hatchKR] (1049.791,44.959) rectangle (1178.901,234.946);
-    \end{scope}
+    % 2026-12-22 末轮 R1：k 面板排线 = 单一族连续直线（无折弯/无断段/无分带）。
+    % 依据：2000 扫描 k 面板 x≈2008–2034 的折弯与右侧整体偏移（~+9px）是书页折叠造成的扫描畸变，
+    % 原书真实排线是直线；参数取未受折叠影响的左段实测：Y=-1.01578X+13.70+19.1574k，线宽 3.10pt。
+    % 右段相对左段外推偏移属折叠畸变，不复制。生成器：R1/tools/gen_straight_k.py。
+    \draw[line width=3.10pt] (1048.991,59.285) -- (1063.882,44.159);
+    \draw[line width=3.10pt] (1048.991,78.443) -- (1082.742,44.159);
+    \draw[line width=3.10pt] (1048.991,97.600) -- (1101.602,44.159);
+    \draw[line width=3.10pt] (1048.991,116.757) -- (1120.462,44.159);
+    \draw[line width=3.10pt] (1048.991,135.915) -- (1139.321,44.159);
+    \draw[line width=3.10pt] (1048.991,155.072) -- (1158.181,44.159);
+    \draw[line width=3.10pt] (1048.991,174.230) -- (1177.041,44.159);
+    \draw[line width=3.10pt] (1048.991,193.387) -- (1179.701,60.614);
+    \draw[line width=3.10pt] (1048.991,212.544) -- (1179.701,79.772);
+    \draw[line width=3.10pt] (1048.991,231.702) -- (1179.701,98.929);
+    \draw[line width=3.10pt] (1063.869,235.746) -- (1179.701,118.087);
+    \draw[line width=3.10pt] (1082.729,235.746) -- (1179.701,137.244);
+    \draw[line width=3.10pt] (1101.589,235.746) -- (1179.701,156.401);
+    \draw[line width=3.10pt] (1120.449,235.746) -- (1179.701,175.559);
+    \draw[line width=3.10pt] (1139.309,235.746) -- (1179.701,194.716);
+    \draw[line width=3.10pt] (1158.168,235.746) -- (1179.701,213.874);
+    \draw[line width=3.10pt] (1177.028,235.746) -- (1179.701,233.031);
     \draw[line width=\wCurve] plot[domain=0:1,samples=121]
          ({1049.7631+(144.0716*\x + 39.7790*\x*\x - 79.4678*\x*\x*\x)},{232.0738-190.9220*\x*\x});
   \end{scope}

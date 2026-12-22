@@ -22,15 +22,19 @@
   \node[inner sep=1.5pt, fill=white, font=\fontsize{42}{50}\selectfont] at (43,276) {\SBfIt{x}};
   \node[inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (453,99) {\SBfIt{F}};
   \node[inner sep=1.5pt, fill=none, font=\fontsize{31}{37}\selectfont] at (679,139) {\SBfIt{F}\SBf{(}\SBfIt{U}\SBf{)}};
-  \node[inner sep=1.5pt, fill=white, font=\fontsize{31}{37}\selectfont] at (855.0,195.3) {\FSubA{\SBfIt{z}}{\SBf{0}}};
-  % W = V ∩ Z：白底 + 5 个部件；∩ 按原书画 21x17（DejaVu 字形只有 14x17）
-\fill[white] (552,326) rectangle (690,362);
+  % 2026-12-22 C组：z_0 白底由方框改为圆形（源图排线在字周围 ~22–25px 处被圆弧切断）
+  \fill[white] (855.0,195.3) circle (23.5);
+  \node[inner sep=1.5pt, fill=none, font=\fontsize{31}{37}\selectfont] at (855.0,195.3) {\FSubA{\SBfIt{z}}{\SBf{0}}};
+  % W = V ∩ Z：白底改圆（源为白区，无直线穿过）；∩ 按原书画 21x17（DejaVu 字形只有 14x17）
+\fill[white] (621,344) ellipse [x radius=70, y radius=19];
 \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (567.5,344) {\SBfIt{W}};
 \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (598.5,348) {\SBf{=}};
 \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (630,343.5) {\SBfIt{V}};
 \draw[line width=3.0pt, line cap=butt] (644.5,355) -- (644.5,347.5) arc (180:360:8.0) -- (660.5,355);
 \node[anchor=center, inner sep=0pt, font=\fontsize{30}{36}\selectfont] at (676,344.5) {\SBfIt{Z}};
-  \node[inner sep=1.5pt, fill=white, font=\fontsize{34}{41}\selectfont] at (781,552) {\SBfIt{V}};
+  % 2026-12-22 C组：V 白底由方框改为椭圆（按源图排线断点拟合：左右 ~16.5px、上下 ~17.5px）
+  \fill[white] (781,552) ellipse [x radius=16.5, y radius=17.5];
+  \node[inner sep=1.5pt, fill=none, font=\fontsize{34}{41}\selectfont] at (781,552) {\SBfIt{V}};
   \node[inner sep=1.5pt, fill=white, font=\fontsize{30}{36}\selectfont] at (841.4,627.2) {\FSubA{{\fontsize{27.7}{33}\selectfont\FG{p}}}{\SBfIt{N}}};
   \node[inner sep=1.5pt, fill=white, font=\fontsize{29}{35}\selectfont] at (725,710) {\SBf{0}};
   \node[inner sep=1.5pt, fill=white, font=\fontsize{30}{36}\selectfont] at (1145,158) {\FSupA{\SBfIt{R}}{\FG{w}}};
@@ -46,23 +50,62 @@
 \end{scope}
 
 % ================= snake Z inside R^omega (white halo, then stroke)
-\draw[line width=8, preaction={draw=white,line width=11}] plot[smooth] coordinates {
- (722,166) (737,177) (756,182) (776,184) (796,188) (814,194) (826,205) (828,219)
- (821,234) (808,249) (793,264) (783,281) (778,300) (781,319) (790,335) (803,348)
- (818,360) (835,373) (850,388) (861,403) (863,417) (856,431) (841,441) (823,447)
- (803,444) (784,434) (766,425) (748,425) (728,433) (722,434)};
+% 2026-12-22 C组：两端改为与竖直导线 (x=717.5) 相切汇入（上端自 (718,153) 沿导线向下再右转；
+% 下端自右向左下弯入导线 (718.5,446.5)(717.5,452)），不再在导线右缘断开；导线后画，压住白晕。
+% 整条蛇线按 H19 用 _curve_smooth.py 由 plot[smooth] 转为显式 C2 三次链（曲率连续，无 c2_jump）。
+\draw[line width=8, preaction={draw=white,line width=11}]
+    (718.0,153.0)
+    .. controls (718.0,155.7) and (718.0,158.4) .. (718.5,161.0)
+    .. controls (719.0,163.5) and (720.1,165.9) .. (721.5,168.0)
+    .. controls (723.0,170.2) and (724.8,172.1) .. (727.0,173.5)
+    .. controls (730.0,175.3) and (733.5,176.1) .. (737.0,177.0)
+    .. controls (743.4,178.7) and (749.6,180.9) .. (756.0,182.0)
+    .. controls (762.5,183.1) and (769.3,183.2) .. (776.0,184.0)
+    .. controls (782.8,184.8) and (789.4,186.4) .. (796.0,188.0)
+    .. controls (802.2,189.5) and (808.3,191.0) .. (814.0,194.0)
+    .. controls (818.9,196.6) and (823.5,200.2) .. (826.0,205.0)
+    .. controls (828.2,209.2) and (828.8,214.3) .. (828.0,219.0)
+    .. controls (827.1,224.5) and (824.2,229.4) .. (821.0,234.0)
+    .. controls (817.1,239.5) and (812.7,244.4) .. (808.0,249.0)
+    .. controls (802.9,253.9) and (797.4,258.5) .. (793.0,264.0)
+    .. controls (788.9,269.1) and (785.6,274.9) .. (783.0,281.0)
+    .. controls (780.4,287.1) and (778.4,293.5) .. (778.0,300.0)
+    .. controls (777.6,306.4) and (778.8,312.9) .. (781.0,319.0)
+    .. controls (783.1,324.8) and (786.2,330.2) .. (790.0,335.0)
+    .. controls (793.8,339.8) and (798.3,344.0) .. (803.0,348.0)
+    .. controls (807.9,352.2) and (812.9,356.2) .. (818.0,360.0)
+    .. controls (823.7,364.3) and (829.6,368.4) .. (835.0,373.0)
+    .. controls (840.3,377.6) and (845.2,382.7) .. (850.0,388.0)
+    .. controls (854.3,392.6) and (858.5,397.3) .. (861.0,403.0)
+    .. controls (862.9,407.3) and (863.7,412.3) .. (863.0,417.0)
+    .. controls (862.2,422.2) and (859.6,427.2) .. (856.0,431.0)
+    .. controls (851.9,435.4) and (846.5,438.3) .. (841.0,441.0)
+    .. controls (835.2,443.8) and (829.2,446.3) .. (823.0,447.0)
+    .. controls (816.3,447.7) and (809.4,446.4) .. (803.0,444.0)
+    .. controls (796.2,441.5) and (790.1,437.8) .. (784.0,434.0)
+    .. controls (778.3,430.4) and (772.5,426.8) .. (766.0,425.0)
+    .. controls (760.2,423.4) and (753.8,423.3) .. (748.0,425.0)
+    .. controls (744.1,426.2) and (740.6,428.1) .. (737.0,430.0)
+    .. controls (733.9,431.6) and (730.8,433.1) .. (728.0,435.0)
+    .. controls (725.6,436.7) and (723.3,438.6) .. (721.5,441.0)
+    .. controls (720.2,442.7) and (719.2,444.5) .. (718.5,446.5)
+    .. controls (718.0,448.3) and (717.7,450.1) .. (717.5,452.0);
 
 % ================= z0 filled dot on Z apex (source Ø~20px) =================
 \fill (821.5,202) circle (9.6);
 
 % ================= rounded box, divider, axis
 \draw[line width=4.5, rounded corners=130] (825,16) -- (1119,16) -- (1119,578.5) -- (532,578.5) -- (532,16) -- (825,16);
-\draw[line width=5] (717.5,16) -- (717.5,166);
+% 2026-12-22 R2：用户反馈「两条和曲线链接的竖直线要尺寸和曲线一致」——上下两条与蛇线相接的实线竖段
+%   线宽 5→8（= 蛇线 line width=8；源图实线竖段≈6–6.7px、蛇线≈6.6–7px，虚线中段≈5px 保持 5）。
+%   中心 x=717.5→718（源实线段中心 717.5–719.5）；上段起于 y=18、下段止于 y=576.5，使圆帽贴齐
+%   圆角框上/下边（墨迹 y 14–170 / 438–580.5），不探出框外。
+\draw[line width=8] (718,18) -- (718,166);
 % 2026-12-15：虚线相位/末端与源对齐（源末划 y≈415–436、空隙≈437–441、实线段约 442 起）
 % 2026-12-20：用户口径虚线圆帽；w=5 补偿 on'=22−5=17 / off'=11+5=16、phase'=27−2.5=24.5（周期 33 不变）；
 %   旧末划在路径末端(y=166)被截断，末端沿切向内缩 r=2.5 → y=168.5，圆帽外延回 y=166（可见墨迹不变）。
 \draw[line width=5, line cap=round, dash pattern=on 17pt off 16pt, dash phase=24.5pt] (717.5,442) -- (717.5,168.5);
-\draw[line width=5] (717.5,442) -- (717.5,578.5);
+\draw[line width=8] (718,442) -- (718,576.5);
 \draw[line width=4.5] (552,662) -- (1104,662);
 
 % ================= X arc and U end marks

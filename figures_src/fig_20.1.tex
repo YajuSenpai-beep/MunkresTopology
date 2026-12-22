@@ -25,6 +25,12 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.0}{35}\selectfont] at (282.8,43.2) {\FG{d}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.5}{35}\selectfont] at (305.3,97.5) {\textsf{\textbf{\textit{y}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (209.2,244.3) {\textsf{\textbf{\textit{x}}}};
+  % 2026-12-22 末轮 R1（用户：「78.4的epsilon是对的，这个agent的改动不是需要的epsilon字体」）：
+  %   撤销 E1 的 \textsf{ϵ}(U+03F5, TeXGyreHeros-Regular 31pt) 改动，恢复与 78.4 相同的 StandardSymL 卷曲 ε
+  %   （\FG{e}，URW Symbol 常规字重）。字号 32.0pt：2000 600dpi 源 ε bbox 23×32px（≈12.7×17.7 canvas px），
+  %   \FG{e} 32pt = 23×31px（canvas 12.7×17.1，宽同、高差 1px），31pt=23×30、33.5pt=25×32；
+  %   源墨 338px vs 32pt 272px（差 66px ≈ 周长 110px×0.3px/边，扫描墨扩散；78.4 同法 源 324 vs 25.4pt 170）。
+  %   故 32.0pt 为 bbox 校准值（与 fix5.46 相同）。δ 保持 \FG{d} 29pt，几何/其他标签未动。
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.0}{38}\selectfont] at (324.6,302.7) {\FG{e}};
   % fix canvas: keeps page size at 466 x 477
   \pgfresetboundingbox
