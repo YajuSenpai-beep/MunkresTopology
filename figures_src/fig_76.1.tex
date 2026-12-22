@@ -81,11 +81,13 @@
 \node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (1099.2,248.5) {$\text{\textsf{\textbf{\textit{q}}}}_{\hspace*{-0.5pt}\raisebox{-4.0pt}{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{0}}}}}$};
 \node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (950,119.5) {\textsf{\textbf{\textit{Q}}}};
 \node[anchor=center, inner sep=0.5pt, fill=white, font=\fontsize{22}{26}\selectfont] at (966,134) {\textsf{\textbf{1}}};
-% 2026-12-22：Q1′ 撇号恢复为真实文字字形（2014 refcache T5: "'" Helvetica-Bold 8pt，直立细楔形；
-%   2000 源墨 bbox x971–975, y109–116）。fix5.39 曾把 40pt DejaVu ′ 节点删除并改用手绘圆帽短线
-%   \draw[2.8pt] (972.1,115.5)--(974.4,110.2) 贴墨迹，非文字字形且与源字体/字形不符；
-%   现用 TeX Gyre Heros Bold 直撇号 30pt：实测渲染墨迹 bbox x971–975,y109–116 与源一致，局部窗口 XOR 5px。
-\node[anchor=center, inner sep=0pt, fill=none, font=\fontsize{30}{35}\selectfont] at (973.5,120.0) {\textsf{\textbf{\textquotesingle}}};
+% 2026-12-22（fix5.47 更正）：撇号必须遵循 2026-12-14 用户裁决的全库统一口径——
+%   _rules/绘图规范_20261212.md A5/F3、视觉验收清单：细斜撇 {\mfallback\bfseries′}（PDF DejaVuSans-Bold），
+%   禁止 textquotesingle / FPrime / 裸引号直撇（12-12 用户曾明确“直撇是需要规避的样式”）。
+%   fix5.46 误用 TeX Gyre Heros 直撇号已废弃；改回 DejaVu ′ 并按审查台账建议
+%   “顺时针转正~30°”附近适配源墨：rotate=20、40pt，节点 (977.5,123.5)；实测墨迹 bbox x971–975, y109–117、
+%   面积 33（源 34），相对 source 窗口 XOR 7；_font_gate 0 FAIL、_guard --check prime 0 FAIL。
+\node[anchor=center, inner sep=0pt, fill=none, rotate=20, font=\fontsize{40}{46}\selectfont] at (977.5,123.5) {\mfallback\bfseries′};
 
 %% ════ 箭头语义声明 ════
 % arrow mid from=- to=- solid
