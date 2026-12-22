@@ -81,7 +81,11 @@
 \node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (1099.2,248.5) {$\text{\textsf{\textbf{\textit{q}}}}_{\hspace*{-0.5pt}\raisebox{-4.0pt}{\text{\fontsize{24}{28}\selectfont\textsf{\textbf{0}}}}}$};
 \node[anchor=center, inner sep=1.2pt, fill=white, font=\fontsize{29}{35}\selectfont] at (950,119.5) {\textsf{\textbf{\textit{Q}}}};
 \node[anchor=center, inner sep=0.5pt, fill=white, font=\fontsize{22}{26}\selectfont] at (966,134) {\textsf{\textbf{1}}};
-\draw[line width=2.8pt, line cap=round] (972.1,115.5) -- (974.4,110.2);
+% 2026-12-22：Q1′ 撇号恢复为真实文字字形（2014 refcache T5: "'" Helvetica-Bold 8pt，直立细楔形；
+%   2000 源墨 bbox x971–975, y109–116）。fix5.39 曾把 40pt DejaVu ′ 节点删除并改用手绘圆帽短线
+%   \draw[2.8pt] (972.1,115.5)--(974.4,110.2) 贴墨迹，非文字字形且与源字体/字形不符；
+%   现用 TeX Gyre Heros Bold 直撇号 30pt：实测渲染墨迹 bbox x971–975,y109–116 与源一致，局部窗口 XOR 5px。
+\node[anchor=center, inner sep=0pt, fill=none, font=\fontsize{30}{35}\selectfont] at (973.5,120.0) {\textsf{\textbf{\textquotesingle}}};
 
 %% ════ 箭头语义声明 ════
 % arrow mid from=- to=- solid

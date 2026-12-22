@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -21,10 +22,10 @@
   \fill (283.34,87.97) circle (7.6);
   \fill (233.0,239.0) circle (7.6);
   % ---- labels (one node each, white background) ----
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (282.8,43.2) {\textsf{\textbf{δ}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.0}{35}\selectfont] at (282.8,43.2) {\FG{d}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.5}{35}\selectfont] at (305.3,97.5) {\textsf{\textbf{\textit{y}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (209.2,244.3) {\textsf{\textbf{\textit{x}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28.5}{34}\selectfont] at (324.6,302.7) {\textsf{\textbf{ε}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.0}{38}\selectfont] at (324.6,302.7) {\FG{e}};
   % fix canvas: keeps page size at 466 x 477
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (466,477);

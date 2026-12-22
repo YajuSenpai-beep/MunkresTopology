@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
@@ -96,23 +97,23 @@
 
   % ════════ 标签（最上层，白底）════════
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]
-    at (199.5,30.5) {\bit{x}\;\bup{×}\;\bup{Ω}};
+    at (199.5,29.5) {\bit{x}\;\bup{×}\;{\fontsize{32.8}{39}\selectfont\FG{W}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]
-    at (897.5,52.5) {\bup{Ω}\;\bup{×}\;\bup{Ω}};
+    at (897.5,51.3) {{\fontsize{32.8}{39}\selectfont\FG{W}}\;\hspace{3.1pt}\bup{×}\;\hspace{3.1pt}{\fontsize{32.8}{39}\selectfont\FG{W}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]
     at (668,34) {\bit{B}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]
-    at (178.5,256) {\bit{x}\;\bup{×}\;\bit{β}\bup{(}\bit{x}\bup{)}};
+    at (178.5,256) {\bit{x}\;\bup{×}\;\hspace{1.9pt}{\fontsize{32.8}{39}\selectfont\FG{b}}\hspace{1.9pt}\bup{(}\bit{x}\bup{)}};
   \node[anchor=center,inner sep=5pt,fill=white,font=\fontsize{32}{39}\selectfont]
     at (551.5,345) {\bit{A}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]
     at (127.5,453) {\bit{x}\;\bup{×}\;\bit{x}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]
-    at (32.5,410) {${\rlap{\kern2pt\raisebox{18pt}{\text{\bup{−}}}}\text{\bit{S}}}_{\text{\bup{Ω}}}$};
+    at (31.3,410) {${\rlap{\kern2pt\raisebox{18pt}{\text{\bup{−}}}}\text{\bit{S}}}_{\text{\fontsize{21.9}{26}\selectfont\FG{W}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]
     at (307,801) {\bit{x}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{39}\selectfont]
-    at (666.5,803) {$\text{\bit{S}}_{\text{\bup{Ω}}}$};
+    at (666.0,802.0) {$\text{\bit{S}}_{\text{\fontsize{25.5}{31}\selectfont\FG{W}}}$};
 
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (956,829);

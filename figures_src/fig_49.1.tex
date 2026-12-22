@@ -6,12 +6,13 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \input{../_symbols/symbols.tex}
 \newcommand{\Lb}[1]{{\fontsize{28pt}{33pt}\selectfont\SBf{#1}}}
 \newcommand{\Lbi}[1]{{\fontsize{28pt}{33pt}\selectfont\SBfIt{#1}}}
-\newcommand{\Lfrac}[2]{{\fontsize{20pt}{22pt}\selectfont\FFrac{\SBf{#1}}{\SBf{#2}}}}
+\newcommand{\Lfrac}[2]{{\fontsize{21.8pt}{24pt}\selectfont\FFrac{\SBf{#1}}{\SBf{#2}}}}
 \newcommand{\Lfracx}[2]{{\raisebox{-0.62em}{\fontsize{20pt}{22pt}\selectfont\FFrac{\SBf{#1}}{\SBf{#2}}}}}
 \newcommand{\LfracInline}[2]{%
   \raisebox{-0.45em}{%
@@ -30,12 +31,12 @@
 \begin{tikzpicture}[x=1pt, y=-1pt, line cap=round, line join=round]
 
   % ===== labels (one node per label, white backing, before geometry) =====
-  \node[fill=white,inner sep=2pt] at (27,44) {\Lb{α}};
+  \node[fill=white,inner sep=2pt] at (26.3,44.8) {{\fontsize{32.7}{39}\selectfont\FG{a}}};
   \node[fill=white,inner sep=2pt] at (247,148) {\Lbi{f}};
   \node[fill=white,inner sep=2pt] at (624,300) {\Lbi{g}};
   \node[fill=white,inner sep=2pt] at (1026,302) {\Lbi{k}};
-  \node[fill=white,inner sep=2pt,anchor=east] at (433,219.5) {\Lfrac{α}{2}};
-  \node[fill=white,inner sep=2pt,anchor=east] at (828,311) {\Lfrac{α}{4}};
+  \node[fill=white,inner sep=2pt,anchor=east] at (433.8,220.5) {\Lfrac{{\fontsize{25.4}{30}\selectfont\FG{a}}}{2}};
+  \node[fill=white,inner sep=2pt,anchor=east] at (828,312) {\Lfrac{{\fontsize{25.4}{30}\selectfont\FG{a}}}{4}};
   \node[fill=white,inner sep=2pt] at (113.5,439) {{\fontsize{28pt}{33pt}\selectfont\SBfIt{x}\kern0.18em\FMinus[0.65]\kern0.32em\LfracInline{1}{4}}};
   \node[fill=white,inner sep=2pt] at (187,437) {\Lbi{x}};
   \node[fill=white,inner sep=2pt] at (257,439) {{\fontsize{28pt}{33pt}\selectfont\SBfIt{x}\kern0.24em\raisebox{-2pt}{\fontsize{38pt}{38pt}\selectfont\SBf{+}}\kern0.22em\LfracInline{1}{4}}};

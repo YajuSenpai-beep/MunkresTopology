@@ -8,23 +8,36 @@
 %      h  两条轴 + 一条「先贴轴、再翘起」的曲线；阴影 = 曲线之上
 %      k  同 h，只取竖轴右侧（阴影只在右半格，横轴贯穿左侧）
 %
-% ② 区域内精测（源 2127×718；锚定面板/轴线得 源 px→画布 = (px+19.7)/1.829）
-%      画框   f x[18,260] y[51,392]   g x[317,557] y[51,388]（阴影 x≥436）
-%             h x[622,860] y[51,239]  k x[920,1165] y[51,240]（阴影 x≥1037）
-%      轴     f/g (134|436, 236)      h (739,237)   k (1037,236)
-%      轴宽   水平轴源 ~7px、竖轴源 ~7px → 3.8–4.0pt（取 4.0pt）
-%      曲线   源曲线并非严格抛物线：曲率随高度增大（近顶点 K≈0.010，
-%             顶部 K≈0.016）。用「粗笔画核」(距离变换>3.6px) 取源中心线，
-%             每格分别拟合 x = xv ± w(u), y = yv − 200u²，
-%             w(u) = a·u − b·u² − c·u³（u=√((yv−y)/200)），残差 rms≈1pt。
-%             注意顶点中心线在横轴中心线上方 ~3pt（源粗笔画在轴处融成一块）。
-%             拟合参数（源→画布坐标，与面板框同一坐标框）：
-%               f (135.79,234.01) a=165.096 b=36.268 c=32.405（两臂共用）
-%               g (436.50,233.85) a=163.552 b=31.105 c=35.506（右臂，顶点固定于竖轴）
-%               h (740.10,233.12) a=161.554 b=33.226 c=32.687（两臂共用）
-%               k (1038.60,234.34) w=154.77u+15.232u²−68.226u³（右臂，顶点固定于竖轴）
-%      阴影线 45°，水平周期实测 18.0–18.6（取 tile 18.2 → 垂直间距 12.87），
-%             线宽实测垂直截面 5.7px ≈3.1pt（取 3.1pt，覆盖率与源一致）
+% ② 坐标基准（2026-12-22 重锚：源 2000 600dpi 2127×718；2014 矢量 refcache 复核形状/端帽）
+%    渲染规则：standalone 页 1185×402 TeX pt → 高 718px 居中，宽 2117px，左 pad 5px。
+%    像素 ↔ 画布 TeX pt（标定）：px_x = 1.78606*X + 4.5，px_y = 1.78606*Y − 0.5；
+%    即 X=(px_x−4.5)/1.78606，Y=(px_y+0.5)/1.78606（1 TeX pt=0.99626bp，718/402=1.78606 px/pt）。
+%    （旧稿按 (px+19.7)/1.829 换算，尺度偏 2.4%、x 向中心收缩，致轴线/面板整体错位；本次按上标定重算。）
+%
+% ③ 实测（2000 源 px；2014 矢量按 refcache 对齐后复核同值 ±1px）：
+%    f: 阴影框 x[13.8,454.5] y[79.6,701.8] | 横轴 (14.0,419.37)-(456.5,419.67) | 竖轴 x(y)=227.610-0.00170*y, y 78.2..703.8
+%       曲线 u∈[0,1]：y=414.0-341u²；中心线 px 残差：L rms0.78px / R rms0.82px (n=285/252)
+%    g: 阴影框 x[777.0,996.6] y[79.8,693.6] | 横轴 (559.0,418.92)-(999.3,418.71) | 竖轴 x(y)=779.010-0.00262*y, y 79.5..695.8
+%       曲线 u∈[0,1]：y=414.0-341u²；中心线 px 残差：R rms0.73px (n=273)
+%    h: 阴影框 x[1119.9,1553.5] y[79.2,417.9] | 横轴 (1118.0,417.92)-(1554.0,417.98) | 竖轴 x(y)=1333.480-0.00064*y, y 78.8..417.9
+%       曲线 u∈[0,1]：y=414.0-341u²；中心线 px 残差：L rms0.72px / R rms0.81px (n=306/257)
+%    k: 阴影框 x[1879.5,2110.1] y[79.8,419.1] | 横轴 (1663.0,419.07)-(2111.5,419.19) | 竖轴 x(y)=1879.910-0.00110*y, y 79.6..419.1
+%       曲线 u∈[0,1]：y=414.0-341u²；中心线 px 残差：R rms0.90px (n=218)
+%    线宽（2026-12-22 复核，按 2000 源墨实测）：轴宽 4.3pt=7.7px（源 7–9px，中位 8–9）；
+%    曲线 6.4pt=11.4px（源 11–13px，中位约 12px）；排线 3.1pt=5.54px（源 5.66px）。
+%    （wCurve 6.0→6.4、wAxis 4.0→4.3：四面板 XOR 全部下降 33523→32574，overlay/precheck 保持 PASS。）
+%    排线：逐面板从 canvas 量 角度/法向间距/相位（源实测 45.5–46.0°、法向间距 23.8–24.0px；
+%    2014 矢量 hatch 间距/角度相近，但线宽 3.32px（2000 版 5.66px）、相位与 k 面板无缝，属版次差；
+%    以 2000 canvas 为准：线宽 3.1pt=5.54px，相位取 n·(x,y) 法向坐标 mod s，由图案 dy 平移实现。
+%    k 面板 2000 源 x≈2020 处左右两带相位差 +5.8px，故按 canvas 分两带填充（hatchK/hatchKR）。
+%    排线在面板上/左/右由 clip 截断；h/k 底边 clip 设在横轴中心线
+%    （横轴后画并盖住截口，排线不会露到轴外缘之下）。
+%    k 排线折点：2000 源 k 面板排线在 x≈2020 由左族（45.1°）折到右族（45.45°），法向相位 +5.8px；
+%    按 x=2020 分 hatchK/hatchKR 两带复现（2014 矢量为单一 45.95° 族、无折点，属版次差，以 2000 源为准）。
+%    残余：硬切折点与源手绘折线差异 ≤5px（局部齿口）；样式审计余 1 项 curve_dent/hole_new，
+%    对应源/渲染同一白区（源 4466px² / 渲染 4385px²，中心差约 2.8px；仅因齿口边界距源墨
+%    5.15px > 3.5px 自动降级阈值），不为此偏移曲线或排线去清门（见 修复报告.md）。
+%    端帽：源 2014 矢量 S1/S2 line_cap=butt，轴/曲线/排线均保持平头（TikZ 默认）。
 %
 % ⚠ 两条做法要点（用户指出）：
 %   1. 阴影**铺满整格**，曲线与轴画在上面。
@@ -36,76 +49,124 @@
 \usepackage{tikz}
 \usetikzlibrary{patterns}
 
-\pgfdeclarepatternformonly{hatch45}
-  {\pgfqpoint{-18.2pt}{-18.2pt}}
-  {\pgfqpoint{18.2pt}{18.2pt}}
-  {\pgfqpoint{18.2pt}{18.2pt}}
+%% 排线 f：θ=45.50°，法向间距 23.95px=13.409pt，图案 dy=0.831pt
+\pgfdeclarepatternformonly{hatchF}
+  {\pgfqpoint{-6.0000pt}{-6.0000pt}}{\pgfqpoint{24.8003pt}{25.1313pt}}{\pgfqpoint{18.8003pt}{19.1313pt}}
   {\pgfsetlinewidth{3.1pt}\pgfsetstrokecolor{black}%
-   \pgfpathmoveto{\pgfqpoint{0pt}{0pt}}%
-   \pgfpathlineto{\pgfqpoint{18.2pt}{18.2pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-43.5373pt}}\pgfpathlineto{\pgfqpoint{24.8003pt}{-12.1947pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-24.4060pt}}\pgfpathlineto{\pgfqpoint{24.8003pt}{6.9366pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-5.2746pt}}\pgfpathlineto{\pgfqpoint{24.8003pt}{26.0680pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{13.8567pt}}\pgfpathlineto{\pgfqpoint{24.8003pt}{45.1993pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{32.9880pt}}\pgfpathlineto{\pgfqpoint{24.8003pt}{64.3307pt}}%
    \pgfusepath{stroke}}
 
-\def\wAxis{4.0}
-\def\wCurve{6.0}
+%% 排线 g：θ=45.60°，法向间距 23.90px=13.381pt，图案 dy=5.209pt
+\pgfdeclarepatternformonly{hatchG}
+  {\pgfqpoint{-6.0000pt}{-6.0000pt}}{\pgfqpoint{24.7290pt}{25.1254pt}}{\pgfqpoint{18.7290pt}{19.1254pt}}
+  {\pgfsetlinewidth{3.1pt}\pgfsetstrokecolor{black}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-39.1688pt}}\pgfpathlineto{\pgfqpoint{24.7290pt}{-7.7894pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-20.0434pt}}\pgfpathlineto{\pgfqpoint{24.7290pt}{11.3360pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-0.9180pt}}\pgfpathlineto{\pgfqpoint{24.7290pt}{30.4614pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{18.2074pt}}\pgfpathlineto{\pgfqpoint{24.7290pt}{49.5868pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{37.3328pt}}\pgfpathlineto{\pgfqpoint{24.7290pt}{68.7122pt}}%
+   \pgfusepath{stroke}}
+
+%% 排线 h：θ=45.95°，法向间距 23.80px=13.325pt，图案 dy=-6.507pt
+\pgfdeclarepatternformonly{hatchH}
+  {\pgfqpoint{-6.0000pt}{-6.0000pt}}{\pgfqpoint{24.5400pt}{25.1653pt}}{\pgfqpoint{18.5400pt}{19.1653pt}}
+  {\pgfsetlinewidth{3.1pt}\pgfsetstrokecolor{black}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-51.0399pt}}\pgfpathlineto{\pgfqpoint{24.5400pt}{-19.4699pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-31.8746pt}}\pgfpathlineto{\pgfqpoint{24.5400pt}{-0.3047pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-12.7093pt}}\pgfpathlineto{\pgfqpoint{24.5400pt}{18.8606pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{6.4559pt}}\pgfpathlineto{\pgfqpoint{24.5400pt}{38.0259pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{25.6212pt}}\pgfpathlineto{\pgfqpoint{24.5400pt}{57.1912pt}}%
+   \pgfusepath{stroke}}
+
+%% 排线 k：θ=45.60°，法向间距 23.94px=13.404pt，图案 dy=-1.672pt
+\pgfdeclarepatternformonly{hatchK}
+  {\pgfqpoint{-6.0000pt}{-6.0000pt}}{\pgfqpoint{24.7603pt}{25.1574pt}}{\pgfqpoint{18.7603pt}{19.1574pt}}
+  {\pgfsetlinewidth{3.1pt}\pgfsetstrokecolor{black}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-46.1138pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{-14.7024pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-26.9564pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{4.4550pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-7.7990pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{23.6124pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{11.3584pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{42.7698pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{30.5158pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{61.9272pt}}%
+   \pgfusepath{stroke}}
+
+%% 排线 kR：θ=45.60°，法向间距 23.94px=13.404pt，图案 dy=-6.298pt
+\pgfdeclarepatternformonly{hatchKR}
+  {\pgfqpoint{-6.0000pt}{-6.0000pt}}{\pgfqpoint{24.7603pt}{25.1574pt}}{\pgfqpoint{18.7603pt}{19.1574pt}}
+  {\pgfsetlinewidth{3.1pt}\pgfsetstrokecolor{black}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-50.7398pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{-19.3284pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-31.5824pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{-0.1710pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{-12.4250pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{18.9864pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{6.7324pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{38.1438pt}}%
+   \pgfpathmoveto{\pgfqpoint{-6.0000pt}{25.8898pt}}\pgfpathlineto{\pgfqpoint{24.7603pt}{57.3012pt}}%
+   \pgfusepath{stroke}}
+
+\def\wAxis{4.3}
+\def\wCurve{6.4}
 
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt]
 
-  % ════ f：面板 (18,51)-(260,392)，顶点 (135.79,234.01) ════
+  %% ════ f ════
   \begin{scope}
-    \clip (18,51) rectangle (260,392);
-    \fill[pattern=hatch45] (18,51) rectangle (260,392);
-    \draw[line width=\wAxis] (18,236) -- (260,236);
-    \draw[line width=\wAxis] (134,51) -- (134,392);
+    \clip (5.207,44.847) rectangle (251.950,393.210);
+    \fill[pattern=hatchF] (5.207,44.847) rectangle (251.950,393.210);
     \draw[line width=\wCurve] plot[domain=0:1,samples=121]
-         ({135.79-(165.096*\x-36.268*\x*\x-32.405*\x*\x*\x)},{234.01-200*\x*\x});
+         ({124.5248-(166.3048*\x - 46.8252*\x*\x - 21.7802*\x*\x*\x)},{232.0738-190.9220*\x*\x});
     \draw[line width=\wCurve] plot[domain=0:1,samples=121]
-         ({135.79+(165.096*\x-36.268*\x*\x-32.405*\x*\x*\x)},{234.01-200*\x*\x});
+         ({124.5248+(152.0534*\x - 4.4931*\x*\x - 47.8677*\x*\x*\x)},{232.0738-190.9220*\x*\x});
   \end{scope}
+  \draw[line width=\wAxis] (5.319,235.080) -- (253.070,235.248);
+  \draw[line width=\wAxis] (124.842,44.063) -- (124.247,394.330);
 
-  % ════ g：阴影/竖轴只取竖轴右侧；横轴贯穿左侧（画在 clip 之外，避免被裁）════
+  %% ════ g ════
   \begin{scope}
-    \clip (436,51) rectangle (557,388);
-    \fill[pattern=hatch45] (436,51) rectangle (557,388);
-  \end{scope}
-  \draw[line width=\wAxis] (317,236) -- (557,236);
-  \draw[line width=\wAxis] (436,51) -- (436,388);
-  \begin{scope}
-    \clip (436,51) rectangle (557,388);
+    \clip (432.514,44.959) rectangle (555.465,388.619);
+    \fill[pattern=hatchG] (432.514,44.959) rectangle (555.465,388.619);
     \draw[line width=\wCurve] plot[domain=0:1,samples=121]
-         ({436.5+(163.552*\x-31.105*\x*\x-35.506*\x*\x*\x)},{233.85-200*\x*\x});
+         ({433.0346+(159.7026*\x - 25.0959*\x*\x - 35.0115*\x*\x*\x)},{232.0738-190.9220*\x*\x});
   \end{scope}
+  \draw[line width=\wAxis] (433.523,44.791) -- (432.619,389.850);
+  \draw[line width=\wAxis] (310.458,234.828) -- (556.977,234.711);
 
-  % ════ h：面板 (622,51)-(860,239)，顶点 (740.10,233.12) ════
+  %% ════ h ════
   \begin{scope}
-    \clip (622,51) rectangle (860,239);
-    \fill[pattern=hatch45] (622,51) rectangle (860,239);
-    \draw[line width=\wAxis] (622,237) -- (860,237);
-    \draw[line width=\wAxis] (739,51) -- (739,239);
+    \clip (624.500,44.623) rectangle (867.267,234.285);
+    \fill[pattern=hatchH] (624.500,44.623) rectangle (867.267,234.285);
     \draw[line width=\wCurve] plot[domain=0:1,samples=121]
-         ({740.10-(161.554*\x-33.226*\x*\x-32.687*\x*\x*\x)},{233.12-200*\x*\x});
+         ({743.9352-(153.0086*\x - 18.8313*\x*\x - 37.2063*\x*\x*\x)},{232.0738-190.9220*\x*\x});
     \draw[line width=\wCurve] plot[domain=0:1,samples=121]
-         ({740.10+(161.554*\x-33.226*\x*\x-32.687*\x*\x*\x)},{233.12-200*\x*\x});
+         ({743.9352+(150.3183*\x - 6.9729*\x*\x - 45.1181*\x*\x*\x)},{232.0738-190.9220*\x*\x});
   \end{scope}
+  \draw[line width=\wAxis] (744.052,44.399) -- (743.931,234.285);
+  \draw[line width=\wAxis] (623.436,234.269) -- (867.547,234.302);
 
-  % ════ k：阴影/竖轴只取竖轴右侧；横轴贯穿左侧（画在 clip 之外）════
+  %% ════ k ════
   \begin{scope}
-    \clip (1037,51) rectangle (1165,240);
-    \fill[pattern=hatch45] (1037,51) rectangle (1165,240);
-  \end{scope}
-  \draw[line width=\wAxis] (920,236) -- (1165,236);
-  \draw[line width=\wAxis] (1037,51) -- (1037,240);
-  \begin{scope}
-    \clip (1037,51) rectangle (1165,240);
+    \clip (1049.791,44.959) rectangle (1178.901,234.946);
+    % 2000 源 k 面板排线在 x≈2020.0 处有相位跳变（右带法向 +5.8px；2014 矢量无此缝）
+    \begin{scope}
+      \clip (1049.791,44.959) rectangle (1128.455,234.946);
+      \fill[pattern=hatchK] (1049.791,44.959) rectangle (1178.901,234.946);
+    \end{scope}
+    \begin{scope}
+      \clip (1128.455,44.959) rectangle (1178.901,234.946);
+      \fill[pattern=hatchKR] (1049.791,44.959) rectangle (1178.901,234.946);
+    \end{scope}
     \draw[line width=\wCurve] plot[domain=0:1,samples=121]
-         ({1038.6+(154.77*\x+15.232*\x*\x-68.226*\x*\x*\x)},{234.34-200*\x*\x});
+         ({1049.7631+(144.0716*\x + 39.7790*\x*\x - 79.4678*\x*\x*\x)},{232.0738-190.9220*\x*\x});
   \end{scope}
+  \draw[line width=\wAxis] (1049.972,44.847) -- (1049.763,234.946);
+  \draw[line width=\wAxis] (928.575,234.912) -- (1179.685,234.980);
 
-  % ════ 标签（实测框中心；f/g/h/k 都是小写斜体）════
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (202.8, 25.6) {\textsf{\textbf{\textit{f}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (504.3, 30.4) {\textsf{\textbf{\textit{g}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (803.0, 25.6) {\textsf{\textbf{\textit{h}}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{28}{35}\selectfont] at (1105.8,26.0) {\textsf{\textbf{\textit{k}}}};
+  %% ════ 标签（源字形框中心）════
+  \node[anchor=center,inner sep=1.50pt,fill=white,font=\fontsize{31.50}{39.38}\selectfont] at (193.442, 18.196) {\textsf{\textbf{\textit{f}}}};
+  \node[anchor=center,inner sep=1.50pt,fill=white,font=\fontsize{31.50}{39.38}\selectfont] at (503.060, 23.235) {\textsf{\textbf{\textit{g}}}};
+  \node[anchor=center,inner sep=1.50pt,fill=white,font=\fontsize{31.50}{39.38}\selectfont] at (808.199, 18.196) {\textsf{\textbf{\textit{h}}}};
+  \node[anchor=center,inner sep=1.50pt,fill=white,font=\fontsize{31.50}{39.38}\selectfont] at (1118.657, 18.756) {\textsf{\textbf{\textit{k}}}};
 
   % ⚠ 必须显式给 bounding box，否则 standalone 会按内容裁边，渲染尺寸就与图不一致
   \path[use as bounding box] (0,0) rectangle (1185,402);

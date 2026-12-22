@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
@@ -111,12 +112,12 @@
 
   %% labels (white background keeps the strokes clear)
   %% x0/x1 subscripts: \textsubscript{\textbf{N}} => Bold 0.70x (same style as 51.7)
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (210.160,258.950) {\textsf{\textbf{\textit{x}}\raisebox{-3.80pt}{\textsubscript{\textbf{0}}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (563.590,158.110) {\textsf{\textbf{\textit{x}}\raisebox{-2.72pt}{\textsubscript{\textbf{1}}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (389.300,163.000) {$\textsf{\textbf{\textit{α}}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (210.160,258.950) {\textsf{\textbf{\textit{x}}\raisebox{-3.80pt}{\textsubscript{\textbf{\fontsize{22}{26}\selectfont 0}}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (563.590,158.110) {\textsf{\textbf{\textit{x}}\raisebox{-2.72pt}{\textsubscript{\textbf{\fontsize{22}{26}\selectfont 1}}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (391.200,164.000) {\FG{a}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (465.000,371.400) {$\textsf{\textbf{\textit{f}}}$};
   %% alphabar: alpha glyph node + separate thick short bar (source: 15.2 x 3.8 round caps, center 332.5,94.7)
-  \node[anchor=center,inner sep=0pt,font=\fontsize{32}{38}\selectfont] at (331.500,109.000) {$\textsf{\textbf{\textit{α}}}$};
+  \node[anchor=center,inner sep=0pt,font=\fontsize{32.8}{39}\selectfont] at (333.400,110.000) {\FG{a}};
   \draw[line width=3.80pt] (326.700,94.700) -- (338.300,94.700);
 
   \pgfresetboundingbox

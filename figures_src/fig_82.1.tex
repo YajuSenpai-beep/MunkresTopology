@@ -15,6 +15,7 @@
 \usepackage{amsmath}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -68,14 +69,14 @@
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (684,298) {$\textsf{\textbf{E}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (739,618) {$\textsf{\textbf{B}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (262,391) {$\textsf{\textbf{\textit{p}}}$};
-  \node[anchor=west,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (392.5,246) {$\textsf{\textbf{B}}\hspace*{3pt}\textsf{\textbf{(}}\textsf{\textbf{U}}\textsf{\textbf{,}}\textsf{\textbf{α}}\textsf{\textbf{)}}$};
+  \node[anchor=west,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (392.5,246) {$\textsf{\textbf{B}}\hspace*{3pt}\textsf{\textbf{(}}\textsf{\textbf{U}}\textsf{\textbf{,}}\hspace*{4pt}\mbox{\fontsize{29.1}{35}\selectfont\FG{a}}\textsf{\textbf{)}}$};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (638,652) {$\textsf{\textbf{U}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (364,607) {$\textsf{\textbf{\textit{α}}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (490,690) {$\textsf{\textbf{\textit{β}}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (562,548) {$\textsf{\textbf{\textit{δ}}}$};
-  \node[anchor=center,inner sep=1.0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (163,624) {$\textsf{\textbf{\textit{b}}}_{\textsf{\textbf{0}}}$};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{33}{40}\selectfont] at (571,168) {$\textsf{\textbf{\textit{α}}}^{\textsf{\textbf{\#}}}$};
-  \node[anchor=west,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (635,232) {$\textsf{\textbf{(}}\textsf{\textbf{α}}\text{\raisebox{-4.5pt}{\mfallback\bfseries *}}\textsf{\textbf{\fontsize{32}{38}\selectfont δ}}\hspace*{3.3pt}\textsf{\textbf{)}}^{\hspace*{1.6pt}\textsf{\textbf{\#}}}\ \textsf{\textbf{=}}\text{\hspace{3.6pt}}\ \text{\raisebox{2pt}{\textsf{\textbf{β}}}}^{\textsf{\textbf{\#}}}$};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (364,607) {\FG{a}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (488.9,692.0) {\FG{b}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (562,548) {\FG{d}};
+  \node[anchor=center,inner sep=1.0pt,fill=white,font=\fontsize{31}{37}\selectfont] at (163,624) {$\textsf{\textbf{\textit{b}}}_{\raisebox{-7.2pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{0}}}}$};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (572.0,168.0) {$\mbox{\fontsize{32.8}{39}\selectfont\FG{a}}^{\raisebox{3.1pt}{\mbox{\fontsize{29.1}{35}\selectfont\FG{\char"23}}}}$};
+  \node[anchor=west,inner sep=0pt,font=\fontsize{30}{36}\selectfont] at (635,229.3) {$\textsf{\textbf{(}}\hspace*{1pt}\mbox{\fontsize{32.8}{39}\selectfont\FG{a}}\hspace*{2.5pt}\mbox{\fontsize{32.8}{39}\selectfont\FG{*}}\hspace*{0.7pt}\mbox{\fontsize{32.8}{39}\selectfont\FG{d}}\hspace*{3.3pt}\textsf{\textbf{)}}^{\raisebox{-1.8pt}{\mbox{\fontsize{29.1}{35}\selectfont\FG{\char"23}}}}\hspace*{-2.5pt}\ \textsf{\textbf{=}}\text{\hspace{2.5pt}}\ \mbox{\raisebox{0.5pt}{\fontsize{32.8}{39}\selectfont\FG{b}}}^{\raisebox{-5.2pt}{\mbox{\fontsize{29.1}{35}\selectfont\FG{\char"23}}}}$};
 
   % ---- 实心箭头头（2014 矢量 A1..A4 的 4 点 stealth）----
   \fill (240.04,433.48) -- (247.86,406.67) -- (240.05,411.53) -- (232.08,406.99) -- cycle;   % p

@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -83,16 +84,16 @@
   \fill (518.3,313.7) circle (7.6);   % 原点 0
 
   % ── 标签（白底，一个标签一个节点）──
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (338,34.5)  {\textsf{\textbf{\textit{α}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (191.5,339) {\textsf{\textbf{\textit{β}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (338,34.5)  {\FG{a}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (190.5,338.5) {\FG{b}};
   \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (23,224)  {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (441.5,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.0pt}\hspace*{0.0pt}\raisebox{-6.0pt}{\textsf{\textbf{1}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (447.4,120) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.5pt}\hspace*{0.5pt}\raisebox{-5.0pt}{\textsf{\textbf{2}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (652.8,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.5pt}\raisebox{-2.5pt}{\textsf{\textbf{3}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (385.4,527.5) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.5pt}\hspace*{0.5pt}\raisebox{-6.0pt}{\textsf{\textbf{4}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (441.5,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.0pt}\hspace*{0.0pt}\raisebox{-6.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (444.7,120) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.1pt}\raisebox{-5.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (652.8,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.5pt}\raisebox{-6.8pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{3}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (386.1,529.0) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.5pt}\hspace*{0.5pt}\raisebox{-6.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{4}}}}};
   \node[anchor=center,inner sep=8pt,fill=white,font=\fontsize{32}{38}\selectfont] at (534.5,345) {\textsf{\textbf{0}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (305.1,672) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-0.5pt}\hspace*{0.5pt}\raisebox{-7.0pt}{\textsf{\textbf{1}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (910.3,288.5) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-2.5pt}\raisebox{-4.5pt}{\textsf{\textbf{2}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (304.4,672) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-1.5pt}\raisebox{-6.0pt}{\textsf{\textbf{1}}}}};
+  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (909.5,288.5) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-2.5pt}\raisebox{-5.5pt}{\textsf{\textbf{2}}}}};
 
   \path[use as bounding box] (0,0) rectangle (937,717);
 \end{tikzpicture}

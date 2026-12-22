@@ -10,6 +10,7 @@
 \usepackage{fontspec}
 \setsansfont{TeX Gyre Heros}
 \newfontfamily\mfallback{DejaVu Sans}
+\newcommand{\FG}[1]{{\usefont{U}{psy}{m}{n}#1}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
@@ -19,25 +20,25 @@
   \def\sub#1{\hspace{-2.5pt}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{#1}}}}
   \def\sx{{\fontsize{29}{34}\selectfont\textsf{\textbf{\textit{x}}}}}
   \def\sb{{\fontsize{30}{35}\selectfont\textsf{\textbf{\textit{b}}}}}
-  \def\sbeta{{\fontsize{33}{39}\selectfont\textsf{\textbf{\char"03B2}}}}
+  \def\sbeta{{\fontsize{32.7}{39}\selectfont\FG{b}}}
   \def\stimes{{\fontsize{39}{45}\selectfont\textsf{\textbf{\char"00D7}}}}
   \def\spopen{{\fontsize{30}{35}\selectfont\textsf{\textbf{(}}}}
   \def\spclose{{\fontsize{30}{35}\selectfont\textsf{\textbf{)}}}}
 
   % x1 x beta(x1)
-  \node[anchor=base,inner sep=0pt,fill=white] at (88,478)
-    {\sx\sub{1}\hspace{8pt}\stimes\hspace{7pt}\sbeta\hspace{1pt}\spopen\hspace{2pt}\sx\sub{1}\spclose};
+  \node[anchor=base,inner sep=0pt,fill=white] at (85.3,478)
+    {\sx\sub{1}\hspace{10.3pt}\stimes\hspace{6.4pt}\sbeta\hspace{1pt}\spopen\hspace{2pt}\sx\sub{1}\spclose};
 
   % x2 x beta(x2)
-  \node[anchor=base,inner sep=0pt,fill=white] at (271,298)
-    {\sx\sub{2}\hspace{8pt}\stimes\hspace{7pt}\sbeta\hspace{1pt}\spopen\hspace{2pt}\sx\sub{2}\spclose};
+  \node[anchor=base,inner sep=0pt,fill=white] at (267.7,298)
+    {\sx\sub{2}\hspace{10.6pt}\stimes\hspace{7.9pt}\sbeta\hspace{1pt}\spopen\hspace{2pt}\sx\sub{2}\spclose};
 
   % b x b
   \node[anchor=base,inner sep=0pt,fill=white] at (923,103)
     {\sb\hspace{7pt}\stimes\hspace{7pt}\sb};
 
   % axis labels
-  \node[anchor=base,inner sep=0pt,fill=white] at (263,778) {\sx\sub{1}};
+  \node[anchor=base,inner sep=0pt,fill=white] at (264.6,778) {\sx\sub{1}};
   \node[anchor=base,inner sep=0pt,fill=white] at (422,778) {\sx\sub{2}};
   \node[anchor=base,inner sep=0pt,fill=white] at (586,779) {\sx\sub{3}};
   \node[anchor=base,inner sep=0pt,fill=white] at (786,779) {\sb};
