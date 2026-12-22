@@ -78,10 +78,12 @@
 
 
   %% ============ 引线箭头 ============
-  \draw[-{Triangle[length=17.16pt,width=13.2pt]}, line width=4.5pt]
-    (871,380) .. controls (846,380) and (831,386) .. (816,391);
-  \draw[-{Triangle[length=15.84pt,width=13.2pt]}, line width=4.5pt]
-    (826,795) .. controls (838,772) and (836,730) .. (823,693);
+  % 2026-12-22 C组：按源墨实测重定头型/尺寸/落点：n×c_n 支为实心平底三角 L=23.5 W=15.7、tip(822.5,396)、轴 143.5°；
+  % V 支为实心平底三角 L=21 W=14、tip(823.5,690)、轴 -105.4°；箭杆按源中心线拟合（rms 0.25/0.22px）。
+  \draw[-{Triangle[length=23.5pt,width=15.7pt]}, line width=4.5pt]
+    (873,380) .. controls (850,372.1) and (824.7,394.4) .. (822.5,396);
+  \draw[-{Triangle[length=21pt,width=14pt]}, line width=4.5pt]
+    (827.5,794) .. controls (841.4,765.0) and (825.2,696.0) .. (823.5,690);
 
   %% ============ 标签（一个标签一个节点，最后画以压在线上）============
   % δ
@@ -91,25 +93,26 @@
   \node[anchor=base west,inner sep=0pt]
     at (895,38) {\fontsize{29.6}{35}\selectfont\textsf{\textbf{\textit{U}}}%
       \kern-3pt\raisebox{-8pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{n}}}};
-  % n × c_n
+  % n × c_n（2026-12-22 C组：× 46pt→43pt 并上提 2pt 贴源 16×16@y376–391；下标 n 22→24pt；节点右移 1px）
   \node[anchor=base west,inner sep=0pt]
-    at (879,392.5) {\fontsize{30.9}{37}\selectfont\textsf{\textbf{\textit{n}}}%
-      \kern1pt{\raisebox{-4pt}{\fontsize{46}{52}\selectfont\textsf{\textbf{×}}}}%
+    at (878.5,392.5) {\fontsize{30.5}{36}\selectfont\textsf{\textbf{\textit{n}}}%
+      \kern1pt{\raisebox{-2.2pt}{\fontsize{43}{49}\selectfont\textsf{\textbf{×}}}}%
       \kern4pt\textsf{\textbf{\textit{c}}}%
-      \kern-4.5pt\raisebox{-11pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{n}}}};
-  % n − 1
+      \kern-2.5pt\raisebox{-10.5pt}{\fontsize{24}{28}\selectfont\textsf{\textbf{n}}}};
+  % n − 1（2026-12-22 C组：源减号 15×4@y523–526、1 为 10×21@x520–529；减号 28.5→24pt 上提 1.5pt）
   \node[anchor=base west,inner sep=0pt]
     at (479,534) {\fontsize{30.9}{37}\selectfont\textsf{\textbf{\textit{n}}}%
-      \kern1pt{\fontsize{28.5}{34}\selectfont\mfallback\textbf{−}}%
-      \kern-4pt{\fontsize{31}{37}\selectfont\textsf{\textbf{\textup{1}}}}};
+      \kern1pt{\raisebox{1.5pt}{\fontsize{24}{29}\selectfont\mfallback\textbf{−}}}%
+      \kern-1pt{\raisebox{-0.7pt}{\fontsize{31}{37}\selectfont\textsf{\textbf{\textup{1}}}}}};
   % 中央点下的 n
   \node[anchor=base west,inner sep=0pt]
     at (818,525.5) {\fontsize{30.9}{37}\selectfont\textsf{\textbf{\textit{n}}}};
-  % n + 1
+  % n + 1（2026-12-22 C组：源 + 为 18×17@x1102–1119,y533–549、1 为 10×21@x1122–1131,y529–549 且与斜虚线留 ~3px；
+  %   + 42→38pt、raisebox -2→0pt；1 31pt、上提 1.6pt；kern 调至 3pt/-2pt；n 30.9→30.2pt、节点下移 0.8px）
   \node[anchor=base west,inner sep=0pt]
-    at (1078,550.5) {\fontsize{30.9}{37}\selectfont\textsf{\textbf{\textit{n}}}%
-      \kern2.5pt{\raisebox{-2pt}{\fontsize{42}{48}\selectfont\textsf{\textbf{+}}}}%
-      \kern-1pt{\fontsize{30.4}{36}\selectfont\textsf{\textbf{\textup{1}}}}};
+    at (1078,551.3) {\fontsize{30.2}{36}\selectfont\textsf{\textbf{\textit{n}}}%
+      \kern3pt{\raisebox{0pt}{\fontsize{38}{44}\selectfont\textsf{\textbf{+}}}}%
+      \kern-4.2pt{\raisebox{1.0pt}{\fontsize{30.3}{36}\selectfont\textsf{\textbf{\textup{1}}}}}};
   % V
   \node[anchor=base west,inner sep=0pt]
     at (798,823) {\fontsize{31}{37}\selectfont\textsf{\textbf{\textit{V}}}};

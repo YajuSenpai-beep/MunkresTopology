@@ -13,10 +13,7 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{28}{34}\selectfont] at (487,27) {$\textsf{\textbf{\textit{f}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (126,130) {$\textsf{\textbf{\textit{u}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (443,425) {$\textsf{\textbf{\textit{s}}}$};
-  % 2026-12-15：公式按源重排——字号 29→30（源字形墨宽约 +4%），'=' 横向放宽至源宽 18px，
-  %   并用 \kern 拉开各字间距（源墨宽 346–502=157，原仅 145 且右半偏左 12–15px）；'*' 放大下移对齐源墨迹
-  
-  \node[anchor=base west,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (342,256) {$\text{\herosls\textbf{\textit{u}}}\kern-2.4pt\text{\raisebox{0.5pt}{\scalebox{1.3}[1.15]{\herosls\textbf{=}}}}\kern-1.6pt\text{\herosls\textbf{(}}\kern1.6pt\text{\herosls\textbf{\textit{i}}}\kern-2.8pt\text{\raisebox{-12.0pt}{\scalebox{1.15}[1.32]{\herosls\textbf{*}}}}\kern2pt\text{\herosls\textbf{\textit{ı}}}\kern1pt\text{\herosls\textbf{)}}\kern1pt\text{\herosls\textbf{(}}\kern1pt\text{\herosls\textbf{\textit{s}}}\kern-3.6pt\text{\herosls\textbf{)}}$};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (420,247) {$\text{\herosls\textbf{\textit{u}}}\text{\herosls\textbf{=}}\text{\herosls\textbf{(}}\text{\herosls\textbf{\textit{i}}}\text{\herosls\textbf{*}}\textsf{\textbf{\textit{i}}}\text{\herosls\textbf{)}}\text{\herosls\textbf{(}}\text{\herosls\textbf{\textit{s}}}\text{\herosls\textbf{)}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29}{35}\selectfont] at (247,459) {$\text{\herosls\textbf{\textit{u}}}\text{\herosls\textbf{=}}\text{\herosls\textbf{\textit{e}}}_{\scalebox{0.8}{\textsf{\textbf{0}}}}\text{\herosls\textbf{(}}\text{\herosls\textbf{\textit{s}}}\text{\herosls\textbf{)}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (883,307) {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{0}}}$};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30}{36}\selectfont] at (1110,220) {$\textsf{\textbf{\textit{x}}}_{\textsf{\textbf{1}}}$};
@@ -29,9 +26,8 @@
   \draw (359,399) -- (359,440);
 
   %% tent graph of i * i-bar: two straight branches
-  %% 2026-12-15：顶点按源由 (232,160) 上移至 (232,157.5)（源两分支在 y≈157.6 汇合、顶点圆点中心 (232,157)）
-  \draw (102,419) -- (232,157.5);
-  \draw (232,157.5) -- (358,417);
+  \draw (102,419) -- (232,160);
+  \draw (232,160) -- (358,417);
 
   %% space X: closed organic boundary, three chains joined at extrema (C1)
   \draw (985,84)
@@ -62,8 +58,7 @@
      .. controls (700,107.1) and (721,116.6) .. (742,126);
 
   %% solid dots: tent apex, x0, x1
-  %% 2026-12-15：帐篷顶点圆点按源 r 6→7.7、中心 (232,160)→(232,157.5)（源墨 x225–239 / y149–165）
-  \fill (232.5,156.5) circle (7.5);
+  \fill (232,160) circle (6);
   \fill (879,272) circle (7.5);
   \fill (1096,186) circle (7.4);
 
@@ -71,23 +66,19 @@
   %% 2026-12-14：原 426..437 × 232..236.8 压在 i 点上（间距 0）且偏左约 1.3bp；
   %% 按源图（bar 居中于 i 墨迹 bbox，与 i 点间隙约 2.5 tex）改为 425.7..436.7 × 228.6..233.4，
   %% 并去掉文本里的 \overline，只保留这一条实心横杠
-  % 2026-12-15：按源重定横杠——源杠墨框 x434–445.5、y232–235.6（12×3.6），杠底到 i 点顶（y239）间隙 3px
-  \fill (434.0,232.0) rectangle (445.6,235.6);
-  % 2026-12-15：第二个 i 用无点 ı + 源位圆点（源点在杠下方 y239–242，不与杠相触；原 i 点 y234–237 会顶到杠）
-  \fill (440.2,240.8) circle (2.25);
+  %% 2026-12-22（用户：与 i 圆点贴合、抬起来点、往右边调）：fix5.38 的横杠 425.7..436.7 × 228.6..233.4
+  %%   压在 i 点顶、中心在 i 墨迹左半（渲染墨 x427..437，点 x432..436）。按源图（bar 居中于 i 上、
+  %%   杠底到 i 顶约 2–3px 白隙）右移 2.3、上抬 2.0 为 428.0..439.0 × 226.6..231.4：
+  %%   渲染墨 x429..439（中心 ≈434）正对 i 点（x431..436），杠底 y231 到点顶 y233 有 1 行白隙（同源）。
+  %%   样式仍为方头实心矩形（与全局 bar 结论一致，同 52.1）。
+  \fill (428.0,226.6) rectangle (439.0,231.4);
 
-  %% arrowheads: 4-point concave-back (swallowtail) heads fitted to source ink 2026-12-15
-  %% (tip -- barb1 -- notch -- barb2)；原来按平底三角描，与源凹背燕尾头不符
-  % 左帐篷分支（向上）：尖(180.0,264.5) 倒钩(157.5,287.2)/(175.5,296.5) 凹口(167.6,289.6)
-  \fill (180.0,264.5) -- (157.5,287.2) -- (167.6,289.6) -- (175.5,296.5) -- cycle;
-  % 右帐篷分支（向下）：尖(299.3,297.5) 倒钩(296.0,270.5)/(280.5,279.5) 凹口(289.4,277.3)
-  \fill (299.3,297.5) -- (296.0,270.5) -- (289.4,277.3) -- (280.5,279.5) -- cycle;
-  % s 轴（向右）：尖(247.5,418.0) 倒钩(218.5,406.0)/(217.5,425.0) 凹口(222.0,415.3)
-  \fill (247.5,418.0) -- (218.5,406.0) -- (222.0,415.3) -- (217.5,425.0) -- cycle;
-  % X 内路径（右下）：尖(1005.5,235.3) 倒钩(988.3,210.5)/(977.5,225.5) 凹口(985.3,219.8)
-  \fill (1005.5,235.3) -- (988.3,210.5) -- (985.3,219.8) -- (977.5,225.5) -- cycle;
-  % f 长箭（右下）：尖(762.5,136.0) 倒钩(746.5,118.0)/(738.5,130.5) 凹口(744.2,125.3)
-  \fill (762.5,136.0) -- (746.5,118.0) -- (744.2,125.3) -- (738.5,130.5) -- cycle;
+  %% solid triangle arrowheads (tip -- back-left -- back-right)
+  \fill (176,272) -- (171.5,301.1) -- (155.4,293.0) -- cycle;
+  \fill (299,296) -- (278.6,274.8) -- (294.8,266.9) -- cycle;
+  \fill (243,419) -- (221,426.5) -- (221,411.5) -- cycle;
+  \fill (1004,234.9) -- (975.0,224.0) -- (985.0,210.4) -- cycle;
+  \fill (762,135) -- (736.8,132.5) -- (743.4,117.9) -- cycle;
 
   %% ---- semantics declarations ----
   % arrow_count 5

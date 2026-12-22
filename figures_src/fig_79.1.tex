@@ -165,16 +165,18 @@
   \fill (989.27,132.71) -- (999.60,107.04) -- (991.31,110.85) -- (983.90,105.30) -- cycle;
   % ==== ARROWS END ====
 
-  %% ════ 实心标记点（2014 M1-M6/M8-M10：r=8.48 中心精确；最后画，压在箭头/排线之上）════
-  \fill (83.58,541.09) circle (8.48);  % M1
-  \fill (731.92,490.08) circle (8.48);  % M2
-  \fill (993.10,490.10) circle (8.48);  % M3
-  \fill (1043.50,494.30) circle (8.48);  % M4
-  \fill (277.75,471.93) circle (8.48);  % M5
-  \fill (232.87,460.45) circle (8.48);  % M6
-  \fill (719.72,197.39) circle (8.48);  % M8
-  \fill (988.06,141.29) circle (8.48);  % M9
-  \fill (1038.02,146.17) circle (8.48);  % M10
+  %% ════ 空心标记点（2014 M1-M6/M8-M10 中心精确；2026-12-22 按源图改空心圆环：
+  %% 源实测 外半径≈8.8、白孔≈2.2 → 线宽 6.4pt、圆半径 5.5（外 8.7/内 2.3）；
+  %% 白底盖住排线/曲线到圆心，曲线止于圆环外缘不穿透；最后画，压在箭头/排线之上）════
+  \filldraw[fill=white, draw=black, line width=6.4pt] (83.58,541.09) circle (5.5);  % M1
+  \filldraw[fill=white, draw=black, line width=6.4pt] (731.92,490.08) circle (5.5);  % M2
+  \filldraw[fill=white, draw=black, line width=6.4pt] (993.10,490.10) circle (5.5);  % M3
+  \filldraw[fill=white, draw=black, line width=6.4pt] (1043.50,494.30) circle (5.5);  % M4
+  \filldraw[fill=white, draw=black, line width=6.4pt] (277.75,471.93) circle (5.5);  % M5
+  \filldraw[fill=white, draw=black, line width=6.4pt] (232.87,460.45) circle (5.5);  % M6
+  \filldraw[fill=white, draw=black, line width=6.4pt] (719.72,197.39) circle (5.5);  % M8
+  \filldraw[fill=white, draw=black, line width=6.4pt] (988.06,141.29) circle (5.5);  % M9
+  \filldraw[fill=white, draw=black, line width=6.4pt] (1038.02,146.17) circle (5.5);  % M10
 
   %% ════ 标签（一个标签 = 一个节点，白晕）════
   \node[fill=white, inner sep=2.5pt, font=\fontsize{30}{36}\selectfont] at (76,575) {\textsf{\textbf{\textit{y}}}\hspace*{-2pt}\raisebox{-11pt}{\fontsize{21}{25}\selectfont\textsf{\textbf{0}}}};

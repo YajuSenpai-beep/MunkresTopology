@@ -40,6 +40,11 @@
 
   % ── 白色通道：2014 S1 闭合曲线已把 S 形白通道作为外部峡湾排除在 A 内，不再叠画旧 Bpath 白底/黑边 ──
 
+  % ── 标签圆形白晕（2026-12-22 用户：2 个方形的白色底改成圆的）──
+  % 排线区内的 0 与 a_4 按源图排线断口拟合为椭圆；画在轮廓/曲线/圆点之前，线条盖在白晕上。
+  \fill[white] (533.3,345.5) ellipse [x radius=23.2, y radius=24.8];  % 0
+  \fill[white] (387.2,527.1) ellipse [x radius=24.4, y radius=25.0];  % a_4
+
   % ── 外轮廓 ──
   \draw[line width=4.5pt] \Apath;
 
@@ -83,17 +88,17 @@
   \fill (346.3,535.9) circle (8.5);
   \fill (518.3,313.7) circle (7.6);   % 原点 0
 
-  % ── 标签（白底，一个标签一个节点）──
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (338,34.5)  {\FG{a}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (190.5,338.5) {\FG{b}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (23,224)  {\textsf{\textbf{\textit{a}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (441.5,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.0pt}\hspace*{0.0pt}\raisebox{-6.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (444.7,120) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.1pt}\raisebox{-5.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (652.8,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.5pt}\raisebox{-6.8pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{3}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{32}{38}\selectfont] at (386.1,529.0) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.5pt}\hspace*{0.5pt}\raisebox{-6.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{4}}}}};
-  \node[anchor=center,inner sep=8pt,fill=white,font=\fontsize{32}{38}\selectfont] at (534.5,345) {\textsf{\textbf{0}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (304.4,672) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-1.5pt}\raisebox{-6.0pt}{\textsf{\textbf{1}}}}};
-  \node[anchor=center,inner sep=2pt,fill=white,font=\fontsize{31}{37}\selectfont] at (909.5,288.5) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-2.5pt}\raisebox{-5.5pt}{\textsf{\textbf{2}}}}};
+  % ── 标签（排线区内 0、a_4 用上方椭圆白晕，其余在空白区无白底；一个标签一个节点）──
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{32.8}{39}\selectfont] at (338,34.5)  {\FG{a}};
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{32.8}{39}\selectfont] at (190.5,338.5) {\FG{b}};
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{32}{38}\selectfont] at (23,224)  {\textsf{\textbf{\textit{a}}}};
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{32}{38}\selectfont] at (441.5,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.0pt}\hspace*{0.0pt}\raisebox{-6.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}};
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{32}{38}\selectfont] at (444.7,120) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.1pt}\raisebox{-5.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}};
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{32}{38}\selectfont] at (652.8,316) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{-0.5pt}\raisebox{-6.8pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{3}}}}};
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{32}{38}\selectfont] at (386.1,529.0) {\textsf{\textbf{\textit{a}}}\textsubscript{\hspace*{0.5pt}\hspace*{0.5pt}\raisebox{-6.0pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{4}}}}};
+  \node[anchor=center,inner sep=8pt,fill=none,font=\fontsize{32}{38}\selectfont] at (534.5,345) {\textsf{\textbf{0}}};
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{31}{37}\selectfont] at (304.4,672) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-1.5pt}\raisebox{-6.0pt}{\textsf{\textbf{1}}}}};
+  \node[anchor=center,inner sep=2pt,fill=none,font=\fontsize{31}{37}\selectfont] at (909.5,288.5) {\textsf{\textbf{\textit{C}}}\textsubscript{\hspace*{-2.5pt}\raisebox{-5.5pt}{\textsf{\textbf{2}}}}};
 
   \path[use as bounding box] (0,0) rectangle (937,717);
 \end{tikzpicture}

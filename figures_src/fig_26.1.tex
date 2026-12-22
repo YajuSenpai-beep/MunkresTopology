@@ -68,19 +68,34 @@
   \fill (235,294) circle (7.5) (529,131) circle (7.8) (528,280) circle (7.2) (528,425.5) circle (7.6);
 \end{scope}
 
-% ---- labels (upright text, placed on top with white halo) ----
+% ---- labels (upright text, placed on top with round white halo) ----
+% 2026-12-22 用户：方形的白色底改成圆的。排线区内的 y1/y2/y3/X0/Y 用按源图排线断口
+% 拟合的椭圆白晕；排线区外的 U/V 标签白晕取原矩形内切椭圆（不擦任何线条）。
 \begin{scope}[font=\sffamily\bfseries]
-  \node[anchor=base west,inner sep=0pt,fill=white] at (125,-131.5) {\labUV{U}{3}};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (12,-305.5) {\labUV{U}{2}};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (234,-539.5) {\labUV{U}{1}};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (674,-96.5) {\labUV{V}{1}};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (827,-258.5) {\labUV{V}{2}};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (845,-446.5) {\labUV{V}{3}};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (544.5,-135) {\labY{1}};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (544.5,-285) {\labY{2}};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (543.5,-432) {\labY{3}};
-  \node[anchor=base west,inner sep=2.5pt,fill=white] at (253.0,-298) {\labX};
-  \node[anchor=base west,inner sep=0pt,fill=white] at (645,-487) {\labYcap};
+  % 圆形白晕（画在文字之下）
+  \fill[white] (147.2,-131.0) ellipse [x radius=22.5, y radius=24.2];   % U_y3
+  \fill[white] (34.6,-304.4)  ellipse [x radius=22.4, y radius=24.2];   % U_y2
+  \fill[white] (255.8,-537.5) ellipse [x radius=22.5, y radius=24.2];   % U_y1
+  \fill[white] (693.3,-96.1)  ellipse [x radius=21.6, y radius=24.2];   % V_y1
+  \fill[white] (845.7,-257.5) ellipse [x radius=21.6, y radius=24.2];   % V_y2
+  \fill[white] (863.7,-444.8) ellipse [x radius=21.6, y radius=24.2];   % V_y3
+  \fill[white] (558.7,-130.9) ellipse [x radius=20.4, y radius=21.9];   % y1（源图排线断口）
+  \fill[white] (558.2,-281.0) ellipse [x radius=20.1, y radius=21.3];   % y2
+  \fill[white] (557.5,-429.0) ellipse [x radius=19.5, y radius=22.1];   % y3
+  \fill[white] (269.5,-293.5) ellipse [x radius=22.5, y radius=24.0];   % x0（透镜排线断口）
+  \fill[white] (655.9,-476.0) ellipse [x radius=21.1, y radius=23.9];   % Y
+  % 文字
+  \node[anchor=base west,inner sep=0pt,fill=none] at (125,-131.5) {\labUV{U}{3}};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (12,-305.5) {\labUV{U}{2}};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (234,-539.5) {\labUV{U}{1}};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (674,-96.5) {\labUV{V}{1}};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (827,-258.5) {\labUV{V}{2}};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (845,-446.5) {\labUV{V}{3}};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (544.5,-135) {\labY{1}};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (544.5,-285) {\labY{2}};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (543.5,-432) {\labY{3}};
+  \node[anchor=base west,inner sep=2.5pt,fill=none] at (253.0,-298) {\labX};
+  \node[anchor=base west,inner sep=0pt,fill=none] at (645,-487) {\labYcap};
 \end{scope}
 \end{tikzpicture}
 \end{document}

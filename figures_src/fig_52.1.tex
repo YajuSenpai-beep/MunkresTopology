@@ -116,9 +116,12 @@
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (563.590,158.110) {\textsf{\textbf{\textit{x}}\raisebox{-2.72pt}{\textsubscript{\textbf{\fontsize{22}{26}\selectfont 1}}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32.8}{39}\selectfont] at (391.200,164.000) {\FG{a}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{32}{38}\selectfont] at (465.000,371.400) {$\textsf{\textbf{\textit{f}}}$};
-  %% alphabar: alpha glyph node + separate thick short bar (source: 15.2 x 3.8 round caps, center 332.5,94.7)
+  %% alphabar: alpha glyph node + separate short macron bar
+  %% 2026-12-22：全局 bar 样式调查结论——上横线统一为方头矩形（与 51.8/33.2/63.1/24.5 及源图一致）。
+  %%   原 \draw[line width=3.80pt] 继承本图 picture 的 line cap=round，被画成圆边（用户指出）；
+  %%   改用 \fill rectangle，按源墨框 x326..340 / y94..97（15×4，方头）定位
   \node[anchor=center,inner sep=0pt,font=\fontsize{32.8}{39}\selectfont] at (333.400,110.000) {\FG{a}};
-  \draw[line width=3.80pt] (326.700,94.700) -- (338.300,94.700);
+  \fill (326.0,94.0) rectangle (341.0,98.0);
 
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (844,474);

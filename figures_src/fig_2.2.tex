@@ -10,6 +10,8 @@
 \setsansfont{TeX Gyre Heros}
 \usepackage{tikz}
 
+\def\halo{3.0pt}  % 箭头白晕半径（2026-12-22 末轮：用户「箭头周围加少许的白晕」；源图箭头与团块轮廓的断口约 24–30px）
+
 \begin{document}
 \begin{tikzpicture}[x=1pt, y=-1pt, line width=5.0pt, line cap=round, line join=round]
 
@@ -93,6 +95,22 @@
     -- cycle;
 
   % ════ 箭头 f：A 内 → 越过 B 顶 → 指向 b 点 ════
+  % 2026-12-22 末轮（用户）：「箭头周围加少许的白晕」——先画同路径白色底描边/底三角（几何位置与形状不变），
+  % 再画黑色箭头；白晕半径 \halo（源图斜线/团块轮廓在箭头处断开，如 B 轮廓 x≈839..1026 段与 g 处断口）。
+  \draw[white, line width=5.0pt+2*\halo, line cap=round, line join=round]
+      (96.0,92.5)
+    .. controls (108.7,87.6) and (120.4,80.8) .. (132.6,75.1)
+    .. controls (144.8,69.4) and (157.6,64.8) .. (170.6,61.2)
+    .. controls (183.6,57.5) and (196.9,54.9) .. (210.2,52.7)
+    .. controls (223.6,50.5) and (237.0,48.8) .. (250.4,47.6)
+    .. controls (263.9,46.5) and (277.4,45.8) .. (290.9,45.8)
+    .. controls (304.4,45.8) and (317.9,46.4) .. (331.4,47.5)
+    .. controls (344.8,48.5) and (358.3,50.0) .. (371.6,51.9)
+    .. controls (385.0,53.8) and (398.3,56.1) .. (411.5,58.8)
+    .. controls (424.8,61.6) and (437.9,64.8) .. (451.0,68.2)
+    .. controls (464.0,71.5) and (477.1,75.1) .. (490.0,79.0);
+  \draw[white, line width=5.0pt+2*\halo, line cap=round, line join=round] (490.0,79.0) -- (506.9,83.9);
+  \filldraw[fill=white, draw=white, line width=2*\halo, line join=round] (521.0,88.0) -- (497.7,89.5) -- (502.1,74.1) -- cycle;
   \draw[line width=5.0pt, line cap=round, line join=round]
       (96.0,92.5)
     .. controls (108.7,87.6) and (120.4,80.8) .. (132.6,75.1)
@@ -110,6 +128,20 @@
   \fill (521.0,88.0) -- (497.7,89.5) -- (502.1,74.1) -- cycle;
 
   % ════ 箭头 g：B 内 → 指向 c 点 ════
+  \draw[white, line width=5.0pt+2*\halo, line cap=round, line join=round]
+      (576.0,117.0)
+    .. controls (581.8,120.1) and (586.6,125.3) .. (591.8,129.6)
+    .. controls (597.0,134.0) and (602.5,137.6) .. (608.1,141.4)
+    .. controls (613.6,145.2) and (619.1,149.1) .. (625.0,152.4)
+    .. controls (630.9,155.7) and (637.1,158.3) .. (643.3,160.8)
+    .. controls (649.6,163.3) and (655.8,165.8) .. (662.2,167.9)
+    .. controls (668.6,170.0) and (675.1,171.6) .. (681.7,172.9)
+    .. controls (688.3,174.2) and (695.0,175.2) .. (701.7,175.9)
+    .. controls (708.4,176.6) and (715.1,177.1) .. (721.8,176.9)
+    .. controls (728.5,176.8) and (735.3,176.0) .. (742.0,175.7)
+    .. controls (748.7,175.4) and (755.3,175.6) .. (762.0,173.5);
+  \draw[white, line width=5.0pt+2*\halo, line cap=round, line join=round] (762.0,173.5) -- (773.5,170.1);
+  \filldraw[fill=white, draw=white, line width=2*\halo, line join=round] (788.0,168.0) -- (767.3,179.0) -- (765.1,163.2) -- cycle;
   \draw[line width=5.0pt, line cap=round, line join=round]
       (576.0,117.0)
     .. controls (581.8,120.1) and (586.6,125.3) .. (591.8,129.6)

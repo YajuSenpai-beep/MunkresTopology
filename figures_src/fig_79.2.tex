@@ -320,10 +320,11 @@
   \fill (902.57,331.41) -- (938.50,318.06) -- (932.54,329.66) -- (939.40,340.51) -- cycle; % a3 α 环，指左 (2014 A4 + 2000 扫描微调: 顺转 1.6°, 贴线 0.2)
   \fill (556.39,316.40) -- (537.18,297.28) -- (537.73,306.63) -- (530.11,311.71) -- cycle; % a4 p 箭头 (2014 A1 + 尖端后收 0.5 贴 2000 扫描)
 
-  %% ---- 基点 ----
-  \fill (216.1,374.5) circle (8.4);
-  \fill (213.6,204.2) circle (8.4);
-  \fill (783.6,471.8) circle (8);
+  %% ---- 基点（2026-12-22 按源图改空心圆环：源实测 外半径≈8.6-8.8、白孔≈2.0-2.3；
+  %% 线宽 6.4pt、圆半径 5.5 → 外 8.7/内 2.3；白底盖住曲线到圆心，曲线止于圆环外缘不穿透）----
+  \filldraw[fill=white, draw=black, line width=6.4pt] (216.1,374.5) circle (5.5);
+  \filldraw[fill=white, draw=black, line width=6.4pt] (213.6,204.2) circle (5.5);
+  \filldraw[fill=white, draw=black, line width=6.4pt] (783.6,471.8) circle (5.5);
 
   %% ---- h~ 统一波浪号：与 54.2 同款 DejaVuSans-Bold textasciitilde（缩放贴源 13×5）----
   \node[anchor=center,inner sep=0pt,font=\fontsize{24}{28}\selectfont] at (62,59) {\scalebox{0.86}[1.25]{\mfallback\textbf{\textasciitilde}}};

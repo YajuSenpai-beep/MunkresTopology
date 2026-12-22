@@ -10,8 +10,10 @@
   \path[use as bounding box] (0,0) rectangle (975,374);
 
   % ---------- labels (drawn first, white background) ----------
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.4}\selectfont] at (910.5,63.0) {\contourlength{0.7pt}\contour{black}{\textsf{\textbf{\textit{f}\hspace*{3pt}\textup{(}\textit{U}\hspace*{2pt}\textup{)}}}}};
-  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (55.0,162.2) {\contourlength{0.7pt}\contour{black}{\textsf{\textbf{\textit{U}}}}};
+  % 2026-12-22 末轮（用户）：「U和f(U)没必要是粗体形状」——去掉 U / f(U) 的 \contour{black} 0.7pt 外描边
+  % （外描边把字形加粗约 1.4pt；2014 矢量同位置同为 Helvetica-BoldOblique 8pt，无外描边）
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{30.7}{38.4}\selectfont] at (910.5,63.0) {{\textsf{\textbf{\textit{f}\hspace*{3pt}\textup{(}\textit{U}\hspace*{2pt}\textup{)}}}}};
+  \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.6}{37.0}\selectfont] at (55.0,162.2) {{\textsf{\textbf{\textit{U}}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.1}{36.4}\selectfont] at (449.0,174.0) {\textsf{\textbf{\textit{f}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{29.8}{37.3}\selectfont] at (959.0,204.5) {\textsf{\textbf{\textit{p}}}};
   \node[anchor=center,inner sep=0pt,fill=white,font=\fontsize{31.1}{38.8}\selectfont] at (28.3,243.8) {\textsf{\textbf{0}}};

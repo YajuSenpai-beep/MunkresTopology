@@ -21,6 +21,10 @@
 
   % ---- white hole, then the two outlines ----
   \fill[white] \InnerPath;
+  % ---- 标签白晕（2026-12-22 用户：方形的白色底改成圆的）----
+  % x_0 与 Ū_p 位于排线带内，按源图排线断口拟合为椭圆；画在轮廓之前，轮廓线与点盖在白晕上。
+  \fill[white] (451.4,107.6) ellipse [x radius=20.4, y radius=21.4];
+  \fill[white] (404.7,240.0) ellipse [x radius=21.4, y radius=25.3];
   \draw[line width=5pt] \OuterPath;
   \draw[line width=5pt] \InnerPath;
 
@@ -40,18 +44,19 @@
   \draw[line width=4.5pt] (1128,180.5) arc[start angle=-58.4, end angle=58.4, radius=20.0];
 
   % ---- labels: one node each ----
-  \node[anchor=center,inner sep=0pt,fill=white] at (591,76) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{f}}}};
-  \node[anchor=center,inner sep=4pt,fill=white] at (451.5,109.5) {\fontsize{29}{35}\selectfont\textsf{\textbf{\textit{x}}}\kern-2pt\raisebox{-9pt}{\fontsize{24}{29}\selectfont\textsf{\textbf{0}}}};
-  \node[anchor=center,inner sep=0pt,fill=white] at (948,250) {\fontsize{31}{37}\selectfont\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\kern2pt\textsf{\textbf{\textit{x}}}\kern-2pt\raisebox{-11pt}{\fontsize{24}{29}\selectfont\textsf{\textbf{0}}}\textsf{\textbf{)}}};
-  \node[anchor=center,inner sep=0pt,fill=white] at (748.5,245.5) {\fontsize{30.5}{36}\selectfont\textsf{\textbf{\textit{c}}}};
-  \node[anchor=center,inner sep=0pt,fill=white] at (1125,244.5) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{d}}}};
-  \node[anchor=center,inner sep=0pt,fill=white] at (863,153) {\fontsize{29}{35}\selectfont\textsf{\textbf{\textit{p}}}};
-  \node[anchor=center,inner sep=0pt,fill=white] at (1020.5,154) {\fontsize{30.5}{36}\selectfont\textsf{\textbf{\textit{q}}}};
-  % ar U_p 的横杠：白底 + 一条线（原书 y≈223，x 393–406）
-  \fill[white] (389,217) rectangle (410,229);
+  % 2026-12-22：白底一律去掉/改圆。排线带外的 f、f(x0)、c、d、p、q、U_q 下方无墨迹，fill=none；
+  % 排线带内的 x_0 与 Ū_p 白晕见上方椭圆。
+  \node[anchor=center,inner sep=0pt,fill=none] at (591,76) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{f}}}};
+  \node[anchor=center,inner sep=4pt,fill=none] at (451.5,109.5) {\fontsize{29}{35}\selectfont\textsf{\textbf{\textit{x}}}\kern-2pt\raisebox{-9pt}{\fontsize{24}{29}\selectfont\textsf{\textbf{0}}}};
+  \node[anchor=center,inner sep=0pt,fill=none] at (948,250) {\fontsize{31}{37}\selectfont\textsf{\textbf{\textit{f}}}\textsf{\textbf{(}}\kern2pt\textsf{\textbf{\textit{x}}}\kern-2pt\raisebox{-11pt}{\fontsize{24}{29}\selectfont\textsf{\textbf{0}}}\textsf{\textbf{)}}};
+  \node[anchor=center,inner sep=0pt,fill=none] at (748.5,245.5) {\fontsize{30.5}{36}\selectfont\textsf{\textbf{\textit{c}}}};
+  \node[anchor=center,inner sep=0pt,fill=none] at (1125,244.5) {\fontsize{30}{36}\selectfont\textsf{\textbf{\textit{d}}}};
+  \node[anchor=center,inner sep=0pt,fill=none] at (863,153) {\fontsize{29}{35}\selectfont\textsf{\textbf{\textit{p}}}};
+  \node[anchor=center,inner sep=0pt,fill=none] at (1020.5,154) {\fontsize{30.5}{36}\selectfont\textsf{\textbf{\textit{q}}}};
+  % Ū_p 的横杠：一条线（原书 y≈223，x 393–406）；白晕由上方椭圆覆盖，不再用矩形白底
   \draw[line width=4pt, line cap=butt] (393,223) -- (406,223);
-  \node[anchor=center,inner sep=0pt,fill=white] at (401.5,245) {\fontsize{29}{35}\selectfont\textsf{\textbf{\textit{U}}}\raisebox{-6.5pt}{\fontsize{22}{27}\selectfont\textsf{\textbf{\textit{p}}}}};
-  \node[anchor=center,inner sep=0pt,fill=white] at (449.5,290.5) {\fontsize{29}{35}\selectfont\textsf{\textbf{\textit{U}}}\raisebox{-7pt}{\fontsize{22.5}{27}\selectfont\textsf{\textbf{\textit{q}}}}};
+  \node[anchor=center,inner sep=0pt,fill=none] at (401.5,245) {\fontsize{29}{35}\selectfont\textsf{\textbf{\textit{U}}}\raisebox{-6.5pt}{\fontsize{22}{27}\selectfont\textsf{\textbf{\textit{p}}}}};
+  \node[anchor=center,inner sep=0pt,fill=none] at (449.5,290.5) {\fontsize{29}{35}\selectfont\textsf{\textbf{\textit{U}}}\raisebox{-7pt}{\fontsize{22.5}{27}\selectfont\textsf{\textbf{\textit{q}}}}};
 
   \pgfresetboundingbox
   \path[use as bounding box] (0,0) rectangle (1213,314);

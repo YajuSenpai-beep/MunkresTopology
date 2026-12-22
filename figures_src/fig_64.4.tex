@@ -39,6 +39,13 @@
     }
   \end{scope}
 
+  %% ════ 标签圆形白晕（2026-12-22 用户：4 个方形的白色底改成圆的）════
+  %% 排线区内的 g / U / V / h2 按源图排线断口拟合为椭圆；画在轮廓与圆点之前，线条盖在白晕上。
+  \fill[white] (84.8,77.3) ellipse [x radius=23.3, y radius=23.8];   % g
+  \fill[white] (185.3,116.4) ellipse [x radius=22.8, y radius=26.2]; % U
+  \fill[white] (342.0,225.6) ellipse [x radius=23.4, y radius=27.6]; % V
+  \fill[white] (279.1,298.9) ellipse [x radius=25.7, y radius=28.3]; % h2
+
   %% ════ 主轮廓：A（g-h1 竖线 + 左/顶大弧，顶部极值处拆段）════
   \draw[line width=4.6pt] (75,112) -- (72.5,273);
   \draw[line width=4.6pt] (72.5,273) .. controls (50,232) and (14,190) .. (10,109)
@@ -64,15 +71,15 @@
   \fill (278,259) circle (6.2);
   \fill (459.7,241.6) circle (8.4);
 
-  %% ════ 标签（最后画，白底盖排线；一个标签=一个节点）════
-  \node[anchor=center,inner sep=3pt,fill=white,font=\fontsize{30}{36}\selectfont] at (86,82) {$\textsf{\textbf{\textit{g}}}$};
-  \node[anchor=center,inner sep=1.2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (291,60) {$\textsf{\textbf{\textit{w}}}$};
-  \node[anchor=center,inner sep=3pt,fill=white,font=\fontsize{30}{36}\selectfont] at (184,116) {$\textsf{\textbf{\textit{U}}}$};
-  \node[anchor=center,inner sep=7pt,fill=white,font=\fontsize{30}{36}\selectfont] at (340,226) {$\textsf{\textbf{\textit{V}}}$};
-  \node[anchor=center,inner sep=1.2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (434,146) {$\textsf{\textbf{\textit{W}}}$};
-  \node[anchor=center,inner sep=1.2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (78,303) {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{\fontsize{21}{25}\selectfont 1}}}$};
-  \node[anchor=center,inner sep=3pt,fill=white,font=\fontsize{30}{36}\selectfont] at (278,297) {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{\fontsize{21}{25}\selectfont 2}}}$};
-  \node[anchor=center,inner sep=1.2pt,fill=white,font=\fontsize{30}{36}\selectfont] at (464,276) {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{\fontsize{21}{25}\selectfont 3}}}$};
+  %% ════ 标签（最后画；排线区内 4 个用上方椭圆白晕，其余下方无墨迹）════
+  \node[anchor=center,inner sep=3pt,fill=none,font=\fontsize{30}{36}\selectfont] at (86,82) {$\textsf{\textbf{\textit{g}}}$};
+  \node[anchor=center,inner sep=1.2pt,fill=none,font=\fontsize{30}{36}\selectfont] at (291,60) {$\textsf{\textbf{\textit{w}}}$};
+  \node[anchor=center,inner sep=3pt,fill=none,font=\fontsize{30}{36}\selectfont] at (184,116) {$\textsf{\textbf{\textit{U}}}$};
+  \node[anchor=center,inner sep=7pt,fill=none,font=\fontsize{30}{36}\selectfont] at (340,226) {$\textsf{\textbf{\textit{V}}}$};
+  \node[anchor=center,inner sep=1.2pt,fill=none,font=\fontsize{30}{36}\selectfont] at (434,146) {$\textsf{\textbf{\textit{W}}}$};
+  \node[anchor=center,inner sep=1.2pt,fill=none,font=\fontsize{30}{36}\selectfont] at (78,303) {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{\fontsize{21}{25}\selectfont 1}}}$};
+  \node[anchor=center,inner sep=3pt,fill=none,font=\fontsize{30}{36}\selectfont] at (278,297) {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{\fontsize{21}{25}\selectfont 2}}}$};
+  \node[anchor=center,inner sep=1.2pt,fill=none,font=\fontsize{30}{36}\selectfont] at (464,276) {$\textsf{\textbf{\textit{h}}}_{\textsf{\textbf{\fontsize{21}{25}\selectfont 3}}}$};
 
   % 钉死画布
   \pgfresetboundingbox

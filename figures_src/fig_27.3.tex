@@ -67,14 +67,17 @@
   \draw[line width=4.4pt, -{Stealth[length=20pt,width=13pt,inset=2pt]}]
     (192,42) .. controls (200,57) and (210,84) .. (205.5,119.5);
 
-  %% ============ 标签（最上层，白底） ============
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (89.5,25.5) {$\textsf{\textbf{\textit{x}}}$};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (135.5,25)   {\textsf{\textbf{o\hspace{3pt}r}}};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (185.5,25.5) {$\textsf{\textbf{\textit{x}}}$};
+  %% ============ 标签（最上层；y 用圆形白晕，其余标签下方无排线不再加白底） ============
+  % 2026-12-22 用户：方形的白色底改成圆的。W2 内 y 的排线断口按源图拟合为椭圆白晕；
+  % x/or/x/W1/W2 位于空白区（其下无排线/线条），白底去掉；U 原即 fill=none。
+  \fill[white] (363.8,262.2) ellipse [x radius=20.5, y radius=21.3];
+  \node[anchor=center,inner sep=1.5pt,fill=none,font=\fontsize{30}{36}\selectfont] at (89.5,25.5) {$\textsf{\textbf{\textit{x}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=none,font=\fontsize{30}{36}\selectfont] at (135.5,25)   {\textsf{\textbf{o\hspace{3pt}r}}};
+  \node[anchor=center,inner sep=1.5pt,fill=none,font=\fontsize{30}{36}\selectfont] at (185.5,25.5) {$\textsf{\textbf{\textit{x}}}$};
   \node[anchor=center,inner sep=1.5pt,fill=none,font=\fontsize{30}{36}\selectfont] at (678.5,155.5) {$\textsf{\textbf{\textit{U}}}$};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (33,167.5) {$\textsf{\textbf{\textit{W}}}_{\mkern-3.5mu\raisebox{-7pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}$};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (363,264) {$\textsf{\textbf{\textit{y}}}$};
-  \node[anchor=center,inner sep=1.5pt,fill=white,font=\fontsize{30}{36}\selectfont] at (458,370) {$\textsf{\textbf{\textit{W}}}_{\mkern-5.1mu\raisebox{-7pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=none,font=\fontsize{30}{36}\selectfont] at (33,167.5) {$\textsf{\textbf{\textit{W}}}_{\mkern-3.5mu\raisebox{-7pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{1}}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=none,font=\fontsize{30}{36}\selectfont] at (363,264) {$\textsf{\textbf{\textit{y}}}$};
+  \node[anchor=center,inner sep=1.5pt,fill=none,font=\fontsize{30}{36}\selectfont] at (458,370) {$\textsf{\textbf{\textit{W}}}_{\mkern-5.1mu\raisebox{-7pt}{\fontsize{22}{26}\selectfont\textsf{\textbf{2}}}}$};
 
   % 钉死画布
   \pgfresetboundingbox
