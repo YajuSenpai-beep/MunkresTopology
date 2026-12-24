@@ -367,6 +367,9 @@
 \ifx\mst@nxt(\mst@hittrue\mst@set@paren@delta\fi
 \ifx\mst@nxt[\mst@hittrue\mst@set@bracket@delta\fi
 \ifx\mst@nxt$\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\ifx\mst@nxt\mst@rbrace
+  \ifmst@inacc\else\ifnum\fam=\m@ne\@ifundefined{mst@cur@ic}{}{\mst@cond@schedule@eg}\fi\fi
+\fi
 }
 \@ifundefined{neq}{}{\expandafter\let\csname mst@t@neq\endcsname\neq}
 \@ifundefined{ne}{}{\expandafter\let\csname mst@t@ne\endcsname\ne}
@@ -478,6 +481,40 @@
   \mst@ysup@check#2\mst@marker
   \def\mst@cond@suffix{^{#2}\mst@after@script@peek}%
   \mst@cond@finish}
+% ---- group-end IC restricted to ),.;] ----
+\newif\ifmst@allowed
+\def\mst@cond@schedule@eg{%
+  \xdef\mst@eg@ch{\mst@cur@ch}%
+  \xdef\mst@eg@ic{\mst@cur@ic}%
+  \aftergroup\mst@eg@scan}
+\def\mst@eg@scan{\futurelet\mst@nxt\mst@eg@decide}
+\def\mst@eg@decide{%
+  \ifx\mst@nxt\mst@rbrace
+    \aftergroup\mst@eg@scan
+  \else
+    \mst@allowedfalse
+    \ifx\mst@nxt)\mst@allowedtrue\fi
+    \ifx\mst@nxt,\mst@allowedtrue\fi
+    \ifx\mst@nxt.\mst@allowedtrue\fi
+    \ifx\mst@nxt;\mst@allowedtrue\fi
+    \ifx\mst@nxt]\mst@allowedtrue\fi
+    \ifmst@allowed
+      \edef\mst@cur@ch{\mst@eg@ch}%
+      \mst@hitfalse\def\mst@cur@delta{0}%
+      \ifcat\noexpand\mst@nxt\relax
+        \mst@cond@testcs
+      \else\ifx\mst@nxt\mst@underscore
+      \else
+        \mst@cond@testchar
+      \fi\fi
+      \ifmst@hit
+        \mskip\mst@eg@ic mu\relax
+        \ifx\mst@cur@delta\mst@zero@delta\else
+          \mskip\mst@cur@delta mu\relax
+        \fi
+      \fi
+    \fi
+  \fi}
 \def\mst@mkcond#1#2{%
   \expandafter\def\csname mst@pc@#1\endcsname{\def\mst@cur@ch{#1}\def\mst@cur@ic{#2}\mst@cond@letter}%
   \expandafter\def\csname MTcommandletter#1\endcsname{\csname mst@pc@#1\endcsname}%
@@ -629,7 +666,7 @@
 \ExplSyntaxOn
 \cs_set_protected:Npn \mst@acc@test #1#2
   { \tl_if_single_token:nTF {#2}
-      { #1{#2}\mst@acc@post {#2} }
+      { \mst@inacctrue #1{#2}\mst@inaccfalse \mst@acc@post {#2} }
       { \mst@acc@fallback {#1} {#2} } }
 \ExplSyntaxOff
 \makeatletter

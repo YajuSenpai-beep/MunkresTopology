@@ -96,7 +96,7 @@ To prove (c), let \(Y\) denote the union of the elements of \(\mathcal{A}\):
 \]
 In general, \(\bigcup \bar{A} \subset \bar{Y}\); we prove the reverse inclusion, under the assumption of local finiteness. Let \(x \in \bar{Y}\); let \(U\) be a neighborhood of \(x\) that intersects only finitely many elements of \(\mathcal{A}\), say \(A_{1},\ldots ,A_{k}\). We assert that \(x\) belongs to one of the sets \(\bar{A}_{1}\), \(\ldots ,\bar{A}_{k}\), and hence belongs to \(\bigcup \bar{A}\). For otherwise, the set \(U - \bar{A}_{1} - \cdots - \bar{A}_{k}\) would be a neighborhood of \(x\) that intersects no element of \(\mathcal{A}\) and hence does not intersect \(Y\), contrary to the assumption that \(x \in \bar{Y}\).\end{proof}
 
-There is an analogous concept of local finiteness for an indexed family of subsets of \(X\). The indexed family \({\{ A_{\alpha }\} }_{\alpha \in J}\) is said to be a \textbf{\textsl{locally finite indexed family}} in \(X\) if every \(x \in X\) has a neighborhood that intersects \(A_{\alpha }\) for only finitely many values of \(\alpha\). What is the relation between the two formulations of local finiteness? It is easy to see that \({\{ A_{\alpha }\} }_{\alpha \in J}\) is a locally finite indexed family if and only if it is locally finite as a \textit{collection} of sets and each nonempty subset \(A\) of \(X\) equals \(A_{\alpha }\) for at most finitely many values of \(\alpha\).
+There is an analogous concept of local finiteness for an indexed family of subsets of \(X\). The indexed family \({\{ A_{\alpha }\} }_{\alpha \in J}\) is said to be a \textbf{\textsl{locally finite indexed family}} in \(X\) if every \(x \in X\) has a neighborhood that intersects \(A_{\alpha }\) for only finitely many values of \(\alpha\mskip0.386mu\relax\). What is the relation between the two formulations of local finiteness? It is easy to see that \({\{ A_{\alpha }\} }_{\alpha \in J}\) is a locally finite indexed family if and only if it is locally finite as a \textit{collection} of sets and each nonempty subset \(A\) of \(X\) equals \(A_{\alpha }\) for at most finitely many values of \(\alpha\mskip0.386mu\relax\).
 
 We shall be concerned with locally finite indexed families only in \S41, when we deal with partitions of unity.
 
@@ -131,13 +131,13 @@ T_{n}(U) = S_{n}(U) - \bigcup_{{V < U}}V.
 The situation where \(\mathcal{A}\) consists of the three sets \(U < V < W\) is pictured in \hyperref[fig:39.1]{Figure 39.1}. Just as the figure suggests, the sets we have formed are disjoint.
 
 \munkresfig[0.7]{39.1}[Figure 39.1]
-In fact, they are separated by a distance of at least \(1/n\). This means that if \(V\) and \(W\) are distinct elements of \(\mathcal{A}\), then \(d(x,y) \geq 1/n\) whenever \(x \in {T}_{n}(V)\) and \(y \in {T}_{n}(W)\).
+In fact, they are separated by a distance of at least \(1/n\). This means that if \(V\) and \(W\) are distinct elements of \(\mathcal{A}\), then \(d(x,y) \geq 1/n\) whenever \(x \in {T}_{n}\mskip-0.9030mu\relax(V)\) and \(y \in {T}_{n}\mskip-0.9030mu\relax(W)\).
 
 To prove this fact, assume the notation has been so chosen that \(V < W\). Since \(x\) is in \(T_{n}(V)\), then \(x\) is in \(S_{n}(V)\), so the \(1/n\)-neighborhood of \(x\) lies in \(V\). On the other hand, since \(V < W\) and \(y\) is in \(T_{n}(W)\), the definition of the latter set tells us that \(y\) is not in \(V\). It follows that \(y\) is not in the \(1/n\)-neighborhood of \(x\).
 
-The sets \(T_{n}(U)\) are not yet the ones we want, for we do not know that they are open sets. (In fact, they are closed.) So let us expand each of them slightly to obtain an open set \(E_{n}(U)\). Specifically, let \(E_{n}(U)\) be the \(1/{3n}\)-neighborhood of \(T_{n}(U)\); that is, let \(E_{n}(U)\) be the union of the open balls \(B(x,1/{3n})\), for \(x \in {T}_{n}(U)\).
+The sets \(T_{n}(U)\) are not yet the ones we want, for we do not know that they are open sets. (In fact, they are closed.) So let us expand each of them slightly to obtain an open set \(E_{n}(U)\). Specifically, let \(E_{n}(U)\) be the \(1/{3n}\)-neighborhood of \(T_{n}(U)\); that is, let \(E_{n}(U)\) be the union of the open balls \(B(x,1/{3n})\), for \(x \in {T}_{n}\mskip-0.9030mu\relax(U)\).
 
-In the case \(U < V < W\), we have the situation pictured in \hyperref[fig:39.2]{Figure 39.2}. As the figure suggests, the sets we have formed are disjoint. Indeed, if \(V\) and \(W\) are distinct elements of \(\mathcal{A}\), we assert that \(d(x,y) \geq 1/{3n}\) whenever \(x \in {E}_{n}(V)\) and \(y \in {E}_{n}(W)\); this fact follows at once from the triangle inequality. Note that for each \(V \in \mathcal{A}\), the set \(E_{n}(V)\) is contained in \(V\).
+In the case \(U < V < W\), we have the situation pictured in \hyperref[fig:39.2]{Figure 39.2}. As the figure suggests, the sets we have formed are disjoint. Indeed, if \(V\) and \(W\) are distinct elements of \(\mathcal{A}\), we assert that \(d(x,y) \geq 1/{3n}\) whenever \(x \in {E}_{n}\mskip-0.9030mu\relax(V)\) and \(y \in {E}_{n}\mskip-0.9030mu\relax(W)\); this fact follows at once from the triangle inequality. Note that for each \(V \in \mathcal{A}\), the set \(E_{n}(V)\) is contained in \(V\).
 
 \munkresfig[0.7]{39.2}[Figure 39.2]
 Now let us define
@@ -154,7 +154,7 @@ Of course, the collection \(\mathcal{E}_{n}\), will not cover \(X\). (\hyperref[
 \]
 does cover \(X\).
 
-Let \(x\) be a point of \(X\). The collection \(\mathcal{A}\) with which we began covers \(X\); let us choose \(U\) to be the first element of \(\mathcal{A}\) (in the well-ordering \(<\) ) that contains \(x\). Since \(U\) is open, we can choose \(n\) so that \(B(x,1/n) \subset U\). Then, by definition, \(x \in {S}_{n}(U)\). Now because \(U\) is the first element of \(\mathcal{A}\) that contains \(x\), the point \(x\) belongs to \(T_{n}(U)\). Then \(x\) also belongs to the element \(E_{n}(U)\) of \(\mathcal{E}_{n}\), as desired.
+Let \(x\) be a point of \(X\). The collection \(\mathcal{A}\) with which we began covers \(X\); let us choose \(U\) to be the first element of \(\mathcal{A}\) (in the well-ordering \(<\) ) that contains \(x\). Since \(U\) is open, we can choose \(n\) so that \(B(x,1/n) \subset U\). Then, by definition, \(x \in {S}_{n}\mskip-0.9030mu\relax(U)\). Now because \(U\) is the first element of \(\mathcal{A}\) that contains \(x\), the point \(x\) belongs to \(T_{n}(U)\). Then \(x\) also belongs to the element \(E_{n}(U)\) of \(\mathcal{E}_{n}\), as desired.
 \end{proof}
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
@@ -169,9 +169,9 @@ Let \(x\) be a point of \(X\). The collection \(\mathcal{A}\) with which we bega
 
 Now we prove that regularity of \(X\) and the existence of a countably locally finite basis for \(X\) are equivalent to metrizability of \(X\).
 
-The proof that these conditions imply metrizability follows very closely the second proof we gave of the Urysohn metrization theorem. In that proof we constructed a map of the space \(X\) into \(\mathbb{R}^{\omega }\) that was an imbedding relative to the uniform metric \(\bar{\rho }\) on \(\mathbb{R}^{\omega }\). So let us review the major elements of that proof. The first step of the proof was to prove that every regular space \(X\) with a countable basis is normal. The second step was to construct a countable collection \(\{ f_{n}\}\) of real-valued functions on \(X\) that separated points from closed sets. The third step was to use the functions \(f_{n}\) to define a map imbedding \(X\) in the product space \(\mathbb{R}^{\omega }\). And the fourth step was to show that if \(f_{n}(x) \leq 1/n\) for all \(x\), then this map actually imbeds \(X\) in the metric space \((\mathbb{R}^{\omega },\bar{\rho })\).
+The proof that these conditions imply metrizability follows very closely the second proof we gave of the Urysohn metrization theorem. In that proof we constructed a map of the space \(X\) into \(\mathbb{R}^{\omega }\) that was an imbedding relative to the uniform metric \(\bar{\rho }\) on \(\mathbb{R}^{\omega }\). So let us review the major elements of that proof. The first step of the proof was to prove that every regular space \(X\) with a countable basis is normal. The second step was to construct a countable collection \(\{ f_{n}\}\) of real-valued functions on \(X\) that separated points from closed sets. The third step was to use the functions \(f_{n}\) to define a map imbedding \(X\) in the product space \(\mathbb{R}^{\omega }\). And the fourth step was to show that if \(f_{n}(x) \leq 1/n\) for all \(x\), then this map actually imbeds \(X\) in the metric space \((\mathbb{R}^{\omega },\bar{\rho }\mskip0.429mu\relax)\).
 
-Each of these steps needs to be generalized in order to prove the general metrization theorem. First, we show that a regular space \(X\) with a basis that is countably locally finite is normal. Second, we construct a certain collection of real-valued functions \(\{ f_{\alpha }\}\) on \(X\) that separates points from closed sets. Third, we use these functions to imbed \(X\) in the product space \(\mathbb{R}^{J}\), for some \(J\). And fourth, we show that if the functions \(f_{\alpha }\) are sufficiently small, this map actually imbeds \(X\) in the metric space \((\mathbb{R}^{J},\bar{\rho })\).
+Each of these steps needs to be generalized in order to prove the general metrization theorem. First, we show that a regular space \(X\) with a basis that is countably locally finite is normal. Second, we construct a certain collection of real-valued functions \(\{ f_{\alpha }\}\) on \(X\) that separates points from closed sets. Third, we use these functions to imbed \(X\) in the product space \(\mathbb{R}^{J}\), for some \(J\). And fourth, we show that if the functions \(f_{\alpha }\) are sufficiently small, this map actually imbeds \(X\) in the metric space \((\mathbb{R}^{J},\bar{\rho }\mskip0.429mu\relax)\).
 
 Before we start, we need to recall a notion we have already introduced in the exercises, that of a \(G_{\delta }\) set.
 
@@ -189,7 +189,7 @@ Before we start, we need to recall a notion we have already introduced in the ex
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- In a metric space \(X\), each closed set is a \(G_{\delta }\) set. Given \(A \subset X\), let \(U(\mkern1.05muA,\epsilon )\) denote the \(\epsilon\)-neighborhood of \(A\). If \(A\) is closed, you can check that
+ In a metric space \(X\), each closed set is a \(G_{\delta }\) set. Given \(A \subset X\), let \(U(\mkern1.05muA,\epsilon \mskip-0.635mu\relax)\) denote the \(\epsilon\)-neighborhood of \(A\). If \(A\) is closed, you can check that
 
 \[
 A = \bigcap_{{n \in {\mathbb{Z}}_{ + }}}U(\mkern1.05muA,1/n).
@@ -227,7 +227,7 @@ We assert that equality holds. Given \(x \in W\), there is by regularity a basis
 \textit{Step 2.} We show that every closed set \(C\) in \(X\) is a \(G_{\delta }\) set in \(X\). Given \(C\), let \(W = X - C\). By Step 1, there are sets \(U_{n}\) in \(X\) such that \(W = \bigcup {\bar{U}}_{n}\). Then
 
 \[
-C = \bigcap_{n}(\mkern0.65muX - \bar{U}_{n}),
+C = \bigcap_{n}\mskip-0.9030mu\relax(\mkern0.65muX - \bar{U}_{n}),
 \]
 so that \(C\) equals a countable intersection of open sets of \(X\).
 
@@ -251,7 +251,7 @@ are disjoint open sets about \(C\) and \(D\), respectively.
 \end{lemma}
 
 \begin{proof}
- We gave this as an exercise in \S33; we provide a proof here. Write \(A\) as the intersection of the open sets \(U_{n}\), for \(n \in {\mathbb{Z}}_{ + }\). For each \(n\), choose a continuous function \(f_{n} : X \rightarrow [0,1]\) such that \(f(x) = 0\) for \(x \in A\) and \(f(x) = 1\) for \(x \in X - U_{n}\). Define \(f(x) = \sum {f}_{n}(x) /2^{n}\). The series converges uniformly, by comparison with \(\sum 1/2^{n}\), so that \(f\) is continuous. Also, \(f\) vanishes on \(A\) and is positive on \(X - A\).
+ We gave this as an exercise in \S33; we provide a proof here. Write \(A\) as the intersection of the open sets \(U_{n}\), for \(n \in {\mathbb{Z}}_{ + }\). For each \(n\), choose a continuous function \(f_{n} : X \rightarrow [0,1]\) such that \(f(x) = 0\) for \(x \in A\) and \(f(x) = 1\) for \(x \in X - U_{n}\). Define \(f(x) = \sum {f}_{n}\mskip-0.9030mu\relax(x) /2^{n}\). The series converges uniformly, by comparison with \(\sum 1/2^{n}\), so that \(f\) is continuous. Also, \(f\) vanishes on \(A\) and is positive on \(X - A\).
 \end{proof}
 \begin{theorem}[Nagata-Smirnov metrization theorem]
 \index{Nagata-Smirnov metrization theorem}\label{thm:\thetheorem}
@@ -259,13 +259,13 @@ are disjoint open sets about \(C\) and \(D\), respectively.
 \end{theorem}
 
 \begin{proof}
-\textit{Step 1.} Assume \(X\) is regular with a countably locally finite basis \(\mathcal{B}\). Then \(X\) is normal, and every closed set in \(X\) is a \(G_{\delta }\) set in \(X\). We shall show that \(X\) is metrizable by imbedding \(X\) in the metric space \((\mathbb{R}^{J},\bar{\rho })\) for some \(J\).
+\textit{Step 1.} Assume \(X\) is regular with a countably locally finite basis \(\mathcal{B}\). Then \(X\) is normal, and every closed set in \(X\) is a \(G_{\delta }\) set in \(X\). We shall show that \(X\) is metrizable by imbedding \(X\) in the metric space \((\mathbb{R}^{J},\bar{\rho }\mskip0.429mu\relax)\) for some \(J\).
 Let \(\mathcal{B} = \bigcup {\mathcal{B}}_{n}\), where each collection \(\mathcal{B}_{n}\) is locally finite. For each positive integer \(n\), and each basis element \(B \in {\mathcal{B}}_{n}\), choose a continuous function
 
 \[
-f_{n,B} : X \munkreslongarrow [0,1/n]
+f_{n,\mskip1.36mu B} : X \munkreslongarrow [0,1/n]
 \]
-such that \(f_{n,B}(x) > 0\) for \(x \in B\) and \(f_{n,B}(x) = 0\) for \(x \notin B\). The collection \(\{ f_{n,B}\}\) separates points from closed sets in \(X\). Given a point \(x_{0}\) and a neighborhood \(U\) of \(x_{0}\), there is a basis element \(B\) such that \(x_{0} \in B \subset U\). Then \(B \in {\mathcal{B}}_{n}\) for some \(n\), so that \(f_{n,B}(x_{0}) > 0\) and \(f_{n,B}\) vanishes outside \(U\).
+such that \(f_{n,\mskip1.36mu B}(x) > 0\) for \(x \in B\) and \(f_{n,\mskip1.36mu B}(x) = 0\) for \(x \notin B\). The collection \(\{ f_{n,\mskip1.36mu B}\}\) separates points from closed sets in \(X\). Given a point \(x_{0}\) and a neighborhood \(U\) of \(x_{0}\), there is a basis element \(B\) such that \(x_{0} \in B \subset U\). Then \(B \in {\mathcal{B}}_{n}\) for some \(n\), so that \(f_{n,\mskip1.36mu B}(x_{0}) > 0\) and \(f_{n,\mskip1.36mu B}\) vanishes outside \(U\).
 
 Let \(J\) be the subset of \(\mathbb{Z}_{ + } \times \mathcal{B}\) consisting of all pairs (n, B) such that \(B\) is an element of \(\mathcal{B}_{n}\). Define
 
@@ -275,38 +275,38 @@ F : X \munkreslongarrow {[ 0,1] }^{J}
 by the equation
 
 \[
-F(x) = (\mkern3.2muf_{n,B}(x) )_{(n, B) \in J}.
+F(x) = (\mkern3.2muf_{n,\mskip1.36mu B}(x) )_{(n, B) \in J}.
 \]
 Relative to the product topology on \({[ 0,1] }^{J}\), the map \(F\) is an imbedding, by \hyperref[thm:34.2]{Theorem 34.2}.
 
-Now we give \({[ 0,1] }^{J}\) the topology induced by the uniform metric and show that \(F\) is an imbedding relative to this topology as well. Here is where the condition \(f_{n,B}(x) \leq 1/n\) comes in. The uniform topology is finer (larger) than the product topology. Therefore, relative to the uniform metric, the map \(F\) is injective and carries open sets of \(X\) onto open sets of the image space \(Z = F(\mkern0.65muX)\). We must give a separate proof that \(F\) is continuous.
+Now we give \({[ 0,1] }^{J}\) the topology induced by the uniform metric and show that \(F\) is an imbedding relative to this topology as well. Here is where the condition \(f_{n,\mskip1.36mu B}(x) \leq 1/n\) comes in. The uniform topology is finer (larger) than the product topology. Therefore, relative to the uniform metric, the map \(F\) is injective and carries open sets of \(X\) onto open sets of the image space \(Z = F(\mkern0.65muX)\). We must give a separate proof that \(F\) is continuous.
 
 Note that on the subspace \({[ 0,1] }^{J}\) of \(\mathbb{R}^{J}\), the uniform metric equals the metric
 
 \[
-\rho ((x_{\alpha }),(\mkern0.45muy_{\alpha }) ) = \sup \{ | {x_{\alpha } - y_{\alpha }}| \}.
+\rho ((x_{\alpha }\mskip0.386mu\relax),(\mkern0.45muy_{\alpha }\mskip0.386mu\relax) ) = \sup \{ | {x_{\alpha } - y_{\alpha }}| \}.
 \]
 To prove continuity, we take a point \(x_{0}\) of \(X\) and a number \(\epsilon > 0\), and find a neighborhood \(W\) of \(x_{0}\) such that
 
 \[
-x \in W \Rightarrow \rho (\mkern0.55muF(x),F(x_{0}) ) < \epsilon.
+x \in W \Rightarrow \rho (\mkern0.55muF(x),F(x_{0}) ) < \epsilon\mskip-0.635mu\relax.
 \]
-Let \(n\) be fixed for the moment. Choose a neighborhood \(U_{n}\) of \(x_{0}\) that intersects only finitely many elements of the collection \(\mathcal{B}_{n}\). This means that as \(B\) ranges over \(\mathcal{B}_{n}\), all but finitely many of the functions \(f_{n,B}\) are identically equal to zero on \(U_{n}\). Because each function \(f_{n,B}\) is continuous, we can now choose a neighborhood \(V_{n}\) of \(x_{0}\) contained in \(U_{n}\) on which each of the remaining functions \(f_{n,B}\), for \(B \in {\mathcal{B}}_{n}\), varies by at most \(\epsilon /2\).
+Let \(n\) be fixed for the moment. Choose a neighborhood \(U_{n}\) of \(x_{0}\) that intersects only finitely many elements of the collection \(\mathcal{B}_{n}\). This means that as \(B\) ranges over \(\mathcal{B}_{n}\), all but finitely many of the functions \(f_{n,\mskip1.36mu B}\) are identically equal to zero on \(U_{n}\). Because each function \(f_{n,\mskip1.36mu B}\) is continuous, we can now choose a neighborhood \(V_{n}\) of \(x_{0}\) contained in \(U_{n}\) on which each of the remaining functions \(f_{n,\mskip1.36mu B}\), for \(B \in {\mathcal{B}}_{n}\), varies by at most \(\epsilon /2\).
 
 Choose such a neighborhood \(V_{n}\) of \(x_{0}\) for each \(n \in {\mathbb{Z}}_{ + }\). Then choose \(N\) so that \(1/N \leq \epsilon /2\), and define \(W = V_{1} \cap \cdots \cap {V}_{N}\). We assert that \(W\) is the desired neighborhood of \(x_{0}\). Let \(x \in W\). If \(n \leq N\), then
 
 \[
-| {f_{n,B}(x) - f_{n,B}(x_{0}) }| \leq \epsilon /2
+| {f_{n,\mskip1.36mu B}(x) - f_{n,\mskip1.36mu B}(x_{0}) }| \leq \epsilon /2
 \]
-because the function \(f_{n,B}\) either vanishes identically or varies by at most \(\epsilon /2\) on \(W\). If \(n > N\), then
+because the function \(f_{n,\mskip1.36mu B}\) either vanishes identically or varies by at most \(\epsilon /2\) on \(W\). If \(n > N\), then
 
 \[
-| {f_{n,B}(x) - f_{n,B}(x_{0}) }| \leq 1/n < \epsilon /2
+| {f_{n,\mskip1.36mu B}(x) - f_{n,\mskip1.36mu B}(x_{0}) }| \leq 1/n < \epsilon /2
 \]
-because \(f_{n,B}\) maps \(X\) into \([0,1/n]\). Therefore,
+because \(f_{n,\mskip1.36mu B}\) maps \(X\) into \([0,1/n]\). Therefore,
 
 \[
-\rho (\mkern0.55muF(x),F(x_{0}) ) \leq \epsilon /2 < \epsilon ,
+\rho (\mkern0.55muF(x),F(x_{0}) ) \leq \epsilon /2 < \epsilon \mskip-0.635mu\relax,
 \]
 as desired.
 
@@ -314,7 +314,7 @@ as desired.
 
 Choose a metric for \(X\). Given \(m\), let \(\mathcal{A}_{m}\) be the covering of \(X\) by all open balls of radius \(1/m\). By \hyperref[lem:39.2]{Lemma 39.2}, there is an open covering \(\mathcal{B}_{m}\) of \(X\) refining \(\mathcal{A}_{m}\) such that \(\mathcal{B}_{m}\) is countably locally finite. Note that each element of \(\mathcal{B}_{m}\) has diameter at most \(2/m\). Let \(\mathcal{B}\) be the union of the collections \(\mathcal{B}_{m}\), for \(m \in {\mathbb{Z}}_{ + }\). Because each collection \(\mathcal{B}_{m}\) is countably locally finite, so is \(\mathcal{B}\). We show that \(\mathcal{B}\) is a basis for \(X\).
 
-Given \(x \in X\) and given \(\epsilon > 0\), we show that there is an element \(B\) of \(\mathcal{B}\) containing \(x\) that is contained in \(B(x,\epsilon )\). First choose \(m\) so that \(1/m < \epsilon /2\). Then, because \(\mathcal{B}_{m}\) covers \(X\), we can choose an element \(B\) of \(\mathcal{B}_{m}\) that contains \(x\). Since \(B\) contains \(x\) and has diameter at most \(2/m < \epsilon\), it is contained in \(B(x,\epsilon )\), as desired.
+Given \(x \in X\) and given \(\epsilon > 0\), we show that there is an element \(B\) of \(\mathcal{B}\) containing \(x\) that is contained in \(B(x,\epsilon \mskip-0.635mu\relax)\). First choose \(m\) so that \(1/m < \epsilon /2\). Then, because \(\mathcal{B}_{m}\) covers \(X\), we can choose an element \(B\) of \(\mathcal{B}_{m}\) that contains \(x\). Since \(B\) contains \(x\) and has diameter at most \(2/m < \epsilon\mskip-0.635mu\relax\), it is contained in \(B(x,\epsilon \mskip-0.635mu\relax)\), as desired.
 \end{proof}
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
@@ -539,38 +539,38 @@ One of the most useful properties that a paracompact space \(X\) possesses has t
 \index{Partition of unity}is said to be a \textbf{\textsl{partition of unity}} on \(X\), dominated by \(\{ U_{\alpha }\}\), if:
 
 \begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\arabic*)]
-\item (Support \({\phi }_{\alpha }\) ) \(\subset {U}_{\alpha }\) for each \(\alpha\).
+\item (Support \({\phi }_{\alpha }\) ) \(\subset {U}_{\alpha }\) for each \(\alpha\mskip0.386mu\relax\).
 
 \item The indexed family \(\{ \text{ Support }{\phi }_{\alpha }\}\) is locally finite.
 
-\item \(\sum {\phi }_{\alpha }(x) = 1\) for each \(x\).
+\item \(\sum {\phi }_{\alpha }\mskip-0.9030mu\relax(x) = 1\) for each \(x\).
 \end{enumerate}
 \end{definition}
 
-Condition (2) implies that each \(x \in X\) has a neighborhood on which the function \({\phi }_{\alpha }\) vanishes identically for all but finitely many values of \(\alpha\). Thus we can make sense of the ``sum'' indicated in (3); we interpret it to mean the sum of the terms \({\phi }_{\alpha }(x)\) that do not equal zero.
+Condition (2) implies that each \(x \in X\) has a neighborhood on which the function \({\phi }_{\alpha }\) vanishes identically for all but finitely many values of \(\alpha\mskip0.386mu\relax\). Thus we can make sense of the ``sum'' indicated in (3); we interpret it to mean the sum of the terms \({\phi }_{\alpha }\mskip-0.9030mu\relax(x)\) that do not equal zero.
 
 \index{Shrinking lemma!general@general}We now construct a partition of unity on an arbitrary paracompact Hausdorff space. We begin by proving a ``shrinking lemma,'' just as we did for the finite case in \S36.
 
 \begin{lemmastar}
 \label{lem:\thetheorem}
-Let \(X\) be a paracompact Hausdorff space; let \({\{ U_{\alpha }\} }_{\alpha \in J}\) be an indexed family of open sets covering \(X\). Then there exists a locally finite indexed family \({\{ V_{\alpha }\} }_{\alpha \in J}\) of open sets covering \(X\) such that \(\bar{V}_{\alpha } \subset {U}_{\alpha }\) for each \(\alpha\).
+Let \(X\) be a paracompact Hausdorff space; let \({\{ U_{\alpha }\} }_{\alpha \in J}\) be an indexed family of open sets covering \(X\). Then there exists a locally finite indexed family \({\{ V_{\alpha }\} }_{\alpha \in J}\) of open sets covering \(X\) such that \(\bar{V}_{\alpha } \subset {U}_{\alpha }\) for each \(\alpha\mskip0.386mu\relax\).
 \end{lemmastar}
 
 \index{Precise refinement}The condition that \(\bar{V}_{\alpha } \subset {U}_{\alpha }\) for each \(\alpha\) is sometimes expressed by saying that the family \(\{ \bar{V}_{\alpha }\}\) is a \textbf{\textsl{precise refinement}} of the family \(\{ U_{\alpha }\}\).
 
 \begin{proof}
-Let \(\mathcal{A}\) be the collection of all open sets \(A\) such that \(\bar{A}\) is contained in some element of the collection \(\{ U_{\alpha }\}\). Regularity of \(X\) implies that \(\mathcal{A}\) covers \(X\). Since \(X\) is paracompact, we can find a locally finite collection \(\mathcal{B}\) of open sets covering \(X\) that refines \(\mathcal{A}\). Let us index \(\mathcal{B}\) bijectively with some index set \(K\); then the general element of \(\mathcal{B}\) can be denoted \(B_{\beta }\), for \(\beta \in K\), and \({\{ B_{\beta }\} }_{\beta \in K}\) is a locally finite indexed family. Since \(\mathcal{B}\) refines \(\mathcal{A}\), we can define a function \(f : K \rightarrow J\) by choosing, for each \(\beta\) in \(K\), an element \(f(\beta) \in J\) such that
+Let \(\mathcal{A}\) be the collection of all open sets \(A\) such that \(\bar{A}\) is contained in some element of the collection \(\{ U_{\alpha }\}\). Regularity of \(X\) implies that \(\mathcal{A}\) covers \(X\). Since \(X\) is paracompact, we can find a locally finite collection \(\mathcal{B}\) of open sets covering \(X\) that refines \(\mathcal{A}\). Let us index \(\mathcal{B}\) bijectively with some index set \(K\); then the general element of \(\mathcal{B}\) can be denoted \(B_{\beta }\mskip0.886mu\relax\), for \(\beta \in K\), and \({\{ B_{\beta }\} }_{\beta \in K}\) is a locally finite indexed family. Since \(\mathcal{B}\) refines \(\mathcal{A}\), we can define a function \(f : K \rightarrow J\) by choosing, for each \(\beta\) in \(K\), an element \(f(\beta\mskip0.886mu\relax) \in J\) such that
 \[
-\bar{B}_{\beta } \subset {U}_{f(\beta)}.
+\bar{B}_{\beta } \subset {U}_{f(\beta\mskip0.886mu\relax)}.
 \]
 Then for each \(\alpha \in J\), we define \(V_{\alpha }\) to be the union of the elements of the collection
 
 \[
-\mathcal{B}_{\alpha } = \{ B_{\beta } \mid f(\beta) = \alpha \}.
+\mathcal{B}_{\alpha } = \{ B_{\beta } \mid f(\beta\mskip0.886mu\relax) = \alpha \}.
 \]
-(Note that \(V_{\alpha }\) is empty if there exists no index \(\beta\) such that \(f(\beta) = \alpha\).) For each element \(B_{\beta }\) of the collection \(\mathcal{B}_{\alpha }\) we have \(\bar{B}_{\beta } \subset {U}_{\alpha }\) by definition. Because the collection \(\mathcal{B}_{\alpha }\) is locally finite, \(\bar{V}_{\alpha }\) equals the union of the closures of the elements of \(\mathcal{B}_{\alpha }\), so that \(\bar{V}_{\alpha } \subset {U}_{\alpha }\).
+(Note that \(V_{\alpha }\) is empty if there exists no index \(\beta\) such that \(f(\beta\mskip0.886mu\relax) = \alpha\mskip0.386mu\relax\).) For each element \(B_{\beta }\) of the collection \(\mathcal{B}_{\alpha }\) we have \(\bar{B}_{\beta } \subset {U}_{\alpha }\) by definition. Because the collection \(\mathcal{B}_{\alpha }\) is locally finite, \(\bar{V}_{\alpha }\) equals the union of the closures of the elements of \(\mathcal{B}_{\alpha }\mskip0.386mu\relax\), so that \(\bar{V}_{\alpha } \subset {U}_{\alpha }\mskip0.386mu\relax\).
 
-Finally, we check local finiteness. Given \(x \in X\), choose a neighborhood \(W\) of \(x\) such that \(W\) intersects \(B_{\beta }\) for only finitely many values of \(\beta\), say \(\beta = {\beta }_{1},\ldots ,{\beta }_{k}\). Then \(W\) can intersect \(V_{\alpha }\) only if \(\alpha\) is one of the indices \(f({\beta }_{1}),\ldots, f({\beta }_{K})\).
+Finally, we check local finiteness. Given \(x \in X\), choose a neighborhood \(W\) of \(x\) such that \(W\) intersects \(B_{\beta }\) for only finitely many values of \(\beta\mskip0.886mu\relax\), say \(\beta = {\beta }_{1},\ldots ,{\beta }_{k}\). Then \(W\) can intersect \(V_{\alpha }\) only if \(\alpha\) is one of the indices \(f({\beta }_{1}),\ldots, f({\beta }_{K})\).
 \end{proof}
 
 \begin{theoremstar}
@@ -579,22 +579,22 @@ Finally, we check local finiteness. Given \(x \in X\), choose a neighborhood \(W
 \end{theoremstar}
 
 \begin{proof}
-We begin by applying the shrinking lemma twice, to find locally finite indexed families of open sets \(\{ W_{\alpha }\}\) and \(\{ V_{\alpha }\}\) covering \(X\), such that \(\bar{W}_{\alpha } \subset {V}_{\alpha }\) and \(\bar{V}_{\alpha } \subset {U}_{\alpha }\) for each \(\alpha\). Since \(X\) is normal, we may choose, for each \(\alpha\), a continuous function \({\psi }_{\alpha } : X \rightarrow [0,1]\) such that \({\psi }_{\alpha }(\bar{W}_{\alpha }) = \{ 1\}\) and \({\psi }_{\alpha }(\mkern0.65muX - V_{\alpha }) = \{ 0\}\). Since \({\psi }_{\alpha }\) is nonzero only at points of \(V_{\alpha }\), we have
+We begin by applying the shrinking lemma twice, to find locally finite indexed families of open sets \(\{ W_{\alpha }\}\) and \(\{ V_{\alpha }\}\) covering \(X\), such that \(\bar{W}_{\alpha } \subset {V}_{\alpha }\) and \(\bar{V}_{\alpha } \subset {U}_{\alpha }\) for each \(\alpha\mskip0.386mu\relax\). Since \(X\) is normal, we may choose, for each \(\alpha\mskip0.386mu\relax\), a continuous function \({\psi }_{\alpha } : X \rightarrow [0,1]\) such that \({\psi }_{\alpha }\mskip-0.9030mu\relax(\bar{W}_{\alpha }\mskip0.386mu\relax) = \{ 1\}\) and \({\psi }_{\alpha }\mskip-0.9030mu\relax(\mkern0.65muX - V_{\alpha }\mskip0.386mu\relax) = \{ 0\}\). Since \({\psi }_{\alpha }\) is nonzero only at points of \(V_{\alpha }\mskip0.386mu\relax\), we have
 
 \[
-(\text{ Support }{\psi }_{\alpha }) \subset {\bar{V}}_{\alpha } \subset {U}_{\alpha }\text{.}
+(\text{ Support }{\psi }_{\alpha }\mskip0.386mu\relax) \subset {\bar{V}}_{\alpha } \subset {U}_{\alpha }\text{.}
 \]
 Furthermore, the indexed family \(\{ \bar{V}_{\alpha }\}\) is locally finite (since an open set intersects \(\bar{V}_{\alpha }\) only if it intersects \(V_{\alpha }\) ); hence the indexed family \(\{ \text{ Support }{\psi }_{\alpha }\}\) is also locally finite. Note that because \(\{ W_{\alpha }\}\) covers \(X\), for any given \(x\) at least one of the functions \({\psi }_{\alpha }\) is positive at \(x\).
 
 We can now make sense of the formally infinite sum
 
 \[
-\Psi (x) = \sum_{\alpha }{\psi }_{\alpha }(x).
+\Psi (x) = \sum_{\alpha }{\psi }_{\alpha }\mskip-0.9030mu\relax(x).
 \]
-Since each \(x \in X\) has a neighborhood \(W_{x}\) that intersects the set (Support \({\psi }_{\alpha }\)) for only finitely many values of \(\alpha\), we can interpret this infinite sum to mean the sum of its (finitely many) nonzero terms. It follows that the restriction of \(\Psi\) to \(W_{x}\) equals a finite sum of continuous functions, and is thus continuous. Then since \(\Psi\) is continuous on \(W_{x}\) for each \(x\), it is continuous on \(X\). It is also positive. We now define
+Since each \(x \in X\) has a neighborhood \(W_{x}\) that intersects the set (Support \({\psi }_{\alpha }\)) for only finitely many values of \(\alpha\mskip0.386mu\relax\), we can interpret this infinite sum to mean the sum of its (finitely many) nonzero terms. It follows that the restriction of \(\Psi\) to \(W_{x}\) equals a finite sum of continuous functions, and is thus continuous. Then since \(\Psi\) is continuous on \(W_{x}\) for each \(x\), it is continuous on \(X\). It is also positive. We now define
 
 \[
-{\phi }_{\alpha }(x) = {\psi }_{\alpha }(x) /\Psi (x)
+{\phi }_{\alpha }\mskip-0.9030mu\relax(x) = {\psi }_{\alpha }\mskip-0.9030mu\relax(x) /\Psi (x)
 \]
 to obtain our desired partition of unity.
 \end{proof}
@@ -607,18 +607,18 @@ Let \(X\) be a paracompact Hausdorff space; let \(\mathcal{C}\) be a collection 
 \end{theoremstar}
 
 \begin{proof}
-\index{Paracompactness!somega@of $S_{\Omega}$}\index{somega@$S_{\Omega}$!paracompactness@paracompactness}\index{rinfty@$R^{\infty}$!paracompactness@paracompactness}Cover \(X\) by open sets each of which intersects at most finitely many elements of \(\mathcal{C}\); index this collection of open sets so that it becomes an indexed family \({\{ U_{\alpha }\} }_{\alpha \in J}\). Choose a partition of unity \(\{ {\phi }_{\alpha }\}\) on \(X\) dominated by \(\{ U_{\alpha }\}\). Given \(\alpha\), let \({\delta }_{\alpha }\) be the minimum of the numbers \({\epsilon }_{C}\), as \(C\) ranges over all those elements of \(\mathcal{C}\) that intersect the support of \({\phi }_{\alpha }\), if there are no such elements of \(C\), set \({\delta }_{\alpha } = 1\). Then define
+\index{Paracompactness!somega@of $S_{\Omega}$}\index{somega@$S_{\Omega}$!paracompactness@paracompactness}\index{rinfty@$R^{\infty}$!paracompactness@paracompactness}Cover \(X\) by open sets each of which intersects at most finitely many elements of \(\mathcal{C}\); index this collection of open sets so that it becomes an indexed family \({\{ U_{\alpha }\} }_{\alpha \in J}\). Choose a partition of unity \(\{ {\phi }_{\alpha }\}\) on \(X\) dominated by \(\{ U_{\alpha }\}\). Given \(\alpha\mskip0.386mu\relax\), let \({\delta }_{\alpha }\) be the minimum of the numbers \({\epsilon }_{C}\), as \(C\) ranges over all those elements of \(\mathcal{C}\) that intersect the support of \({\phi }_{\alpha }\mskip0.386mu\relax\), if there are no such elements of \(C\), set \({\delta }_{\alpha } = 1\). Then define
 
 \[
-f(x) = \sum {\delta }_{\alpha }{\phi }_{\alpha }(x).
+f(x) = \sum {\delta }_{\alpha }{\phi }_{\alpha }\mskip-0.9030mu\relax(x).
 \]
-Because all the numbers \({\delta }_{\alpha }\) are positive, so is \(f\). We show that \(f(x) \leq {\epsilon }_{C}\) for \(x \in C\). It will suffice to show that for \(x \in C\) and arbitrary \(\alpha\), we have
+Because all the numbers \({\delta }_{\alpha }\) are positive, so is \(f\). We show that \(f(x) \leq {\epsilon }_{C}\) for \(x \in C\). It will suffice to show that for \(x \in C\) and arbitrary \(\alpha\mskip0.386mu\relax\), we have
 
 (*)
 \[
-{\delta }_{\alpha }{\phi }_{\alpha }(x) \leq {\epsilon }_{C}{\phi }_{\alpha }(x) ;
+{\delta }_{\alpha }{\phi }_{\alpha }\mskip-0.9030mu\relax(x) \leq {\epsilon }_{C}{\phi }_{\alpha }\mskip-0.9030mu\relax(x) ;
 \]
-then the desired inequality follows by summing, as \(\sum {\phi }_{\alpha }(x) = 1\). If \(x \notin \operatorname{Support}{\phi }_{\alpha }\), then inequality \(( *)\) is trivial because \({\phi }_{\alpha }(x) = 0\). And if \(x \in \operatorname{Support}{\phi }_{\alpha }\) and \(x \in C\), then \(C\) intersects the support of \({\phi }_{\alpha }\), so that \({\delta }_{\alpha } \leq {\epsilon }_{C}\) by construction; thus \(( *)\) holds.
+then the desired inequality follows by summing, as \(\sum {\phi }_{\alpha }\mskip-0.9030mu\relax(x) = 1\). If \(x \notin \operatorname{Support}{\phi }_{\alpha }\mskip0.386mu\relax\), then inequality \(( *)\) is trivial because \({\phi }_{\alpha }\mskip-0.9030mu\relax(x) = 0\). And if \(x \in \operatorname{Support}{\phi }_{\alpha }\) and \(x \in C\), then \(C\) intersects the support of \({\phi }_{\alpha }\mskip0.386mu\relax\), so that \({\delta }_{\alpha } \leq {\epsilon }_{C}\) by construction; thus \(( *)\) holds.
 \end{proof}
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
@@ -636,7 +636,7 @@ then the desired inequality follows by summing, as \(\sum {\phi }_{\alpha }(x) =
 
  \item Show that if \(f : X \rightarrow Y\) is continuous and \(X\) is paracompact, the subspace \(f(\mkern0.65muX)\) of \(Y\) need not be paracompact.
  \end{enumerate}
-\item\index{Expansion lemma} Let \(X\) be paracompact. We proved a ``shrinking lemma'' for arbitrary indexed open coverings of \(X\). Here is an ``expansion lemma'' for arbitrary locally finite indexed families in \(X\). {\ThmHead Lemma.} {\ThmBody Let \({\{ B_{\alpha }\} }_{\alpha \in J}\) be a locally finite indexed family of subsets of the paracompact Hausdorff space \(X\). Then there is a locally finite indexed family \({\{ U_{\alpha }\} }_{\alpha \in J}\) of open sets in \(X\) such that \(B_{\alpha } \subset {U}_{\alpha }\) for each \(\alpha\).}
+\item\index{Expansion lemma} Let \(X\) be paracompact. We proved a ``shrinking lemma'' for arbitrary indexed open coverings of \(X\). Here is an ``expansion lemma'' for arbitrary locally finite indexed families in \(X\). {\ThmHead Lemma.} {\ThmBody Let \({\{ B_{\alpha }\} }_{\alpha \in J}\) be a locally finite indexed family of subsets of the paracompact Hausdorff space \(X\). Then there is a locally finite indexed family \({\{ U_{\alpha }\} }_{\alpha \in J}\) of open sets in \(X\) such that \(B_{\alpha } \subset {U}_{\alpha }\) for each \(\alpha\mskip0.386mu\relax\).}
 \item
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Let \(X\) be a regular space. If \(X\) is a countable union of compact subspaces of \(X\), then \(X\) is paracompact.
@@ -674,7 +674,7 @@ Suppose that \(X\) is metrizable. Then \(X\) is locally metrizable; it is also p
 
 Conversely, suppose that \(X\) is a paracompact Hausdorff space that is locally metrizable. We shall show that \(X\) has a basis that is countably locally finite. Since \(X\) is regular, it will then follow from the Nagata-Smirnov theorem that \(X\) is metrizable.
 
-The proof is an adaptation of the last part of the proof of \hyperref[thm:40.3]{Theorem 40.3}. Cover \(X\) by open sets that are metrizable; then choose a locally finite open refinement \(\mathcal{C}\) of this covering that covers \(X\). Each element \(C\) of \(\mathcal{C}\) is metrizable; let the function \(d_{C}\) : \(C \times C \rightarrow \mathbb{R}\) be a metric that gives the topology of \(C\). Given \(x \in C\), let \(B_{C}(x,\epsilon )\) denote the set of all points \(y\) of \(C\) such that \(d_{C}(x,y) < \epsilon\). Being open in \(C\), the set \(B_{C}(x,\epsilon )\) is also open in \(X\).
+The proof is an adaptation of the last part of the proof of \hyperref[thm:40.3]{Theorem 40.3}. Cover \(X\) by open sets that are metrizable; then choose a locally finite open refinement \(\mathcal{C}\) of this covering that covers \(X\). Each element \(C\) of \(\mathcal{C}\) is metrizable; let the function \(d_{C}\) : \(C \times C \rightarrow \mathbb{R}\) be a metric that gives the topology of \(C\). Given \(x \in C\), let \(B_{C}(x,\epsilon \mskip-0.635mu\relax)\) denote the set of all points \(y\) of \(C\) such that \(d_{C}(x,y) < \epsilon\mskip-0.635mu\relax\). Being open in \(C\), the set \(B_{C}(x,\epsilon \mskip-0.635mu\relax)\) is also open in \(X\).
 
 Given \(m \in {\mathbb{Z}}_{ + }\), let \(\mathcal{A}_{m}\) be the covering of \(X\) by all these open balls of radius \(1/m\); that is, let
 
@@ -691,12 +691,12 @@ B_{C_{i}}(x,{\epsilon }_{i}) \subset (U \cap {C}_{i}).
 Choose \(m\) so that \(2/m < \min \{ {\epsilon }_{1},\ldots ,{\epsilon }_{k}\}\). Because the collection \(\mathcal{D}_{m}\) covers \(X\), there must be an element \(D\) of \(\mathcal{D}_{m}\) containing \(x\). Because \(\mathcal{D}_{m}\) refines \(\mathcal{A}_{m}\), there must be an element \(B_{C}(\mkern0.45muy,1/m)\) of \(\mathcal{A}_{m}\), for some \(C \in \mathcal{C}\) and some \(y \in C\), that contains \(D\). Because
 
 \[
-x \in D \subset {B}_{C}(\mkern0.45muy,1/m) \text{,}
+x \in D \subset {B}_{C}\mskip-0.9030mu\relax(\mkern0.45muy,1/m) \text{,}
 \]
 the point \(x\) belongs to \(C\), so that \(C\) must be one of the sets \(C_{1},\ldots ,C_{k}\). Say \(C = C_{i}\). Since \(B_{C}(\mkern0.45muy,1/m)\) has diameter at most \(2/m < {\epsilon }_{i}\), it follows that
 
 \[
-x \in D \subset {B}_{C_{i}}(\mkern0.45muy,1/m) \subset {B}_{C_{i}}(x,{\epsilon }_{i}) \subset U,
+x \in D \subset {B}_{C_{i}}\mskip-0.9030mu\relax(\mkern0.45muy,1/m) \subset {B}_{C_{i}}\mskip-0.9030mu\relax(x,{\epsilon }_{i}) \subset U,
 \]
 as desired.
 \end{proof}
