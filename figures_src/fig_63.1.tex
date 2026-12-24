@@ -532,9 +532,11 @@
 \node[font=\fontsize{30}{32}\selectfont, fill=none, inner sep=1.5pt] at (603.10,620.70) {{\fontsize{32.7}{35}\selectfont\FG{p}}\hspace*{3.3pt}\lp\hspace*{2.1pt}\li{U}\hspace*{2.7pt}\xt\hspace*{8.9pt}\lu{0}\hspace*{1.6pt}\rp};
 \node[font=\fontsize{30}{32}\selectfont, inner sep=1.5pt] at (697.00,626.50) {{\fontsize{32.7}{35}\selectfont\FG{a}}\hspace*{-0.5pt}\raisebox{-10pt}{\fontsize{22}{26}\selectfont\contour{black}{\lu{0}}}};
 \node[font=\fontsize{30}{32}\selectfont, fill=white, inner sep=1.5pt] at (1031.30,569.30) {{\fontsize{32.7}{35}\selectfont\FG{b}}\hspace*{-0.5pt}\raisebox{-11.7pt}{\fontsize{22}{26}\selectfont\contour{black}{\lu{0}}}};
-% 顶杠按源图独立画（\bar 在 canvas 尺度只剩 1–2px，二值化后消失）
-\draw[line width=5pt, line cap=butt] (683.5,606.5) -- (700.0,606.5);   % α 源杠 17x5
-\draw[line width=4pt, line cap=butt] (1018.5,543.8) -- (1033.0,543.8);     % β 源杠 15x4
+% 2026-12-24：按 2000/2014 原图，α/β 上是 tilde 波浪重音（不是直横杠）。
+% 用 DejaVuSans-Bold \textasciitilde 缩放，大小/位置按 2000 源墨 bbox 校准：
+%   α 源重音 bbox (683..699, 604..608) 17×5；β 源重音 bbox (1018..1032, 542..545) 15×4。
+\node[anchor=center, inner sep=0pt, font=\fontsize{30}{34}\selectfont] at (691.75,609.5) {\scalebox{0.90}[0.90]{\mfallback\textbf{\textasciitilde}}};  % α 重音
+\node[anchor=center, inner sep=0pt, font=\fontsize{30}{34}\selectfont] at (1025.25,545.9) {\scalebox{0.80}[0.78]{\mfallback\textbf{\textasciitilde}}};  % β 重音
 \node[font=\fontsize{30}{32}\selectfont] at (1085.00,502.60) {\li{E}};
 \node[font=\fontsize{30}{32}\selectfont, fill=white, inner sep=1.5pt] at (823.30,774.90) {\li{e}\hspace*{-2.6pt}\raisebox{-10.5pt}{\fontsize{21}{25}\selectfont\contour{black}{\lu{0}}}};
 \node[font=\fontsize{30}{32}\selectfont, fill=white, inner sep=1.5pt] at (900.40,1020.40) {\contour{black}{\li{B}}};
