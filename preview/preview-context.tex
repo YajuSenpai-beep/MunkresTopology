@@ -34,6 +34,51 @@
 % \MTicinmath
 \DeclareMathSizes{14.3462}{14.3462}{10.9}{8.2}
 
+% ==== 与主文件 Topology_by_Munkres.tex 同步的宏（Round25–30） ====
+% 预览只内联本文件，不会加载主文件 preamble；缺这些定义会导致章预览编译报
+% Undefined control sequence。修改主文件对应宏时需同步这里。
+% Round27 cdot recalibration
+\makeatletter
+\let\munkres@origcdot\cdot
+\renewcommand{\cdot}{\mathbin{\mskip0.75mu\munkres@origcdot\mskip0.25mu}}
+\makeatother
+% SF-044 calibrated \ptilde / \ptildeii
+\makeatletter
+\@namedef{ptilde@sk@f}{6.48}%
+\@namedef{ptilde@sk@F}{2.70}%
+\@namedef{ptilde@sk@G}{2.09}%
+\@namedef{ptilde@sk@h}{2.05}%
+\@namedef{ptilde@sk@I}{3.78}%
+\@namedef{ptilde@sk@k}{2.34}%
+\@namedef{ptilde@sk@X}{1.98}%
+\@namedef{ptilde@sk@e}{2.09}%
+\@namedef{ptilde@sk@g}{2.16}%
+\@namedef{ptilde@sk@m}{2.45}%
+\expandafter\def\csname ptilde@sk@\string\alpha\endcsname{0.86}%
+\newcommand{\ptilde}[1]{%
+  \expandafter\ifx\csname ptilde@sk@\string#1\endcsname\relax
+    \tilde{#1}%
+  \else
+    \expandafter\ptilde@\csname ptilde@sk@\string#1\endcsname{#1}%
+  \fi}
+\def\ptilde@#1#2{\tilde{#2\mskip#1mu\relax}\mskip-#1mu\relax}
+\newcommand{\ptildeii}[1]{%
+  \expandafter\ifx\csname ptilde@sk@\string#1\endcsname\relax
+    \tilde{\tilde{#1}}%
+  \else
+    \expandafter\ptildeii@\csname ptilde@sk@\string#1\endcsname{#1}%
+  \fi}
+\def\ptildeii@#1#2{\tilde{\tilde{#2\mskip#1mu\relax}}\mskip-#1mu\relax}
+\makeatother
+% Round25 composed arrows / proper inclusion glyph / munkreslongarrow
+\newcommand{\iffarrows}{\mathrel{\mathord{\Leftarrow}\mkern-2.55mu\mathord{\Rightarrow}}}
+\newcommand{\lrarrows}{\mathrel{\mathord{\leftarrow}\mkern-1.6mu\mathord{\rightarrow}}}
+\DeclareSymbolFont{NotSubsetOreqLFont}{U}{msb}{m}{n}
+\DeclareMathSymbol{\notsubsetoreql}{\mathrel}{NotSubsetOreqLFont}{"20}
+\SetMathAlphabet{\mathcal}{bold}{OMS}{cmsy}{b}{n}%
+\newcommand{\munkreslongarrow}{\mathrel{\mathord{-}\mkern-2mu\mathord{\rightarrow}}}
+% ==== 同步宏结束 ====
+
 \newif\ifpreviewxref
 \ifdefined\PREVIEWFULL \previewxreftrue\fi
 \ifdefined\PREVIEWXREF \previewxreftrue\fi
