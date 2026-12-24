@@ -97,6 +97,8 @@
 \let\mst@Xchar X
 \let\mst@Jchar J
 \let\mst@Ichar I
+\let\mst@lparenchar(
+\let\mst@lsqbchar[
 \def\mst@zero@delta{0}
 \newif\ifmst@inacc
 \makeatother
@@ -145,8 +147,58 @@
 \def\mst@cond@hat#1#2{%
   \mst@hittrue
   \mst@hat@check#2\mst@marker
-  \def\mst@cond@suffix{^{#2}}%
+  \def\mst@cond@suffix{^{#2}\mst@after@script@peek}%
   \mst@cond@finish}
+% ---- Round32 combined: stacked scripts + after-script (/[ peek ----
+\def\mst@after@script@peek{\futurelet\mst@nxt\mst@after@script@decide}
+\def\mst@after@script@decide{%
+  \ifx\mst@nxt\mst@lparenchar
+    \mskip-0.9030mu\relax
+  \else\ifx\mst@nxt\mst@lsqbchar
+    \mskip-1.0800mu\relax
+  \fi\fi}
+\def\mst@cond@sub_#1{%
+  \def\mst@sub@arg{#1}%
+  \def\mst@sub@delta{0}%
+  \futurelet\mst@nxt\mst@cond@sub@decide}
+\def\mst@cond@sub@decide{%
+  \ifx\mst@nxt\mst@hatchar
+    \let\mst@sub@next\mst@cond@sub@hat
+  \else\ifx\mst@nxt\mst@primechar
+    \def\mst@sub@delta{0.2720}%
+    \let\mst@sub@next\mst@cond@sub@emit@prime
+  \else
+    \let\mst@sub@next\mst@cond@sub@plain
+  \fi\fi
+  \mst@sub@next}
+\def\mst@cond@sub@plain{%
+  {\csname mst@before@\mst@cur@ch\endcsname
+   \csname MTmathcharletter\mst@cur@ch\endcsname
+   \csname mst@after@\mst@cur@ch\endcsname
+   \mst@itcorr}%
+  _{\mst@sub@arg}\mst@after@script@peek}
+\def\mst@sub@hatcheck#1#2\mst@marker{%
+  \ifx#1\prime\def\mst@sub@delta{0.2720}\fi}
+\def\mst@cond@sub@hat^#1{%
+  \mst@sub@hatcheck#1\mst@marker
+  \def\mst@sub@suf{^{#1}}%
+  \mst@cond@sub@emit}
+\def\mst@cond@sub@emit@prime'{% consumes the raw prime so it is emitted once
+  \def\mst@sub@suf{'}%
+  \mst@cond@sub@emit}
+\def\mst@cond@sub@emit{%
+  \edef\mst@neg@s{\fpeval{(\mst@cur@ic + \mst@sub@delta) * 1.3211}}%
+  \edef\mst@neg@ss{\fpeval{(\mst@cur@ic + \mst@sub@delta) * 1.3293}}%
+  \def\mst@neg@S{\mskip-\mst@neg@s mu\relax}%
+  \def\mst@neg@SS{\mskip-\mst@neg@ss mu\relax}%
+  {\csname mst@before@\mst@cur@ch\endcsname
+   \csname MTmathcharletter\mst@cur@ch\endcsname
+   \csname mst@after@\mst@cur@ch\endcsname
+   \mst@itcorr
+   \mskip\mst@cur@ic mu\relax
+   \ifx\mst@sub@delta\mst@zero@delta\else\mskip\mst@sub@delta mu\relax\fi}%
+  _{\mathchoice{\mst@neg@S}{\mst@neg@S}{\mst@neg@S}{\mst@neg@SS}\mst@sub@arg}%
+  \mst@sub@suf\mst@after@script@peek}
 \def\mst@hat@check#1#2\mst@marker{%
   \ifx#1\prime \def\mst@cur@delta{0.2720}\fi}
 \def\mst@cond@finish{%
@@ -295,6 +347,7 @@
   \def\mst@cur@delta{-1.0800}%
   \@ifundefined{mst@bd@\mst@cur@ch}{}{\edef\mst@cur@delta{\csname mst@bd@\mst@cur@ch\endcsname}}}
 \def\mst@cond@testchar{%
+\ifx\mst@nxt\mst@underscore\let\mst@cond@next\mst@cond@sub\fi
 \if\noexpand\mst@nxt=\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
 \if\noexpand\mst@nxt<\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
 \if\noexpand\mst@nxt>\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
@@ -423,7 +476,7 @@
   \mst@hittrue
   \mst@hat@check#2\mst@marker
   \mst@ysup@check#2\mst@marker
-  \def\mst@cond@suffix{^{#2}}%
+  \def\mst@cond@suffix{^{#2}\mst@after@script@peek}%
   \mst@cond@finish}
 \def\mst@mkcond#1#2{%
   \expandafter\def\csname mst@pc@#1\endcsname{\def\mst@cur@ch{#1}\def\mst@cur@ic{#2}\mst@cond@letter}%
@@ -608,6 +661,7 @@
 }
 \makeatother
 % ==== Round30 math IC hook (END) ====
+
 
 
 \begin{document}
