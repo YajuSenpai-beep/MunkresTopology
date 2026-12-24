@@ -124,7 +124,20 @@ def main() -> None:
             "  \\setcounter{section}{\\numexpr\\PREVIEWSECTION-1\\relax}\n"
             "\\fi\n"
             "\\setcounter{page}{\\PREVIEWPAGE}\n"
+            # Match the full book's frontmatter state: copyright.tex executes
+            # \small ungrouped (leaving \@listi and the 11pt/3pt/6pt display
+            # skips), and preface.tex then executes \large, which changes only
+            # the font size/leading and leaves those skips and list defaults
+            # intact.  Without \small here, displays in the previews use the
+            # 12pt \normalsize skips and page breaks drift from the book.
+            "\\small\n"
             "\\large\n"
+            # TopologyBook.sty redefines \normalsize to set the short-display
+            # skips (13.5pt/11.5pt) globally; the full book has already run
+            # \normalsize before chapter 1.  Call it inside a group so only
+            # those global short-display skips take effect, keeping the
+            # \small/\large size, long display skips, and list defaults.
+            "{\\normalsize}\n"
             "\\setlength{\\parskip}{0.3\\baselineskip}\n"
             "\\setlength{\\parindent}{1.62em}\n"
         )
