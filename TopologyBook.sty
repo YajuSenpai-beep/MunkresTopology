@@ -58,7 +58,7 @@
   {\fontsize{34}{40}\selectfont\chaptertitlename\ \thechapter}
   {2ex}
   {\fontsize{34}{40}\selectfont}
-\titlespacing*{\chapter}{0pt}{2em}{4em}
+\titlespacing*{\chapter}{0pt}{5em}{4em}
 \titleformat{name=\chapter,numberless}[display]
   {\normalfont\bfseries\raggedright}
   {}
@@ -70,13 +70,13 @@
   {\S\thesection}
   {1em}
   {}
-\titlespacing*{\section}{0pt}{2em}{1em}
+\titlespacing*{\section}{0pt}{2.6em}{0.5em}
 \titleformat{name=\section,numberless}
-  {\normalfont\fontsize{14.4}{17.5}\selectfont\bfseries}
+  {\normalfont\fontsize{19.76}{24}\selectfont\bfseries}
   {}
   {0pt}
   {}
-\titlespacing*{name=\section,numberless}{0pt}{2em}{1em}
+\titlespacing*{name=\section,numberless}{0pt}{2.6em}{0.5em}
 % 统一章节节命令: \booksection{num}{title} 或 \booksection*{num}{title}[suffix]
 %   *   = optional section (asterisk in body + TOC)
 %   num = section number
@@ -100,7 +100,7 @@
   \section*{\raisebox{0.15ex}{\small *}\ #1}%
   \phantomsection
   \addcontentsline{toc}{section}{\hspace{0.24em}\raisebox{0.15ex}{\small *}\kern0.03em#1}%
-  \markright{#1}%
+  \markright{\raisebox{0.15ex}{\small *}\ #1}%
 }
 \titleformat{\subsection}
   {\normalfont\normalsize\bfseries}
@@ -130,7 +130,7 @@
   \par\nopagebreak%
   \begin{center}%
     \includegraphics[width=#1\linewidth]{images/#2}%
-    \IfValueT{#3}{\par\vskip 0.5em \IfValueTF{#4}{#4{#3}}{\textbf{\textsl{#3}}}\par}%
+    \IfValueT{#3}{\par\vskip 0.15em \IfValueTF{#4}{#4{#3}}{{\fontsize{13.0}{15.85}\selectfont\normalfont\textbf{\textsl{#3}}}}\par}%
     \label{fig:#2}%
   \end{center}%
   \par\nopagebreak%
@@ -164,8 +164,8 @@
 % 统一章节开头: \chapteropening[short]{full} 或 \chapteropening{title}
 \NewDocumentCommand{\chapteropening}{om}{%
   \IfNoValueTF{#1}
-    {\chapter{#2}\enlargethispage{-2\baselineskip}\vspace{7cm}\chaptermark{#2}}
-    {\chapter[#1]{#2}\enlargethispage{-2\baselineskip}\vspace{7cm}\chaptermark{#1}}%
+    {\chapter{#2}\enlargethispage{-2\baselineskip}\vspace{3.3cm}\chaptermark{#2}}
+    {\chapter[#1]{#2}\enlargethispage{-2\baselineskip}\vspace{3.3cm}\chaptermark{#1}}%
 }
 % 节内引用: \exref{1} -> \hyperref[ex:\thesection.1]{Example 1}
 \newcommand{\exref}[1]{\hyperref[ex:\thesection.#1]{Example #1}}
@@ -253,7 +253,7 @@
 \DeclareFieldFormat[article,inproceedings,incollection]{title}{#1}
 % ── 文献体例对齐原书(amsalpha 式): Author. Title. Journal, vol:pages, year. ──
 %    即: 去掉 "In:" / 去掉 "pp." / 年份移到最后(原书的写法)
-\renewbibmacro{in:}{}%
+% FB-05: restored default in: macro (was globally suppressed here); custom incollection driver below
 \DeclareFieldFormat{pages}{#1}%
 \DeclareBibliographyDriver{article}{%
   \usebibmacro{bibindex}%
@@ -273,25 +273,63 @@
   \usebibmacro{finentry}%
 }
 % 图书: Author. Title[, Nrd edition]. Publisher, City, year. (原书体例)
+% SF-040 B (Round 16): 严格对齐 2000 印刷本 (scan p534–535 / 印刷页 517–518)。
+% 2000 印刷本中少数条目的标点/斜体是逐条特例，用 biblatex 标准用户字段
+% usera 标记（不改动条目内容/顺序/标签）：
+%   usera = {noeditionperiod}  [A]  Ahlfors: "Title, 3rd edition" 整段斜体，edition 后无句点
+%   usera = {noauthorperiod}   [M]  Massey:  作者名后无句点（2000 印刷本如此）
+%   usera = {nofinalperiod}    [A-S] Ahlfors & Sario: 年份 1960 后无最终句点
+% 含 edition 的图书：[RW] 为 "Title, 3rd edition."，句点在斜体内；[A] 无句点。
+% 含 volume 的图书：[K-F] 的 ", vol. 1" 连同逗号一起在斜体内。
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
   \printnames{author}%
-  \setunit{\addperiod\space}%
-  \printfield{title}%
+  \iffieldequalstr{usera}{noauthorperiod}%
+    {\setunit{\addspace}}%
+    {\setunit{\addperiod\space}}%
   \iffieldundef{edition}%
-    {}%
-    {\setunit{\addcomma\space}\printfield{edition}\addspace edition}%
-  \setunit{\addperiod\space}%
+    {%
+      \printfield{title}%
+      \iffieldundef{volume}%
+        {}%
+        {\mkbibemph{, vol.\ \thefield{volume}}}%
+      \setunit{\addperiod\space}%
+    }%
+    {%
+      \iffieldequalstr{usera}{noeditionperiod}%
+        {\printtext{\mkbibemph{\thefield{title}, \thefield{edition} edition}}%
+         \setunit{\addspace}}%
+        {\printtext{\mkbibemph{\thefield{title}, \thefield{edition} edition.}}%
+         \setunit{\addspace}}%
+    }%
   \printlist{publisher}%
   \setunit{\addcomma\space}%
   \printlist{location}%
   \setunit{\addcomma\space}%
   \printfield{year}%
-  \setunit{\addperiod}%
-  \usebibmacro{finentry}%
+  \iffieldequalstr{usera}{nofinalperiod}%
+    {\begingroup\def\finentrypunct{}\usebibmacro{finentry}\endgroup}%
+    {\setunit{\addperiod}\usebibmacro{finentry}}%
 }
 \setlength{\bibitemsep}{1\baselineskip}
+\DeclareBibliographyDriver{incollection}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \printnames{author}%
+  \setunit{\addperiod\space}%
+  \printfield{title}%
+  \addperiod\space
+  In \mkbibemph{\thefield{booktitle}}%
+  \addperiod\space
+  \printlist{publisher}%
+  \addcomma\space
+  \printlist{location}%
+  \addcomma\space
+  \printfield{year}%
+  \addperiod
+  \usebibmacro{finentry}%
+}
 \setlength{\bibparsep}{0.4\baselineskip}
 \setlength{\biblabelsep}{2em}
 \addbibresource{Bibliography.bib}
@@ -405,7 +443,7 @@
 % Adobe Times 无真小型大写，用首字母大写字 + 0.82 缩放的其余大写字模拟。
 \newcommand{\ExampleLabel}{{\ExampleSC\addfontfeatures{LetterSpace=10}E\raisebox{0.10em}{\scalebox{0.82}{XAMPLE}}}}
 \newtheoremstyle{ExampleStyle}%
-  {8pt}{8pt}{\normalfont}{0pt}%
+  {8pt}{8pt}{\fontsize{13.0}{15.85}\selectfont}{0pt}%
   {\fontsize{13}{16}\selectfont}{}{0.85em}%
   {\ExampleLabel\ \thmnumber{#2}\thmtitle{#3}.}
 \theoremstyle{ExampleStyle}
@@ -431,6 +469,16 @@
 \let\oldproofname\proofname
 \renewcommand{\proofname}{\textit{\oldproofname}}
 \renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}%  QED 记号=实心 ■(对齐原书)
+
+% ---------- 条件标签固定右对齐盒（星号悬挂，零垂直占位）----------
+% 定理/证明正文里的行内条件标签 (a)/(b)/(c) 不用列表环境重排（保持原段落
+% 基线、行距、段间距不变）。盒宽取当前字体下 (a) 的自然宽度并右对齐；
+% (b) 略宽时向左溢出，星号随之悬挂在左，右括号右缘与正文起始列保持一致。
+% 标签后用固定 0.25em 间距并吞掉源里的普通空格，避免两端对齐拉伸该间距。
+\newlength{\condlabwidth}
+\newcommand{\condlab}[1]{%
+  \settowidth{\condlabwidth}{(a)}%
+  \makebox[\condlabwidth][r]{#1}\hspace{0.25em}\ignorespaces}
 
 % ---------- 目录格式 ----------
 \setcounter{tocdepth}{1}
@@ -655,4 +703,13 @@
 % ---------- 节标题 dagger（目录中不显示）----------
 \newcommand{\sectionDagger}{${}^{\dagger}$}
 \AtBeginDocument{\addtocontents{toc}{\protect\renewcommand{\protect\sectionDagger}{}}}
+
+% ==== Round28 style batch + notin/dagger (2026-12-24; user approved batch A) ====
+\renewcommand{\footnotesize}{\fontsize{12.35}{17.5}\selectfont}
+\makeatletter
+\AtBeginDocument{\let\munkres@orig@notin\notin
+  \renewcommand{\notin}{\mathrel{\mkern2mu\munkres@orig@notin\mkern2.5mu}}}
+\makeatother
+\AtBeginDocument{\renewcommand{\dagger}{\text{\dag}}}
+\DeclareMathSizes{13.0}{13.0}{9.84}{7.40}
 \endinput

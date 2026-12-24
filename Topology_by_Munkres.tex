@@ -29,6 +29,17 @@
 % 原书的花体字母（\mathcal）是 Computer Modern calligraphic，不是 newtx 的
 % chancery 脚本；显式改回 cmsy，使 𝒜/ℬ/𝒫 等与原书一致。
 \DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+% ==== Round27 cdot recalibration (BEGIN) ====
+% Round26 S-CDOT-OVER: the Round25/26 +1.5mu/+1.5mu glue overshot the 2014/2000
+% right gap by ~0.07-0.08em and was slightly wide on the left.  Round26 re-pilot
+% (p49/p50/p52/p53 probe + 2014 paired displays + 2000 600dpi scan) selects
+% asymmetric 0.75mu (left) / 0.25mu (right); \medmuskip is untouched
+% so all other binary operators keep their original spacing.
+\makeatletter
+\let\munkres@origcdot\cdot
+\renewcommand{\cdot}{\mathbin{\mskip0.75mu\munkres@origcdot\mskip0.25mu}}
+\makeatother
+% ==== Round27 cdot recalibration (END) ====
 
 % ==== SF-044 calibrated \ptilde macro (calibration_report.md §5; applied 2026-12-22) ====
 \makeatletter
@@ -44,18 +55,35 @@
 \@namedef{ptilde@sk@m}{2.45}%   s=0.068em  (scan +0.067, 2014 +0.072)
 % 希腊字母来自 NewTXMI，\accent 已应用 TeX 自带 skew：β/γ/δ 无需调整，α 仅 +0.024em
 \expandafter\def\csname ptilde@sk@\string\alpha\endcsname{0.86}% s=+0.024em (scan +0.034, 2014 +0.030)
-\newcommand{\ptilde}[1]{\mathord{\mathpalette\ptilde@{#1}}}
-\def\ptilde@#1#2{\ptilde@@#1#2}
-\def\ptilde@@#1#2{%
-  \expandafter\ifx\csname ptilde@sk@\string#2\endcsname\relax
-    \tilde{#2}%                          % 未列入的字形：安全回退
+% 2026-12-23 Round21: script-safe Acc-atom implementation (candidate K from
+% agent_ptilde_script_research REPORT.md) + \ptildeii for nested double tilde.
+\newcommand{\ptilde}[1]{%
+  \expandafter\ifx\csname ptilde@sk@\string#1\endcsname\relax
+    \tilde{#1}%
   \else
-    \expandafter\ptilde@@@\csname ptilde@sk@\string#2\endcsname{#1}{#2}%
+    \expandafter\ptilde@\csname ptilde@sk@\string#1\endcsname{#1}%
   \fi}
-\def\ptilde@@@#1#2#3{\tilde{#3\mskip#1mu\relax}\mskip-#1mu\relax}
+\def\ptilde@#1#2{\tilde{#2\mskip#1mu\relax}\mskip-#1mu\relax}
+\newcommand{\ptildeii}[1]{%
+  \expandafter\ifx\csname ptilde@sk@\string#1\endcsname\relax
+    \tilde{\tilde{#1}}%
+  \else
+    \expandafter\ptildeii@\csname ptilde@sk@\string#1\endcsname{#1}%
+  \fi}
+\def\ptildeii@#1#2{\tilde{\tilde{#2\mskip#1mu\relax}}\mskip-#1mu\relax}
 \makeatother
 % ==== end SF-044 \ptilde macro ====
 
+
+% ==== Round25 macros (2026-12-23; decisions 2, 5, 6b) ====
+% Composed double arrows as printed in 2000/2014: two glyphs; second overlaps first by ~0.16em.
+\newcommand{\iffarrows}{\mathrel{\mathord{\Leftarrow}\mkern-2.55mu\mathord{\Rightarrow}}}
+\newcommand{\lrarrows}{\mathrel{\mathord{\leftarrow}\mkern-1.6mu\mathord{\rightarrow}}}
+% 2000/2014 Ch4/Ch5 proper-inclusion glyph: AMS msbm10 'notsubsetoreql' (U+228A variant).
+\DeclareSymbolFont{NotSubsetOreqLFont}{U}{msb}{m}{n}
+\DeclareMathSymbol{\notsubsetoreql}{\mathrel}{NotSubsetOreqLFont}{"20}
+% V-MATHCAL-T: bold script T via cmbsy10 (\boldsymbol{\mathcal{T}}).
+\SetMathAlphabet{\mathcal}{bold}{OMS}{cmsy}{b}{n}\newcommand{\munkreslongarrow}{\mathrel{\mathord{-}\mkern-2mu\mathord{\rightarrow}}}
 
 \begin{document}
 \frontmatter

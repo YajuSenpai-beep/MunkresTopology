@@ -1,22 +1,22 @@
-\index{Sum of groups}\index{Generated:!subgroups@by subgroups}\chapteropening{The Seifert-van Kampen Theorem}
+\chapteropening{The Seifert-van Kampen Theorem}
 
 \booksection{67}{Direct Sums of Abelian Groups}
 
- In this section, we shall consider only groups that are abelian. As is usual, we shall write such groups additively. Then 0 denotes the identity element of the group, \(- x\) denotes the inverse of \(x\), and \({nx}\) denotes the \(n\)-fold sum \(x + \cdots + x\).
+ \index{Sum of groups}In this section, we shall consider only groups that are abelian. As is usual, we shall write such groups additively. Then 0 denotes the identity element of the group, \(- x\) denotes the inverse of \(x\), and \({nx}\) denotes the \(n\)-fold sum \(x + \cdots + x\).
 
-Suppose \(G\) is an abelian group, and \({\{ G_{\alpha }\} }_{\alpha \in J}\) is an indexed family of subgroups of \(G\). We say that the groups \(G_{\alpha }\) \textbf{\textsl{generate}} \(G\) if every element \(x\) of \(G\) can be written as a finite sum of elements of the groups \(G_{\alpha }\). Since \(G\) is abelian, we can always rearrange such a sum to group together terms that belong to a single \(G_{\alpha }\); hence we can always write \(x\) in the form
+\index{Generated:!subgroups@by subgroups}Suppose \(G\) is an abelian group, and \({\{ G_{\alpha }\} }_{\alpha \in J}\) is an indexed family of subgroups of \(G\). We say that the groups \(G_{\alpha }\) \textbf{\textsl{generate}} \(G\) if every element \(x\) of \(G\) can be written as a finite sum of elements of the groups \(G_{\alpha }\). Since \(G\) is abelian, we can always rearrange such a sum to group together terms that belong to a single \(G_{\alpha }\); hence we can always write \(x\) in the form
 
 \[
 x = x_{{\alpha }_{1}} + \cdots + x_{{\alpha }_{n}},
 \]
-where the indices \({\alpha }_{i}\) are distinct. In this case, we often write \(x\) as the formal sum \(x = \mathop{\sum }\limits_{{\alpha \in J}}x_{\alpha }\), where it is understood that \(x_{\alpha } = 0\) if \(\alpha\) is not one of the indices \({\alpha }_{1}\), \(\ldots ,{\alpha }_{n}\).
+where the indices \({\alpha }_{i}\) are distinct. In this case, we often write \(x\) as the formal sum \(x = \sum_{{\alpha \in J}}x_{\alpha }\), where it is understood that \(x_{\alpha } = 0\) if \(\alpha\) is not one of the indices \({\alpha }_{1}\), \(\ldots ,{\alpha }_{n}\).
 
-If the groups \(G_{\alpha }\) generate \(G\), we often say that \(G\) is the \textbf{\textsl{sum}} of the groups \(G_{\alpha }\), writing \(G = \mathop{\sum }\limits_{{\alpha \in J}}G_{\alpha }\) in general, or \(G = G_{1} + \cdots + G_{n}\) in the case of the finite index set \(\{ 1,\ldots, n\}\).
+If the groups \(G_{\alpha }\) generate \(G\), we often say that \(G\) is the \textbf{\textsl{sum}} of the groups \(G_{\alpha }\), writing \(G = \sum_{{\alpha \in J}}G_{\alpha }\) in general, or \(G = G_{1} + \cdots + G_{n}\) in the case of the finite index set \(\{ 1,\ldots, n\}\).
 
 Now suppose that the groups \(G_{\alpha }\) generate \(G\), and that for each \(x \in G\), the expression \(x = \sum {x}_{\alpha }\) for \(x\) is \textit{unique}. That is, suppose that for each \(x \in G\), there is only one \(J\)-tuple \({( x_{\alpha }) }_{\alpha \in J}\) with \(x_{\alpha } = 0\) for all but finitely many \(\alpha\) such that \(x = \sum {x}_{\alpha }\). Then \(G\) is said to be the \textbf{\textsl{direct sum}} of the groups \(G_{\alpha }\), and we write
 
 \[
-G = {\bigoplus }_{\alpha \in J}G_{\alpha }
+G = {\bigoplus }_{\alpha \in J}G_{\alpha },
 \]
 or in the finite case, \(G = G_{1} \oplus \cdots \oplus {G}_{n}\)
 
@@ -45,32 +45,32 @@ We show first that if \(G\) has the stated extension property, then \(G\) is the
 \]
 so that \(x_{\beta } = y_{\beta }\).
 
-Now we show that if \(G\) is the direct sum of the \(G_{\alpha }\), then the extension condition holds. Given homomorphisms \(h_{\alpha }\), we define \(h(x)\) as follows: If \(x = \sum {x}_{\alpha }\), set \(h(x) =\) \(\sum {h}_{\alpha }( x_{\alpha })\). Because this sum is finite, it makes sense; because the expression for \(x\) is \textit{unique}, \(h\) is well-defined. One checks readily that \(h\) is the desired homomorphism. Uniqueness follows by noting that \(h\) \textit{must} satisfy this equation if it is a homomorphism that equals \(h_{\alpha }\) on \(G_{\alpha }\) for each \(\alpha\).
+Now we show that if \(G\) is the direct sum of the \(G_{\alpha }\), then the extension condition holds. Given homomorphisms \(h_{\alpha }\), we define \(h(x)\) as follows: If \(x = \sum {x}_{\alpha }\), set \(h(x) =\) \(\sum {h}_{\alpha }( x_{\alpha })\). Because this sum is finite, it makes sense; because the expression for \(x\) is \textit{unique}, \(h\) is well-defined. One checks readily that \(h\) is the desired homomorphism. Uniqueness follows by noting that \(h\) \textit{must} satisfy this equation if it is a homomorphism that equals \(h_{\alpha }\) on \(G_{\alpha }\) for each \(\alpha\).\end{proof}
 
 This lemma makes a number of results about direct sums quite easy to prove.
-\end{proof}
+
 \begin{corollary}
 \label{cor:\thetheorem}
 \index{Direct sum!existence@existence}\index{Direct sum}Let \(G = G_{1} \oplus {G}_{2}\). Suppose \(G_{1}\) is the \textbf{\textsl{direct sum}} of subgroups \(H_{\alpha }\) for \(\alpha \in J\), and \(G_{2}\) is the \textbf{\textsl{direct sum}} of subgroups \(H_{\beta }\) for \(\beta \in K\), where the index sets \(J\) and \(K\) are disjoint. Then \(G\) is the \textbf{\textsl{direct sum}} of the subgroups \(H_{\gamma }\), for \(\gamma \in J \cup K\).
 \end{corollary}
 
 \begin{proof}
-If \(h_{\alpha } : H_{\alpha } \rightarrow H\) and \(h_{\beta } : H_{\beta } \rightarrow H\) are families of homomorphisms, they extend to homomorphisms \(h_{1} : G_{1} \rightarrow H\) and \(h_{2} : G_{2} \rightarrow H\) by the preceding lemma. Then \(h_{1}\) and \(h_{2}\) extend to a homomorphism \(h : G \rightarrow H\).
+If \(h_{\alpha } : H_{\alpha } \rightarrow H\) and \(h_{\beta } : H_{\beta } \rightarrow H\) are families of homomorphisms, they extend to homomorphisms \(h_{1} : G_{1} \rightarrow H\) and \(h_{2} : G_{2} \rightarrow H\) by the preceding lemma. Then \(h_{1}\) and \(h_{2}\) extend to a homomorphism \(h : G \rightarrow H\).\end{proof}
 This corollary implies, for example, that
 
 \[
 ( {G_{1} \oplus {G}_{2}}) \oplus {G}_{3} = G_{1} \oplus {G}_{2} \oplus {G}_{3} = G_{1} \oplus ( {G_{2} \oplus {G}_{3}}).
 \]
-\end{proof}
+
 \begin{corollary}
 \label{cor:\thetheorem}
 If \(G = G_{1} \oplus {G}_{2}\), then \(G/G_{2}\) is isomorphic to \(G_{1}\).
 \end{corollary}
 
 \begin{proof}
-Let \(H = G_{1}\), let \(h_{1} : G_{1} \rightarrow H\) be the identity homomorphism, and let \(h_{2} : G_{2} \rightarrow H\) be the trivial homomorphism. Let \(h : G \rightarrow H\) be their extension to \(G\). Then \(h\) is surjective with kernel \(G_{2}\).
+Let \(H = G_{1}\), let \(h_{1} : G_{1} \rightarrow H\) be the identity homomorphism, and let \(h_{2} : G_{2} \rightarrow H\) be the trivial homomorphism. Let \(h : G \rightarrow H\) be their extension to \(G\). Then \(h\) is surjective with kernel \(G_{2}\).\end{proof}
 \index{External direct sum}In many situations, one is given a family of abelian groups \(\{ G_{\alpha }\}\) and one wishes to find a group \(G\) that contains subgroups \(G_{\alpha }^{\prime }\) isomorphic to the groups \(G_{\alpha }\), such that \(G\) is the direct sum of these subgroups. This can in fact always be done, it leads to a notion called the \textit{external direct sum}.
-\end{proof}
+
 \begin{definition}
 Let \({\{ G_{\alpha }\} }_{\alpha \in J}\) be an indexed family of abelian groups. Suppose that \(G\) is an abelian group, and that \(i_{\alpha } : G_{\alpha } \rightarrow G\) is a family of monomorphisms, such that \(G\) is the direct sum of the groups \(i_{\alpha }( G_{\alpha })\). Then we say that \(G\) is the \textbf{\textsl{external direct sum}} of the groups \(G_{\alpha }\), relative to the monomorphisms \(i_{\alpha }\).
 \end{definition}
@@ -85,12 +85,12 @@ Given a family of abelian groups \({\{ G_{\alpha }\} }_{\alpha \in J}\), there e
 \begin{proof}
 Consider first the cartesian product
 \[
-\mathop{\prod }\limits_{{\alpha \in J}}G_{\alpha };
+\prod_{{\alpha \in J}}G_{\alpha };
 \]
-it is an abelian group if we add two \(J\)-tuples by adding them coordinate-wise. Let \(G\) denote the subgroup of the cartesian product consisting of those tuples \({( x_{\alpha }) }_{\alpha \in J}\) such that \(x_{\alpha } = 0_{\alpha }\), the identity element of \(G_{\alpha }\), for all but finitely many values of \(\alpha\). Given an index \(\beta\), define \(i_{\beta } : G_{\beta } \rightarrow G\) by letting \(i_{\beta }(x)\) be the tuple that has \(x\) as its \(\beta\) th coordinate and \(0_{\alpha }\) as its \(\alpha\) th coordinate for all \(\alpha \neq \beta\). It is immediate that \(i_{\beta }\) is a monomorphism. It is also immediate that since each element \(\mathbf{x}\) of \(G\) has only finitely many nonzero coordinates, \(\mathbf{x}\) can be written uniquely as a finite sum of elements from the groups \(i_{\beta }( G_{\beta })\).
+it is an abelian group if we add two \(J\)-tuples by adding them coordinate-wise. Let \(G\) denote the subgroup of the cartesian product consisting of those tuples \({( x_{\alpha }) }_{\alpha \in J}\) such that \(x_{\alpha } = 0_{\alpha }\), the identity element of \(G_{\alpha }\), for all but finitely many values of \(\alpha\). Given an index \(\beta\), define \(i_{\beta } : G_{\beta } \rightarrow G\) by letting \(i_{\beta }(x)\) be the tuple that has \(x\) as its \(\beta\) th coordinate and \(0_{\alpha }\) as its \(\alpha\) th coordinate for all \(\alpha \neq \beta\). It is immediate that \(i_{\beta }\) is a monomorphism. It is also immediate that since each element \(\mathbf{x}\) of \(G\) has only finitely many nonzero coordinates, \(\mathbf{x}\) can be written uniquely as a finite sum of elements from the groups \(i_{\beta }( G_{\beta })\).\end{proof}
 
 \index{Direct sum!extensioncondition@extension condition}The extension condition that characterizes ordinary direct sums translates immediately into an extension condition for external direct sums:
-\end{proof}
+
 \begin{lemma}
 \label{lem:\thetheorem}
 \index{Extension condition:!directsums@for direct sums}Let \({\{ G_{\alpha }\} }_{\alpha \in J}\) be an indexed family of abelian groups; let \(G\) be an abelian group; let \(i_{\alpha } : G_{\alpha } \rightarrow G\) be a family of homomorphisms. If each \(i_{\alpha }\) is a monomorphism and \(G\) is the direct sum of the groups \(i_{\alpha }( G_{\alpha })\), then \(G\) satisfies the following extension condition:
@@ -101,21 +101,21 @@ Furthermore, \(h\) is unique. Conversely, suppose the groups \(i_{\alpha }( G_{\
 \end{lemma}
 
 \begin{proof}
-The only part that requires proof is the statement that if the extension condition holds, then each \(i_{\alpha }\) is a monomorphism. That is proved as follows. Given an index \(\beta\), set \(H = G_{\beta }\) and let \(h_{\alpha } : G_{\alpha } \rightarrow H\) be the identity homomorphism if \(\alpha = \beta\), and the trivial homomorphism if \(\alpha \neq \beta\). Let \(h : G \rightarrow H\) be the hypothesized extension. Then in particular, \(h \circ {i}_{\beta } = h_{\beta }\); it follows that \(i_{\beta }\) is injective.
+The only part that requires proof is the statement that if the extension condition holds, then each \(i_{\alpha }\) is a monomorphism. That is proved as follows. Given an index \(\beta\), set \(H = G_{\beta }\) and let \(h_{\alpha } : G_{\alpha } \rightarrow H\) be the identity homomorphism if \(\alpha = \beta\), and the trivial homomorphism if \(\alpha \neq \beta\). Let \(h : G \rightarrow H\) be the hypothesized extension. Then in particular, \(h \circ {i}_{\beta } = h_{\beta }\); it follows that \(i_{\beta }\) is injective.\end{proof}
 An immediate consequence is a uniqueness theorem for direct sums:
-\end{proof}
+
 \begin{theorem}[Uniqueness of direct sums]
 \label{thm:\thetheorem}
 \index{Direct sum!uniqueness@uniqueness}Let \({\{ G_{\alpha }\} }_{\alpha \in J}\) be a family of abelian groups. Suppose \(G\) and \(G^{\prime }\) are abelian groups and \(i_{\alpha } : G_{\alpha } \rightarrow G\) and \(i_{\alpha }^{\prime } : G_{\alpha } \rightarrow {G}^{\prime }\) are families of monomorphisms, such that \(G\) is the direct sum of the groups \(i_{\alpha }( G_{\alpha })\) and \(G^{\prime }\) is the direct sum of the groups \(i_{\alpha }^{\prime }( G_{\alpha })\). Then there is a unique isomorphism \(\phi : G \rightarrow {G}^{\prime }\) such that \(\phi \circ {i}_{\alpha } = i_{\alpha }^{\prime }\) for each \(\alpha\).
 \end{theorem}
 
 \begin{proof}
-We apply the preceding lemma (four times!). Since \(G\) is the external direct sum of the \(G_{\alpha }\) and \(\{ i_{\alpha }^{\prime }\}\) is a family of homomorphisms, there exists a unique homomorphism \(\phi : G \rightarrow {G}^{\prime }\) such that \(\phi \circ {i}_{\alpha } = i_{\alpha }^{\prime }\) for each \(\alpha\). Similarly, since \(G^{\prime }\) is the external direct sum of the \(G_{\alpha }\) and \(\{ i_{\alpha }\}\) is a family of homomorphisms, there exists a unique homomorphism \(\psi : G^{\prime } \rightarrow G\) such that \(\psi \circ {i}_{\alpha }^{\prime } = i_{\alpha }\) for each \(\alpha\). Now \(\psi \circ \phi : G \rightarrow G\) has the property that \(\psi \circ \phi \circ {i}_{\alpha } = i_{\alpha }\) for each \(\alpha\); since the identity map of \(G\) has the same property, the uniqueness part of the lemma shows that \(\psi \circ \phi\) must equal the identity map of \(G\). Similarly, \(\phi \circ \psi\) must equal the identity map of \(G^{\prime }\).
+We apply the preceding lemma (four times!). Since \(G\) is the external direct sum of the \(G_{\alpha }\) and \(\{ i_{\alpha }^{\prime }\}\) is a family of homomorphisms, there exists a unique homomorphism \(\phi : G \rightarrow {G}^{\prime }\) such that \(\phi \circ {i}_{\alpha } = i_{\alpha }^{\prime }\) for each \(\alpha\). Similarly, since \(G^{\prime }\) is the external direct sum of the \(G_{\alpha }\) and \(\{ i_{\alpha }\}\) is a family of homomorphisms, there exists a unique homomorphism \(\psi : G^{\prime } \rightarrow G\) such that \(\psi \circ {i}_{\alpha }^{\prime } = i_{\alpha }\) for each \(\alpha\). Now \(\psi \circ \phi : G \rightarrow G\) has the property that \(\psi \circ \phi \circ {i}_{\alpha } = i_{\alpha }\) for each \(\alpha\); since the identity map of \(G\) has the same property, the uniqueness part of the lemma shows that \(\psi \circ \phi\) must equal the identity map of \(G\). Similarly, \(\phi \circ \psi\) must equal the identity map of \(G^{\prime }\).\end{proof}
 
 If \(G\) is the external direct sum of the groups \(G_{\alpha }\), relative to the monomorphisms \(i_{\alpha }\), we sometimes abuse notation and write \(G = \bigoplus {G}_{\alpha }\), even though the groups \(G_{\alpha }\) are not subgroups of \(G\). That is, we identify each group \(G_{\alpha }\) with its image under \(i_{\alpha }\), and treat \(G\) as an ordinary direct sum rather than an external direct sum. In each case, the context will make the meaning clear.
 
 Now we discuss free abelian groups.
-\end{proof}
+
 \begin{definition}
 Let \(G\) be an abelian group and let \(\{ a_{\alpha }\}\) be an indexed family of elements of \(G\); let \(G_{\alpha }\) be the subgroup of \(G\) generated by \(a_{\alpha }\). If the groups \(G_{\alpha }\) generate \(G\), we also say that the \textit{elements} \(a_{\alpha }\) generate \(G\). If each group \(G_{\alpha }\) is infinite cyclic, and if \(G\) is the \textit{direct} sum of the groups \(G_{\alpha }\), then \(G\) is said to be a \textbf{\textsl{free abelian group}} having the elements \(\{ a_{\alpha }\}\) as a \textbf{\textsl{basis}}.
 \end{definition}
@@ -128,7 +128,7 @@ Let \(G\) be an abelian group and let \(\{ a_{\alpha }\}\) be an indexed family 
 \end{lemma}
 
 \begin{proof}
-\index{Generated:!subgroups@by subgroups}\index{Generated:!elements@by elements}Let \(G_{\alpha }\) denote the subgroup of \(G\) generated by \(a_{\alpha }\). Suppose first that the extension property holds. We show first that each group \(G_{\alpha }\) is infinite cyclic. Suppose that for some index \(\beta\), the element \(a_{\beta }\) generates a finite cyclic subgroup of \(G\). Then if we set \(H = \mathbb{Z}\), there is no homomorphism \(h : G \rightarrow H\) that maps each \(a_{\alpha }\) to the number 1. For \(a_{\beta }\) has finite order and 1 does not! To show that \(G\) is the direct sum of the groups \(G_{\alpha }\), we merely apply \hyperref[lem:67.1]{Lemma 67.1}.
+\index{Generated:!elements@by elements}Let \(G_{\alpha }\) denote the subgroup of \(G\) generated by \(a_{\alpha }\). Suppose first that the extension property holds. We show first that each group \(G_{\alpha }\) is infinite cyclic. Suppose that for some index \(\beta\), the element \(a_{\beta }\) generates a finite cyclic subgroup of \(G\). Then if we set \(H = \mathbb{Z}\), there is no homomorphism \(h : G \rightarrow H\) that maps each \(a_{\alpha }\) to the number 1. For \(a_{\beta }\) has finite order and 1 does not! To show that \(G\) is the direct sum of the groups \(G_{\alpha }\), we merely apply \hyperref[lem:67.1]{Lemma 67.1}.
 
 Conversely, if \(G\) is free abelian with basis \(\{ a_{\alpha }\}\), then given the elements \(\{ y_{\alpha }\}\) of \(H\), there are homomorphisms \(h_{\alpha } : G_{\alpha } \rightarrow H\) such that \(h_{\alpha }( a_{\alpha }) = y_{\alpha }\) (because \(G_{\alpha }\) is infinite cyclic). Then \hyperref[lem:67.1]{Lemma 67.1} applies.
 \end{proof}
@@ -138,23 +138,23 @@ Conversely, if \(G\) is free abelian with basis \(\{ a_{\alpha }\}\), then given
 \end{theorem}
 
 \begin{proof}
-The group \(G\) is isomorphic to the \(n\)-fold product \(\mathbb{Z} \times \cdots \times \mathbb{Z}\); the subgroup \({2G}\) corresponds to the product \(( {2\mathbb{Z}}) \times \cdots \times ( {2\mathbb{Z}})\). Then the quotient group \(G/{2G}\) is in bijective correspondence with the set \(( {\mathbb{Z}/2\mathbb{Z}}) \times \cdots \times ( {\mathbb{Z}/2\mathbb{Z}})\), so that \(G/{2G}\) has cardinality \(2^{n}\). Thus \(n\) is uniquely determined by \(G\).
+The group \(G\) is isomorphic to the \(n\)-fold product \(\mathbb{Z} \times \cdots \times \mathbb{Z}\); the subgroup \({2G}\) corresponds to the product \(( {2\mathbb{Z}}) \times \cdots \times ( {2\mathbb{Z}})\). Then the quotient group \(G/{2G}\) is in bijective correspondence with the set \(( {\mathbb{Z}/2\mathbb{Z}}) \times \cdots \times ( {\mathbb{Z}/2\mathbb{Z}})\), so that \(G/{2G}\) has cardinality \(2^{n}\). Thus \(n\) is uniquely determined by \(G\).\end{proof}
 If \(G\) is a free abelian group with a finite basis, the number of elements in a basis for \(G\) is called the \textbf{\textsl{rank}} of \(G\).
-\end{proof}
+
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Suppose that \(G = \sum {G}_{\alpha }\). Show this sum is direct if and only if the equation \[ x_{{\alpha }_{1}} + \cdots + x_{{\alpha }_{n}} = 0 \] implies that each \(x_{{\alpha }_{i}}\) equals 0. (Here \(x_{{\alpha }_{i}} \in {G}_{{\alpha }_{i}}\) and the indices \({\alpha }_{i}\) are distinct.)
-\item Show that if \(G_{1}\) is a subgroup of \(G\), there may be no subgroup \(G_{2}\) of \(G\) such that \(G = G_{1} \oplus {G}_{2}\). [{\ThmHead Hint}: Set \(G = \mathbb{Z}\) and \(G_{1} = 2\mathbb{Z}\).]
+\item Show that if \(G_{1}\) is a subgroup of \(G\), there may be no subgroup \(G_{2}\) of \(G\) such that \(G = G_{1} \oplus {G}_{2}\). [\textit{Hint}: Set \(G = \mathbb{Z}\) and \(G_{1} = 2\mathbb{Z}\).]
 \item If \(G\) is free abelian with basis \(\{ x,y\}\), show that \(\{ {2x} + {3y},x - y\}\) is also a basis for \(G\).
 \item The \textbf{\textsl{order}} of an element \(a\) of an abelian group \(G\) is the smallest positive integer \(m\) such that \({ma} = 0\), if such exists; otherwise, the order of \(a\) is said to be infinite. The order of \(a\) thus equals the order of the subgroup generated by \(a\).
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item\index{Torsion subgroup} Show the elements of finite order in \(G\) form a subgroup of \(G\), called its \textbf{\textsl{torsion subgroup}}.
  \item Show that if \(G\) is free abelian, it has no elements of finite order.
- \item Show the additive group of rationals has no elements of finite order, but is not free abelian. [{\ThmHead Hint}: If \(\{ a_{\alpha }\}\) is a basis, express \(\frac{1}{2}a_{\alpha }\) in terms of this basis.]
+ \item Show the additive group of rationals has no elements of finite order, but is not free abelian. [\textit{Hint}: If \(\{ a_{\alpha }\}\) is a basis, express \(\frac{1}{2}a_{\alpha }\) in terms of this basis.]
  \end{enumerate}
 \item\index{Subgroup:!freeabeliangroup@of free abelian group}\index{Represented by a word}\index{Order of a group element}\index{Length of a word}\index{Free abelian group!subgroupisfreeabelian@subgroup is free abelian} Give an example of a free abelian group \(G\) of rank \(n\) having a subgroup \(H\) of rank \(n\) for which \(H \neq G\).
 \item Prove the following: {\ThmHead Theorem.} {\ThmBody If \(A\) is a free abelian group of rank \(n\), then any subgroup \(B\) of \(A\) is a free abelian group of rank at most \(n\).} \textit{Proof.} We can assume \(A = \mathbb{Z}^{n}\), the \(n\)-fold cartesian product of \(\mathbb{Z}\) with itself. Let \({\pi }_{i} : \mathbb{Z}^{n} \rightarrow \mathbb{Z}\) be projection on the \(i\) th coordinate. Given \(m \leq n\), let \(B_{m}\) consist of all elements \(\mathbf{x}\) of \(B\) such that \({\pi }_{i}( \mathbf{x}) = 0\) for \(i > m\). Then \(B_{m}\) is a subgroup of \(B\). Consider the subgroup \({\pi }_{m}( B_{m})\) of \(\mathbb{Z}\). If this subgroup is nontrivial, choose \(\mathbf{x}_{m} \in {B}_{m}\) so that \({\pi }_{m}( \mathbf{x}_{m})\) is a generator of this subgroup. Otherwise, set \(\mathbf{x}_{m} = \mathbf{0}\).
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show \(\{ {\mathbf{x}_{1},\ldots ,\mathbf{x}_{m}}\}\) generates \(B_{m}\), for each \(m\).
  \item Show the nonzero elements of \(\{ {\mathbf{x}_{1},\ldots ,\mathbf{x}_{m}}\}\) form a basis for \(B_{m}\), for each \(m\).
  \item Show that \(B_{n} = B\) is free abelian with rank at most \(n\). 
@@ -183,7 +183,7 @@ Note that if \(( {x_{1},\ldots ,x_{n}})\) and \(( {y_{1},\ldots ,y_{m}})\) are w
 \index{Word!reduced@reduced}\index{Reduced word}\index{Free product}Let \(G\) be a group, let \({\{ G_{\alpha }\} }_{\alpha \in J}\) be a family of subgroups of \(G\) that generates \(G\). Suppose that \(G_{\alpha } \cap {G}_{\beta }\) consists of the identity element alone whenever \(\alpha \neq \beta\). We say that \(G\) is the \textbf{\textsl{free product}} of the groups \(G_{\alpha }\) if for each \(x \in G\), there is only one reduced word in the groups \(G_{\alpha }\) that represents \(x\). In this case, we write
 
 \[
-G = \mathop{\prod }\limits_{{\alpha \in J}}^{ * }G_{\alpha }
+G = \prod_{{\alpha \in J}}^{ * }G_{\alpha },
 \]
 or in the finite case, \(G = G_{1} * \cdots * G_{n}\).
 \end{definition}
@@ -267,10 +267,10 @@ where \(\alpha = {\alpha }_{i} = {\alpha }_{i + 1}\), implies that \(\phi ( w) =
 
 It follows at once that if \(w\) is \textit{any} word in the groups \(G_{\alpha }\) that represents \(x\), then \(h(x) = \phi ( w)\). For by definition of \(h\), this equation holds for any reduced word \(w\); and the process of reduction does not change the value of \(\phi\).
 
-Now we show that \(h\) is a homomorphism. Suppose that \(w = ( {x_{1},\ldots ,x_{n}})\) and \(w^{\prime } = ( {y_{1},\ldots ,y_{m}})\) are words representing \(x\) and \(y\), respectively. Let \(( {w,w^{\prime }})\) denote the word \(( {x_{1},\ldots ,x_{n},y_{1},\ldots ,y_{m}})\), which represents \({xy}\). It follows from equation (**) that \(\phi ( {w,w^{\prime }}) = \phi ( w) \phi ( w^{\prime })\). Then \(h( {xy}) = h(x) h( y)\).
+Now we show that \(h\) is a homomorphism. Suppose that \(w = ( {x_{1},\ldots ,x_{n}})\) and \(w^{\prime } = ( {y_{1},\ldots ,y_{m}})\) are words representing \(x\) and \(y\), respectively. Let \(( {w,w^{\prime }})\) denote the word \(( {x_{1},\ldots ,x_{n},y_{1},\ldots ,y_{m}})\), which represents \({xy}\). It follows from equation (**) that \(\phi ( {w,w^{\prime }}) = \phi ( w) \phi ( w^{\prime })\). Then \(h( {xy}) = h(x) h( y)\).\end{proof}
 
 \index{Free product!external@external}\index{External free product}We now consider the problem of taking an arbitrary family of groups \(\{ G_{\alpha }\}\) and finding a group \(G\) that contains subgroups \(G_{\alpha }^{\prime }\) isomorphic to the groups \(G_{\alpha }\), such that \(G\) is the free product of the groups \(G_{\alpha }^{\prime }\). This can, in fact, be done; it leads to the notion of \textit{external free product}.
-\end{proof}
+
 \begin{definition}
 Let \({\{ G_{\alpha }\} }_{\alpha \in J}\) be an indexed family of groups. Suppose that \(G\) is a group, and that \(i_{\alpha } : G_{\alpha } \rightarrow G\) is a family of monomorphisms, such that \(G\) is the free product of the groups \(i_{\alpha }( G_{\alpha })\). Then we say that \(G\) is the \textbf{\textsl{external free product}} of the groups \(G_{\alpha }\), relative to the monomorphisms \(i_{\alpha }\).
 \end{definition}
@@ -279,7 +279,7 @@ The group \(G\) is not unique, of course; we show later that it is unique up to 
 
 \begin{theorem}
 \label{thm:\thetheorem}
-\index{Free product!existence@existence}\index{Free product!external@external}Given a family \({\{ G_{\alpha }\} }_{\alpha \in J}\) of groups, there exists a group \(G\) and a family of monomorphisms \(i_{\alpha } : G_{\alpha } \rightarrow G\) such that \(G\) is the free product of the groups \(i_{\alpha }( G_{\alpha })\).
+Given a family \({\{ G_{\alpha }\} }_{\alpha \in J}\) of groups, there exists a group \(G\) and a family of monomorphisms \(i_{\alpha } : G_{\alpha } \rightarrow G\) such that \(G\) is the free product of the groups \(i_{\alpha }( G_{\alpha })\).
 \end{theorem}
 
 \begin{proof}
@@ -380,7 +380,7 @@ in the groups \(G_{\alpha }^{\prime }\) represents the identity element of \(G\)
 \[
 {\pi }_{x_{1}}( {{\pi }_{x_{2}}( {\cdots ( {{\pi }_{x_{n}}( \varnothing ) }) }) }) = ( {x_{1},\ldots ,x_{n}}),
 \]
-so the element of \(G\) represented by \(w^{\prime }\) is not the identity element of \(P( W)\).
+so the element of \(G\) represented by \(w^{\prime }\) is not the identity element of \(P( W)\).\end{proof}
 
 Although this proof of the existence of free products is certainly correct, it has the disadvantage that it doesn't provide us with a convenient way of thinking about the elements of the free product. For many purposes this doesn't matter, for the extension condition is the crucial property that is used in the applications. Nevertheless, one would be more comfortable having a more concrete model for the free product.
 
@@ -391,7 +391,7 @@ Is there a similar simple model for the free product? Yes. In the last step of t
 \[
 {\pi }_{x_{1}}( {{\pi }_{x_{2}}( {\cdots ( {{\pi }_{x_{n}}( \varnothing ) }) }) }) = ( {x_{1},\ldots ,x_{n}}).
 \]
-\index{Free product!uniqueness@uniqueness}This equation implies that if \(\pi\) is any element of \(P( W)\) belonging to the free product \(G\), then the assignment \(\pi \rightarrow \pi ( \varnothing )\) defines a bijective correspondence between \(G\) and the set \(W\) itself! Furthermore, if \(\pi\) and \({\pi }^{\prime }\) are two elements of \(G\) such that
+This equation implies that if \(\pi\) is any element of \(P( W)\) belonging to the free product \(G\), then the assignment \(\pi \rightarrow \pi ( \varnothing )\) defines a bijective correspondence between \(G\) and the set \(W\) itself! Furthermore, if \(\pi\) and \({\pi }^{\prime }\) are two elements of \(G\) such that
 
 \[
 \pi ( \varnothing ) = ( {x_{1},\ldots ,x_{n}}) \;\text{ and }\;{\pi }^{\prime }( \varnothing ) = ( {y_{1},\ldots ,y_{k}}),
@@ -403,7 +403,7 @@ This gives us a way of thinking about the group \(G\). One can think of \(G\) as
 An immediate question arises: Why didn't we use this notion as our \textit{definition} of the free product? It certainly seems simpler than going by way of the group \(P( W)\) of permutations of \(W\). The answer is this. Verification of the group axioms is very difficult if one uses this as the definition; associativity in particular is horrendous. The preceding proof of the existence of free products is a model of simplicity and elegance by comparison!
 
 \index{Extension condition:!freeproducts@for free products}The extension condition for ordinary free products translates immediately into an extension condition for external free products:
-\end{proof}
+
 \begin{lemma}
 \label{lem:\thetheorem}
 Let \(\{ G_{\alpha }\}\) be a family of groups; let \(G\) be a group; let \(i_{\alpha } : G_{\alpha } \rightarrow G\) be a family of homomorphisms. If each \(i_{\alpha }\) is a monomorphism and \(G\) is the free product of the groups \(i_{\alpha }( G_{\alpha })\), then \(G\) satisfies the following condition:
@@ -417,12 +417,12 @@ Furthermore, \(h\) is unique.
 
 An immediate consequence is a uniqueness theorem for free products; the proof is very similar to the corresponding proof for direct sums and is left to the reader.
 
-\begin{theorem}[Uniqueness of free products]
+\index{Free product!uniqueness@uniqueness}\begin{theorem}[Uniqueness of free products]
 \label{thm:\thetheorem}
 Let \({\{ G_{\alpha }\} }_{\alpha \in J}\) be a family of groups. Suppose \(G\) and \(G^{\prime }\) are groups and \(i_{\alpha } : G_{\alpha } \rightarrow G\) and \(i_{\alpha }^{\prime } : G_{\alpha } \rightarrow {G}^{\prime }\) are families of monomorphisms, such that the families \(\{ {i_{\alpha }( G_{\alpha }) }\}\) and \(\{ {i_{\alpha }^{\prime }( G_{\alpha }) }\}\) generate \(G\) and \(G^{\prime }\), respectively. If both \(G\) and \(G^{\prime }\) have the extension property stated in the preceding lemma, then there is a unique isomorphism \(\phi : G \rightarrow {G}^{\prime }\) such that \(\phi \circ {i}_{\alpha } = i_{\alpha }^{\prime }\) for all \(\alpha\).
 \end{theorem}
 
-Now, finally, we can prove that the extension condition characterizes free products, proving the converses of Lemmas 68.1 and 68.3.
+Now, finally, we can prove that the extension condition characterizes free products, proving the converses of \hyperref[lem:68.1]{Lemmas 68.1} and \hyperref[lem:68.3]{68.3}.
 
 \begin{lemma}
 \label{lem:\thetheorem}
@@ -431,17 +431,17 @@ Now, finally, we can prove that the extension condition characterizes free produ
 
 \begin{proof}
 \index{Free product!extensioncondition@extension condition}\index{Extension condition:!freeproducts@for free products}We first show that each \(i_{\alpha }\) is a monomorphism. Given an index \(\beta\), let us set \(H = G_{\beta }\). Let \(h_{\alpha } : G_{\alpha } \rightarrow H\) be the identity if \(\alpha = \beta\), and the trivial homomorphism if \(\alpha \neq \beta\). Let \(h : G \rightarrow H\) be the homomorphism given by the extension condition. Then \(h \circ {i}_{\beta } = h_{\beta }\), so that \(i_{\beta }\) is injective.
-By \hyperref[thm:68.2]{Theorem 68.2}, there exists a group \(G^{\prime }\) and a family \(i_{\alpha }^{\prime } : G_{\alpha } \rightarrow {G}^{\prime }\) of monomorphisms such that \(G^{\prime }\) is the free product of the groups \(i_{\alpha }^{\prime }( G_{\alpha })\). Both \(G\) and \(G^{\prime }\) have the extension property of \hyperref[lem:68.3]{Lemma 68.3}. The preceding theorem then implies that there is an isomorphism \(\phi : G \rightarrow {G}^{\prime }\) such that \(\phi \circ {i}_{\alpha } = i_{\alpha }^{\prime }\). It follows at once that \(G\) is the free product of the groups \(i_{\alpha }( G_{\alpha })\).
+By \hyperref[thm:68.2]{Theorem 68.2}, there exists a group \(G^{\prime }\) and a family \(i_{\alpha }^{\prime } : G_{\alpha } \rightarrow {G}^{\prime }\) of monomorphisms such that \(G^{\prime }\) is the free product of the groups \(i_{\alpha }^{\prime }( G_{\alpha })\). Both \(G\) and \(G^{\prime }\) have the extension property of \hyperref[lem:68.3]{Lemma 68.3}. The preceding theorem then implies that there is an isomorphism \(\phi : G \rightarrow {G}^{\prime }\) such that \(\phi \circ {i}_{\alpha } = i_{\alpha }^{\prime }\). It follows at once that \(G\) is the free product of the groups \(i_{\alpha }( G_{\alpha })\).\end{proof}
 
 We now prove two results analogous to Corollaries 67.2 and 67.3.
-\end{proof}
+
 \index{Conjugate elements}\begin{corollary}
 \label{cor:\thetheorem}
 Let \(G = G_{1} * G_{2}\), where \(G_{1}\) is the free product of the subgroups \({\{ H_{\alpha }\} }_{\alpha \in J}\) and \(G_{2}\) is the free product of the subgroups \({\{ H_{\beta }\} }_{\beta \in K}\). If the index sets \(J\) and \(K\) are disjoint, then \(G\) is the free product of the subgroups \({\{ H_{\gamma }\} }_{\gamma \in J \cup K}\).
 \end{corollary}
 
 \begin{proof}
-The proof is almost a copy of the proof of \hyperref[cor:67.2]{Corollary 67.2}.
+The proof is almost a copy of the proof of \hyperref[cor:67.2]{Corollary 67.2}.\end{proof}
 This result implies in particular that
 
 \[
@@ -451,7 +451,7 @@ G_{1} * G_{2} * G_{3} = G_{1} * ( {G_{2} * G_{3}}) = ( {G_{1} * G_{2}}) * G_{3}.
 In order to state the next theorem, we must recall some terminology from group theory. If \(x\) and \(y\) are elements of a group \(G\), we say that \(y\) is \textbf{\textsl{conjugate}} to \(x\) if \(y =\) \({cx}c\mkern1.5mu^{-1}\) for some \(c \in G\). A \textit{normal} subgroup of \(G\) is one that contains all conjugates of its elements.
 
 \index{Least normal subgroup}If \(S\) is a subset of \(G\), one can consider the intersection \(N\) of all normal subgroups of \(G\) that contain \(S\). It is easy to see that \(N\) is itself a normal subgroup of \(G\), it is called the \textbf{\textsl{least normal subgroup}} of \(G\) that contains \(S\).
-\end{proof}
+
 \begin{theorem}
 \label{thm:\thetheorem}
 Let \(G = G_{1} * G_{2}\). Let \(N_{i}\) be a normal subgroup of \(G_{i}\), for \(i = 1,2\). If \(N\) is the least normal subgroup of \(G\) that contains \(N_{1}\) and \(N_{2}\), then
@@ -464,24 +464,24 @@ G/N \cong ( {G_{1}/N_{1}}) * ( {G_{2}/N_{2}}) \text{.}
 \begin{proof}
 The composite of the inclusion and projection homomorphisms
 \[
-G_{1} \rightarrow {G}_{1} * G_{2} \rightarrow ( {G_{1} * G_{2}}) /N
+G_{1} \munkreslongarrow {G}_{1} * G_{2} \munkreslongarrow ( {G_{1} * G_{2}}) /N
 \]
 carries \(N_{1}\) to the identity element, so that it induces a homomorphism
 
 \[
-i_{1} : G_{1}/N_{1} \rightarrow ( {G_{1} * G_{2}}) /N.
+i_{1} : G_{1}/N_{1} \munkreslongarrow ( {G_{1} * G_{2}}) /N.
 \]
 Similarly, the composite of the inclusion and projection homomorphisms induces a homomorphism
 
 \[
-i_{2} : G_{2}/N_{2} \rightarrow ( {G_{1} * G_{2}}) /N.
+i_{2} : G_{2}/N_{2} \munkreslongarrow ( {G_{1} * G_{2}}) /N.
 \]
 We show that the extension condition of \hyperref[lem:68.5]{Lemma 68.5} holds with respect to \(i_{1}\) and \(i_{2}\); it follows that \(i_{1}\) and \(i_{2}\) are monomorphisms and that \(( {G_{1} * G_{2}}) /N\) is the external free product of \(G_{1}/N_{1}\) and \(G_{2}/N_{2}\) relative to these monomorphisms.
 
 So let \(h_{1} : G_{1}/N_{1} \rightarrow H\) and \(h_{2} : G_{2}/N_{2} \rightarrow H\) be arbitrary homomorphisms. The extension condition for \(G_{1} * G_{2}\) implies that there is a homomorphism of \(G_{1} * G_{2}\) into \(H\) that equals the composite
 
 \[
-G_{i} \rightarrow {G}_{i}/N_{i} \rightarrow H
+G_{i} \munkreslongarrow {G}_{i}/N_{i} \munkreslongarrow H
 \]
 of the projection map and \(h_{i}\) on \(G_{i}\), for \(i = 1,2\). This homomorphism carries the elements of \(N_{1}\) and \(N_{2}\) to the identity element, so its kernel contains \(N\). Therefore it induces a homomorphism \(h : ( {G_{1} * G_{2}}) /N \rightarrow H\) that satisfies the conditions \(h_{1} = h \circ {i}_{1}\) and \(h_{2} = h \circ {i}_{2}\).
 \end{proof}
@@ -509,8 +509,8 @@ We can write \(x\) in the form \(x = x_{1}x_{2}\cdots {x}_{n}\), where each \(x_
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Check the details of \exref{1}.
-\item\index{Extension condition:!freegroups@for free groups} Let \(G = G_{1} * G_{2}\), where \(G_{1}\) and \(G_{2}\) are nontrivial groups.
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item Let \(G = G_{1} * G_{2}\), where \(G_{1}\) and \(G_{2}\) are nontrivial groups.
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show \(G\) is not abelian.
  \item If \(x \in G\), define the \textit{length} of \(x\) to be the length of the unique reduced word in the elements of \(G_{1}\) and \(G_{2}\) that represents \(x\). Show that if \(x\) has even length (at least 3), then \(x\) does not have finite order. Show that if \(x\) has odd length, then \(x\) is conjugate to an element of shorter length.
  \item Show that the only elements of \(G\) that have finite order are the elements of \(G_{1}\) and \(G_{2}\) that have finite order, and their conjugates.
@@ -543,10 +543,10 @@ Free groups are characterized by the following extension property:
 \end{lemma}
 
 \begin{proof}
-\index{G@[G, G]}If \(G\) is free, then for each \(\alpha\), the group \(G_{\alpha }\) generated by \(a_{\alpha }\) is infinite cyclic, so there is a homomorphism \(h_{\alpha } : G_{\alpha } \rightarrow H\) with \(h_{\alpha }( a_{\alpha }) = y_{\alpha }\). Then \hyperref[lem:68.1]{Lemma 68.1} applies. To prove the converse, let \(\beta\) be a fixed index. By hypothesis, there exists a homomorphism \(h : G \rightarrow \mathbb{Z}\) such that \(h( a_{\beta }) = 1\) and \(h( a_{\alpha }) = 0\) for \(\alpha \neq \beta\). It follows that the group \(G_{\beta }\) is infinite cyclic. Then \hyperref[lem:68.5]{Lemma 68.5} applies.
+\index{G@[G, G]}If \(G\) is free, then for each \(\alpha\), the group \(G_{\alpha }\) generated by \(a_{\alpha }\) is infinite cyclic, so there is a homomorphism \(h_{\alpha } : G_{\alpha } \rightarrow H\) with \(h_{\alpha }( a_{\alpha }) = y_{\alpha }\). Then \hyperref[lem:68.1]{Lemma 68.1} applies. To prove the converse, let \(\beta\) be a fixed index. By hypothesis, there exists a homomorphism \(h : G \rightarrow \mathbb{Z}\) such that \(h( a_{\beta }) = 1\) and \(h( a_{\alpha }) = 0\) for \(\alpha \neq \beta\). It follows that the group \(G_{\beta }\) is infinite cyclic. Then \hyperref[lem:68.5]{Lemma 68.5} applies.\end{proof}
 
 The results of the preceding section (in particular, \hyperref[cor:68.6]{Corollary 68.6}) imply the following:
-\end{proof}
+
 \begin{theorem}
 \label{thm:\thetheorem}
 \index{Free group!set@on a set}Let \(G = G_{1} * G_{2}\), where \(G_{1}\) and \(G_{2}\) are free groups with \({\{ a_{\alpha }\} }_{\alpha \in J}\) and \({\{ a_{\alpha }\} }_{\alpha \in K}\) as respective systems of free generators. If \(J\) and \(K\) are disjoint, then \(G\) is a free group with \({\{ a_{\alpha }\} }_{\alpha \in J \cup K}\) as a system of free generators.
@@ -638,17 +638,17 @@ If \(G\) is a free group with free generators \(a_{\alpha }\), then \(G/[ {G,G}]
 \begin{proof}
 We apply \hyperref[lem:67.7]{Lemma 67.7}. Given any family \(\{ y_{\alpha }\}\) of elements of the abelian group \(H\), there exists a homomorphism \(h : G \rightarrow H\) such that \(h( a_{\alpha }) = y_{\alpha }\) for each \(\alpha\). Because \(H\) is abelian, the kernel of \(h\) contains \([ {G,G}]\); therefore \(h\) induces a homomorphism \(k : G/[ {G,G}] \rightarrow H\) that carries \([ a_{\alpha }]\) to \(y_{\alpha }\).
 \end{proof}
-\index{Relation on a free group}\begin{corollary}
+\begin{corollary}
 \label{cor:\thetheorem}
 If \(G\) is a free group with \(n\) free generators, then any system of free generators for \(G\) has \(n\) elements.
 \end{corollary}
 
 \begin{proof}
-The free abelian group \(G/[ {G,G}]\) has rank \(n\).
+The free abelian group \(G/[ {G,G}]\) has rank \(n\).\end{proof}
 The properties of free groups are in many ways similar to those of free abelian groups. For instance, if \(H\) is a subgroup of a free abelian group \(G\), then \(H\) itself is a free abelian group. (The proof in the case where \(G\) has finite rank is outlined in Exercise 6 of \S67; the proof in the general case is similar.) The analogous result holds for free groups, but the proof is considerably more difficult. We shall give a proof in Chapter 14 that is based on the theory of covering spaces.
 
 In other ways, free groups are very different from free abelian groups. Given a free abelian group of rank \(n\), the rank of any subgroup is at most \(n\); but the analogous result for free groups does \textit{not} hold. If \(G\) is a free group with a system of \(n\) free generators, then the cardinality of a system of free generators for a subgroup of \(G\) may be greater than \(n\); it may even be infinite! We shall explore this situation later.
-\end{proof}
+
 \section*{Generators and relations}
 
 A basic problem in group theory is to determine, for two given groups, whether or not they are isomorphic. For free abelian groups, the problem is solved; two such groups are isomorphic if and only if they have bases with the same cardinality. Similarly, two free groups are isomorphic if and only if their systems of free generators have the same cardinality. (We have proved these facts in the case of finite cardinality.)
@@ -659,12 +659,12 @@ For arbitrary groups, however the answer is not so simple. Only in the case of a
 
 If \(G\) is not abelian, matters are not nearly so satisfactory, even if \(G\) is finitely generated. What can we specify that will determine \(G\)? The best we can do is the following:
 
-\index{Complete set of relations}Given \(G\), suppose we are given a family \({\{ a_{\alpha }\} }_{\alpha \in J}\) of generators for \(G\). Let \(F\) be the free group on the elements \(\{ a_{\alpha }\}\). Then the obvious map \(h( a_{\alpha }) = a_{\alpha }\) of these elements into \(G\) extends to a homomorphism \(h : F \rightarrow G\) that is surjective. If \(N\) equals the kernel of \(h\), then \(F/N \cong G\). So one way of specifying \(G\) is to give a family \(\{ a_{\alpha }\}\) of generators for \(G\), and somehow to specify the subgroup \(N\). Each element of \(N\) is called a \textbf{\textsl{relation}} on \(F\), and \(N\) is called the \textbf{\textsl{relations subgroup}}. We can specify \(N\) by giving a set of generators for \(N\). But since \(N\) is normal in \(F\), we can also specify \(N\) by a smaller set. Specifically, we can specify \(N\) by giving a family \(\{ r_{\beta }\}\) of elements of \(F\) such that these elements \textit{and their conjugates} generate \(N\), that is, such that \(N\) is the least normal subgroup of \(F\) that contains the elements \(r_{\beta }\). In this case, we call the family \(\{ r_{\beta }\}\) a \textbf{\textsl{complete set of relations}} for \(G\).
+\index{Relation on a free group}Given \(G\), suppose we are given a family \({\{ a_{\alpha }\} }_{\alpha \in J}\) of generators for \(G\). Let \(F\) be the free group on the elements \(\{ a_{\alpha }\}\). Then the obvious map \(h( a_{\alpha }) = a_{\alpha }\) of these elements into \(G\) extends to a homomorphism \(h : F \rightarrow G\) that is surjective. If \(N\) equals the kernel of \(h\), then \(F/N \cong G\). So one way of specifying \(G\) is to give a family \(\{ a_{\alpha }\}\) of generators for \(G\), and somehow to specify the subgroup \(N\). Each element of \(N\) is called a \textbf{\textsl{relation}} on \(F\), and \(N\) is called the \textbf{\textsl{relations subgroup}}. We can specify \(N\) by giving a set of generators for \(N\). But since \(N\) is normal in \(F\), we can also specify \(N\) by a smaller set. Specifically, we can specify \(N\) by giving a family \(\{ r_{\beta }\}\) of elements of \(F\) such that these elements \textit{and their conjugates} generate \(N\), that is, such that \(N\) is the least normal subgroup of \(F\) that contains the elements \(r_{\beta }\). In this case, we call the family \(\{ r_{\beta }\}\) a \textbf{\textsl{complete set of relations}} for \(G\).
 
 Each element of \(N\) belongs to \(F\), so it can of course be represented uniquely by a reduced word in powers of the generators \(\{ a_{\alpha }\}\). When we speak of a \textit{relation} on the generators of \(G\), we sometimes refer to this reduced word, rather than to the element of \(N\) it represents. The context will make the meaning clear.
 
 \index{Relation on a free group!completeset@complete set}\begin{definition}
-\index{Presentation of a group}\index{Finitely presented group}\index{Finite presentation}If \(G\) is a group, a \textbf{\textsl{presentation}} of \(G\) consists of a family \(\{ a_{\alpha }\}\) of generators for \(G\), along with a complete set \(\{ r_{\beta }\}\) of relations for \(G\), where each \(r_{\beta }\) is an element of the free group on the set \(\{ a_{\alpha }\}\). If the family \(\{ a_{\alpha }\}\) is finite, then \(G\) is finitely generated, of course. If both the families \(\{ a_{\alpha }\}\) and \(\{ r_{\beta }\}\) are finite, then \(G\) is said to be \textbf{\textsl{finitely presented}}, and these families form what is called a \textbf{\textsl{finite presentation}} for \(G\).
+\index{Complete set of relations}\index{Presentation of a group}\index{Finitely presented group}\index{Finite presentation}If \(G\) is a group, a \textbf{\textsl{presentation}} of \(G\) consists of a family \(\{ a_{\alpha }\}\) of generators for \(G\), along with a complete set \(\{ r_{\beta }\}\) of relations for \(G\), where each \(r_{\beta }\) is an element of the free group on the set \(\{ a_{\alpha }\}\). If the family \(\{ a_{\alpha }\}\) is finite, then \(G\) is finitely generated, of course. If both the families \(\{ a_{\alpha }\}\) and \(\{ r_{\beta }\}\) are finite, then \(G\) is said to be \textbf{\textsl{finitely presented}}, and these families form what is called a \textbf{\textsl{finite presentation}} for \(G\).
 \end{definition}
 
 This procedure for specifying \(G\) is far from satisfactory. A presentation for \(G\) does determine \(G\) uniquely, up to isomorphism; but two completely different presentations can lead to groups that are isomorphic. Furthermore, even in the finite case there is no effective procedure for determining, from two different presentations, whether or not the groups they determine are isomorphic. This result is known as the ``unsolvability of the isomorphism problem'' for groups.
@@ -673,26 +673,26 @@ Unsatisfactory as it is, this is the best we can do!
 
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
-\item If \(G = G_{1} * G_{2}\), show that \[ G/[ {G,G}] \cong ( {G_{1}/[ {G_{1},G_{1}}] }) \oplus ( {G_{2}/[ {G_{2},G_{2}}] }). \] [{\ThmHead Hint}: Use the extension condition for direct sums and free products to define homomorphisms \[ G/[ {G,G}] \rightleftarrows ( {G_{1}/[ {G_{1},G_{1}}] }) \oplus ( {G_{2}/[ {G_{2},G_{2}}] }) \] that are inverse to each other.]
+\item If \(G = G_{1} * G_{2}\), show that \[ G/[ {G,G}] \cong ( {G_{1}/[ {G_{1},G_{1}}] }) \oplus ( {G_{2}/[ {G_{2},G_{2}}] }). \] [\textit{Hint}: Use the extension condition for direct sums and free products to define homomorphisms \[ G/[ {G,G}] \rightleftarrows ( {G_{1}/[ {G_{1},G_{1}}] }) \oplus ( {G_{2}/[ {G_{2},G_{2}}] }) \] that are inverse to each other.]
 \item Generalize the result of Exercise 1 to arbitrary free products.
 \item Prove the following: {\ThmHead Theorem.} {\ThmBody Let \(G = G_{1} * G_{2}\), where \(G_{1}\) and \(G_{2}\) are cyclic of orders \(m\) and \(n\), respectively. Then \(m\) and \(n\) are uniquely determined by \(G\).} \textit{Proof.}
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show \(G/[ {G,G}]\) has order \({mn}\).
  \item Determine the largest integer \(k\) such that \(G\) has an element of order \(k\). (See Exercise 2 of \S68.)
  \item Prove the theorem.
  \end{enumerate}
-\item Show that if \(G = G_{1} \oplus {G}_{2}\), where \(G_{1}\) and \(G_{2}\) are cyclic of orders \(m\) and \(n\), respectively, then \(m\) and \(n\) are not uniquely determined by \(G\) in general. [{\ThmHead Hint}: If \(m\) and \(n\) are relatively prime, show that \(G\) is cyclic of order \({mn}\).]
+\item Show that if \(G = G_{1} \oplus {G}_{2}\), where \(G_{1}\) and \(G_{2}\) are cyclic of orders \(m\) and \(n\), respectively, then \(m\) and \(n\) are not uniquely determined by \(G\) in general. [\textit{Hint}: If \(m\) and \(n\) are relatively prime, show that \(G\) is cyclic of order \({mn}\).]
 \end{enumerate}
 \booksection{70}{The Seifert-van Kampen Theorem}
 
 We now return to the problem of determining the fundamental group of a space \(X\) that is written as the union of two open subsets \(U\) and \(V\) having path-connected intersection. We showed in \S59 that, if \(x_{0} \in U \cap V\), the images of the two groups \({\pi }_{1}( {U,x_{0}})\) and \({\pi }_{1}( {V,x_{0}})\) in \({\pi }_{1}( {X,x_{0}})\), under the homomorphisms induced by inclusion, generate the latter group. In this section, we show that \({\pi }_{1}( {X,x_{0}})\) is, in fact, completely determined by these two groups, the group \({\pi }_{1}( {U \cap V,x_{0}})\), and the various homomorphisms of these groups induced by inclusion. This is a basic result about fundamental groups. It will enable us to compute the fundamental groups of a number of spaces, including the compact 2-manifolds.
 
-\index{Seifert-van Kampen theorem}\begin{theorem}[Seifert--van Kampen theorem]
+\index{Seifert-van Kampen theorem}\begin{theorem}[Seifert-van Kampen theorem]
 \label{thm:\thetheorem}
 Let \(X = U \cup V\), where \(U\) and \(V\) are open in \(X\); assume \(U,V\), and \(U \cap V\) are path connected; let \(x_{0} \in U \cap V\). Let \(H\) be a group, and let
 
 \[
-{\phi }_{1} : {\pi }_{1}( {U,x_{0}}) \rightarrow H\;\text{ and }\;{\phi }_{2} : {\pi }_{1}( {V,x_{0}}) \rightarrow H
+{\phi }_{1} : {\pi }_{1}( {U,x_{0}}) \munkreslongarrow H\;\text{ and }\;{\phi }_{2} : {\pi }_{1}( {V,x_{0}}) \munkreslongarrow H
 \]
 be homomorphisms. Let \(i_{1},i_{2},j_{1},j_{2}\) be the homomorphisms indicated in the following diagram, each induced by inclusion.
 
@@ -737,7 +737,7 @@ For convenience, we introduce the following notation: Given a path \(f\) in \(X\
 Then \(\rho\) is well-defined, for if \(f\) lies in both \(U\) and \(V\),
 
 \[
-{\phi }_{1}( {[ f] }_{U}) = {\phi }_{1}i_{1}( {[ f] }_{U \cap V}) \;\text{ and }\;{\phi }_{2}( {[ f] }_{V}) = {\phi }_{2}i_{2}( {[ f] }_{U \cap V}).
+{\phi }_{1}( {[ f] }_{U}) = {\phi }_{1}i_{1}( {[ f] }_{U \cap V}) \;\text{ and }\;{\phi }_{2}( {[ f] }_{V}) = {\phi }_{2}i_{2}( {[ f] }_{U \cap V}),
 \]
 and these two elements of \(H\) are equal by hypothesis. The set map \(\rho\) satisfies the following conditions:
 
@@ -891,16 +891,16 @@ Let us show that \(\Phi \circ {j}_{1} = {\phi }_{1}\). If \(f\) is a loop in \(U
 \[
 = \rho ( f\mkern4.6mu) = {\phi }_{1}( {[ f] }_{U}),
 \]
-as desired. The proof that \(\Phi \circ {j}_{2} = {\phi }_{2}\) is similar.
+as desired. The proof that \(\Phi \circ {j}_{2} = {\phi }_{2}\) is similar.\end{proof}
 
 The preceding theorem is the modern formulation of the Seifert-van Kampen theorem. We now turn to the classical version, which involves the free product of two groups. Recall that if \(G\) is the external free product \(G = G_{1} * G_{2}\), we often treat \(G_{1}\) and \(G_{2}\) as if they were subgroups of \(G\), for simplicity of notation.
-\end{proof}
+
 \begin{theorem}[Seifert-van Kampen theorem, classical version]
 \index{Seifert-van Kampen theorem!classicalversion@classical version}\label{thm:\thetheorem}
 Assume the hypotheses of the preceding theorem. Let
 
 \[
-j : {\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}}) \rightarrow {\pi }_{1}( {X,x_{0}})
+j : {\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}}) \munkreslongarrow {\pi }_{1}( {X,x_{0}})
 \]
 be the homomorphism of the free product that extends the homomorphisms \(j_{1}\) and \(j_{2}\) induced by inclusion. Then \(j\) is surjective, and its kernel is the least normal subgroup \(N\) of the free product that contains all elements represented by words of the form
 
@@ -924,7 +924,7 @@ Then \(i_{1}{( g) }^{-1}i_{2}( g)\) belongs to the kernel of \(j\).
 It follows that \(j\) induces an epimorphism
 
 \[
-k : {\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}}) /N \rightarrow {\pi }_{1}( {X,x_{0}}).
+k : {\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}}) /N \munkreslongarrow {\pi }_{1}( {X,x_{0}}).
 \]
 We show that \(N\) equals \(\ker j\) by showing that \(k\) is injective. It suffices to show that \(k\) has a left inverse.
 
@@ -976,7 +976,7 @@ as desired. A similar remark applies if \(g \in {\pi }_{1}( {V,x_{0}})\).
 Assume the hypotheses of the Seifert-van Kampen theorem. If \(U \cap V\) is simply connected, then there is an isomorphism
 
 \[
-k : {\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}}) \rightarrow {\pi }_{1}( {X,x_{0}}).
+k : {\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}}) \munkreslongarrow {\pi }_{1}( {X,x_{0}}).
 \]
 \end{corollary}
 
@@ -985,7 +985,7 @@ k : {\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}}) \rightarrow {\pi }_{1}( {X,x
 Assume the hypotheses of the Seifert-van Kampen theorem. If \(V\) is simply connected, there is an isomorphism
 
 \[
-k : {\pi }_{1}( {U,x_{0}}) /N \rightarrow {\pi }_{1}( {X,x_{0}}),
+k : {\pi }_{1}( {U,x_{0}}) /N \munkreslongarrow {\pi }_{1}( {X,x_{0}}),
 \]
 where \(N\) is the least normal subgroup of \({\pi }_{1}( {U,x_{0}})\) containing the image of the homomorphism
 
@@ -1008,20 +1008,20 @@ Let \(a\) be an interior point of \(A\) and let \(b\) be an interior point of \(
 In the following exercises, assume the hypotheses of the Seifert-van Kampen theorem.
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Suppose that the homomorphism \(i_{ * }\) induced by inclusion \(i : U \cap V \rightarrow X\) is trivial.
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
- \item Show that \(j_{1}\) and \(j_{2}\) induce an epimorphism \[ h : ( {{\pi }_{1}( {U,x_{0}}) /N_{1}}) * ( {{\pi }_{1}( {V,x_{0}}) /N_{2}}) \rightarrow {\pi }_{1}( {X,x_{0}}), \] where \(N_{1}\) is the least normal subgroup of \({\pi }_{1}( {U,x_{0}})\) containing image \(i_{1}\), and \(N_{2}\) is the least normal subgroup of \({\pi }_{1}( {V,x_{0}})\) containing image \(i_{2}\).
- \item Show that \(h\) is an isomorphism. [{\ThmHead Hint}: Use Theorem 70.1 to define a left inverse for \(h\).]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
+ \item Show that \(j_{1}\) and \(j_{2}\) induce an epimorphism \[ h : ( {{\pi }_{1}( {U,x_{0}}) /N_{1}}) * ( {{\pi }_{1}( {V,x_{0}}) /N_{2}}) \munkreslongarrow {\pi }_{1}( {X,x_{0}}), \] where \(N_{1}\) is the least normal subgroup of \({\pi }_{1}( {U,x_{0}})\) containing image \(i_{1}\), and \(N_{2}\) is the least normal subgroup of \({\pi }_{1}( {V,x_{0}})\) containing image \(i_{2}\).
+ \item Show that \(h\) is an isomorphism. [\textit{Hint}: Use \hyperref[thm:70.1]{Theorem 70.1} to define a left inverse for \(h\).]
  \end{enumerate}
 \item Suppose that \(i_{2}\) is surjective.
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
- \item Show that \(j_{1}\) induces an epimorphism \[ h : {\pi }_{1}( {U,x_{0}}) /M \rightarrow {\pi }_{1}( {X,x_{0}}), \] where \(M\) is the least normal subgroup of \({\pi }_{1}( {U,x_{0}})\) containing \(i_{1}( {\ker {i}_{2}})\). [{\ThmHead Hint}: Show \(j_{1}\) is surjective.]
- \item Show that \(h\) is an isomorphism. [{\ThmHead Hint}: Let \(H = {\pi }_{1}( {U,x_{0}}) /M\). Let \({\phi }_{1}\) : \({\pi }_{1}( {U,x_{0}}) \rightarrow H\) be the projection. Use the fact that \({\pi }_{1}( {U \cap V,x_{0}}) /\ker {i}_{2}\) is isomorphic to \({\pi }_{1}( {V,x_{0}})\) to define a homomorphism \({\phi }_{2} : {\pi }_{1}( {V,x_{0}}) \rightarrow H\). Use \hyperref[thm:70.1]{Theorem 70.1} to define a left inverse for \(h\).]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
+ \item Show that \(j_{1}\) induces an epimorphism \[ h : {\pi }_{1}( {U,x_{0}}) /M \munkreslongarrow {\pi }_{1}( {X,x_{0}}), \] where \(M\) is the least normal subgroup of \({\pi }_{1}( {U,x_{0}})\) containing \(i_{1}( {\ker {i}_{2}})\). [\textit{Hint}: Show \(j_{1}\) is surjective.]
+ \item Show that \(h\) is an isomorphism. [\textit{Hint}: Let \(H = {\pi }_{1}( {U,x_{0}}) /M\). Let \({\phi }_{1}\) : \({\pi }_{1}( {U,x_{0}}) \rightarrow H\) be the projection. Use the fact that \({\pi }_{1}( {U \cap V,x_{0}}) /\ker {i}_{2}\) is isomorphic to \({\pi }_{1}( {V,x_{0}})\) to define a homomorphism \({\phi }_{2} : {\pi }_{1}( {V,x_{0}}) \rightarrow H\). Use \hyperref[thm:70.1]{Theorem 70.1} to define a left inverse for \(h\).]
  \end{enumerate}
 \item
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that if \(G_{1}\) and \(G_{2}\) have finite presentations, so does \(G_{1} * G_{2}\).
 
- \item Show that if \({\pi }_{1}( {U \cap V,x_{0}})\) is finitely generated and \({\pi }_{1}( {U,x_{0}})\) and \({\pi }_{1}( {V,x_{0}})\) have finite presentations, then \({\pi }_{1}( {X,x_{0}})\) has a finite presentation. [{\ThmHead Hint}: If \(N^{\prime }\) is a normal subgroup of \({\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}})\) that contains the elements \(i_{1}{( g_{i}) }^{-1}i_{2}( g_{i})\) where \(g_{i}\) runs over a set of generators for \({\pi }_{1}( {U \cap V,x_{0}})\), then \(N^{\prime }\) contains \(i_{1}{( g) }^{-1}i_{2}( g)\) for arbitrary \(g\).]
+ \item Show that if \({\pi }_{1}( {U \cap V,x_{0}})\) is finitely generated and \({\pi }_{1}( {U,x_{0}})\) and \({\pi }_{1}( {V,x_{0}})\) have finite presentations, then \({\pi }_{1}( {X,x_{0}})\) has a finite presentation. [\textit{Hint}: If \(N^{\prime }\) is a normal subgroup of \({\pi }_{1}( {U,x_{0}}) * {\pi }_{1}( {V,x_{0}})\) that contains the elements \(i_{1}{( g_{i}) }^{-1}i_{2}( g_{i})\) where \(g_{i}\) runs over a set of generators for \({\pi }_{1}( {U \cap V,x_{0}})\), then \(N^{\prime }\) contains \(i_{1}{( g) }^{-1}i_{2}( g)\) for arbitrary \(g\).]
  \end{enumerate}
 \end{enumerate}
 \booksection{71}{The Fundamental Group of a Wedge of Circles}
@@ -1051,23 +1051,23 @@ Then \(U \cap V = W_{1} \cup \cdots \cup {W}_{n}\). See \hyperref[fig:71.1]{Figu
 \munkresfig[1.0]{71.1}[Figure 71.1]
 The space \(W_{i}\) is homeomorphic to an open interval, so it has the point \(p\) as a deformation retract; let \(F_{i} : W_{i} \times I \rightarrow {W}_{i}\) be the deformation retraction. The maps \(F_{i}\) fit together to define a map \(F : ( {U \cap V}) \times I \rightarrow U \cap V\) that is a deformation retraction of \(U \cap V\) onto \(p\). (To show that \(F\) is continuous, we note that because \(S_{i}\) is a closed subspace of \(X\), the space \(W_{i} = S_{i} - q_{i}\) is a closed subspace of \(U \cap V\), so that \(W_{i} \times I\) is a closed subspace of \(( {U \cap V}) \times I\) Then the pasting lemma applies.) It follows that \(U \cap V\) is simply connected, so that \({\pi }_{1}( {X,p})\) is the free product of the groups \({\pi }_{1}( {U,p})\) and \({\pi }_{1}( {V,p})\), relative to the monomorphisms induced by inclusion.
 
-A similar argument shows that \(S_{1}\) is a deformation retract of \(U\) and \(S_{2} \cup \cdots \cup {S}_{n}\) is a deformation retract of \(V\). It follows that \({\pi }_{1}( {U,p})\) is infinite cyclic, and the loop \(f_{1}\) represents a generator. It also follows, using the induction hypothesis, that \({\pi }_{1}( {V,p})\) is a free group, with the loops \(f_{2},\ldots ,f_{n}\) representing a system of free generators. Our theorem now follows from \hyperref[thm:69.2]{Theorem 69.2}.
+A similar argument shows that \(S_{1}\) is a deformation retract of \(U\) and \(S_{2} \cup \cdots \cup {S}_{n}\) is a deformation retract of \(V\). It follows that \({\pi }_{1}( {U,p})\) is infinite cyclic, and the loop \(f_{1}\) represents a generator. It also follows, using the induction hypothesis, that \({\pi }_{1}( {V,p})\) is a free group, with the loops \(f_{2},\ldots ,f_{n}\) representing a system of free generators. Our theorem now follows from \hyperref[thm:69.2]{Theorem 69.2}.\end{proof}
 
 We generalize this result to a space \(X\) that is the union of \textit{infinitely} many circles having a point in common. Here we must be careful about the topology of \(X\).
-\end{proof}
+
 \begin{definition}
 Let \(X\) be a space that is the union of the subspaces \(X_{\alpha }\), for \(\alpha \in J\) The topology of \(X\) is said to be \textbf{\textsl{coherent}} with the subspaces \(X_{\alpha }\) provided a subset \(C\) of \(X\) is closed in \(X\) if \(C \cap {X}_{\alpha }\) is closed in \(X_{\alpha }\) for each \(\alpha\). An equivalent condition is that a set be open in \(X\) if its intersection with each \(X_{\alpha }\) is open in \(X_{\alpha }\).
 \end{definition}
 
-If \(X\) is the union of finitely many closed subspaces \(X_{1},\ldots ,X_{n}\), then the topology of \(X\) is automatically coherent with these subspaces, since if \(C \cap {X}_{i}\) is closed in \(X_{i}\), it is closed in \(X\), and \(C\) is the finite union of the sets \(C \cap {X}_{i}\).
+\index{Coherent topology}If \(X\) is the union of finitely many closed subspaces \(X_{1},\ldots ,X_{n}\), then the topology of \(X\) is automatically coherent with these subspaces, since if \(C \cap {X}_{i}\) is closed in \(X_{i}\), it is closed in \(X\), and \(C\) is the finite union of the sets \(C \cap {X}_{i}\).
 
 \begin{definition}
-Let \(X\) be a space that is the union of the subspaces \(S_{\alpha }\), for \(\alpha \in J\), each of which is homeomorphic to the unit circle. Assume there is a point \(p\) of \(X\) such that \(S_{\alpha } \cap {S}_{\beta } = \{ p\}\) whenever \(\alpha \neq \beta\). If the topology of \(X\) is coherent with the subspaces \(S_{\alpha }\), then \(X\) is called the \textbf{\textsl{wedge of the circles}} \(S_{\alpha }\).
+\index{Wedge of circles}Let \(X\) be a space that is the union of the subspaces \(S_{\alpha }\), for \(\alpha \in J\), each of which is homeomorphic to the unit circle. Assume there is a point \(p\) of \(X\) such that \(S_{\alpha } \cap {S}_{\beta } = \{ p\}\) whenever \(\alpha \neq \beta\). If the topology of \(X\) is coherent with the subspaces \(S_{\alpha }\), then \(X\) is called the \textbf{\textsl{wedge of the circles}} \(S_{\alpha }\).
 \end{definition}
 
 In the finite case, the definition involved the Hausdorff condition instead of the coherence condition; in that case the coherence condition followed. In the infinite case, this would no longer be true, so we included the coherence condition as part of the definition. We would include the Hausdorff condition as well, but that is no longer necessary, for it follows from the coherence condition:
 
-\index{Coherent topology}\begin{lemma}
+\begin{lemma}
 \label{lem:\thetheorem}
 Let \(X\) be the wedge of the circles \(S_{\alpha }\), for \(\alpha \in J\). Then \(X\) is normal. Furthermore, any compact subspace of \(X\) is contained in the union of finitely many circles \(S_{\alpha }\).
 \end{lemma}
@@ -1079,7 +1079,7 @@ Now let \(C\) be a compact subspace of \(X\). For each \(\alpha\) for which it i
 \end{proof}
 \begin{theorem}
 \label{thm:\thetheorem}
-Let \(X\) be the wedge of the circles \(S_{\alpha }\), for \(\alpha \in J\); let \(p\) be the common point of these circles. Then \({\pi }_{1}( {X,p})\) is a free group. If \(f_{\alpha }\) is a loop in \(S_{\alpha }\) representing a generator of \({\pi }_{1}( {S_{\alpha },p})\), then the loops \(\{ f_{\alpha }\}\) represent a system of free generators for \({\pi }_{1}( {X,p})\).
+\index{Wedge of circles!fundamentalgroup@fundamental group}Let \(X\) be the wedge of the circles \(S_{\alpha }\), for \(\alpha \in J\); let \(p\) be the common point of these circles. Then \({\pi }_{1}( {X,p})\) is a free group. If \(f_{\alpha }\) is a loop in \(S_{\alpha }\) representing a generator of \({\pi }_{1}( {S_{\alpha },p})\), then the loops \(\{ f_{\alpha }\}\) represent a system of free generators for \({\pi }_{1}( {X,p})\).
 \end{theorem}
 
 \begin{proof}
@@ -1094,7 +1094,7 @@ Finally, suppose there is a reduced nonempty word
 \[
 w = ( {g_{{\alpha }_{1}},\ldots ,g_{{\alpha }_{n}}})
 \]
-in the elements of the groups \(G_{\alpha }\) that represents the identity element of \({\pi }_{1}( {X,p})\). Let \(f\) be a loop in \(X\) whose path-homotopy class is represented by \(w\). Then \(f\) is path homotopic to a constant in \(X\), so it is path homotopic to a constant in some finite union of subspaces \(S_{\alpha }\). This contradicts \hyperref[thm:71.1]{Theorem 71.1}.
+in the elements of the groups \(G_{\alpha }\) that represents the identity element of \({\pi }_{1}( {X,p})\). Let \(f\) be a loop in \(X\) whose path-homotopy class is represented by \(w\). Then \(f\) is path homotopic to a constant in \(X\), so it is path homotopic to a constant in some finite union of subspaces \(S_{\alpha }\). This contradicts \hyperref[thm:71.1]{Theorem 71.1}.\end{proof}
 
 The preceding theorem depended on the fact that the topology of \(X\) was coherent with the subspaces \(S_{\alpha }\). Consider the following example:
 
@@ -1109,11 +1109,11 @@ One can verify directly that \(X\) does not have the topology coherent with the 
 
 Consider the loop \(g\) in \(X\) defined as follows: For each \(n\), define \(g\) on the interval \([ {1/( {n + 1}),1/n}]\) to be the positive linear map of this interval onto \([ {0,1}]\) followed by \(f_{n}\). This specifies \(g\) on \((0,1]\); define \(g( 0) = p\). Because \(X\) has the subspace topology derived from \(\mathbb{R}^{2}\), it is easy to see that \(g\) is continuous. See \hyperref[fig:71.2]{Figure 71.2}. We show that given \(n\), the element \([ g]\) does not belong to the subgroup \(G_{n}\) of \({\pi }_{1}( {X,p})\) generated by \([ f_{1}] ,\ldots ,[ f_{n}]\).
 
-Choose \(N > n\), and consider the map \(h : X \rightarrow {C}_{N}\) defined by setting \(h(x) = x\) for \(x \in {C}_{N}\) and \(h(x) = p\) otherwise Then \(h\) is continuous, and the induced homomorphism \(h_{ * } : {\pi }_{1}( {X,p}) \rightarrow {\pi }_{1}( {C_{N},p})\) carries each element of \(G_{n}\) to the identity element. On the other hand, \(h \circ g\) is the loop in \(C_{N}\) that is constant outside \([ {1/( {N + 1}),1/N}]\) and on this interval equals the positive linear map of this interval onto \([ {0,1}]\) followed by \(f_{N}\). Therefore, \(h_{ * }( [ g] ) = [ f_{N}]\), which \textit{generates} \({\pi }_{1}( {C_{N},p})\)! Thus \([ g] \notin {G}_{n}\).
+Choose \(N > n\), and consider the map \(h : X \rightarrow {C}_{N}\) defined by setting \(h(x) = x\) for \(x \in {C}_{N}\) and \(h(x) = p\) otherwise. Then \(h\) is continuous, and the induced homomorphism \(h_{ * } : {\pi }_{1}( {X,p}) \rightarrow {\pi }_{1}( {C_{N},p})\) carries each element of \(G_{n}\) to the identity element. On the other hand, \(h \circ g\) is the loop in \(C_{N}\) that is constant outside \([ {1/( {N + 1}),1/N}]\) and on this interval equals the positive linear map of this interval onto \([ {0,1}]\) followed by \(f_{N}\). Therefore, \(h_{ * }( [ g] ) = [ f_{N}]\), which \textit{generates} \({\pi }_{1}( {C_{N},p})\)! Thus \([ g] \notin {G}_{n}\).
 
 \munkresfig[1.0]{71.2}[Figure 71.2]
-\index{Wedge of circles!fundamentalgroup@fundamental group}\index{Wedge of circles}\index{Fundamental group!wedgeofcircles@of wedge of circles}In the preceding theorem, we calculated the fundamental group of a space that is an infinite wedge of circles. For later use, we now show that such spaces do exist! (We shall use this result in Chapter 14.)
-\end{proof}
+\index{Fundamental group!wedgeofcircles@of wedge of circles}In the preceding theorem, we calculated the fundamental group of a space that is an infinite wedge of circles. For later use, we now show that such spaces do exist! (We shall use this result in Chapter 14.)
+
 
 \begin{lemmastar}
 \label{lem:\thetheorem}
@@ -1136,16 +1136,16 @@ the latter set is closed in \(S^{1} \times \alpha\) because \({\pi }_{\alpha }\)
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Let \(X\) be a space that is the union of subspaces \(S_{1},\ldots ,S_{n}\), each of which is homeomorphic to the unit circle. Assume there is a point \(p\) of \(X\) such that \(S_{i} \cap {S}_{j} = \{ p\}\) for \(i \neq j\).
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that \(X\) is Hausdorff if and only if each space \(S_{i}\) is closed in \(X\).
  \item Show that \(X\) is Hausdorff if and only if the topology of \(X\) is coherent with the subspaces \(S_{i}\)
- \item Give an example to show that \(X\) need not be Hausdorff. [{\ThmHead Hint}: See Exercises 5 of \S36.]
+ \item Give an example to show that \(X\) need not be Hausdorff. [\textit{Hint}: See Exercises 5 of \S36.]
 \index{Wedge of spaces} \end{enumerate}
 \item Suppose \(X\) is a space that is the union of the closed subspaces \(X_{1},\ldots ,X_{n}\); assume there is a point \(p\) of \(X\) such that \(X_{i} \cap {X}_{j} = \{ p\}\) for \(i \neq j\). Then we call \(X\) the \textbf{\textsl{wedge}} of the spaces \(X_{1},\ldots ,X_{n}\), and write \(X = X_{1} \vee \cdots \vee {X}_{n}\). Show that if for each \(i\), the point \(p\) is a deformation retract of an open set \(W_{i}\) of \(X_{i}\), then \({\pi }_{1}( {X,p})\) is the external free product of the groups \({\pi }_{1}( {X_{i},p})\) relative to the monomorphisms induced by inclusion.
 \item\index{Fundamental group!wedgeofspaces@of wedge of spaces} What can you say about the fundamental group of \(X \vee Y\) if \(X\) is homeomorphic to \(S^{1}\) and \(Y\) is homeomorphic to \(S^{2}\)?
 \item Show that if \(X\) is an infinite wedge of circles, then \(X\) does not satisfy the first countability axiom.
 \item Let \(S_{n}\) be the circle of radius \(n\) in \(\mathbb{R}^{2}\) whose center is at the point \(( {n,0})\). Let \(Y\) be the subspace of \(\mathbb{R}^{2}\) that is the union of these circles; let \(p\) be their common point.
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that \(Y\) is not homeomorphic to a countably infinite wedge \(X\) of circles, nor to the space of \exref{1}.
  \item Show, however, that \({\pi }_{1}( {Y,p})\) is a free group with \(\{ [ f_{n}] \}\) as a system of free generators, where \(f_{n}\) is a loop representing a generator of \({\pi }_{1}( {S_{n},p})\).
  \end{enumerate}
@@ -1163,7 +1163,7 @@ The process of constructing a space by pasting the edges of a polygonal region i
 Let \(X\) be a Hausdorff space; let \(A\) be a closed path-connected subspace of \(X\). Suppose that there is a continuous map \(h : B^{2} \rightarrow X\) that maps Int \(B^{2}\) bijectively onto \(X - A\) and maps \(S^{1} = \operatorname{Bd}B^{2}\) into \(A\). Let \(p \in {S}^{1}\) and let \(a = h( p)\); let \(k : ( {S^{1},p}) \rightarrow ( {A,a})\) be the map obtained by restricting \(h\). Then the homomorphism
 
 \[
-i_{ * } : {\pi }_{1}( {A,a}) \rightarrow {\pi }_{1}( {X,a})
+i_{ * } : {\pi }_{1}( {A,a}) \munkreslongarrow {\pi }_{1}( {X,a})
 \]
 induced by inclusion is surjective, and its kernel is the least normal subgroup of \({\pi }_{1}( {A,a})\) containing the image of \(k_{ * } : {\pi }_{1}( {S^{1},p}) \rightarrow {\pi }_{1}( {A,a})\).
 
@@ -1171,41 +1171,41 @@ induced by inclusion is surjective, and its kernel is the least normal subgroup 
 \end{theorem}
 
 \begin{proof}
-\textit{Step 1.} The origin 0 is the center point of \(B^{2}\); let \(x_{0}\) be the point \(h( \mathbf{0})\) of \(X\). If \(U\) is the open set \(U = X - x_{0}\) of \(X\), we show that \(A\) is a deformation retract of \(U\). See \hyperref[fig:72.1]{Figure 72.1}.
+\textit{Step 1.} The origin \(\mathbf{0}\) is the center point of \(B^{2}\); let \(x_{0}\) be the point \(h( \mathbf{0})\) of \(X\). If \(U\) is the open set \(U = X - x_{0}\) of \(X\), we show that \(A\) is a deformation retract of \(U\). See \hyperref[fig:72.1]{Figure 72.1}.
 \munkresfig[1.0]{72.1}[Figure 72.1]
 Let \(C = h( B^{2})\), and let \(\pi : B^{2} \rightarrow C\) be the map obtained by restricting the range of \(h\). Consider the map
 
 \[
-\pi \times \mathrm{{id}} : B^{2} \times I \rightarrow C \times I;
+\pi \times \mathrm{{id}} : B^{2} \times I \munkreslongarrow C \times I;
 \]
 it is a closed map because \(B^{2} \times I\) is compact and \(C \times I\) is Hausdorff; therefore, it is a quotient map. Its restriction
 
 \[
-{\pi }^{\prime } : ( {B^{2} - \mathbf{0}}) \times I \rightarrow ( {C - x_{0}}) \times I
+{\pi }^{\prime } : ( {B^{2} - \mathbf{0}}) \times I \munkreslongarrow ( {C - x_{0}}) \times I
 \]
-is also a quotient map, since its domain is open in \(B^{2} \times I\) and is saturated with respect to \(\pi \times \mathrm{{id}}\). There is a deformation retraction of \(B^{2} - 0\) onto \(S^{1}\); it induces, via the quotient map \({\pi }^{\prime }\), a deformation retraction of \(C - x_{0}\) onto \(\pi ( S^{1})\). We extend this deformation retraction to all of \(U \times I\) by letting it keep each point of \(A\) fixed during the deformation. Thus \(A\) is a deformation retract of \(U\).
+is also a quotient map, since its domain is open in \(B^{2} \times I\) and is saturated with respect to \(\pi \times \mathrm{{id}}\). There is a deformation retraction of \(B^{2} - \mathbf{0}\) onto \(S^{1}\); it induces, via the quotient map \({\pi }^{\prime }\), a deformation retraction of \(C - x_{0}\) onto \(\pi ( S^{1})\). We extend this deformation retraction to all of \(U \times I\) by letting it keep each point of \(A\) fixed during the deformation. Thus \(A\) is a deformation retract of \(U\).
 
 It follows that the inclusion of \(A\) into \(U\) induces an isomorphism of fundamental groups. Our theorem then reduces to proving the following statement:
 
 \textit{Let \(f\) be a loop whose class generates \({\pi }_{1}( {S^{1},p})\). Then the inclusion of \(U\) into \(X\) induces an epimorphism}
 
 \[
-{\pi }_{1}( {U,a}) \rightarrow {\pi }_{1}( {X,a})
+{\pi }_{1}( {U,a}) \munkreslongarrow {\pi }_{1}( {X,a})
 \]
 \textit{whose kernel is the least normal subgroup containing the class of the loop \(g = h \circ f\).}
 
 \textit{Step 2.} In order to prove this result, it is convenient to consider first the homomorphism \({\pi }_{1}( {U,b}) \rightarrow {\pi }_{1}( {X,b})\) induced by inclusion relative to a base point \(b\) that does not belong to \(A\).
 
-Let \(b\) be any point of \(U - A\). Write \(X\) as the union of the open sets \(U\) and \(V = X - A = \pi ( {\text{ Int }B^{2}})\). Now \(U\) is path connected, since it has \(A\) as a deformation retract. Because \(\pi\) is a quotient map, its restriction to Int \(B^{2}\) is also a quotient map and hence a homeomorphism; thus \(V\) is simply connected. The set \(U \cap V = V - x_{0}\) is homeomorphic to Int \(B^{2} - 0\), so it is path connected and its fundamental group is infinite cyclic. Since \(b\) is a point of \(U \cap V\), \hyperref[cor:70.4]{Corollary 70.4} implies that the homomorphism
+Let \(b\) be any point of \(U - A\). Write \(X\) as the union of the open sets \(U\) and \(V = X - A = \pi ( {\text{ Int }B^{2}})\). Now \(U\) is path connected, since it has \(A\) as a deformation retract. Because \(\pi\) is a quotient map, its restriction to Int \(B^{2}\) is also a quotient map and hence a homeomorphism; thus \(V\) is simply connected. The set \(U \cap V = V - x_{0}\) is homeomorphic to Int \(B^{2} - \mathbf{0}\), so it is path connected and its fundamental group is infinite cyclic. Since \(b\) is a point of \(U \cap V\), \hyperref[cor:70.4]{Corollary 70.4} implies that the homomorphism
 
 \[
-{\pi }_{1}( {U,b}) \rightarrow {\pi }_{1}( {X,b})
+{\pi }_{1}( {U,b}) \munkreslongarrow {\pi }_{1}( {X,b})
 \]
 induced by inclusion is surjective, and its kernel is the least normal subgroup containing the image of the infinite cyclic group \({\pi }_{1}( {U \cap V,b})\).
 
 \textit{Step 3.} Now we change the base point back to \(a\), proving the theorem.
 
-Let \(q\) be the point of \(B^{2}\) that is the midpoint of the line segment from 0 to \(p\), and let \(b = h( q)\); then \(b\) is a point of \(U \cap V\). Let \(f_{0}\) be a loop in Int \(B^{2} - 0\) based at \(q\) that represents a generator of the fundamental group of this space; then \(g_{0} = h \circ {f}_{0}\) is a loop in \(U \cap V\) based at \(b\) that represents a generator of the fundamental group of \(U \cap V\). See \hyperref[fig:72.2]{Figure 72.2}.
+Let \(q\) be the point of \(B^{2}\) that is the midpoint of the line segment from \(\mathbf{0}\) to \(p\), and let \(b = h( q)\); then \(b\) is a point of \(U \cap V\). Let \(f_{0}\) be a loop in Int \(B^{2} - \mathbf{0}\) based at \(q\) that represents a generator of the fundamental group of this space; then \(g_{0} = h \circ {f}_{0}\) is a loop in \(U \cap V\) based at \(b\) that represents a generator of the fundamental group of \(U \cap V\). See \hyperref[fig:72.2]{Figure 72.2}.
 
 Step 2 tells us that the homomorphism \({\pi }_{1}( {U,b}) \rightarrow {\pi }_{1}( {X,b})\) induced by inclusion is surjective and its kernel is the least normal subgroup containing the class of the loop \(g_{0} = h \circ {f}_{0}\). To obtain the analogous result with base point \(a\) we proceed as follows:
 
@@ -1235,10 +1235,10 @@ Let \(\gamma\) be the straight-line path in \(B^{2}\) from \(q\) to \(p\); let \
 Therefore, the homomorphism of \({\pi }_{1}( {U,a})\) into \({\pi }_{1}( {X,a})\) induced by inclusion is surjective, and its kernel is the least normal subgroup containing the element \(\hat{\delta }( [ g_{0}] )\).
 
 \munkresfig[0.5]{72.2}[Figure 72.2]
-The loop \(f_{0}\) represents a generator of the fundamental group of Int \(B^{2} - 0\) based at \(q\). Then the loop \(\bar{\gamma } * ( {f_{0} * \gamma })\) represents a generator of the fundamental group of \(B^{2} - 0\) based at \(p\). Therefore, it is path homotopic either to \(f\) or its reverse; suppose the former. Following this path homotopy by the map \(h\), we see that \(\bar{\delta } * ( {g_{0} * \delta })\) is path homotopic in \(U\) to \(g\). Then \(\hat{\delta }( [ g_{0}] ) = [ g]\), and the theorem follows.
+The loop \(f_{0}\) represents a generator of the fundamental group of Int \(B^{2} - \mathbf{0}\) based at \(q\). Then the loop \(\bar{\gamma } * ( {f_{0} * \gamma })\) represents a generator of the fundamental group of \(B^{2} - \mathbf{0}\) based at \(p\). Therefore, it is path homotopic either to \(f\) or its reverse; suppose the former. Following this path homotopy by the map \(h\), we see that \(\bar{\delta } * ( {g_{0} * \delta })\) is path homotopic in \(U\) to \(g\). Then \(\hat{\delta }( [ g_{0}] ) = [ g]\), and the theorem follows.\end{proof}
 
 \index{two-cell@2-cell}\index{Adjoining a 2-cell}There is nothing special in this theorem about the unit ball \(B^{2}\). The same result holds if we replace \(B^{2}\) by any space \(B\) homeomorphic to \(B^{2}\), if we denote by \(\operatorname{Bd}B\) the subspace corresponding to \(S^{1}\) under the homeomorphism. Such a space \(B\) is called a \textsl{2-cell}. The space \(X\) of this theorem is thought of as having been obtained by ``adjoining a 2-cell'' to \(A\). We shall treat this situation more formally later.
-\end{proof}
+
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Let \(X\) be a Hausdorff space; let \(A\) be a closed path-connected subspace. Suppose that \(h : B^{n} \rightarrow X\) is a continuous map that maps \(S^{n - 1}\) into \(A\) and maps Int \(B^{n}\) bijectively onto \(X - A\). Let \(a\) be a point of \(h( S^{n - 1})\). If \(n > 2\), what can you say about the homomorphism of \({\pi }_{1}( {A,a})\) into \({\pi }_{1}( {X,a})\) induced by inclusion?
@@ -1276,7 +1276,7 @@ Let \(G\) be the free group on generators \(\alpha ,\beta\); and let \(N\) be th
 It follows from \hyperref[thm:69.4]{Theorem 69.4} that \(G/N\) is a free abelian group of rank 2.
 \end{proof}
 \begin{definition}
-\index{Dunce cap}Let \(n\) be a positive integer with \(n > 1\). Let \(r : S^{1} \rightarrow {S}^{1}\) be rotation through the angle \({2\pi }/n\), mapping the point \(( {\cos \theta ,\sin \theta })\) to the point \((\cos (\theta +\) \({2\pi }/n)\), \(\sin ( {\theta + {2\pi }/n}) )\). Form a quotient space \(X\) from the unit ball \(B^{2}\) by identifying each point \(x\) of \(S^{1}\) with the points \(r(x),r^{2}(x),\ldots ,r^{n - 1}(x)\). We shall show that \(X\) is a compact Hausdorff space; we call it the \textbf{\textsl{\(n\)-fold dunce cap}}.
+\index{Dunce cap}Let \(n\) be a positive integer with \(n > 1\). Let \(r : S^{1} \rightarrow {S}^{1}\) be rotation through the angle \({2\pi }/n\), mapping the point \(( {\cos \theta ,\sin \theta })\) to the point \((\cos (\theta +\) \({2\pi }/n)\), \(\sin ( {\theta + {2\pi }/n}) )\). Form a quotient space \(X\) from the unit ball \(B^{2}\) by identifying each point \(x\) of \(S^{1}\) with the points \(r(x),r^{2}(x),\ldots ,r^{n - 1}(x)\). We shall show that \(X\) is a compact Hausdorff space; we call it the \textbf{\textsl{\(\boldsymbol{n}\)-fold dunce cap}}.
 \end{definition}
 
 Let \(\pi : B^{2} \rightarrow X\) be the quotient map; we show that \(\pi\) is a closed map. In order to do this, we must show that if \(C\) is a closed set of \(B^{2}\), then \({\pi }^{-1}\pi ( C)\) is also closed in \(B^{2}\); it then will follow from the definition of the quotient topology that \(\pi ( C)\) is closed in \(X\). Let \(C_{0} = C \cap {S}^{1}\); it is closed in \(B^{2}\). The set \({\pi }^{-1}\pi ( C)\) equals the union of \(C\) and the sets \(r( C_{0}),r^{2}( C_{0}),\ldots ,r^{n - 1}( C_{0})\), all of which are closed in \(B^{2}\) because \(r\) is a homeomorphism. Hence \({\pi }^{-1}\pi ( C)\) is closed in \(B^{2}\), as desired.
@@ -1321,25 +1321,25 @@ Now the class of the loop
 \[
 f = \gamma * ( {( {r \circ \gamma }) * ( {( {r^{2} \circ \gamma }) * \cdots * ( {r^{n - 1} \circ \gamma }) }) })
 \]
-generates \({\pi }_{1}( {S^{1},p})\). Since \(h( {r^{m}(x) }) = h(x)\) for all \(x\) and \(m\), the loop \(h \circ f\) equals the \(n\)-fold product \(\alpha * ( {\alpha * ( {\cdots * \alpha }) })\). The theorem follows.
+generates \({\pi }_{1}( {S^{1},p})\). Since \(h( {r^{m}(x) }) = h(x)\) for all \(x\) and \(m\), the loop \(h \circ f\) equals the \(n\)-fold product \(\alpha * ( {\alpha * ( {\cdots * \alpha }) })\). The theorem follows.\end{proof}
 
 \munkresfig[0.6]{73.3}[Figure 73.3]
-\end{proof}
+
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Find spaces whose fundamental groups are isomorphic to the following groups. (Here \(\mathbb{Z}/n\) denotes the additive group of integers modulo \(n\).)
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item \(\mathbb{Z}/n \times \mathbb{Z}/m\).
  \item \(\mathbb{Z}/n_{1} \times \mathbb{Z}/n_{2} \times \cdots \times \mathbb{Z}/n_{k}\).
  \item \(\mathbb{Z}/n * \mathbb{Z}/m\). (See Exercise 2 of \S71.)
  \item \(\mathbb{Z}/n_{1} * \mathbb{Z}/n_{2} * \cdots * \mathbb{Z}/n_{k}\).
  \end{enumerate}
-\item[*2.]\index{Finitely presented group!fundamentalgroup@as fundamental group} Prove the following: {\ThmHead Theorem.} {\ThmBody If \(G\) is a finitely presented group, then there is a compact Hausdorff space \(X\) whose fundamental group is isomorphic to \(G\).} \textit{Proof.} Suppose \(G\) has a presentation consisting of \(n\) generators and \(m\) relations. Let \(A\) be the wedge of \(n\) circles; form an adjunction space \(X\) from the union of \(A\) and \(m\) copies \(B_{1},\ldots ,B_{m}\) of the unit ball by means of a continuous map \(f : \bigcup \operatorname{Bd}B_{i} \rightarrow A\).
- \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{(\alph*)}]
+\item[\textbf{*2.}]\index{Finitely presented group!fundamentalgroup@as fundamental group} Prove the following: {\ThmHead Theorem.} {\ThmBody If \(G\) is a finitely presented group, then there is a compact Hausdorff space \(X\) whose fundamental group is isomorphic to \(G\).} \textit{Proof.} Suppose \(G\) has a presentation consisting of \(n\) generators and \(m\) relations. Let \(A\) be the wedge of \(n\) circles; form an adjunction space \(X\) from the union of \(A\) and \(m\) copies \(B_{1},\ldots ,B_{m}\) of the unit ball by means of a continuous map \(f : \bigcup \operatorname{Bd}B_{i} \rightarrow A\).
+ \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that \(X\) is Hausdorff.
  \item Prove the theorem in the case \(m = 1\).
  \item\index{CW complex} Proceed by induction on \(m\), using the algebraic result stated in the following exercise. The construction outlined in this exercise is a standard one in algebraic topology; the space \(X\) is called a two-dimensional \textbf{\textsl{CW complex}}.
  \end{enumerate}\addtocounter{enumi}{1}
 \item {\ThmHead Lemma.} {\ThmBody Let \(f : G \rightarrow H\) and \(g : H \rightarrow K\) be homomorphisms; assume \(f\) is surjective. If \(x_{0} \in G\), and if \(\ker g\) is the least normal subgroup of \(H\) containing \(f\mkern3.7mu( x_{0})\), then \(\ker ( {g \circ f})\) is the least normal subgroup \(N\) of \(G\) containing \(\ker f\) and \(x_{0}\).} \textit{Proof.} Show that \(f\mkern3.7mu( N)\) is normal; conclude that \(\ker ( {g \circ f}) = f\mkern1.5mu^{-1}( {\ker g}) \subset\) \(f\mkern1.5mu^{-1}f\mkern3.7mu( N) = N.\) 
-\item Show that the space constructed in Exercise 2 is in fact metrizable. [{\ThmHead Hint}: The quotient map is a perfect map.]
+\item Show that the space constructed in Exercise 2 is in fact metrizable. [\textit{Hint}: The quotient map is a perfect map.]
 \end{enumerate}
