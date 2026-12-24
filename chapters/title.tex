@@ -1,32 +1,36 @@
-% 封面页
+% 封面页  (Round29 GL-021 candidate：2000 版式比例与位置)
+% 目标（2000 p4 实测，按页高百分比）：Topology ink top 8.15%、Second 14.37%、
+% Author 35.32%、MIT 38.30%、Publisher 95.18%，右锚 75.75%（当前 parbox 右缘不变）。
+% 字号：2000 相对正文倍率 → Topology 48pt（ink 高 5.02% 页高 vs 2000 5.03%）、
+% Second Edition 28pt、Author 24pt（保持）、MIT 14.4pt（= 正文 1.0×）、Publisher 16pt（= 1.12×）。
 \cleardoublepage
 \thispagestyle{empty}
-\vspace*{0.05\paperheight}
+\vspace*{-29.10pt}
 
 % Topology和Second Edition部分 - 居中容器，内容右对齐
 \begin{center}
 \parbox{0.6\textwidth}{\raggedleft
-\sbox{0}{\fontsize{40}{32}\selectfont\bfseries Topology}
+\sbox{0}{\fontsize{48}{40}\selectfont\bfseries Topology}
 \usebox{0}\par
-\vspace{0.5cm}
-\makebox[\wd0]{\fontsize{24}{30}\selectfont\textbf{\addfontfeature{FakeSlant=0.2}Second Edition}}\par
+\vspace{9.2pt}
+\makebox[\wd0][r]{\fontsize{28}{34}\selectfont\textbf{\addfontfeature{FakeSlant=0.2}Second Edition}}\kern0.56pt\par
 }
 \end{center}
 
-\vspace{6cm}
+\vspace{130.18pt}
 
 % James R. Munkres和MIT信息 - 居中容器，内容右对齐
 \begin{center}
 \parbox{0.6\textwidth}{\raggedleft
 {\fontsize{24}{30}\selectfont\bfseries James R. Munkres} \\
-\vspace{0.1cm}
-{\fontsize{16}{10}\selectfont\textbf{\addfontfeature{FakeSlant=0.2}Massachusetts Institute of Technology}}\par
+\vspace{4.41pt}
+{\fontsize{14.4}{17}\selectfont\textbf{\addfontfeature{FakeSlant=0.2}Massachusetts Institute of Technology}}\kern0.95pt\par
 }
 \end{center}
 
-% 将出版社信息推到底部并居中
-\vfill
+% 将出版社信息推到底部并居中；2000 的出版社 ink top 在 95.18% 页高（略低于版心底 799.4pt）
+\enlargethispage{17pt}\vfill
 \begin{center}
-{\large\textsl{Prentice Hall, Upper Saddle River, NJ 07458}\par}
+{\fontsize{16}{19}\selectfont\textsl{Prentice Hall, Upper Saddle River, NJ 07458}\par}
 \end{center}
-\clearpage
+\vspace*{-6.10pt}\clearpage

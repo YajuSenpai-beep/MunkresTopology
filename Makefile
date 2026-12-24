@@ -1,10 +1,11 @@
 # ============================================================
 #  Munkres Topology — Build System
 #  Usage:
-#    make        Build complete PDF via latexmk (auto-converge: xelatex+biber+makeindex)
+#    make        Build complete PDF via latexmk + the reproducible index pipeline
 #    make cover  Build cover-only PDF (Cover.tex → Cover.pdf)
 #    make figures Rebuild hand-rebuilt illustration PDFs (figures_src/ → images/)
-#    make index  Rebuild index only (xelatex + makeindex + xelatex×2)
+#    make index  Rebuild index only (xelatex → tools/index/build_index.py → final PDF)
+#    make index-legacy  Old plain makeindex-only index rebuild (not shipped layout)
 #    make quick  Single xelatex pass (fast debug)
 #    make bib    Rebuild bibliography only (xelatex + biber + xelatex)
 #    make clean  Clean intermediate files (keep PDF + .ist)
@@ -13,7 +14,7 @@
 #  NOTE: `make` 用 latexmk 自动跑到收敛,以确保 hyperref /PageLabels 与书印页码一致
 #        (未收敛时 /PageLabels 可能把正文起点记错,导致阅读器页码偏 ~3 页)。
 #
-#  NOTE: 封面(Cover.tex, 三栏跨页 45cm)与内文分开编译 —— 内文统一 21cm,
+#  NOTE: 封面(Cover.tex, 三栏跨页 45.619cm = 21+3.019+21+0.6)与内文分开编译 —— 内文统一 21cm,
 #        避免阅读器按最宽页缩放导致正文页显示偏左;印刷时封面本也单独出片。
 # ============================================================
 
@@ -33,20 +34,29 @@ MAIN    = $(TARGET).tex
 LATEXMK = latexmk -pdf -xelatex -interaction=nonstopmode
 XELATEX = xelatex -interaction=nonstopmode
 INDEXER = makeindex -s $(IST) $(TARGET).idx
+# Reproducible index pipeline (Round30): sort keys → makeindex -r → seealso/display/postprocess
+# → FB-07 continuation headers → final PDF.  Reproduces the shipped .idx/.ind exactly.
+INDEX_TOOLS = $(wildcard tools/index/*.py) tools/index/mapping_full.json \
+              tools/index/display_key_mapping.tsv $(wildcard tools/index/fb07/*.py) \
+              $(wildcard tools/index/fb07/sandbox/fonts/*.otf) \
+              tools/index/fb07/sandbox/probe_index.tex
 
-.PHONY: all index quick bib clean dist temp cover figures
+.PHONY: all index index-legacy quick bib clean dist temp cover figures
 
 # ---- full build (first time / release) ----
 all: $(TARGET).pdf $(COVER).pdf
 
-# latexmk 自动重复编译至收敛,并自动调用 biber/makeindex
-$(TARGET).pdf: $(MAIN) $(STY) $(IST) $(TEX_SRC) Bibliography.bib $(FIG_PDF) $(IMAGES)
+# latexmk 自动重复编译至收敛,并自动调用 biber/makeindex;
+# 然后用 tools/index/build_index.py 生成正式索引并出最终 PDF（与发布版逐步一致）。
+$(TARGET).pdf: $(MAIN) $(STY) $(IST) $(TEX_SRC) Bibliography.bib $(FIG_PDF) $(IMAGES) $(INDEX_TOOLS)
 	$(LATEXMK) --shell-escape $(MAIN)
+	python -I tools/index/build_index.py --repo . --rebuild-pdf
 
 # ---- cover only (跨页封面；TikZ overlay 需两趟定坐标) ----
-$(COVER).pdf: $(COVER).tex $(SRC_DIR)/cover2.tex
+$(COVER).pdf: $(COVER).tex $(SRC_DIR)/cover2.tex tools/cover/postprocess_cover.py
 	$(XELATEX) --shell-escape $(COVER).tex
 	$(XELATEX) --shell-escape $(COVER).tex
+	python tools/cover/postprocess_cover.py $(COVER).pdf
 
 cover: $(COVER).pdf
 
@@ -62,8 +72,13 @@ images/%.pdf: $(FIG_SRC)/fig_%.tex
 	mv $(FIG_SRC)/fig_$*.pdf $@
 	rm -f $(FIG_SRC)/fig_$*.aux $(FIG_SRC)/fig_$*.log
 
-# ---- index-only rebuild ----
+# ---- index-only rebuild (reproducible shipped index) ----
 index:
+	$(XELATEX) $(MAIN)
+	python -I tools/index/build_index.py --repo . --rebuild-pdf
+
+# ---- legacy plain-makeindex index rebuild (kept for compatibility/debug only) ----
+index-legacy:
 	$(XELATEX) $(MAIN)
 	$(INDEXER)
 	$(XELATEX) $(MAIN)
@@ -86,8 +101,10 @@ temp: quick
 clean:
 	latexmk -c
 	rm -f *.ilg
+	rm -rf .index_build
 
 # ---- deep clean (keep only source) ----
 dist:
 	latexmk -C
 	rm -f *.bbl *.gz *.ilg *.xdv
+	rm -rf .index_build

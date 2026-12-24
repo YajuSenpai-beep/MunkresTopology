@@ -9,7 +9,7 @@
   \RequirePackage[paperwidth=21cm, paperheight=29.7cm, inner=2.2cm, outer=1.8cm,
     top=2.0cm, bottom=2.0cm, includehead]{geometry}
 \else
-  \RequirePackage[paperwidth=21cm, paperheight=29.7cm, left=1.55cm, right=1.55cm, top=1.2cm, bottom=1.5cm, includehead]{geometry}
+  \RequirePackage[paperwidth=21cm, paperheight=29.7cm, left=1.55cm, right=1.55cm, top=1.2cm, bottom=1.5cm, includehead, footskip=15.4pt]{geometry}
 \fi
 \RequirePackage{amsmath}
 \RequirePackage{amsfonts}
@@ -29,7 +29,7 @@
 
 % ---------- 章节格式（\part）----------
 \RequirePackage{titlesec}
-\newcommand{\partfontsize}{\fontsize{36}{48}\bfseries\selectfont}
+\newcommand{\partfontsize}{\fontsize{38.50}{50.00}\bfseries\selectfont}
 % Part 页整体居中(文本框方案): 标题块放进 \parbox, 上下 \vspace*{\fill} 真正居中(水平左对齐)
 \makeatletter
 \newif\iffirstpart\firstparttrue
@@ -41,13 +41,14 @@
     \firstpartfalse
   \fi
   \stepcounter{part}%
-  \addcontentsline{toc}{part}{\Roman{part}\quad#1}%  TOC: Part 条目(序号与标题间隔用 \quad, 与 section 一致; 前缀由 \l@part 加, 无页码)
+  \phantomsection
+  \addcontentsline{toc}{part}{\texorpdfstring{\Roman{part}\quad#1}{Part \Roman{part}\ #1}}%  TOC: Part 条目(序号与标题间隔用 \quad, 与 section 一致; 前缀由 \l@part 加, 无页码)
+  \vspace*{\fill}\vspace*{-54.00pt}%
+  {\filright\partfontsize\parindent=38.40pt \partname~\Roman{part}}\par
+  \vspace{25.10pt}%
+  {\filright\partfontsize\parindent=38.40pt \MakeUppercase{#1}}\par
   \vspace*{\fill}%
-  {\filright\partfontsize\partname~\Roman{part}}\par
-  \vspace{20pt}%
-  {\filright\partfontsize\MakeUppercase{#1}}\par
-  \vspace*{\fill}%
-  % 书里 Part 页之后空一页，下一章从 recto 起（Part II 在第 319 页，Chapter 9 在 321 页）
+  % 书里 Part 页之后空一页，下一章从 recto 起（2000 书印 Part II p319 / Chapter 9 p321；当前复刻 PDF p379 / p381，标签 363 / 365）
   \cleardoublepage
 }
 \makeatother
@@ -56,7 +57,7 @@
 \titleformat{\chapter}[display]
   {\normalfont\bfseries\raggedright}
   {\fontsize{34}{40}\selectfont\chaptertitlename\ \thechapter}
-  {2ex}
+  {39pt}
   {\fontsize{34}{40}\selectfont}
 \titlespacing*{\chapter}{0pt}{5em}{4em}
 \titleformat{name=\chapter,numberless}[display]
@@ -82,25 +83,36 @@
 %   num = section number
 %   title = section title
 %   suffix = optional dagger, e.g. [\protect\sectionDagger]
+\newcommand{\munkreslastmark}{}
+\newcommand{\munkressetmark}[1]{\markright{#1}\gdef\munkreslastmark{#1}}
+% Round30: page-mark class for the section number used in the odd-page header.
+% Using a page mark (rather than the live \thesection counter) keeps the
+% previous page's header at §24 when a new §25 heading is pushed to the next page.
+\ExplSyntaxOn
+\NewMarkClass { munkres-sec }
+\cs_new:Npn \munkresfirstsecnum { \mark_use_first:nn {page} {munkres-sec} }
+\NewDocumentCommand \munkresmarksecnum { m } { \InsertMark {munkres-sec} {#1} }
+\ExplSyntaxOff
 \NewDocumentCommand{\booksection}{s m m o}{%
-  \stepcounter{section}%
-  % 先设页眉 mark 再排标题：标题放不下会立刻 shipout 上一页，
-  % 若 mark 晚设，该页会出现“新节号 + 旧节标题”的混搭。
-  \markright{#3}%
+  % Round30: keep a zero-size whatsit at the old position so titlesec's
+  % \addvspace collapses exactly as before; the anchor is inside the heading
+  % (top of heading), while the counter and new mark are set AFTER the
+  % heading has been placed (so a heading pushed to the next page does not
+  % leak its number/title onto the preceding page).
+  \special{}%
   \IfBooleanTF{#1}
-    {\section*{\fontsize{19.76}{24}\selectfont\bfseries\raisebox{0.15ex}{\large *}\S#2\quad#3\IfValueT{#4}{#4}}}
-    {\section*{\fontsize{19.76}{24}\selectfont\bfseries\S#2\quad#3\IfValueT{#4}{#4}}}%
-  \phantomsection
+    {\section*{\phantomsection\fontsize{19.76}{24}\selectfont\bfseries\raisebox{0.15ex}{\large *}\S#2\quad#3\IfValueT{#4}{#4}}}
+    {\section*{\phantomsection\fontsize{19.76}{24}\selectfont\bfseries\S#2\quad#3\IfValueT{#4}{#4}}}%
+  \stepcounter{section}\munkresmarksecnum{#2}\munkressetmark{#3}%
   \IfBooleanTF{#1}
-    {\addcontentsline{toc}{section}{\makebox[1.6em][r]{\raisebox{0.15ex}{\small *}#2}\quad#3}}
-    {\addcontentsline{toc}{section}{\makebox[1.6em][r]{#2}\quad#3}}%
+    {\addcontentsline{toc}{section}{\texorpdfstring{\makebox[1.6em][r]{\raisebox{0.15ex}{\small *}#2}\quad#3}{*#2\ #3}}}
+    {\addcontentsline{toc}{section}{\texorpdfstring{\makebox[1.6em][r]{#2}\quad#3}{#2\ #3}}}%
 }
 % Supplementary exercises: *-prefixed, no section number
 \NewDocumentCommand{\suppsection}{m}{%
-  \section*{\raisebox{0.15ex}{\small *}\ #1}%
-  \phantomsection
-  \addcontentsline{toc}{section}{\hspace{0.24em}\raisebox{0.15ex}{\small *}\kern0.03em#1}%
-  \markright{\raisebox{0.15ex}{\small *}\ #1}%
+  \section*{\phantomsection\raisebox{0.15ex}{\small *}\ #1}%
+  \munkressetmark{\raisebox{0.15ex}{\small *}\ #1}%
+  \addcontentsline{toc}{section}{\texorpdfstring{\hspace{0.24em}\raisebox{0.15ex}{\small *}\kern0.03em#1}{*#1}}%
 }
 \titleformat{\subsection}
   {\normalfont\normalsize\bfseries}
@@ -126,12 +138,15 @@
 %   宽度默认 0.8\textwidth；label 可省略；font 默认 粗体+slanted
 %   示例: \munkresfig[1.0]{1.1}[Figure 1.1]             → 粗体+slanted（默认）
 %         \munkresfig[1.0]{1.1}[Figure 1.1][\upshape]   → 正常字体（覆盖默认）
+\makeatletter
+\NewDocumentCommand{\figanchor}{m}{\phantomsection\protected@edef\@currentlabel{#1}\label{fig:#1}}
+\makeatother
 \NewDocumentCommand{\munkresfig}{O{0.8} m o o}{%
   \par\nopagebreak%
   \begin{center}%
     \includegraphics[width=#1\linewidth]{images/#2}%
-    \IfValueT{#3}{\par\vskip 0.15em \IfValueTF{#4}{#4{#3}}{{\fontsize{13.0}{15.85}\selectfont\normalfont\textbf{\textsl{#3}}}}\par}%
-    \label{fig:#2}%
+    \figanchor{#2}%
+    \IfValueT{#3}{\par\nopagebreak\vskip 0.15em \IfValueTF{#4}{#4{#3}}{{\fontsize{13.0}{15.85}\selectfont\normalfont\textbf{\textsl{#3}}}}\par}%
   \end{center}%
   \par\nopagebreak%
 }
@@ -164,8 +179,8 @@
 % 统一章节开头: \chapteropening[short]{full} 或 \chapteropening{title}
 \NewDocumentCommand{\chapteropening}{om}{%
   \IfNoValueTF{#1}
-    {\chapter{#2}\enlargethispage{-2\baselineskip}\vspace{3.3cm}\chaptermark{#2}}
-    {\chapter[#1]{#2}\enlargethispage{-2\baselineskip}\vspace{3.3cm}\chaptermark{#1}}%
+    {\chapter[\texorpdfstring{}{Chapter \thechapter\ }#2]{#2}\enlargethispage{-2\baselineskip}\vspace{2.40cm}\chaptermark{#2}}
+    {\chapter[\texorpdfstring{}{Chapter \thechapter\ }#1]{#2}\enlargethispage{-2\baselineskip}\vspace{2.40cm}\chaptermark{#1}}%
 }
 % 节内引用: \exref{1} -> \hyperref[ex:\thesection.1]{Example 1}
 \newcommand{\exref}[1]{\hyperref[ex:\thesection.#1]{Example #1}}
@@ -197,7 +212,7 @@
   \setcounter{chapter}{0}
   \pagestyle{fancy}
   \fancyhead{}
-  \fancyhead[LO]{\fontsize{14}{18}\selectfont\S\thesection}
+  \fancyhead[LO]{\fontsize{14}{18}\selectfont\S\munkresfirstsecnum}
   \fancyhead[RO]{\fontsize{14}{18}\selectfont\hdr{\rightmark}\hspace{3em}\textbf{\fontsize{13}{18}\selectfont\thepage}}
   \fancyhead[LE]{\fontsize{14}{18}\selectfont\textbf{\fontsize{13}{18}\selectfont\thepage}\hspace{1em}\hdr{\leftmark}}
   \fancyhead[RE]{\fontsize{14}{18}\selectfont\hdr{Ch.\,\thechapter}}
@@ -213,7 +228,7 @@
 % ---------- 页眉 ----------
 % 书上的页眉不是 Times-Italic，而是 Times-Roman 的合成斜体（FakeSlant）。
 % 只给页眉单独定义，不改全局 \textsl 的映射。
-\newfontfamily\HeaderSlanted{AdobeTimes}[Path=./fonts/,Extension=.otf,UprightFont=Times-Roman]
+\newfontfamily\HeaderSlanted{AdobeTimes}[Path=./fonts/,Extension=.otf,Ligatures=TeX,UprightFont=Times-Roman]
 \newcommand{\hdr}[1]{{\HeaderSlanted\addfontfeatures{FakeSlant=0.20}#1}}
 \RequirePackage{fancyhdr}
 \setlength{\headheight}{18pt}
@@ -273,21 +288,18 @@
   \usebibmacro{finentry}%
 }
 % 图书: Author. Title[, Nrd edition]. Publisher, City, year. (原书体例)
-% SF-040 B (Round 16): 严格对齐 2000 印刷本 (scan p534–535 / 印刷页 517–518)。
-% 2000 印刷本中少数条目的标点/斜体是逐条特例，用 biblatex 标准用户字段
-% usera 标记（不改动条目内容/顺序/标签）：
-%   usera = {noeditionperiod}  [A]  Ahlfors: "Title, 3rd edition" 整段斜体，edition 后无句点
-%   usera = {noauthorperiod}   [M]  Massey:  作者名后无句点（2000 印刷本如此）
-%   usera = {nofinalperiod}    [A-S] Ahlfors & Sario: 年份 1960 后无最终句点
-% 含 edition 的图书：[RW] 为 "Title, 3rd edition."，句点在斜体内；[A] 无句点。
+% SF-040 B (Round 16): 对齐 2000 印刷本 (scan p534–535 / 印刷页 517–518)。
+% Round30 B1-03 更正：2000 7th printing scan pp.517–518 图像（及 2014/2016）显示
+% [A] "3rd edition."、[A-S] "1960."、[M] "W. S. Massey." 均带句点；旧注释所称
+% "2000 印刷本如此" 不实。已删除 noeditionperiod/noauthorperiod/nofinalperiod
+% 三个 usera 分支，Bibliography.bib 中对应 usera 字段也一并删除。
+% 含 edition 的图书：[A]/[RW] 均为 "Title, 3rd edition."，句点在斜体内。
 % 含 volume 的图书：[K-F] 的 ", vol. 1" 连同逗号一起在斜体内。
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
   \printnames{author}%
-  \iffieldequalstr{usera}{noauthorperiod}%
-    {\setunit{\addspace}}%
-    {\setunit{\addperiod\space}}%
+  \setunit{\addperiod\space}%
   \iffieldundef{edition}%
     {%
       \printfield{title}%
@@ -297,22 +309,22 @@
       \setunit{\addperiod\space}%
     }%
     {%
-      \iffieldequalstr{usera}{noeditionperiod}%
-        {\printtext{\mkbibemph{\thefield{title}, \thefield{edition} edition}}%
-         \setunit{\addspace}}%
-        {\printtext{\mkbibemph{\thefield{title}, \thefield{edition} edition.}}%
-         \setunit{\addspace}}%
+      \printtext{\mkbibemph{\thefield{title}, \thefield{edition} edition.}}%
+      \setunit{\addspace}%
     }%
   \printlist{publisher}%
   \setunit{\addcomma\space}%
   \printlist{location}%
   \setunit{\addcomma\space}%
   \printfield{year}%
-  \iffieldequalstr{usera}{nofinalperiod}%
-    {\begingroup\def\finentrypunct{}\usebibmacro{finentry}\endgroup}%
-    {\setunit{\addperiod}\usebibmacro{finentry}}%
+  \setunit{\addperiod}%
+  \usebibmacro{finentry}%
 }
-\setlength{\bibitemsep}{1\baselineskip}
+% ---- Round29 E05/GL-006/GL-018 bibliography: 0.97x body (2-page option) ----
+% Option B: 14.0/17.5 (0.972x body), hanging ~44.3pt (3.07em body / 3.16em bib font),
+% entry gap 1.70x leading -> stays 2 pages (25 entries).
+\renewcommand{\bibfont}{\normalfont\fontsize{14.0}{17.5}\selectfont}
+\setlength{\bibitemsep}{7.38pt}
 \DeclareBibliographyDriver{incollection}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
@@ -330,18 +342,17 @@
   \addperiod
   \usebibmacro{finentry}%
 }
-\setlength{\bibparsep}{0.4\baselineskip}
-\setlength{\biblabelsep}{2em}
+\setlength{\bibparsep}{4.92pt}
+\setlength{\biblabelsep}{7.10pt}
 \addbibresource{Bibliography.bib}
 \DeclareSortingTemplate{biborder}{
   \sort{\field{sortkey}}
 }
 \defbibheading{bibliography}[\bibname]{%
-  \chapter*{#1}%
-  \phantomsection
+  \chapter*{\phantomsection #1}%
   \addtocontents{toc}{\vskip 1.5em}%
-  \addcontentsline{toc}{chapter}{#1}%
-  \vspace*{6.5cm}%
+  \backmattertoc{#1}%
+  \vspace*{6.395cm}%
   \markboth{#1}{#1}}
 \DeclareLabelalphaTemplate{
   \labelelement{
@@ -404,7 +415,7 @@
 % 不是 Times-Italic；标签仍是粗体正体。定义/例子的正文不套这个。
 % 完整字族：正文 fake-slant、加重=粗体 fake-slant、强调=真 Times-Italic。
 % 只给 UprightFont 会让 \textbf / \textit 在定理正文里静默回退成正体 Roman。
-\newfontfamily\ThmSlanted{AdobeTimes}[Path=./fonts/,Extension=.otf,
+\newfontfamily\ThmSlanted{AdobeTimes}[Path=./fonts/,Extension=.otf,Ligatures=TeX,
   UprightFont=Times-Roman,ItalicFont=Times-Italic,
   BoldFont=Times-Bold,BoldItalicFont=Times-BoldItalic,
   SlantedFont=Times-Roman,BoldSlantedFont=Times-Bold,
@@ -413,7 +424,7 @@
 \newcommand{\ThmBody}{\ThmSlanted}
 % 2000 年版的定理标签（Lemma 80.1. / Theorem / Corollary）是**粗体正体**；
 % 2000 p502 的 Proof. 是普通斜体，不是粗斜体。不要给标签加 FakeSlant。
-\newfontfamily\ThmHeadUpright{AdobeTimes}[Path=./fonts/,Extension=.otf,UprightFont=Times-Bold]
+\newfontfamily\ThmHeadUpright{AdobeTimes}[Path=./fonts/,Extension=.otf,Ligatures=TeX,UprightFont=Times-Bold]
 \newcommand{\ThmHead}{\ThmHeadUpright}
 % 行内定理标签（习题里的 Theorem. 等）：在 \ThmBody 段里只把标签切成粗斜体
 \newcommand{\ThmLabel}[1]{{\ThmHead #1}}
@@ -438,7 +449,7 @@
 \newtheorem*{ucorollary}{Corollary}
 \newtheorem*{utheorem}{Theorem}
 
-\newfontfamily{\ExampleSC}{AdobeTimes}[Path=./fonts/,Extension=.otf,UprightFont=Times-Roman]
+\newfontfamily{\ExampleSC}{AdobeTimes}[Path=./fonts/,Extension=.otf,Ligatures=TeX,UprightFont=Times-Roman]
 % 书上的 EXAMPLE 1. 是 Times 小型大写、常规字重、加字距；
 % Adobe Times 无真小型大写，用首字母大写字 + 0.82 缩放的其余大写字模拟。
 \newcommand{\ExampleLabel}{{\ExampleSC\addfontfeatures{LetterSpace=10}E\raisebox{0.10em}{\scalebox{0.82}{XAMPLE}}}}
@@ -520,11 +531,12 @@
     \ifnum \c@tocdepth >\z@
       \addpenalty{-\@highpenalty}%
       \vskip -0.15em \@plus\p@
+      \vskip -1.840pt
       \begingroup
         \parindent \z@ \rightskip \@pnumwidth
         \parfillskip -\@pnumwidth
         \leavevmode\large
-        \hskip 0.5em #1\nobreak
+        \hskip 0.900em #1\nobreak
         \leaders\hbox{$\m@th\mkern \@dotsep mu\hbox{.}\mkern \@dotsep mu$}\hfill
         \hb@xt@\@pnumwidth{\hfil #2}\par
       \endgroup
@@ -593,17 +605,29 @@
 
 % ---------- 超链接 ----------
 \RequirePackage{hyperref}
+% Round29: citecolor black (print-consistent; 30 alpha cite labels were #0000FF);
+% urlcolor black (0 external URLs currently); internal links stay black/borderless.
+% NOTE: hyperindex is a package option only (\hypersetup cannot change it); index links
+% are intentionally ON for the electronic edition (visually black, print-identical).
 \hypersetup{
-  bookmarksnumbered,
+  bookmarksnumbered=false, % Round29: chapter 'Chapter N ' prefix supplied by \texorpdfstring
   colorlinks = true,
   linkcolor = black,
-  urlcolor = red,
-  citecolor = blue,
-  hyperindex=false,
-  pdfauthor = {Munkres},
-  pdftitle = {Topology_by_Munkres},
+  urlcolor = black,
+  citecolor = black,
+  pdfauthor = {James R. Munkres},
+  pdftitle = {Topology (Second Edition)},
+  pdfsubject = {Topology},
+  pdfkeywords = {Topology; general topology; algebraic topology; Second Edition},
+  pdflang = {en-US},
 }
 \providecommand\phantomsection{}
+
+\makeatletter
+% Round29: backmatter TOC entry keeps 'chapter' TOC formatting but writes bookmark at part level
+\NewDocumentCommand{\backmattertoc}{m}{%
+  \begingroup\def\toclevel@chapter{-1}\addcontentsline{toc}{chapter}{#1}\endgroup}
+\makeatother
 
 % ---------- 居中文本块 ----------
 % 标准版：minipage，不可分页，所有环境兼容
@@ -679,9 +703,10 @@
 \renewcommand*{\see}[2]{(\emph{\seename} #1)}
 \renewcommand*{\seealso}[2]{(\emph{\alsoname} #1)}
 \makeatletter
-\patchcmd{\theindex}{\@makeschapterhead{\indexname}}{\@makeschapterhead{\indexname}\vspace*{6.5cm}\phantomsection\addcontentsline{toc}{chapter}{\indexname}}{}{}
+\patchcmd{\theindex}{\@makeschapterhead{\indexname}}{\vspace*{28.09pt}\@makeschapterhead{\phantomsection\indexname}\vspace*{6.254cm}\backmattertoc{\indexname}}{}{}
+\patchcmd{\theindex}{\thispagestyle{plain}}{\thispagestyle{plain}\enlargethispage{-11pt}}{}{}
 \patchcmd{\theindex}{\@mkboth{\MakeUppercase\indexname}{\MakeUppercase\indexname}}{\@mkboth{\indexname}{\indexname}}{}{}
-\patchcmd{\tableofcontents}{\@starttoc{toc}}{\vspace*{6.5cm}\@starttoc{toc}}{}{}
+\patchcmd{\tableofcontents}{\@starttoc{toc}}{\vspace*{6.5cm}\enlargethispage{-9pt}\@starttoc{toc}}{}{}
 \patchcmd{\tableofcontents}{\MakeUppercase\contentsname}{\contentsname}{}{}
 \makeatother
 % 索引字母标题格式
@@ -695,6 +720,16 @@
 \NewDocumentCommand{\idxrm}{om}{\IfNoValueTF{#1}{\index{#2}#2}{\index{#2}#1}}
 \newcommand{\idxmath}[2]{\index{#1@#2}\idxfmt{#2}} % 数学符号索引条目（#1=排序键,#2=显示）
 \newcommand{\idxsub}[2]{\index{#1!#2}}             % L2子条目
+% ---- Round29 E06/GL-007/GL-008 index: 2000-ref gutter / subitem indent ----
+% 2000-ref (600dpi pixel, S=1.779): gutter 27.84nt -> 49.5pt equiv; gutter/colwidth 0.218;
+% subitem +7.56nt -> 13.45pt; continuation +15.4nt -> 27.4pt (2 units).
+% book.cls sets \columnsep AFTER \twocolumn, so \columnwidth was computed with the
+% 10pt default (measured gutter 9.97pt); insert \columnsep BEFORE \twocolumn.
+\makeatletter
+\patchcmd{\theindex}{\twocolumn}{\setlength{\columnsep}{50pt}\twocolumn}{}{\PackageWarning{TopologyBook}{Round29 index columnsep patch failed}}
+\renewcommand\@idxitem{\par\hangindent 27\p@}
+\renewcommand\subitem{\@idxitem \hspace*{13.5\p@}}
+\makeatother
 % 索引页面plain格式由Topology_by_Munkres.tex中\pagestyle{plain}控制
 % 字母标题间距由上面\patchcmd中的\vspace*{7em}控制
 % 字母标题格式由Topology_by_Munkres.ist中的heading_prefix/suffix控制
@@ -712,4 +747,42 @@
 \makeatother
 \AtBeginDocument{\renewcommand{\dagger}{\text{\dag}}}
 \DeclareMathSizes{13.0}{13.0}{9.84}{7.40}
+% 行内小标题（原 23 个非 Exercises 的 \section*）：与 Exercises/Supplementary 的
+% numberless section 机制分离（Round28 GL-004 把 numberless 提到 19.76/24 后，
+% 这 23 个也变成 19.69pt；参考 GL-010 为 14.35pt=1.0x 正文）。
+% before 2em@14.4=28.8pt（Round27/2000 匹配），after 0.5pt（去 Round27 1em 的多余量）。
+\makeatletter
+\NewDocumentCommand{\runinhead}{m}{%
+  \par\addvspace{28.8pt}%
+  \noindent{\normalfont\fontsize{14.4}{17.5}\selectfont\bfseries #1\par}%
+  \nobreak\vspace{0.5pt}%
+  \@afterindentfalse\@afterheading}
+\makeatother
+% Statement 行的条件标签悬挂（0.61em label 起、1.84em label 右缘、2.20em 正文与续行）；
+% proof 行继续用 \condlab（1.62em 首行缩进、续行归版心）。
+\newcommand{\condlabstmt}[1]{%
+  \par\noindent\hangindent=2.2em \hangafter=1
+  \makebox[1.72em][r]{#1}\hspace{0.48em}\ignorespaces}
+% ---- Round30: Ch11 (*) condition blocks (2000/2014 style) ----
+% 条件块整体左缩进 3.4em（2000/2014 实测 3.38–3.42em）；(*) 标签挂在左缘、
+% 与条件块第二行基线对齐；块内换行按 2000/2014 原书强制（\\* + \interlinepenalty
+% 保持整块不跨页），续行保持 3.4em 缩进。可选参数给出前距（用于 69.1：取消
+% 段距后按 2000/2014 实测留 ~2.5pt，使两条条件行留在原页）。
+% 仅用于 Lemma 67.1/67.5/68.1/68.3/69.1 的条件块。
+\NewDocumentEnvironment{condstarblock}{o}%
+  {\par\IfNoValueTF{#1}{}{\vskip-\parskip\vskip#1\relax}%
+   \begingroup\leftskip=3.4em \parindent=0pt \interlinepenalty=10000 \noindent\ignorespaces}%
+  {\par\endgroup}
+\newcommand{\condstarlabel}[1]{\llap{\makebox[3.4em][l]{\((*)\)}}#1}
+% ---- GL-012: 无编号大标题统一到 Note/Bib 顶线（bbox y0=155.23, ink 157.56=18.72%）----
+% Contents: 当前 numberless before 在该上下文有效 2em=21.82pt（y0=141.88）；+13.35pt -> 155.23。
+\AddToHook{cmd/tableofcontents/before}{\titlespacing*{name=\chapter,numberless}{0pt}{35.17pt}{4em}}
+\AddToHook{cmd/tableofcontents/after}{\titlespacing*{name=\chapter,numberless}{0pt}{2em}{4em}}
+% ---- GL-011: short display above/below skip (2000/2014 measured) ----
+\makeatletter
+\let\munkres@normalsize\normalsize
+\renewcommand{\normalsize}{\munkres@normalsize
+  \global\abovedisplayshortskip=13.5\p@
+  \global\belowdisplayshortskip=11.5\p@}
+\makeatother
 \endinput

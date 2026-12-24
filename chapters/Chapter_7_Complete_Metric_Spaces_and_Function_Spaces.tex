@@ -2,23 +2,23 @@
 
 The concept of completeness for a metric space is one you may have seen already. It is basic for all aspects of analysis. Although completeness is a metric property rather than a topological one, there are a number of theorems involving complete metric spaces that are topological in character. In this chapter, we shall study the most important examples of complete metric spaces and shall prove some of these theorems.
 
-The most familiar example of a complete metric space is euclidean space in either of its usual metrics. Another example, just as important, is the set \(\mathcal{C}(\mkern0.65mu{X,Y})\) of all continuous functions mapping a space \(X\) into a metric space \(Y\). This set has a metric called the \textit{uniform metric}, analogous to the uniform metric defined for \(\mathbb{R}^{J}\) in \S20. If \(Y\) is a complete metric space, then \(\mathcal{C}(\mkern0.65mu{X,Y})\) is complete in the uniform metric. This we demonstrate in \S43. As an application, we construct in \S44 the well-known \textit{Peano space-filling curve}.
+The most familiar example of a complete metric space is euclidean space in either of its usual metrics. Another example, just as important, is the set \(\mathcal{C}(\mkern0.65muX,Y)\) of all continuous functions mapping a space \(X\) into a metric space \(Y\). This set has a metric called the \textit{uniform metric}, analogous to the uniform metric defined for \(\mathbb{R}^{J}\) in \S20. If \(Y\) is a complete metric space, then \(\mathcal{C}(\mkern0.65muX,Y)\) is complete in the uniform metric. This we demonstrate in \S43. As an application, we construct in \S44 the well-known \textit{Peano space-filling curve}.
 
-One theorem of topological character concerning complete metric spaces is a theorem relating compactness of a space to completeness. We prove it in \S45. An immediate corollary is a theorem concerning compact subspaces of the function space \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\); it is the classical version of a famous theorem called \textit{Ascoli's theorem}.
+One theorem of topological character concerning complete metric spaces is a theorem relating compactness of a space to completeness. We prove it in \S45. An immediate corollary is a theorem concerning compact subspaces of the function space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\); it is the classical version of a famous theorem called \textit{Ascoli's theorem}.
 
-There are other useful topologies on the function space \(\mathcal{C}(\mkern0.65mu{X,Y})\) besides the one derived from the uniform metric. We study some of them in \S46, leading to a proof of a general version of \textit{Ascoli's theorem} in \S47.
+There are other useful topologies on the function space \(\mathcal{C}(\mkern0.65muX,Y)\) besides the one derived from the uniform metric. We study some of them in \S46, leading to a proof of a general version of \textit{Ascoli's theorem} in \S47.
 
 Throughout, we assume familiarity with \S28.
 
 \booksection{43}{Complete Metric Spaces}
 
-\index{Completeness:!closedsubspace@of closed subspace}\index{Complete metric space}In this section we define the notion of completeness and show that if \(Y\) is a complete metric space, then the function space \(\mathcal{C}(\mkern0.65mu{X,Y})\) is complete in the uniform metric. We also show that every metric space can be imbedded isometrically in a complete metric space.
+\index{Completeness:!closedsubspace@of closed subspace}\index{Complete metric space}In this section we define the notion of completeness and show that if \(Y\) is a complete metric space, then the function space \(\mathcal{C}(\mkern0.65muX,Y)\) is complete in the uniform metric. We also show that every metric space can be imbedded isometrically in a complete metric space.
 
 \begin{definition}
  Let \((\mkern0.65muX, d)\) be a metric space. A sequence \((x_{n})\) of points of \(X\) is said to be a \textbf{\textsl{Cauchy sequence}} in \((\mkern0.65muX, d)\) if it has the property that given \(\epsilon > 0\), there is an integer \(N\) such that
 
 \[
-d\mkern1.25mu({x_{n},x_{m}}) < \epsilon \;\text{ whenever }n,m \geq N.
+d(x_{n},x_{m}) < \epsilon \;\text{ whenever }n,m \geq N.
 \]
 The metric space \((\mkern0.65muX, d)\) is said to be \textbf{\textsl{complete}} if every Cauchy sequence in \(X\) converges.
 \end{definition}
@@ -30,7 +30,7 @@ Note that a closed subset \(A\) of a complete metric space \((\mkern0.65muX, d)\
 Note also that if \(X\) is complete under the metric \(d\), then \(X\) is complete under the standard bounded metric
 
 \[
-\bar{d}({x,y}) = \min \{ d\mkern1.25mu({x,y}),1\}
+\bar{d}(x,y) = \min \{ d(x,y),1\}
 \]
 corresponding to \(d\), and conversely. For a sequence \((x_{n})\) is a Cauchy sequence under \(\bar{d}\) if and only if it is a Cauchy sequence under \(d\). And a sequence converges under \(\bar{d}\) if and only if it converges under \(d\).
 
@@ -46,17 +46,17 @@ A useful criterion for a metric space to be complete is the following:
 Given \(\epsilon > 0\), first choose \(N\) large enough that
 
 \[
-d\mkern1.25mu({x_{n},x_{m}}) < \epsilon /2
+d(x_{n},x_{m}) < \epsilon /2
 \]
 \index{romega in product topology@$R^{\omega}$ in product topology:!completeness@completeness}for all \(n,m \geq N\) [using the fact that \((x_{n})\) is a Cauchy sequence]. Then choose an integer \(i\) large enough that \(n_{i} \geq N\) and
 
 \[
-d\mkern1.25mu({x_{n_{i}},x}) < \epsilon /2
+d(x_{n_{i}},x) < \epsilon /2
 \]
 [using the fact that \(n_{1} < n_{2} < \ldots\) is an increasing sequence of integers and \(x_{n_{i}}\) converges to \(x\) ]. Putting these facts together, we have the desired result that for \(n \geq N\),
 
 \[
-d\mkern1.25mu({x_{n},x}) \leq d\mkern1.25mu({x_{n},x_{n_{i}}}) + d\mkern1.25mu({x_{n_{i}},x}) < \epsilon .
+d(x_{n},x) \leq d(x_{n},x_{n_{i}}) + d(x_{n_{i}},x) < \epsilon .
 \]
 \end{proof}
 \index{Completeness:!romega@of $R^{\omega}$}\index{Completeness:!rn@of $R^{n}$}\begin{theorem}
@@ -65,18 +65,18 @@ d\mkern1.25mu({x_{n},x}) \leq d\mkern1.25mu({x_{n},x_{n_{i}}}) + d\mkern1.25mu({
 \end{theorem}
 
 \begin{proof}
- To show the metric space \(({\mathbb{R}^{k},\rho })\) is complete, let \((x_{n})\) be a Cauchy sequence in \(({\mathbb{R}^{k},\rho })\). Then the set \(\{ x_{n}\}\) is a bounded subset of \(({\mathbb{R}^{k},\rho })\). For if we choose \(N\) so that
+ To show the metric space \((\mathbb{R}^{k},\rho )\) is complete, let \((x_{n})\) be a Cauchy sequence in \((\mathbb{R}^{k},\rho )\). Then the set \(\{ x_{n}\}\) is a bounded subset of \((\mathbb{R}^{k},\rho )\). For if we choose \(N\) so that
 \[
-\rho ({x_{n},x_{m}}) \leq 1
+\rho (x_{n},x_{m}) \leq 1
 \]
 for all \(n,m \geq N\), then the number
 
 \[
-M = \max \{ {\rho ({x_{1},\mathbf{0}}),\ldots ,\rho ({x_{N - 1},\mathbf{0}}),\rho ({x_{N},\mathbf{0}}) + 1}\}
+M = \max \{ \rho (x_{1},\mathbf{0}),\ldots ,\rho (x_{N - 1},\mathbf{0}),\rho (x_{N},\mathbf{0}) + 1\}
 \]
-\index{Product topology!convergentsequences@convergent sequences}is an upper bound for \(\rho ({x_{n},\mathbf{0}})\). Thus the points of the sequence \((x_{n})\) all lie in the cube \({[ -M,M] }^{k}\). Since this cube is compact, the sequence \((x_{n})\) has a convergent subsequence, by \hyperref[thm:28.2]{Theorem 28.2}. Then \(({\mathbb{R}^{k},\rho })\) is complete.
+\index{Product topology!convergentsequences@convergent sequences}is an upper bound for \(\rho (x_{n},\mathbf{0})\). Thus the points of the sequence \((x_{n})\) all lie in the cube \({[ -M,M] }^{k}\). Since this cube is compact, the sequence \((x_{n})\) has a convergent subsequence, by \hyperref[thm:28.2]{Theorem 28.2}. Then \((\mathbb{R}^{k},\rho )\) is complete.
 
-To show that \(({\mathbb{R}^{k},d})\) is complete, note that a sequence is a Cauchy sequence relative to \(d\) if and only if it is a Cauchy sequence relative to \(\rho\), and a sequence converges relative to \(d\) if and only if it converges relative to \(\rho\).\end{proof}
+To show that \((\mathbb{R}^{k},d)\) is complete, note that a sequence is a Cauchy sequence relative to \(d\) if and only if it is a Cauchy sequence relative to \(\rho\), and a sequence converges relative to \(d\) if and only if it converges relative to \(\rho\).\end{proof}
 
 Now we deal with the product space \(\mathbb{R}^{\omega }\). We need a lemma about sequences in a product space.
 
@@ -94,23 +94,23 @@ Now we deal with the product space \(\mathbb{R}^{\omega }\). We need a lemma abo
 \end{theorem}
 
 \begin{proof}
-Let \(\bar{d}({a,b}) = \min \{ | {a - b}|, 1\}\) be the standard bounded metric on \(\mathbb{R}\). Let \(D\) be the metric on \(\mathbb{R}^{\omega }\) defined by
+Let \(\bar{d}(a,b) = \min \{ | {a - b}|, 1\}\) be the standard bounded metric on \(\mathbb{R}\). Let \(D\) be the metric on \(\mathbb{R}^{\omega }\) defined by
 \[
-D({\mathbf{x},\mathbf{y}}) = \sup \{ {\bar{d}({x_{i},y_{i}}) /i}\}.
+D(\mathbf{x},\mathbf{y}) = \sup \{ \bar{d}(x_{i},y_{i}) /i\}.
 \]
 
-Then \(D\) induces the product topology on \(\mathbb{R}^{\omega }\); we verify that \(\mathbb{R}^{\omega }\) is complete under \(D\). Let \(\mathbf{x}_{n}\) be a Cauchy sequence in \(({\mathbb{R}^{\omega },D})\). Because
+Then \(D\) induces the product topology on \(\mathbb{R}^{\omega }\); we verify that \(\mathbb{R}^{\omega }\) is complete under \(D\). Let \(\mathbf{x}_{n}\) be a Cauchy sequence in \((\mathbb{R}^{\omega },D)\). Because
 % round12: rhobar index moved to uniform metric definition (line 144, p295)
 \[
-\bar{d}({{\pi }_{i}( \mathbf{x}),{\pi }_{i}( \mathbf{y}) }) \leq {iD}({\mathbf{x},\mathbf{y}}),
+\bar{d}({\pi }_{i}( \mathbf{x}),{\pi }_{i}( \mathbf{y}) ) \leq {iD}(\mathbf{x},\mathbf{y}),
 \]
-we see that for fixed \(i\) the sequence \({\pi }_{i}(\mathbf{x}_{n})\) is a Cauchy sequence in \(\mathbb{R}\), so it converges, say to \(a_{i}\). Then the sequence \(\mathbf{x}_{n}\) converges to the point \(\mathbf{a} = ({a_{1},a_{2},\ldots })\) of \(\mathbb{R}^{\omega }\).
+we see that for fixed \(i\) the sequence \({\pi }_{i}(\mathbf{x}_{n})\) is a Cauchy sequence in \(\mathbb{R}\), so it converges, say to \(a_{i}\). Then the sequence \(\mathbf{x}_{n}\) converges to the point \(\mathbf{a} = (a_{1},a_{2},\ldots )\) of \(\mathbb{R}^{\omega }\).
 \end{proof}
 
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- An example of a noncomplete metric space is the space \(\mathbb{Q}\) of rational numbers in the usual metric \(d\mkern1.25mu({x,y}) = | {x - y}|\). For instance, the sequence
+ An example of a noncomplete metric space is the space \(\mathbb{Q}\) of rational numbers in the usual metric \(d(x,y) = | {x - y}|\). For instance, the sequence
 
 \[
 {1.4},{1.41},{1.414},{1.4142},{1.41421},\ldots
@@ -122,7 +122,7 @@ of finite decimals converging (in \(\mathbb{R}\) ) to \(\sqrt{2}\) is a Cauchy s
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-Another noncomplete space is the open interval \((-1,1)\) in \(\mathbb{R}\), in the metric \(d\mkern1.25mu({x,y}) = | {x - y}|\). In this space the sequence \((x_{n})\) defined by
+Another noncomplete space is the open interval \((-1,1)\) in \(\mathbb{R}\), in the metric \(d(x,y) = | {x - y}|\). In this space the sequence \((x_{n})\) defined by
 
 \[
 x_{n} = 1 - 1/n
@@ -136,10 +136,10 @@ is a Cauchy sequence that does not converge. This example shows that completenes
 We define the uniform metric in general as follows:
 
 \begin{definition}
-Let \((Y, d)\) be a metric space; let \(\bar{d}({a,b}) = \min \{ d\mkern1.25mu({a,b}),1\}\) be the standard bounded metric on \(Y\) derived from \(d\). If \(\mathbf{x} = {(x_{\alpha }) }_{\alpha \in J}\) and \(\mathbf{y} = {(\mkern0.45muy_{\alpha }) }_{\alpha \in J}\) are points of the cartesian product \(Y^{J}\), let
+Let \((Y, d)\) be a metric space; let \(\bar{d}(a,b) = \min \{ d(a,b),1\}\) be the standard bounded metric on \(Y\) derived from \(d\). If \(\mathbf{x} = {(x_{\alpha }) }_{\alpha \in J}\) and \(\mathbf{y} = {(\mkern0.45muy_{\alpha }) }_{\alpha \in J}\) are points of the cartesian product \(Y^{J}\), let
 
 \[
-\bar{\rho }({\mathbf{x},\mathbf{y}}) = \sup \{ {\bar{d}({x_{\alpha },y_{\alpha }}) \mid \alpha \in J}\}.
+\bar{\rho }(\mathbf{x},\mathbf{y}) = \sup \{ \bar{d}(x_{\alpha },y_{\alpha }) \mid \alpha \in J\}.
 \]
 \index{rj in uniform topology@$R^{J}$ in uniform topology!completeness@completeness}\index{Uniform metric!completeness@completeness}It is easy to check that \(\bar{\rho }\) is a metric; it is called the \index{rhobar@$\bar{\rho}$}\textbf{\textsl{uniform metric}} on \(Y^{J}\) corresponding to the metric \(d\) on \(Y\).
 \end{definition}
@@ -147,7 +147,7 @@ Let \((Y, d)\) be a metric space; let \(\bar{d}({a,b}) = \min \{ d\mkern1.25mu({
 Here we have used the standard ``tuple'' notation for the elements of the cartesian product \(Y^{J}\). Since the elements of \(Y^{J}\) are simply functions from \(J\) to \(Y\), we could also use functional notation for them. In this chapter, functional notation will be more convenient than tuple notation, so we shall use it throughout. In this notation, the definition of the uniform metric takes the following form: If \(f,g : J \rightarrow Y\), then
 
 \[
-\bar{\rho }(\mkern3.2mu{f,g}) = \sup \{ \bar{d}(\mkern3.2mu{f\mkern3.7mu( \alpha ),g( \alpha ) }) \mid \alpha \in J\}.
+\bar{\rho }(\mkern3.2muf,g) = \sup \{ \bar{d}(\mkern3.2muf( \alpha ),g( \alpha ) ) \mid \alpha \in J\}.
 \]
 
 \index{Completeness:!yjinuniformmetric@of $Y^{J}$ in uniform metric}\index{Completeness:!rjinuniformmetric@of $R^{J}$ in uniform metric}\begin{theorem}
@@ -156,71 +156,71 @@ If the space \(Y\) is complete in the metric \(d\), then the space \(Y^{J}\) is 
 \end{theorem}
 
 \begin{proof}
-Recall that if \((Y, d)\) is complete, so is \(({Y,\bar{d}})\), where \(\bar{d}\) is the bounded metric corresponding to \(d\). Now suppose that \(f_{1},f_{2},\ldots\) is a sequence of points of \(Y^{J}\) that is a Cauchy sequence relative to \(\bar{\rho }\). Given \(\alpha\) in \(J\), the fact that
+Recall that if \((Y, d)\) is complete, so is \((Y,\bar{d})\), where \(\bar{d}\) is the bounded metric corresponding to \(d\). Now suppose that \(f_{1},f_{2},\ldots\) is a sequence of points of \(Y^{J}\) that is a Cauchy sequence relative to \(\bar{\rho }\). Given \(\alpha\) in \(J\), the fact that
 \[
-\bar{d}(\mkern3.2mu{f_{n}( \alpha ),f_{m}( \alpha ) }) \leq \bar{\rho }(\mkern3.2mu{f_{n},f_{m}})
+\bar{d}(\mkern3.2muf_{n}( \alpha ),f_{m}( \alpha ) ) \leq \bar{\rho }(\mkern3.2muf_{n},f_{m})
 \]
-for all \(n,m\) means that the sequence \(f_{1}( \alpha ),f_{2}( \alpha ),\ldots\) is a Cauchy sequence in \(({Y,\bar{d}})\). Hence this sequence converges, say to a point \(y_{\alpha }\). Let \(f : J \rightarrow Y\) be the function defined by \(f\mkern3.7mu( \alpha ) = y_{\alpha }\). We assert that the sequence \((\mkern3.2muf_{n})\) converges to \(f\) in the metric \(\bar{\rho }\).
+for all \(n,m\) means that the sequence \(f_{1}( \alpha ),f_{2}( \alpha ),\ldots\) is a Cauchy sequence in \((Y,\bar{d})\). Hence this sequence converges, say to a point \(y_{\alpha }\). Let \(f : J \rightarrow Y\) be the function defined by \(f( \alpha ) = y_{\alpha }\). We assert that the sequence \((\mkern3.2muf_{n})\) converges to \(f\) in the metric \(\bar{\rho }\).
 
-Given \(\epsilon > 0\), first choose \(N\) large enough that \(\bar{\rho }(\mkern3.2mu{f_{n},f_{m}}) < \epsilon /2\) whenever \(n,m \geq\) \(N\). Then, in particular,
+Given \(\epsilon > 0\), first choose \(N\) large enough that \(\bar{\rho }(\mkern3.2muf_{n},f_{m}) < \epsilon /2\) whenever \(n,m \geq\) \(N\). Then, in particular,
 
 \[
-\bar{d}(\mkern3.2mu{f_{n}( \alpha ),f_{m}( \alpha ) }) < \epsilon /2
+\bar{d}(\mkern3.2muf_{n}( \alpha ),f_{m}( \alpha ) ) < \epsilon /2
 \]
 for \(n,m \geq N\) and \(\alpha \in J\). Letting \(n\) and \(\alpha\) be fixed, and letting \(m\) become arbitrarily large, we see that
 
 \[
-\bar{d}(\mkern3.2mu{f_{n}( \alpha ),f\mkern3.7mu( \alpha ) }) \leq \epsilon /2.
+\bar{d}(\mkern3.2muf_{n}( \alpha ),f( \alpha ) ) \leq \epsilon /2.
 \]
 This inequality holds for all \(\alpha\) in \(J\), provided merely that \(n \geq N\). Therefore,
 
 \[
-\bar{\rho }(\mkern3.2mu{f_{n},f}) \leq \epsilon /2 < \epsilon
+\bar{\rho }(\mkern3.2muf_{n},f) \leq \epsilon /2 < \epsilon
 \]
 for \(n \geq N\), as desired.
 \end{proof}
 
-\index{Bounded function}Now let us specialize somewhat, and consider the set \(Y^{X}\) where \(X\) is a \textit{topological space} rather than merely a set. Of course, this has no effect on what has gone before; the topology of \(X\) is irrelevant when considering the set of \textit{all} functions \(f : X \rightarrow Y\). But suppose that we consider the subset \(\mathcal{C}(\mkern0.65mu{X,Y})\) of \(Y^{X}\) consisting of all \textit{continuous} functions \(f : X \rightarrow Y\). It turns out that if \(Y\) is complete, this subset is also complete in the uniform metric. The same holds for the set \(\mathcal{B}(\mkern0.65mu{X,Y})\) of all bounded functions \(f : X \rightarrow Y\). (A function \(f\) is said to be \textbf{\textsl{bounded}} if its image \(f\mkern3.7mu(\mkern0.65muX)\) is a bounded subset of the metric space \((Y, d)\).)
+\index{Bounded function}Now let us specialize somewhat, and consider the set \(Y^{X}\) where \(X\) is a \textit{topological space} rather than merely a set. Of course, this has no effect on what has gone before; the topology of \(X\) is irrelevant when considering the set of \textit{all} functions \(f : X \rightarrow Y\). But suppose that we consider the subset \(\mathcal{C}(\mkern0.65muX,Y)\) of \(Y^{X}\) consisting of all \textit{continuous} functions \(f : X \rightarrow Y\). It turns out that if \(Y\) is complete, this subset is also complete in the uniform metric. The same holds for the set \(\mathcal{B}(\mkern0.65muX,Y)\) of all bounded functions \(f : X \rightarrow Y\). (A function \(f\) is said to be \textbf{\textsl{bounded}} if its image \(f(\mkern0.65muX)\) is a bounded subset of the metric space \((Y, d)\).)
 \begin{theorem}
 \label{thm:\thetheorem}
-\index{Completeness:!cxyinuniformmetric@of C(X, Y) in uniform metric}\index{Completeness:!bxyinuniformmetric@of B(X, Y) in uniform metric}Let \(X\) be a topological space and let \((Y, d)\) be a metric space. The set \(\mathcal{C}(\mkern0.65mu{X,Y})\) of continuous functions is closed in \(Y^{X}\) under the uniform metric. So is the set \(\mathcal{B}(\mkern0.65mu{X,Y})\) of bounded functions. Therefore, if \(Y\) is complete, these spaces are complete in the uniform metric.
+\index{Completeness:!cxyinuniformmetric@of C(X, Y) in uniform metric}\index{Completeness:!bxyinuniformmetric@of B(X, Y) in uniform metric}Let \(X\) be a topological space and let \((Y, d)\) be a metric space. The set \(\mathcal{C}(\mkern0.65muX,Y)\) of continuous functions is closed in \(Y^{X}\) under the uniform metric. So is the set \(\mathcal{B}(\mkern0.65muX,Y)\) of bounded functions. Therefore, if \(Y\) is complete, these spaces are complete in the uniform metric.
 \end{theorem}
 
 \begin{proof}
 The first part of this theorem is just the uniform limit theorem (\hyperref[thm:21.6]{Theorem 21.6}) in a new guise. First, we show that if a sequence of elements \(f_{n}\) of \(Y^{X}\) converges to the element \(f\) of \(Y^{X}\) relative to the metric \(\bar{\rho }\) on \(Y^{X}\), then it converges to \(f\) uniformly in the sense defined in \S21, relative to the metric \(\bar{d}\) on \(Y\). Given \(\epsilon > 0\), choose an integer \(N\) such that
 \[
-\bar{\rho }(\mkern3.2mu{f,f_{n}}) < \epsilon
+\bar{\rho }(\mkern3.2muf,f_{n}) < \epsilon
 \]
 for all \(n > N\). Then for all \(x \in X\) and all \(n \geq N\),
 
 \[
-\bar{d}(\mkern3.2mu{f_{n}(x),f\mkern3.7mu(x) }) \leq \bar{\rho }(\mkern3.2mu{f_{n},f}) < \epsilon .
+\bar{d}(\mkern3.2muf_{n}(x),f(x) ) \leq \bar{\rho }(\mkern3.2muf_{n},f) < \epsilon .
 \]
 Thus \((\mkern3.2muf_{n})\) converges uniformly to \(f\).
 
-Now we show that \(\mathcal{C}(\mkern0.65mu{X,Y})\) is closed in \(Y^{X}\) relative to the metric \(\bar{\rho }\). Let \(f\) be an element of \(Y^{X}\) that is a limit point of \(\mathcal{C}(\mkern0.65mu{X,Y})\). Then there is a sequence \((\mkern3.2muf_{n})\) of elements of \(\mathcal{C}(\mkern0.65mu{X,Y})\) converging to \(f\) in the metric \(\bar{\rho }\). By the uniform limit theorem, \(f\) is continuous, so that \(f \in \mathcal{C}(\mkern0.65mu{X,Y})\).
+Now we show that \(\mathcal{C}(\mkern0.65muX,Y)\) is closed in \(Y^{X}\) relative to the metric \(\bar{\rho }\). Let \(f\) be an element of \(Y^{X}\) that is a limit point of \(\mathcal{C}(\mkern0.65muX,Y)\). Then there is a sequence \((\mkern3.2muf_{n})\) of elements of \(\mathcal{C}(\mkern0.65muX,Y)\) converging to \(f\) in the metric \(\bar{\rho }\). By the uniform limit theorem, \(f\) is continuous, so that \(f \in \mathcal{C}(\mkern0.65muX,Y)\).
 
-Finally, we show that \(\mathcal{B}(\mkern0.65mu{X,Y})\) is closed in \(Y^{X}\). If \(f\) is a limit point of \(\mathcal{B}(\mkern0.65mu{X,Y})\), there is a sequence of elements \(f_{n}\) of \(\mathcal{B}(\mkern0.65mu{X,Y})\) converging to \(f\). Choose \(N\) so large that \(\bar{\rho }(\mkern3.2mu{f_{N},f}) < 1/2\). Then for \(x \in X\), we have \(\bar{d}(\mkern3.2mu{f_{N}(x),f\mkern3.7mu(x) }) < 1/2\), which implies that \(d\mkern1.25mu(\mkern3.2mu{f_{N}(x),f\mkern3.7mu(x) }) < 1/2\). It follows that if \(M\) is the diameter of the set \(f_{N}(\mkern0.65muX)\), then \(f\mkern3.7mu(\mkern0.65muX)\) has diameter at most \(M + 1\). Hence \(f \in \mathcal{B}(\mkern0.65mu{X,Y})\).
+Finally, we show that \(\mathcal{B}(\mkern0.65muX,Y)\) is closed in \(Y^{X}\). If \(f\) is a limit point of \(\mathcal{B}(\mkern0.65muX,Y)\), there is a sequence of elements \(f_{n}\) of \(\mathcal{B}(\mkern0.65muX,Y)\) converging to \(f\). Choose \(N\) so large that \(\bar{\rho }(\mkern3.2muf_{N},f) < 1/2\). Then for \(x \in X\), we have \(\bar{d}(\mkern3.2muf_{N}(x),f(x) ) < 1/2\), which implies that \(d(\mkern3.2muf_{N}(x),f(x) ) < 1/2\). It follows that if \(M\) is the diameter of the set \(f_{N}(\mkern0.65muX)\), then \(f(\mkern0.65muX)\) has diameter at most \(M + 1\). Hence \(f \in \mathcal{B}(\mkern0.65muX,Y)\).
 
-We conclude that \(\mathcal{C}(\mkern0.65mu{X,Y})\) and \(\mathcal{B}(\mkern0.65mu{X,Y})\) are complete in the metric \(\bar{\rho }\) if \(Y\) is complete in \(d\).
+We conclude that \(\mathcal{C}(\mkern0.65muX,Y)\) and \(\mathcal{B}(\mkern0.65muX,Y)\) are complete in the metric \(\bar{\rho }\) if \(Y\) is complete in \(d\).
 \end{proof}
 \begin{definition}
-If \((Y, d)\) is a metric space, one can define another metric on the set \(\mathcal{B}(\mkern0.65mu{X,Y})\) of bounded functions from \(X\) to \(Y\) by the equation
+If \((Y, d)\) is a metric space, one can define another metric on the set \(\mathcal{B}(\mkern0.65muX,Y)\) of bounded functions from \(X\) to \(Y\) by the equation
 
 \[
-\rho (\mkern3.2mu{f,g}) = \sup \{ d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),g(x) }) \mid x \in X\}.
+\rho (\mkern3.2muf,g) = \sup \{ d(\mkern3.2muf(x),g(x) ) \mid x \in X\}.
 \]
-It is easy to see that \(\rho\) is well-defined, for the set \(f\mkern3.7mu(\mkern0.65muX) \cup g(\mkern0.65muX)\) is bounded if both \(f\mkern3.7mu(\mkern0.65muX)\) and \(g(\mkern0.65muX)\) are. The metric \(\rho\) is called the \textbf{\textsl{sup metric}}.
+It is easy to see that \(\rho\) is well-defined, for the set \(f(\mkern0.65muX) \cup g(\mkern0.65muX)\) is bounded if both \(f(\mkern0.65muX)\) and \(g(\mkern0.65muX)\) are. The metric \(\rho\) is called the \textbf{\textsl{sup metric}}.
 \end{definition}
 
-There is a simple relation between the sup metric and the uniform metric. Indeed, if \(f,g \in \mathcal{B}(\mkern0.65mu{X,Y})\), then
+There is a simple relation between the sup metric and the uniform metric. Indeed, if \(f,g \in \mathcal{B}(\mkern0.65muX,Y)\), then
 
 \[
-\bar{\rho }(\mkern3.2mu{f,g}) = \min \{ \rho (\mkern3.2mu{f,g}),1\}.
+\bar{\rho }(\mkern3.2muf,g) = \min \{ \rho (\mkern3.2muf,g),1\}.
 \]
-\index{rho@$\rho$}\index{Completeness:!cxyinsupmetric@of C(X, Y) in sup metric}\index{Uniform metric!vssupmetric@vs. sup metric}For if \(\rho (\mkern3.2mu{f,g}) > 1\), then \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x_{0}),g(x_{0}) }) > 1\) for at least one \(x_{0} \in X\), so that \(\bar{d}(\mkern3.2mu{f\mkern3.7mu(x_{0}),g(x_{0}) }) = 1\) and \(\bar{\rho }(\mkern3.2mu{f,g}) = 1\) by definition. On the other hand, if \(\rho (\mkern3.2mu{f,g}) \leq 1\), then \(\bar{d}(\mkern3.2mu{f\mkern3.7mu(x),g(x) }) = d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),g(x) }) \leq 1\) for all \(x\), so that \(\bar{\rho }(\mkern3.2mu{f,g}) = \rho (\mkern3.2mu{f,g})\). Thus on \(\mathcal{B}(\mkern0.65mu{X,Y})\), the metric \(\bar{\rho }\) is just the standard bounded metric derived from the metric \(\rho\). That is the reason we introduced the notation \(\bar{\rho }\) for the uniform metric, back in \S20!
+\index{rho@$\rho$}\index{Completeness:!cxyinsupmetric@of C(X, Y) in sup metric}\index{Uniform metric!vssupmetric@vs. sup metric}For if \(\rho (\mkern3.2muf,g) > 1\), then \(d(\mkern3.2muf(x_{0}),g(x_{0}) ) > 1\) for at least one \(x_{0} \in X\), so that \(\bar{d}(\mkern3.2muf(x_{0}),g(x_{0}) ) = 1\) and \(\bar{\rho }(\mkern3.2muf,g) = 1\) by definition. On the other hand, if \(\rho (\mkern3.2muf,g) \leq 1\), then \(\bar{d}(\mkern3.2muf(x),g(x) ) = d(\mkern3.2muf(x),g(x) ) \leq 1\) for all \(x\), so that \(\bar{\rho }(\mkern3.2muf,g) = \rho (\mkern3.2muf,g)\). Thus on \(\mathcal{B}(\mkern0.65muX,Y)\), the metric \(\bar{\rho }\) is just the standard bounded metric derived from the metric \(\rho\). That is the reason we introduced the notation \(\bar{\rho }\) for the uniform metric, back in \S20!
 
-\index{Sup metric!vsuniformmetric@vs. uniform metric}\index{Sup metric}If \(X\) is a compact space, then every continuous function \(f : X \rightarrow Y\) is bounded; hence the sup metric is defined on \(\mathcal{C}(\mkern0.65mu{X,Y})\). If \(Y\) is complete under \(d\), then \(\mathcal{C}(\mkern0.65mu{X,Y})\) is complete under the corresponding uniform metric \(\bar{\rho }\), so it is also complete under the sup metric \(\rho\). We often use the sup metric rather than the uniform metric in this situation.
+\index{Sup metric!vsuniformmetric@vs. uniform metric}\index{Sup metric}If \(X\) is a compact space, then every continuous function \(f : X \rightarrow Y\) is bounded; hence the sup metric is defined on \(\mathcal{C}(\mkern0.65muX,Y)\). If \(Y\) is complete under \(d\), then \(\mathcal{C}(\mkern0.65muX,Y)\) is complete under the corresponding uniform metric \(\bar{\rho }\), so it is also complete under the sup metric \(\rho\). We often use the sup metric rather than the uniform metric in this situation.
 
 We now prove a classical theorem, to the effect that every metric space can be imbedded isometrically in a complete metric space. (A different proof, somewhat more direct, is outlined in Exercise 9.) Although we shall not need this theorem, it is useful in other parts of mathematics.
 
@@ -230,55 +230,55 @@ Let \((\mkern0.65muX, d)\) be a metric space. There is an isometric imbedding of
 \end{theoremstar}
 
 \begin{proof}
-Let \(\mathcal{B}(\mkern0.65mu{X,\mathbb{R}})\) be the set of all bounded functions mapping \(X\) into \(\mathbb{R}\). Let \(x_{0}\) be a fixed point of \(X\). Given \(a \in X\), define \({\phi }_{a} : X \rightarrow \mathbb{R}\) by the equation
+Let \(\mathcal{B}(\mkern0.65muX,\mathbb{R})\) be the set of all bounded functions mapping \(X\) into \(\mathbb{R}\). Let \(x_{0}\) be a fixed point of \(X\). Given \(a \in X\), define \({\phi }_{a} : X \rightarrow \mathbb{R}\) by the equation
 \[
-{\phi }_{a}(x) = d\mkern1.25mu({x,a}) - d\mkern1.25mu({x,x_{0}}).
+{\phi }_{a}(x) = d(x,a) - d(x,x_{0}).
 \]
 We assert that \({\phi }_{a}\) is bounded. For it follows, from the inequalities
 
 \[
-d\mkern1.25mu({x,a}) \leq d\mkern1.25mu({x,b}) + d\mkern1.25mu({a,b}),
+d(x,a) \leq d(x,b) + d(a,b),
 \]
 
 \[
-d\mkern1.25mu({x,b}) \leq d\mkern1.25mu({x,a}) + d\mkern1.25mu({a,b}),
+d(x,b) \leq d(x,a) + d(a,b),
 \]
 that
 
 \[
-| {d\mkern1.25mu({x,a}) - d\mkern1.25mu({x,b}) }| \leq d\mkern1.25mu({a,b}).
+| {d(x,a) - d(x,b) }| \leq d(a,b).
 \]
-Setting \(b = x_{0}\), we conclude that \(| {{\phi }_{a}(x) }| \leq d\mkern1.25mu({a,x_{0}})\) for all \(x\).
+Setting \(b = x_{0}\), we conclude that \(| {{\phi }_{a}(x) }| \leq d(a,x_{0})\) for all \(x\).
 
-Define \(\Phi : X \rightarrow \mathcal{B}(\mkern0.65mu{X,\mathbb{R}})\) by setting
+Define \(\Phi : X \rightarrow \mathcal{B}(\mkern0.65muX,\mathbb{R})\) by setting
 
 \[
 \Phi ( a) = {\phi }_{a}.
 \]
-We show that \(\Phi\) is an isometric imbedding of \((\mkern0.65muX, d)\) into the complete metric space \(({\mathcal{B}(\mkern0.65mu{X,\mathbb{R}}),\rho })\). That is, we show that for every pair of points \(a,b \in X\),
+We show that \(\Phi\) is an isometric imbedding of \((\mkern0.65muX, d)\) into the complete metric space \((\mathcal{B}(\mkern0.65muX,\mathbb{R}),\rho )\). That is, we show that for every pair of points \(a,b \in X\),
 
 \[
-\rho ({{\phi }_{a},{\phi }_{b}}) = d\mkern1.25mu({a,b}).
+\rho ({\phi }_{a},{\phi }_{b}) = d(a,b).
 \]
 
 By definition,
 
 \[
-\rho ({{\phi }_{a},{\phi }_{b}}) = \sup \{ {| {{\phi }_{a}(x) - {\phi }_{b}(x) }| ;x \in X}\}
+\rho ({\phi }_{a},{\phi }_{b}) = \sup \{ | {{\phi }_{a}(x) - {\phi }_{b}(x) }| ;x \in X\}
 \]
 
 \[
-= \sup \{ | {d\mkern1.25mu({x,a}) - d\mkern1.25mu({x,b}) }| ;x \in X\}.
+= \sup \{ | {d(x,a) - d(x,b) }| ;x \in X\}.
 \]
 We conclude that
 
 \[
-\rho ({{\phi }_{a},{\phi }_{b}}) \leq d\mkern1.25mu({a,b}).
+\rho ({\phi }_{a},{\phi }_{b}) \leq d(a,b).
 \]
 On the other hand, this inequality cannot be strict, for when \(x = a\),
 
 \[
-| {d\mkern1.25mu({x,a}) - d\mkern1.25mu({x,b}) }| = d\mkern1.25mu({a,b}).
+| {d(x,a) - d(x,b) }| = d(a,b).
 \]
 \end{proof}
 \begin{definition}
@@ -292,42 +292,42 @@ The completion of \(X\) is uniquely determined up to an isometry. See Exercise 1
 \item Let \(X\) be a metric space.
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Suppose that for some \(\epsilon > 0\), every \(\epsilon\)-ball in \(X\) has compact closure. Show that \(X\) is complete.
- \item Suppose that for each \(x \in X\) there is an \(\epsilon > 0\) such that the ball \(B({x,\epsilon })\) has compact closure. Show by means of an example that \(X\) need not be complete.
+ \item Suppose that for each \(x \in X\) there is an \(\epsilon > 0\) such that the ball \(B(x,\epsilon )\) has compact closure. Show by means of an example that \(X\) need not be complete.
  \end{enumerate}
-\item Let \((\mkern0.65mu{X,d_{X}})\) and \(({Y,d_{Y}})\) be metric spaces; let \(Y\) be complete. Let \(A \subset X\). Show that if \(f : A \rightarrow Y\) is uniformly continuous, then \(f\) can be uniquely extended to a continuous function \(g : \bar{A} \rightarrow Y\), and \(g\) is uniformly continuous.
-\item\index{Metrically equivalent} Two metrics \(d\) and \(d^{\prime }\) on a set \(X\) are said to be \textbf{\textsl{metrically equivalent}} if the identity map \(i : (\mkern0.65mu{X,d}) \rightarrow (\mkern0.65mu{X,d^{\prime }})\) and its inverse are both uniformly continuous.
+\item Let \((\mkern0.65muX,d_{X})\) and \((Y,d_{Y})\) be metric spaces; let \(Y\) be complete. Let \(A \subset X\). Show that if \(f : A \rightarrow Y\) is uniformly continuous, then \(f\) can be uniquely extended to a continuous function \(g : \bar{A} \rightarrow Y\), and \(g\) is uniformly continuous.
+\item\index{Metrically equivalent} Two metrics \(d\) and \(d^{\prime }\) on a set \(X\) are said to be \textbf{\textsl{metrically equivalent}} if the identity map \(i : (\mkern0.65muX,d) \rightarrow (\mkern0.65muX,d^{\prime })\) and its inverse are both uniformly continuous.
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that \(d\) is metrically equivalent to the standard bounded metric \(\bar{d}\) derived from \(d\).
  \item Show that if \(d\) and \(d^{\prime }\) are metrically equivalent, then \(X\) is complete under \(d\) if and only if it is complete under \(d^{\prime }\).
  \end{enumerate}
 \item\index{Topological completeness} Show that the metric space \((\mkern0.65muX, d)\) is complete if and only if for every nested sequence \(A_{1} \supset {A}_{2} \supset \cdots\) of nonempty closed sets of \(X\) such that \(\operatorname{diam}A_{n} \rightarrow 0\), the intersection of the sets \(A_{n}\) is nonempty.
-\item\index{Fixed point theorem:!contraction@for a contraction}\index{Contraction} If \((\mkern0.65muX, d)\) is a metric space, recall that a map \(f : X \rightarrow X\) is called a \textit{contraction} if there is a number \(\alpha < 1\) such that \[ d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu( y) }) \leq {\alpha d}({x,y}) \] for all \(x,y \in X\). Show that if \(f\) is a contraction of a complete metric space, then there is a unique point \(x \in X\) such that \(f\mkern3.7mu(x) = x\). Compare Exercise 7 of \S28.
+\item\index{Fixed point theorem:!contraction@for a contraction}\index{Contraction} If \((\mkern0.65muX, d)\) is a metric space, recall that a map \(f : X \rightarrow X\) is called a \textit{contraction} if there is a number \(\alpha < 1\) such that \[ d(\mkern3.2muf(x),f( y) ) \leq {\alpha d}(x,y) \] for all \(x,y \in X\). Show that if \(f\) is a contraction of a complete metric space, then there is a unique point \(x \in X\) such that \(f(x) = x\). Compare Exercise 7 of \S28.
 \item A space \(X\) is said to be \textbf{\textsl{topologically complete}} if there exists a metric for the topology of \(X\) relative to which \(X\) is complete.
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that a closed subspace of a topologically complete space is topologically complete.
  \item Show that a countable product of topologically complete spaces is topologically complete (in the product topology).
- \item Show that an open subspace of a topologically complete space is topologically complete. [\textit{Hint}: If \(U \subset X\) and \(X\) is complete under the metric \(d\), define \(\phi : U \rightarrow \mathbb{R}\) by the equation \[ \phi (x) = 1/d\mkern1.25mu({x,X - U}). \] Imbed \(U\) in \(X \times \mathbb{R}\) by setting \(f\mkern3.7mu(x) = x \times \phi (x)\).]
- \item Show that if \(A\) is a \(G_{\delta }\) set in a topologically complete space, then \(A\) is topologically complete. [\textit{Hint}: Let \(A\) be the intersection of the open sets \(U_{n}\), for \(n \in {\mathbb{Z}}_{ + }\). Consider the diagonal imbedding \(f\mkern3.7mu( a) = ({a,a,\ldots })\) of \(A\) into \(\prod {U}_{n}\).] Conclude that the irrationals are topologically complete.
+ \item Show that an open subspace of a topologically complete space is topologically complete. [\textit{Hint}: If \(U \subset X\) and \(X\) is complete under the metric \(d\), define \(\phi : U \rightarrow \mathbb{R}\) by the equation \[ \phi (x) = 1/d(x,X - U). \] Imbed \(U\) in \(X \times \mathbb{R}\) by setting \(f(x) = x \times \phi (x)\).]
+ \item Show that if \(A\) is a \(G_{\delta }\) set in a topologically complete space, then \(A\) is topologically complete. [\textit{Hint}: Let \(A\) be the intersection of the open sets \(U_{n}\), for \(n \in {\mathbb{Z}}_{ + }\). Consider the diagonal imbedding \(f( a) = (a,a,\ldots )\) of \(A\) into \(\prod {U}_{n}\).] Conclude that the irrationals are topologically complete.
  \end{enumerate}
-\item\index{Completeness:!lzz2@of $\ell^{2}$} Show that the set of all sequences \(({x_{1},x_{2},\ldots })\) such that \(\sum {x}_i^{2}\) converges is complete in the \({\ell }^{2}\)-metric. (See Exercise 8 of \S20.)
-\item\index{Evaluation map} If \(X\) and \(Y\) are spaces, define \[ e : X \times \mathcal{C}(\mkern0.65mu{X,Y}) \rightarrow Y \] by the equation \(e({x,f}) = f\mkern3.7mu(x)\); the map \(e\) is called the \textbf{\textit{evaluation map}}. Show that if \(d\) is a metric for \(Y\) and \(\mathcal{C}(\mkern0.65mu{X,Y})\) has the corresponding uniform topology, then \(e\) is continuous. We shall generalize this result in \S46.
-\item Let \((\mkern0.65muX, d)\) be a metric space. Show that there is an isometric imbedding \(h\) of \(X\) into a complete metric space \((Y, D)\), as follows: Let \(\ptilde{X}\) denote the set of all Cauchy sequences \[ \mathbf{x} = ({x_{1},x_{2},\ldots }) \] of points of \(X\). Define \(\mathbf{x} \sim \mathbf{y}\) if \[ d\mkern1.25mu({x_{n},y_{n}}) \munkreslongarrow 0. \] Let \([ \mathbf{x}]\) denote the equivalence class of \(\mathbf{x}\); and let \(Y\) denote the set of these equivalence classes. Define a metric \(D\) on \(Y\) by the equation \[ D({[ \mathbf{x}] ,[ \mathbf{y}] }) = \lim_{{n \rightarrow \infty }}d\mkern1.25mu({x_{n},y_{n}}). \]
+\item\index{Completeness:!lzz2@of $\ell^{2}$} Show that the set of all sequences \((x_{1},x_{2},\ldots )\) such that \(\sum {x}_{i}^{2}\) converges is complete in the \({\ell }^{2}\)-metric. (See Exercise 8 of \S20.)
+\item\index{Evaluation map} If \(X\) and \(Y\) are spaces, define \[ e : X \times \mathcal{C}(\mkern0.65muX,Y) \rightarrow Y \] by the equation \(e(x,f) = f(x)\); the map \(e\) is called the \textbf{\textit{evaluation map}}. Show that if \(d\) is a metric for \(Y\) and \(\mathcal{C}(\mkern0.65muX,Y)\) has the corresponding uniform topology, then \(e\) is continuous. We shall generalize this result in \S46.
+\item Let \((\mkern0.65muX, d)\) be a metric space. Show that there is an isometric imbedding \(h\) of \(X\) into a complete metric space \((Y, D)\), as follows: Let \(\ptilde{X}\) denote the set of all Cauchy sequences \[ \mathbf{x} = (x_{1},x_{2},\ldots ) \] of points of \(X\). Define \(\mathbf{x} \sim \mathbf{y}\) if \[ d(x_{n},y_{n}) \munkreslongarrow 0. \] Let \([ \mathbf{x}]\) denote the equivalence class of \(\mathbf{x}\); and let \(Y\) denote the set of these equivalence classes. Define a metric \(D\) on \(Y\) by the equation \[ D([ \mathbf{x}] ,[ \mathbf{y}] ) = \lim_{{n \rightarrow \infty }}d(x_{n},y_{n}). \]
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that \(\sim\) is an equivalence relation, and show that \(D\) is a well-defined metric.
- \item\index{Isometric imbedding!completemetricspace@in complete metric space} Define \(h : X \rightarrow Y\) by letting \(h(x)\) be the equivalence class of the constant sequence \(({x,x,\ldots })\): \[ h(x) = [ ({x,x,\ldots }) ] . \] Show that \(h\) is an isometric imbedding.
- \item Show that \(h(\mkern0.65muX)\) is dense in \(Y\); indeed, given \(\mathbf{x} = ({x_{1},x_{2},\ldots }) \in \ptilde{X}\), show the sequence \(h(x_{n})\) of points of \(Y\) converges to the point \([ \mathbf{x}]\) of \(Y\).
- \item Show that if \(A\) is a dense subset of a metric space \(({Z,\rho })\), and if every Cauchy sequence in \(A\) converges in \(Z\), then \(Z\) is complete.
+ \item\index{Isometric imbedding!completemetricspace@in complete metric space} Define \(h : X \rightarrow Y\) by letting \(h(x)\) be the equivalence class of the constant sequence \((x,x,\ldots )\): \[ h(x) = [ (x,x,\ldots ) ] . \] Show that \(h\) is an isometric imbedding.
+ \item Show that \(h(\mkern0.65muX)\) is dense in \(Y\); indeed, given \(\mathbf{x} = (x_{1},x_{2},\ldots ) \in \ptilde{X}\), show the sequence \(h(x_{n})\) of points of \(Y\) converges to the point \([ \mathbf{x}]\) of \(Y\).
+ \item Show that if \(A\) is a dense subset of a metric space \((Z,\rho )\), and if every Cauchy sequence in \(A\) converges in \(Z\), then \(Z\) is complete.
  \item Show that \((Y, D)\) is complete.
  \end{enumerate}
-\item\index{Completion!uniqueness@uniqueness} {\ThmHead Theorem (Uniqueness of the completion).}\ {\ThmBody Let \(h : X \rightarrow Y\) and \(h^{\prime } : X \rightarrow {Y}^{\prime }\) be isometric imbeddings of the metric space \((\mkern0.65muX, d)\) in the complete metric spaces \((Y, D)\) and \(({Y^{\prime },D^{\prime }})\), respectively. Then there is an isometry of \(({\overline{h(\mkern0.65muX)},D})\) with \(({\overline{h^{\prime }(\mkern0.65muX) },D^{\prime }})\) that equals \(h^{\prime }h\mkern1.5mu^{-1}\) on the subspace \(h(\mkern0.65muX)\).}
+\item\index{Completion!uniqueness@uniqueness} {\ThmHead Theorem (Uniqueness of the completion).}\ {\ThmBody Let \(h : X \rightarrow Y\) and \(h^{\prime } : X \rightarrow Y^{\prime }\) be isometric imbeddings of the metric space \((\mkern0.65muX, d)\) in the complete metric spaces \((Y, D)\) and \((Y^{\prime },D^{\prime })\), respectively. Then there is an isometry of \((\overline{h(\mkern0.65muX)},D)\) with \((\overline{h^{\prime }(\mkern0.65muX) },D^{\prime })\) that equals \(h^{\prime }h^{-1}\) on the subspace \(h(\mkern0.65muX)\).}
 \end{enumerate}
 \booksection*{44}{A Space-Filling Curve}
 
-As an application of the completeness of the metric space \(\mathcal{C}(\mkern0.65mu{X,Y})\) in the uniform metric when \(Y\) is complete, we shall construct the famous ``Peano space-filling curve.''
+As an application of the completeness of the metric space \(\mathcal{C}(\mkern0.65muX,Y)\) in the uniform metric when \(Y\) is complete, we shall construct the famous ``Peano space-filling curve.''
 
 \index{Peano curve}\begin{theorem}
 \label{thm:\thetheorem}
-Let \(I = [ {0,1}]\). There exists a continuous map \(f : I \rightarrow {I}^{2}\) whose image fills up the entire square \(I^{2}\).
+Let \(I = [ 0,1]\). There exists a continuous map \(f : I \rightarrow I^{2}\) whose image fills up the entire square \(I^{2}\).
 \end{theorem}
 
 The existence of this path violates one's naive geometric intuition in much the same way as does the existence of the continuous nowhere-differentiable function (which we shall come to later).
@@ -335,59 +335,59 @@ The existence of this path violates one's naive geometric intuition in much the 
 \begin{proof}
 \textit{Step 1.} We shall construct the map \(f\) as the limit of a sequence of continuous functions \(f_{n}\). First we describe a particular operation on paths, which will be used to generate the sequence \(f_{n}\).
 
-Begin with an arbitrary closed interval \([ {a,b}]\) in the real line and an arbitrary square in the plane with sides parallel to the coordinate axes, and consider the triangular path \(g\) pictured in \hyperref[fig:44.1]{Figure 44.1}. It is a continuous map of \([ {a,b}]\) into the square. The operation we wish to describe replaces the path \(g\) by the path \(g^{\prime }\) pictured in \hyperref[fig:44.2]{Figure 44.2}. It is made up of four triangular paths, each half the size of \(g\). Note that \(g\) and \(g^{\prime }\) have the same initial point and the same final point. You can write the equations for \(g\) and \(g^{\prime }\) if you like.
+Begin with an arbitrary closed interval \([ a,b]\) in the real line and an arbitrary square in the plane with sides parallel to the coordinate axes, and consider the triangular path \(g\) pictured in \hyperref[fig:44.1]{Figure 44.1}. It is a continuous map of \([ a,b]\) into the square. The operation we wish to describe replaces the path \(g\) by the path \(g^{\prime }\) pictured in \hyperref[fig:44.2]{Figure 44.2}. It is made up of four triangular paths, each half the size of \(g\). Note that \(g\) and \(g^{\prime }\) have the same initial point and the same final point. You can write the equations for \(g\) and \(g^{\prime }\) if you like.
 
 \munkresfig[0.6]{44.1}[Figure 44.1]
 \munkresfig[0.6]{44.2}[Figure 44.2]
 This same operation can also be applied to any triangular path connecting two adjacent corners of the square. For instance, when applied to the path \(h\) pictured in \hyperref[fig:44.3]{Figure 44.3}, it gives the path \(h^{\prime }\).
 
-\textit{Step 2.} Now we define a sequence of functions \(f_{n} : I \rightarrow {I}^{2}\). The first function, which we label \(f_{0}\) for convenience, is the triangular path pictured in \hyperref[fig:44.1]{Figure 44.1}, letting \(a = 0\) and \(b = 1\). The next function \(f_{1}\) is the function obtained by applying the operation described in Step 1 to the function \(f_{0}\); it is pictured in \hyperref[fig:44.2]{Figure 44.2}. The next function \(f_{2}\) is the function obtained by applying this same operation to each of the four
+\textit{Step 2.} Now we define a sequence of functions \(f_{n} : I \rightarrow I^{2}\). The first function, which we label \(f_{0}\) for convenience, is the triangular path pictured in \hyperref[fig:44.1]{Figure 44.1}, letting \(a = 0\) and \(b = 1\). The next function \(f_{1}\) is the function obtained by applying the operation described in Step 1 to the function \(f_{0}\); it is pictured in \hyperref[fig:44.2]{Figure 44.2}. The next function \(f_{2}\) is the function obtained by applying this same operation to each of the four
 
 \munkresfig[1.0]{44.3}[Figure 44.3]
 triangular paths that make up \(f_{1}\). It is pictured in \hyperref[fig:44.4]{Figure 44.4}. The next function \(f_{3}\) is obtained by applying the operation to each of the 16 triangular paths that make up \(f_{2}\); it is pictured in \hyperref[fig:44.5]{Figure 44.5}. And so on. At the general step, \(f_{n}\) is a path made up of \(4^{n}\) triangular paths of the type considered in Step 1, each lying in a square of edge length \(1/2^{n}\). The function \(f_{n + 1}\) is obtained by applying the operation of Step 1 to these triangular paths, replacing each one by four smaller triangular paths.
 
 \munkresfig[1.0]{44.4}[Figure 44.4]
 \munkresfig[1.0]{44.5}[Figure 44.5]
-\textit{Step 3.} For purposes of this proof, let \(d\mkern1.25mu({\mathbf{x},\mathbf{y}})\) denote the square metric on \(\mathbb{R}^{2}\),
+\textit{Step 3.} For purposes of this proof, let \(d(\mathbf{x},\mathbf{y})\) denote the square metric on \(\mathbb{R}^{2}\),
 
 \[
-d\mkern1.25mu({\mathbf{x},\mathbf{y}}) = \max \{ {| {x_{1} - y_{1}}| ,| {x_{2} - y_{2}}| }\}.
+d(\mathbf{x},\mathbf{y}) = \max \{ | {x_{1} - y_{1}}| ,| {x_{2} - y_{2}}| \}.
 \]
-Then we can let \(\rho\) denote the corresponding sup metric on \(\mathcal{C}(\mkern0.6mu{I,I^{2}})\):
+Then we can let \(\rho\) denote the corresponding sup metric on \(\mathcal{C}(\mkern0.6muI,I^{2})\):
 
 \[
-\rho (\mkern3.2mu{f,g}) = \sup \{ d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu( t),g( t) }) \mid t \in I\}.
+\rho (\mkern3.2muf,g) = \sup \{ d(\mkern3.2muf( t),g( t) ) \mid t \in I\}.
 \]
-Because \(I^{2}\) is closed in \(\mathbb{R}^{2}\), it is complete in the square metric; then \(\mathcal{C}(\mkern0.6mu{I,I^{2}})\) is complete in the metric \(\rho\).
+Because \(I^{2}\) is closed in \(\mathbb{R}^{2}\), it is complete in the square metric; then \(\mathcal{C}(\mkern0.6muI,I^{2})\) is complete in the metric \(\rho\).
 
-We assert that the sequence of functions \((\mkern3.2muf_{n})\) defined in Step 2 is a Cauchy sequence under \(\rho\). To prove this fact, let us examine what happens when we pass from \(f_{n}\) to \(f_{n + 1}\). Each of the small triangular paths that make up \(f_{n}\) lies in a square of edge length \(1/2^{n}\). The operation by which we obtain \(f_{n + 1}\) replaces each such triangular path by four triangular paths that lie in the same square. Therefore, in the square metric on \(I^{2}\), the distance between \(f_{n}( t)\) and \(f_{n + 1}( t)\) is at most \(1/2^{n}\). As a result, \(\rho (\mkern3.2mu{f_{n},f_{n + 1}}) \leq 1/2^{n}\). It follows that \((\mkern3.2muf_{n})\) is a Cauchy sequence, since
+We assert that the sequence of functions \((\mkern3.2muf_{n})\) defined in Step 2 is a Cauchy sequence under \(\rho\). To prove this fact, let us examine what happens when we pass from \(f_{n}\) to \(f_{n + 1}\). Each of the small triangular paths that make up \(f_{n}\) lies in a square of edge length \(1/2^{n}\). The operation by which we obtain \(f_{n + 1}\) replaces each such triangular path by four triangular paths that lie in the same square. Therefore, in the square metric on \(I^{2}\), the distance between \(f_{n}( t)\) and \(f_{n + 1}( t)\) is at most \(1/2^{n}\). As a result, \(\rho (\mkern3.2muf_{n},f_{n + 1}) \leq 1/2^{n}\). It follows that \((\mkern3.2muf_{n})\) is a Cauchy sequence, since
 
 \[
-\rho (\mkern3.2mu{f_{n},f_{n + m}}) \leq 1/2^{n} + 1/2^{n + 1} + \cdots + 1/2^{n + m - 1} < 2/2^{n}
+\rho (\mkern3.2muf_{n},f_{n + m}) \leq 1/2^{n} + 1/2^{n + 1} + \cdots + 1/2^{n + m - 1} < 2/2^{n}
 \]
 for all \(n\) and \(m\).
 
-\textit{Step 4.} Because \(\mathcal{C}(\mkern0.6mu{I,I^{2}})\) is complete, the sequence \(f_{n}\) converges to a continuous function \(f : I \rightarrow {I}^{2}\). We prove that \(f\) is surjective.
+\textit{Step 4.} Because \(\mathcal{C}(\mkern0.6muI,I^{2})\) is complete, the sequence \(f_{n}\) converges to a continuous function \(f : I \rightarrow I^{2}\). We prove that \(f\) is surjective.
 
-Let \(\mathbf{x}\) be a point of \(I^{2}\); we show that \(\mathbf{x}\) belongs to \(f\mkern3.7mu(\mkern0.6muI)\). First we note that, given \(n\), the path \(f_{n}\) comes within a distance of \(1/2^{n}\) of the point \(\mathbf{x}\). For the path \(f_{n}\) touches each of the little squares of edge length \(1/2^{n}\) into which we have divided \(I^{2}\).
+Let \(\mathbf{x}\) be a point of \(I^{2}\); we show that \(\mathbf{x}\) belongs to \(f(\mkern0.6muI)\). First we note that, given \(n\), the path \(f_{n}\) comes within a distance of \(1/2^{n}\) of the point \(\mathbf{x}\). For the path \(f_{n}\) touches each of the little squares of edge length \(1/2^{n}\) into which we have divided \(I^{2}\).
 
-Using this fact, we shall prove that, given \(\epsilon > 0\), the \(\epsilon\)-neighborhood of \(\mathbf{x}\) intersects \(f\mkern3.7mu(\mkern0.6muI)\). Choose \(N\) large enough that
-
-\[
-\rho (\mkern3.2mu{f_{N},f}) < \epsilon /2\;\text{ and }\;1/2^{N} < \epsilon /2.
-\]
-By the result of the previous paragraph, there is a point \(t_{0} \in I\) such that \(d\mkern1.25mu({\mathbf{x},f_{N}(t_{0}) }) \leq\) \(1/2^{N}\). Then since \(d\mkern1.25mu(\mkern3.2mu{f_{N}( t),f\mkern3.7mu( t) }) < \epsilon /2\) for all \(t\), it follows that
+Using this fact, we shall prove that, given \(\epsilon > 0\), the \(\epsilon\)-neighborhood of \(\mathbf{x}\) intersects \(f(\mkern0.6muI)\). Choose \(N\) large enough that
 
 \[
-d\mkern1.25mu({\mathbf{x},f\mkern3.7mu(t_{0}) }) < \epsilon ,
+\rho (\mkern3.2muf_{N},f) < \epsilon /2\;\text{ and }\;1/2^{N} < \epsilon /2.
 \]
-so the \(\epsilon\)-neighborhood of \(\mathbf{x}\) intersects \(f\mkern3.7mu(\mkern0.6muI)\).
+By the result of the previous paragraph, there is a point \(t_{0} \in I\) such that \(d(\mathbf{x},f_{N}(t_{0}) ) \leq\) \(1/2^{N}\). Then since \(d(\mkern3.2muf_{N}( t),f( t) ) < \epsilon /2\) for all \(t\), it follows that
 
-It follows that \(\mathbf{x}\) belongs to the closure of \(f\mkern3.7mu(\mkern0.6muI)\). But \(I\) is compact, so \(f\mkern3.7mu(\mkern0.6muI)\) is compact and is therefore closed. Hence \(\mathbf{x}\) lies in \(f\mkern3.7mu(\mkern0.6muI)\), as desired.
+\[
+d(\mathbf{x},f(t_{0}) ) < \epsilon ,
+\]
+so the \(\epsilon\)-neighborhood of \(\mathbf{x}\) intersects \(f(\mkern0.6muI)\).
+
+It follows that \(\mathbf{x}\) belongs to the closure of \(f(\mkern0.6muI)\). But \(I\) is compact, so \(f(\mkern0.6muI)\) is compact and is therefore closed. Hence \(\mathbf{x}\) lies in \(f(\mkern0.6muI)\), as desired.
 \end{proof}
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
-\item Given \(n\), show there is a continuous surjective map \(g : I \rightarrow {I}^{n}\). [\textit{Hint}: Consider \(f \times f : I \times I \rightarrow {I}^{2} \times {I}^{2}.\)]
+\item Given \(n\), show there is a continuous surjective map \(g : I \rightarrow I^{n}\). [\textit{Hint}: Consider \(f \times f : I \times I \rightarrow I^{2} \times I^{2}.\)]
 \item Show there is a continuous surjective map \(f : \mathbb{R} \rightarrow {\mathbb{R}}^{n}\).
 \item
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
@@ -400,12 +400,12 @@ It follows that \(\mathbf{x}\) belongs to the closure of \(f\mkern3.7mu(\mkern0.
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Let \(X\) be a Hausdorff space. Show that if there is a continuous surjective map \(f : I \rightarrow X\), then \(X\) is compact, connected, weakly locally connected, and metrizable. [\textit{Hint}: Show \(f\) is a perfect map.]
 
- \item\index{Peano space}\index{Hahn-Mazurkiewicz theorem} The converse of the result in (a) is a famous theorem of point-set topology called the \textit{Hahn-Mazurkiewicz theorem} (see \cite{HockingYoung1961}, p. 129). Assuming this theorem, show there is a continuous surjective map \(f : I \rightarrow {I}^{\omega }\). A Hausdorff space that is the continuous image of the closed unit interval is often called a \textbf{\textsl{Peano space}}.
+ \item\index{Peano space}\index{Hahn-Mazurkiewicz theorem} The converse of the result in (a) is a famous theorem of point-set topology called the \textit{Hahn-Mazurkiewicz theorem} (see \cite{HockingYoung1961}, p. 129). Assuming this theorem, show there is a continuous surjective map \(f : I \rightarrow I^{\omega }\). A Hausdorff space that is the continuous image of the closed unit interval is often called a \textbf{\textsl{Peano space}}.
  \end{enumerate}
 \end{enumerate}
 \booksection{45}{Compactness in Metric Spaces}
 
-We have already shown that compactness, limit point compactness, and sequential compactness are equivalent for metric spaces. There is still another formulation of compactness for metric spaces, one that involves the notion of completeness. We study it in this section. As an application, we shall prove a theorem characterizing those subspaces of \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) that are compact in the uniform topology.
+We have already shown that compactness, limit point compactness, and sequential compactness are equivalent for metric spaces. There is still another formulation of compactness for metric spaces, one that involves the notion of completeness. We study it in this section. As an application, we shall prove a theorem characterizing those subspaces of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) that are compact in the uniform topology.
 
 \index{Compactness!vscompleteness@vs. completeness}How is compactness of a metric space \(X\) related to completeness of \(X\)? It follows from \hyperref[lem:43.1]{Lemma 43.1} that every compact metric space is complete. The converse does not hold---a complete metric space need not be compact. It is reasonable to ask what extra condition one needs to impose on a complete space to be assured of its compactness. Such a condition is the one called \textit{total boundedness}.
 
@@ -416,14 +416,14 @@ We have already shown that compactness, limit point compactness, and sequential 
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-Total boundedness clearly implies boundedness. For if \(B({x_{1},1/2}),\ldots\), \(B({x_{n},1/2})\) is a finite covering of \(X\) by open balls of radius \(1/2\), then \(X\) has diameter at most \(1 + \max \{ {d\mkern1.25mu({x_{i},x_{j}}) }\}\). The converse does not hold, however. For example, in the metric \(\bar{d}({a,b}) = \min \{ 1,| {a - b}| \}\), the real line \(\mathbb{R}\) is bounded but not totally bounded.
+Total boundedness clearly implies boundedness. For if \(B(x_{1},1/2),\ldots\), \(B(x_{n},1/2)\) is a finite covering of \(X\) by open balls of radius \(1/2\), then \(X\) has diameter at most \(1 + \max \{ d(x_{i},x_{j}) \}\). The converse does not hold, however. For example, in the metric \(\bar{d}(a,b) = \min \{ 1,| {a - b}| \}\), the real line \(\mathbb{R}\) is bounded but not totally bounded.
 \end{example}
 \end{exampleblock}
 
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-Under the metric \(d\mkern1.25mu({a,b}) = | {a - b}|\), the real line \(\mathbb{R}\) is complete but not totally bounded, while the subspace \((-1,1)\) is totally bounded but not complete. The subspace \([ {-1,1}]\) is both complete and totally bounded.
+Under the metric \(d(a,b) = | {a - b}|\), the real line \(\mathbb{R}\) is complete but not totally bounded, while the subspace \((-1,1)\) is totally bounded but not complete. The subspace \([ -1,1]\) is both complete and totally bounded.
 \end{example}
 \end{exampleblock}
 
@@ -439,185 +439,185 @@ Conversely, let \(X\) be complete and totally bounded. We shall prove that \(X\)
 
 Let \((x_{n})\) be a sequence of points of \(X\). We shall construct a subsequence of \((x_{n})\) that is a Cauchy sequence, so that it necessarily converges. First cover \(X\) by finitely many balls of radius 1. At least one of these balls, say \(B_{1}\), contains \(x_{n}\) for infinitely many values of \(n\). Let \(J_{1}\) be the subset of \(\mathbb{Z}_{ + }\) consisting of those indices \(n\) for which \(x_{n} \in {B}_{1}\).
 
-Next, cover \(X\) by finitely many balls of radius \(1/2\). Because \(J_{1}\) is infinite, at least one of these balls, say \(B_{2}\), must contain \(x_{n}\) for infinitely many values of \(n\) in \(J_{1}\). Choose \(J_{2}\) to be the set of those indices \(n\) for which \(n \in {J}_{1}\) and \(x_{n} \in {B}_{2}\). In general, given an infinite set \(J_{k}\) of positive integers, choose \(J_{k + 1}\) to be an infinite subset of \(J_{k}\) such that there is a ball \(B_{k + 1}\) of radius \(1/({k + 1})\) that contains \(x_{n}\) for all \(n \in {J}_{k + 1}\).
+Next, cover \(X\) by finitely many balls of radius \(1/2\). Because \(J_{1}\) is infinite, at least one of these balls, say \(B_{2}\), must contain \(x_{n}\) for infinitely many values of \(n\) in \(J_{1}\). Choose \(J_{2}\) to be the set of those indices \(n\) for which \(n \in {J}_{1}\) and \(x_{n} \in {B}_{2}\). In general, given an infinite set \(J_{k}\) of positive integers, choose \(J_{k + 1}\) to be an infinite subset of \(J_{k}\) such that there is a ball \(B_{k + 1}\) of radius \(1/(k + 1)\) that contains \(x_{n}\) for all \(n \in {J}_{k + 1}\).
 
 Choose \(n_{1} \in {J}_{1}\). Given \(n_{k}\), choose \(n_{k + 1} \in {J}_{k + 1}\) such that \(n_{k + 1} > n_{k}\); this we can do because \(J_{k + 1}\) is an infinite set. Now for \(i,j \geq k\), the indices \(n_{i}\) and \(n_{j}\) both belong to \(J_{k}\) (because \(J_{1} \supset {J}_{2} \supset \cdots\) is a nested sequence of sets). Therefore, for all \(i,j \geq k\), the points \(x_{n_{i}}\) and \(x_{n_{j}}\) are contained in a ball \(B_{k}\) of radius \(1/k\). It follows that the sequence \((x_{n_{i}})\) is a Cauchy sequence, as desired.\end{proof}
 
-\index{Equicontinuity}We now apply this result to find the compact subspaces of the space \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\), in the uniform topology. We know that a subspace of \(\mathbb{R}^{n}\) is compact if and only if it is closed and bounded. One might hope that an analogous result holds for \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\). But it does not, even if \(X\) is compact. One needs to assume that the subspace of \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) satisfies an additional condition, called \textit{equicontinuity}. We consider that notion now.
+\index{Equicontinuity}We now apply this result to find the compact subspaces of the space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\), in the uniform topology. We know that a subspace of \(\mathbb{R}^{n}\) is compact if and only if it is closed and bounded. One might hope that an analogous result holds for \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\). But it does not, even if \(X\) is compact. One needs to assume that the subspace of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) satisfies an additional condition, called \textit{equicontinuity}. We consider that notion now.
 
 \begin{definition}
-Let \((Y, d)\) be a metric space. Let \(\mathcal{F}\) be a subset of the function space \(\mathcal{C}(\mkern0.65mu{X,Y})\). If \(x_{0} \in X\), the set \(\mathcal{F}\) of functions is said to be \textbf{\textsl{equicontinuous at \(\boldsymbol{x}_{\mathbf{0}}\)}} if given \(\epsilon > 0\), there is a neighborhood \(U\) of \(x_{0}\) such that for all \(x \in U\) and all \(f \in \mathcal{F}\),
+Let \((Y, d)\) be a metric space. Let \(\mathcal{F}\) be a subset of the function space \(\mathcal{C}(\mkern0.65muX,Y)\). If \(x_{0} \in X\), the set \(\mathcal{F}\) of functions is said to be \textbf{\textsl{equicontinuous at \(\boldsymbol{x}_{\mathbf{0}}\)}} if given \(\epsilon > 0\), there is a neighborhood \(U\) of \(x_{0}\) such that for all \(x \in U\) and all \(f \in \mathcal{F}\),
 
 \[
-d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu(x_{0}) }) < \epsilon.
+d(\mkern3.2muf(x),f(x_{0}) ) < \epsilon.
 \]
 If the set \(\mathcal{F}\) is equicontinuous at \(x_{0}\) for each \(x_{0} \in X\), it is said simply to be \textbf{\textsl{equicontinuous}}.
 \end{definition}
 
-\index{Completeness:!vscompactness@vs. compactness}Continuity of the function \(f\) at \(x_{0}\) means that given \(f\) and given \(\epsilon > 0\), there exists a neighborhood \(U\) of \(x_{0}\) such that \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu(x_{0}) }) < \epsilon\) for \(x \in U\). Equicontinuity of \(\mathcal{F}\) means that a single neighborhood \(U\) can be chosen that will work for all the functions \(f\) in the collection \(\mathcal{F}\).
+\index{Completeness:!vscompactness@vs. compactness}Continuity of the function \(f\) at \(x_{0}\) means that given \(f\) and given \(\epsilon > 0\), there exists a neighborhood \(U\) of \(x_{0}\) such that \(d(\mkern3.2muf(x),f(x_{0}) ) < \epsilon\) for \(x \in U\). Equicontinuity of \(\mathcal{F}\) means that a single neighborhood \(U\) can be chosen that will work for all the functions \(f\) in the collection \(\mathcal{F}\).
 
 Note that equicontinuity depends on the specific metric \(d\) rather than merely on the topology of \(Y\).
 
 \begin{lemma}
 \label{lem:\thetheorem}
-\index{Totally bounded!vsequicontinuity@vs. equicontinuity}Let \(X\) be a space; let \((Y, d)\) be a metric space. If the subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65mu{X,Y})\) is totally bounded under the uniform metric corresponding to \(d\), then \(\mathcal{F}\) is equicontinuous under \(d\).
+\index{Totally bounded!vsequicontinuity@vs. equicontinuity}Let \(X\) be a space; let \((Y, d)\) be a metric space. If the subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,Y)\) is totally bounded under the uniform metric corresponding to \(d\), then \(\mathcal{F}\) is equicontinuous under \(d\).
 \end{lemma}
 
 \begin{proof}
-Assume \(\mathcal{F}\) is totally bounded. Given \(0 < \epsilon < 1\), and given \(x_{0}\), we find a neighborhood \(U\) of \(x_{0}\) such that \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu(x_{0}) }) < \epsilon\) for \(x \in U\) and \(f \in \mathcal{F}\).
+Assume \(\mathcal{F}\) is totally bounded. Given \(0 < \epsilon < 1\), and given \(x_{0}\), we find a neighborhood \(U\) of \(x_{0}\) such that \(d(\mkern3.2muf(x),f(x_{0}) ) < \epsilon\) for \(x \in U\) and \(f \in \mathcal{F}\).
 Set \(\delta = \epsilon /3\); cover \(\mathcal{F}\) by finitely many open \(\delta\)-balls
 
 \[
-B(\mkern3.2mu{f_{1},\delta }),\ldots, B(\mkern3.2mu{f_{n},\delta })
+B(\mkern3.2muf_{1},\delta ),\ldots, B(\mkern3.2muf_{n},\delta )
 \]
-in \(\mathcal{C}(\mkern0.65mu{X,Y})\). Each function \(f_{i}\) is continuous; therefore, we can choose a neighborhood \(U\) of \(x_{0}\) such that for \(i = 1,\ldots, n\),
+in \(\mathcal{C}(\mkern0.65muX,Y)\). Each function \(f_{i}\) is continuous; therefore, we can choose a neighborhood \(U\) of \(x_{0}\) such that for \(i = 1,\ldots, n\),
 
 \[
-d\mkern1.25mu(\mkern3.2mu{f_{i}(x),f_{i}(x_{0}) }) < \delta
+d(\mkern3.2muf_{i}(x),f_{i}(x_{0}) ) < \delta
 \]
 whenever \(x \in U\).
 
-Let \(f\) be an arbitrary element of \(\mathcal{F}\). Then \(f\) belongs to at least one of the above \(\delta\)-balls, say to \(B(\mkern3.2mu{f_{i},\delta })\). Then for \(x \in U\), we have
+Let \(f\) be an arbitrary element of \(\mathcal{F}\). Then \(f\) belongs to at least one of the above \(\delta\)-balls, say to \(B(\mkern3.2muf_{i},\delta )\). Then for \(x \in U\), we have
 
 \[
-\bar{d}(\mkern3.2mu{f\mkern3.7mu(x),f_{i}(x) }) < \delta ,
+\bar{d}(\mkern3.2muf(x),f_{i}(x) ) < \delta ,
 \]
 
 \[
-d\mkern1.25mu(\mkern3.2mu{f_{i}(x),f_{i}(x_{0}) }) < \delta ,
+d(\mkern3.2muf_{i}(x),f_{i}(x_{0}) ) < \delta ,
 \]
 
 \[
-\bar{d}(\mkern3.2mu{f_{i}(x_{0}),f\mkern3.7mu(x_{0}) }) < \delta .
+\bar{d}(\mkern3.2muf_{i}(x_{0}),f(x_{0}) ) < \delta .
 \]
-The first and third inequalities hold because \(\bar{\rho }(\mkern3.2mu{f,f_{i}}) < \delta\), and the second holds because \(x \in U\). Since \(\delta < 1\), the first and third also hold if \(\bar{d}\) is replaced by \(d\); then the triangle inequality implies that for all \(x \in U\), we have \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu(x_{0}) }) < \epsilon\), as desired.\end{proof}
+The first and third inequalities hold because \(\bar{\rho }(\mkern3.2muf,f_{i}) < \delta\), and the second holds because \(x \in U\). Since \(\delta < 1\), the first and third also hold if \(\bar{d}\) is replaced by \(d\); then the triangle inequality implies that for all \(x \in U\), we have \(d(\mkern3.2muf(x),f(x_{0}) ) < \epsilon\), as desired.\end{proof}
 
-\index{Ascoli's theorem}Now we prove the classical version of Ascoli's theorem, which concerns compact subspaces of the function space \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\). A more general version, whose proof does not depend on this one, is given in \S47. The general version, however, relies on the Tychonoff theorem, whereas this one does not.
+\index{Ascoli's theorem}Now we prove the classical version of Ascoli's theorem, which concerns compact subspaces of the function space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\). A more general version, whose proof does not depend on this one, is given in \S47. The general version, however, relies on the Tychonoff theorem, whereas this one does not.
 
 We begin by proving a partial converse to the preceding lemma, which holds when \(X\) and \(Y\) are compact.
 
-\phantomsection\label{lem:45.3}\textbf{*Lemma 45.3.} {\ThmBody Let \(X\) be a space; let \((Y, d)\) be a metric space; assume \(X\) and \(Y\) are compact. If the subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65mu{X,Y})\) is equicontinuous under \(d\), then \(\mathcal{F}\) is totally bounded under the uniform and sup metrics corresponding to \(d\).}
+\phantomsection\label{lem:45.3}\textbf{*Lemma 45.3.} {\ThmBody Let \(X\) be a space; let \((Y, d)\) be a metric space; assume \(X\) and \(Y\) are compact. If the subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,Y)\) is equicontinuous under \(d\), then \(\mathcal{F}\) is totally bounded under the uniform and sup metrics corresponding to \(d\).}
 
-\index{Equicontinuity!vstotalboundedness@vs. total boundedness}\begin{proof} Since \(X\) is compact, the sup metric \(\rho\) is defined on \(\mathcal{C}(\mkern0.65mu{X,Y})\). Total boundedness under \(\rho\) is equivalent to total boundedness under \(\bar{\rho }\), for whenever \(\epsilon < 1\), every \(\epsilon\)-ball under \(\rho\) is also an \(\epsilon\)-ball under \(\bar{\rho }\), and conversely. Therefore, we may as well use the metric \(\rho\) throughout.
+\index{Equicontinuity!vstotalboundedness@vs. total boundedness}\begin{proof} Since \(X\) is compact, the sup metric \(\rho\) is defined on \(\mathcal{C}(\mkern0.65muX,Y)\). Total boundedness under \(\rho\) is equivalent to total boundedness under \(\bar{\rho }\), for whenever \(\epsilon < 1\), every \(\epsilon\)-ball under \(\rho\) is also an \(\epsilon\)-ball under \(\bar{\rho }\), and conversely. Therefore, we may as well use the metric \(\rho\) throughout.
 
 Assume \(\mathcal{F}\) is equicontinuous. Given \(\epsilon > 0\), we cover \(\mathcal{F}\) by finitely many sets that are open \(\epsilon\)-balls in the metric \(\rho\).
 
-Set \(\delta = \epsilon /3\). Given any \(a \in X\), there is a corresponding neighborhood \(U_{a}\) of \(a\) such that \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu( a) }) < \delta\) for all \(x \in {U}_{a}\) and all \(f \in \mathcal{F}\). Cover \(X\) by finitely many such neighborhoods \(U_{a}\), for \(a = a_{1},\ldots ,a_{k}\), denote \(U_{a_{i}}\) by \(U_{i}\). Then cover \(Y\) by finitely many open sets \(V_{1},\ldots ,V_{m}\) of diameter less than \(\delta\).
+Set \(\delta = \epsilon /3\). Given any \(a \in X\), there is a corresponding neighborhood \(U_{a}\) of \(a\) such that \(d(\mkern3.2muf(x),f( a) ) < \delta\) for all \(x \in {U}_{a}\) and all \(f \in \mathcal{F}\). Cover \(X\) by finitely many such neighborhoods \(U_{a}\), for \(a = a_{1},\ldots ,a_{k}\), denote \(U_{a_{i}}\) by \(U_{i}\). Then cover \(Y\) by finitely many open sets \(V_{1},\ldots ,V_{m}\) of diameter less than \(\delta\).
 
-Let \(J\) be the collection of all functions \(\alpha : \{ 1,\ldots, k\} \rightarrow \{ 1,\ldots, m\}\). Given \(\alpha \in J\), if there exists a function \(f\) of \(\mathcal{F}\) such that \(f\mkern3.7mu(a_{i}) \in {V}_{\alpha (i) }\) for each \(i = 1,\ldots, k\), choose one such function and label it \(f_{\alpha }\). The collection \(\{ f_{\alpha }\}\) is indexed by a subset \(J^{\prime }\) of the set \(J\) and is thus finite. We assert that the open balls \(B_{\rho }(\mkern3.2mu{f_{\alpha },\epsilon })\), for \(\alpha \in {J}^{\prime }\), cover \(\mathcal{F}\).
+Let \(J\) be the collection of all functions \(\alpha : \{ 1,\ldots, k\} \rightarrow \{ 1,\ldots, m\}\). Given \(\alpha \in J\), if there exists a function \(f\) of \(\mathcal{F}\) such that \(f(a_{i}) \in {V}_{\alpha (i) }\) for each \(i = 1,\ldots, k\), choose one such function and label it \(f_{\alpha }\). The collection \(\{ f_{\alpha }\}\) is indexed by a subset \(J^{\prime }\) of the set \(J\) and is thus finite. We assert that the open balls \(B_{\rho }(\mkern3.2muf_{\alpha },\epsilon )\), for \(\alpha \in J^{\prime }\), cover \(\mathcal{F}\).
 
-Let \(f\) be an element of \(\mathcal{F}\). For each \(i = 1,\ldots, k\), choose an integer \(\alpha (i)\) such that \(f\mkern3.7mu(a_{i}) \in {V}_{\alpha (i) }\). Then the function \(\alpha\) is in \(J^{\prime }\). We assert that \(f\) belongs to the ball \(B_{\rho }(\mkern3.2mu{f_{\alpha },\epsilon })\).
+Let \(f\) be an element of \(\mathcal{F}\). For each \(i = 1,\ldots, k\), choose an integer \(\alpha (i)\) such that \(f(a_{i}) \in {V}_{\alpha (i) }\). Then the function \(\alpha\) is in \(J^{\prime }\). We assert that \(f\) belongs to the ball \(B_{\rho }(\mkern3.2muf_{\alpha },\epsilon )\).
 
 Let \(x\) be a point of \(X\). Choose \(i\) so that \(x \in {U}_{i}\). Then
 
 \[
-d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu(a_{i}) }) < \delta ,
+d(\mkern3.2muf(x),f(a_{i}) ) < \delta ,
 \]
 
 \[
-d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(a_{i}),f_{\alpha }(a_{i}) }) < \delta ,
+d(\mkern3.2muf(a_{i}),f_{\alpha }(a_{i}) ) < \delta ,
 \]
 
 \[
-d\mkern1.25mu(\mkern3.2mu{f_{\alpha }(a_{i}),f_{\alpha }(x) }) < \delta .
+d(\mkern3.2muf_{\alpha }(a_{i}),f_{\alpha }(x) ) < \delta .
 \]
-The first and third inequalities hold because \(x \in {U}_{i}\), and the second holds because \(f\mkern3.7mu(a_{i})\) and \(f_{\alpha }(a_{i})\) are in \(V_{\alpha (i) }\). We conclude that \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f_{\alpha }(x) }) < \epsilon\). Because this inequality holds for every \(x \in X\),
+The first and third inequalities hold because \(x \in {U}_{i}\), and the second holds because \(f(a_{i})\) and \(f_{\alpha }(a_{i})\) are in \(V_{\alpha (i) }\). We conclude that \(d(\mkern3.2muf(x),f_{\alpha }(x) ) < \epsilon\). Because this inequality holds for every \(x \in X\),
 
 \[
-\rho (\mkern3.2mu{f,f_{\alpha }}) = \max \{ {d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f_{\alpha }(x) }) }\} < \epsilon .
+\rho (\mkern3.2muf,f_{\alpha }) = \max \{ d(\mkern3.2muf(x),f_{\alpha }(x) ) \} < \epsilon .
 \]
-Thus \(f\) belongs to \(B_{\rho }(\mkern3.2mu{f_{\alpha },\epsilon })\), as asserted.
+Thus \(f\) belongs to \(B_{\rho }(\mkern3.2muf_{\alpha },\epsilon )\), as asserted.
 \end{proof}
 
 \index{Compactness!cxrn@in $C(X,R^{n})$}\index{Compactness!cxrn@in $C(X,R^{n})$}\begin{definition}
-\index{Compactness!cxrn@in $C(X,R^{n})$}\index{Pointwise bounded}If \((Y, d)\) is a metric space, a subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65mu{X,Y})\) is said to be \textbf{\textsl{pointwise bounded}} under \(d\) if for each \(a \in X\), the subset \(\mathcal{F}_{a} = \{ f\mkern3.7mu( a) \mid f \in \mathcal{F}\}\) of \(Y\) is bounded under \(d\).
+\index{Compactness!cxrn@in $C(X,R^{n})$}\index{Pointwise bounded}If \((Y, d)\) is a metric space, a subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,Y)\) is said to be \textbf{\textsl{pointwise bounded}} under \(d\) if for each \(a \in X\), the subset \(\mathcal{F}_{a} = \{ f( a) \mid f \in \mathcal{F}\}\) of \(Y\) is bounded under \(d\).
 \end{definition}
 
-\phantomsection\label{thm:45.4}\textbf{*Theorem 45.4 (Ascoli's theorem, classical version).} {\ThmBody Let \(X\) be a compact space; let \(({\mathbb{R}^{n},d})\) denote euclidean space in either the square metric or the euclidean metric; give \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) the corresponding uniform topology. A subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) has compact closure if and only if \(\mathcal{F}\) is equicontinuous and pointwise bounded under \(d\).}
+\phantomsection\label{thm:45.4}\textbf{*Theorem 45.4 (Ascoli's theorem, classical version).} {\ThmBody Let \(X\) be a compact space; let \((\mathbb{R}^{n},d)\) denote euclidean space in either the square metric or the euclidean metric; give \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) the corresponding uniform topology. A subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) has compact closure if and only if \(\mathcal{F}\) is equicontinuous and pointwise bounded under \(d\).}
 
 \begin{proof}
-Since \(X\) is compact, the sup metric \(\rho\) is defined on \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) and gives the uniform topology on \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\). Throughout, let \(\mathcal{G}\) denote the closure of \(\mathcal{F}\) in \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\).
+Since \(X\) is compact, the sup metric \(\rho\) is defined on \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) and gives the uniform topology on \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\). Throughout, let \(\mathcal{G}\) denote the closure of \(\mathcal{F}\) in \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\).
 \textit{Step 1.} We show that if \(\mathcal{G}\) is compact, then \(\mathcal{G}\) is equicontinuous and pointwise bounded under \(d\). Since \(\mathcal{F} \subset \mathcal{G}\), it follows that \(\mathcal{F}\) is also equicontinuous and pointwise bounded under \(d\). This proves the ``only if'' part of the theorem.
 
-Compactness of \(\mathcal{G}\) implies that \(\mathcal{G}\) is totally bounded under \(\rho\) and \(\bar{\rho }\) by \hyperref[thm:45.1]{Theorem 45.1}; this in turn implies that \(\mathcal{G}\) is equicontinuous under \(d\), by \hyperref[lem:45.2]{Lemma 45.2}. Compactness of \(\mathcal{G}\) also implies that \(\mathcal{G}\) is bounded under \(\rho\); this in turn implies that \(\mathcal{G}\) is pointwise bounded under \(d\). For if \(\rho (\mkern3.2mu{f,g}) \leq M\) for all \(f,g \in \mathcal{G}\), then in particular \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu( a),g( a) }) \leq M\) for \(f,g \in \mathcal{G}\), so that \(\mathcal{G}_{a}\) has diameter at most \(M\).
+Compactness of \(\mathcal{G}\) implies that \(\mathcal{G}\) is totally bounded under \(\rho\) and \(\bar{\rho }\) by \hyperref[thm:45.1]{Theorem 45.1}; this in turn implies that \(\mathcal{G}\) is equicontinuous under \(d\), by \hyperref[lem:45.2]{Lemma 45.2}. Compactness of \(\mathcal{G}\) also implies that \(\mathcal{G}\) is bounded under \(\rho\); this in turn implies that \(\mathcal{G}\) is pointwise bounded under \(d\). For if \(\rho (\mkern3.2muf,g) \leq M\) for all \(f,g \in \mathcal{G}\), then in particular \(d(\mkern3.2muf( a),g( a) ) \leq M\) for \(f,g \in \mathcal{G}\), so that \(\mathcal{G}_{a}\) has diameter at most \(M\).
 
 \textit{Step 2.} We show that if \(\mathcal{F}\) is equicontinuous and pointwise bounded under \(d\), then so is \(\mathcal{G}\).
 
-\index{Equicontinuity!vscompactness@vs. compactness}First, we check equicontinuity. Given \(x_{0} \in X\) and given \(\epsilon > 0\), choose a neighborhood \(U\) of \(x_{0}\) such that \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu(x_{0}) }) < \epsilon /3\) for all \(x \in U\) and \(f \in \mathcal{F}\). Given \(g \in \mathcal{G}\), choose \(f \in \mathcal{F}\) so that \(\rho (\mkern3.2mu{f,g}) < \epsilon /3\). The triangle inequality implies that \(d\mkern1.25mu({g(x),g(x_{0}) }) < \epsilon\) for all \(x \in U\). Since \(g\) is arbitrary, equicontinuity of \(\mathcal{G}\) at \(x_{0}\) follows.
+\index{Equicontinuity!vscompactness@vs. compactness}First, we check equicontinuity. Given \(x_{0} \in X\) and given \(\epsilon > 0\), choose a neighborhood \(U\) of \(x_{0}\) such that \(d(\mkern3.2muf(x),f(x_{0}) ) < \epsilon /3\) for all \(x \in U\) and \(f \in \mathcal{F}\). Given \(g \in \mathcal{G}\), choose \(f \in \mathcal{F}\) so that \(\rho (\mkern3.2muf,g) < \epsilon /3\). The triangle inequality implies that \(d(g(x),g(x_{0}) ) < \epsilon\) for all \(x \in U\). Since \(g\) is arbitrary, equicontinuity of \(\mathcal{G}\) at \(x_{0}\) follows.
 
-Second, we verify pointwise boundedness. Given \(a\), choose \(M\) so that \(\operatorname{diam}\mathcal{F}_{a} \leq\) \(M\). Then, given \(g,g^{\prime } \in \mathcal{G}\), choose \(f,f^{\prime } \in \mathcal{F}\) such that \(\rho (\mkern3.2mu{f,g}) < 1\) and \(\rho (\mkern3.2mu{f^{\prime },g^{\prime }}) < 1\). Since \(d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu( a),f^{\prime }( a) }) \leq M\), it follows that \(d\mkern1.25mu({g( a),g^{\prime }( a) }) \leq M + 2\). Then since \(g\) and \(g^{\prime }\) are arbitrary, it follows that diam \(\mathcal{G}_{a} \leq M + 2\).
+Second, we verify pointwise boundedness. Given \(a\), choose \(M\) so that \(\operatorname{diam}\mathcal{F}_{a} \leq\) \(M\). Then, given \(g,g^{\prime } \in \mathcal{G}\), choose \(f,f^{\prime } \in \mathcal{F}\) such that \(\rho (\mkern3.2muf,g) < 1\) and \(\rho (\mkern3.2muf^{\prime },g^{\prime }) < 1\). Since \(d(\mkern3.2muf( a),f^{\prime }( a) ) \leq M\), it follows that \(d(g( a),g^{\prime }( a) ) \leq M + 2\). Then since \(g\) and \(g^{\prime }\) are arbitrary, it follows that diam \(\mathcal{G}_{a} \leq M + 2\).
 
 \textit{Step 3.} We show that if \(\mathcal{G}\) is equicontinuous and pointwise bounded, then there is a compact subspace \(Y\) of \(\mathbb{R}^{n}\) that contains the union of the sets \(g(\mkern0.65muX)\), for \(g \in \mathcal{G}\).
 
-Choose, for each \(a \in X\), a neighborhood \(U_{a}\) of \(a\) such that \(d\mkern1.25mu({g(x),g( a) }) < 1\) for \(x \in {U}_{a}\) and \(g \in \mathcal{G}\). Since \(X\) is compact, we can cover \(X\) by finitely many such neighborhoods, say for \(a = a_{1},\ldots ,a_{k}\). Because the sets \(\mathcal{G}_{a_{i}}\) are bounded, their union is also bounded; suppose it lies in the ball of radius \(N\) in \(\mathbb{R}^{n}\) centered at the origin. Then for all \(g \in \mathcal{G}\), the set \(g(\mkern0.65muX)\) is contained in the ball of radius \(N + 1\) centered at the origin. Let \(Y\) be the closure of this ball.
+Choose, for each \(a \in X\), a neighborhood \(U_{a}\) of \(a\) such that \(d(g(x),g( a) ) < 1\) for \(x \in {U}_{a}\) and \(g \in \mathcal{G}\). Since \(X\) is compact, we can cover \(X\) by finitely many such neighborhoods, say for \(a = a_{1},\ldots ,a_{k}\). Because the sets \(\mathcal{G}_{a_{i}}\) are bounded, their union is also bounded; suppose it lies in the ball of radius \(N\) in \(\mathbb{R}^{n}\) centered at the origin. Then for all \(g \in \mathcal{G}\), the set \(g(\mkern0.65muX)\) is contained in the ball of radius \(N + 1\) centered at the origin. Let \(Y\) be the closure of this ball.
 
 \textit{Step 4.} We prove the ``if'' part of the theorem. Assume that \(\mathcal{F}\) is equicontinuous and pointwise bounded under \(d\). We show that \(\mathcal{G}\) is complete and totally bounded under \(\rho\); then \hyperref[thm:45.1]{Theorem 45.1} implies that \(\mathcal{G}\) is compact.
 
-Completeness is easy, for \(\mathcal{G}\) is a closed subspace of the complete metric space \(({\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}}),\rho })\).
+Completeness is easy, for \(\mathcal{G}\) is a closed subspace of the complete metric space \((\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}),\rho )\).
 
-We verify total boundedness. First, Step 2 implies that \(\mathcal{G}\) is equicontinuous and pointwise bounded under \(d\); then Step 3 tells us that there is a compact subspace \(Y\) of \(\mathbb{R}^{n}\) such that \(\mathcal{G} \subset \mathcal{C}(\mkern0.65mu{X,Y})\). Equicontinuity of \(\mathcal{G}\) now implies, by \hyperref[lem:45.3]{Lemma 45.3}, that \(\mathcal{G}\) is totally bounded under \(\rho\), as desired.
+We verify total boundedness. First, Step 2 implies that \(\mathcal{G}\) is equicontinuous and pointwise bounded under \(d\); then Step 3 tells us that there is a compact subspace \(Y\) of \(\mathbb{R}^{n}\) such that \(\mathcal{G} \subset \mathcal{C}(\mkern0.65muX,Y)\). Equicontinuity of \(\mathcal{G}\) now implies, by \hyperref[lem:45.3]{Lemma 45.3}, that \(\mathcal{G}\) is totally bounded under \(\rho\), as desired.
 \end{proof}
 
-\textbf{*Corollary 45.5.} {\ThmBody Let \(X\) be compact; let \(d\) denote either the square metric or the euclidean metric on \(\mathbb{R}^{n}\); give \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) the corresponding uniform topology. A subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) is compact if and only if it is closed, bounded under the sup metric \(\rho\), and equicontinuous under \(d\).}
+\textbf{*Corollary 45.5.} {\ThmBody Let \(X\) be compact; let \(d\) denote either the square metric or the euclidean metric on \(\mathbb{R}^{n}\); give \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) the corresponding uniform topology. A subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) is compact if and only if it is closed, bounded under the sup metric \(\rho\), and equicontinuous under \(d\).}
 
 \begin{proof} If \(\mathcal{F}\) is compact, it must be closed and bounded; the preceding theorem implies that it is also equicontinuous. Conversely, if \(\mathcal{F}\) is closed, it equals its closure \(\mathcal{G}\); if it is bounded under \(\rho\), it is pointwise bounded under \(d\); and if it is also equicontinuous, the preceding theorem implies that it is compact.\end{proof}
 
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
-\item\index{Tychonoff theorem!countableproducts@for countable products} If \(X_{n}\) is metrizable with metric \(d_{n}\), then \[ D({\mathbf{x},\mathbf{y}}) = \sup \{ {\bar{d}_{i}({x_{i},y_{i}}) /i}\} \] is a metric for the product space \(X = \prod {X}_{n}\). Show that \(X\) is totally bounded under \(D\) if each \(X_{n}\) is totally bounded under \(d_{n}\). Conclude without using the Tychonoff theorem that a countable product of compact metrizable spaces is compact.\index{Compactness!countableproducts@of countable products}\index{Equicontinuity!vscompactness@vs. compactness}
-\item Let \((Y, d)\) be a metric space; let \(\mathcal{F}\) be a subset of \(\mathcal{C}(\mkern0.65mu{X,Y})\).\index{Compactness!cxrn@in $C(X,R^{n})$}
+\item If \(X_{n}\) is metrizable with metric \(d_{n}\), then \[ D(\mathbf{x},\mathbf{y}) = \sup \{ \bar{d}_{i}(x_{i},y_{i}) /i\} \] is a metric for the product space \(X = \prod {X}_{n}\). Show that \(X\) is totally bounded under \(D\) if each \(X_{n}\) is totally bounded under \(d_{n}\). Conclude without using the Tychonoff theorem that a countable product of compact metrizable spaces is compact.\index{Tychonoff theorem!countableproducts@for countable products}\index{Compactness!countableproducts@of countable products}\index{Equicontinuity!vscompactness@vs. compactness}
+\item Let \((Y, d)\) be a metric space; let \(\mathcal{F}\) be a subset of \(\mathcal{C}(\mkern0.65muX,Y)\).\index{Compactness!cxrn@in $C(X,R^{n})$}
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that if \(\mathcal{F}\) is finite, then \(\mathcal{F}\) is equicontinuous.
- \item Show that if \(f_{n}\) is a sequence of elements of \(\mathcal{C}(\mkern0.65mu{X,Y})\) that converges uniformly, then the collection \(\{ f_{n}\}\) is equicontinuous.
+ \item Show that if \(f_{n}\) is a sequence of elements of \(\mathcal{C}(\mkern0.65muX,Y)\) that converges uniformly, then the collection \(\{ f_{n}\}\) is equicontinuous.
  \item Suppose that \(\mathcal{F}\) is a collection of differentiable functions \(f : \mathbb{R} \rightarrow \mathbb{R}\) such that each \(x \in \mathbb{R}\) lies in a neighborhood \(U\) on which the derivatives of the functions in \(\mathcal{F}\) are uniformly bounded. [This means that there is an \(M\) such that \(| {f^{\prime }(x) }| \leq M\) for all \(f\) in \(\mathcal{F}\) and all \(x \in U\).] Show that \(\mathcal{F}\) is equicontinuous.
  \end{enumerate}
-\item\index{Arzela's theorem} Prove the following: {\ThmHead Theorem (Arzela's theorem).} {\ThmBody Let \(X\) be compact; let \(f_{n} \in \mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{k}})\). If the collection \(\{ f_{n}\}\) is pointwise bounded and equicontinuous, then the sequence \(f_{n}\) has a uniformly convergent subsequence.}
+\item\index{Arzela's theorem} Prove the following: {\ThmHead Theorem (Arzela's theorem).} {\ThmBody Let \(X\) be compact; let \(f_{n} \in \mathcal{C}(\mkern0.65muX,\mathbb{R}^{k})\). If the collection \(\{ f_{n}\}\) is pointwise bounded and equicontinuous, then the sequence \(f_{n}\) has a uniformly convergent subsequence.}
 \item
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Let \(f_{n} : I \rightarrow \mathbb{R}\) be the function \(f_{n}(x) = x^{n}\). The collection \(\mathcal{F} = \{ f_{n}\}\) is pointwise bounded but the sequence \((\mkern3.2muf_{n})\) has no uniformly convergent subsequence; at what point or points does \(\mathcal{F}\) fail to be equicontinuous?
 
  \item Repeat (a) for the functions \(f_{n}\) of Exercise 9 of \S21.
  \end{enumerate}
-\item\index{Vanish at infinity} Let \(X\) be a space. A subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}})\) is said to \textbf{\textsl{vanish uniformly at infinity}} if given \(\epsilon > 0\), there is a compact subspace \(C\) of \(X\) such that \(| {f\mkern3.7mu(x) }| < \epsilon\) for \(x \in X - C\) and \(f \in \mathcal{F}\). If \(\mathcal{F}\) consists of a single function \(f\), we say simply that \(f\) \textbf{\textsl{vanishes at infinity}}. Let \(\mathcal{C}_{0}(\mkern0.65mu{X,\mathbb{R}})\) denote the set of continuous functions \(f : X \rightarrow \mathbb{R}\) that vanish at infinity. {\ThmHead Theorem.} {\ThmBody Let \(X\) be locally compact Hausdorff; give \(\mathcal{C}_{0}(\mkern0.65mu{X,\mathbb{R}})\) the uniform topology. A subset \(\mathcal{F}\) of \(\mathcal{C}_{0}(\mkern0.65mu{X,\mathbb{R}})\) has compact closure if and only if it is pointwise bounded, equicontinuous, and vanishes uniformly at infinity.} [\textit{Hint}: Let \(Y\) denote the one-point compactification of \(X\). Show that \(\mathcal{C}_{0}(\mkern0.65mu{X,\mathbb{R}})\) is isometric with a closed subspace of \(\mathcal{C}({Y,\mathbb{R}})\) if both are given the sup metric.]
+\item\index{Vanish at infinity} Let \(X\) be a space. A subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R})\) is said to \textbf{\textsl{vanish uniformly at infinity}} if given \(\epsilon > 0\), there is a compact subspace \(C\) of \(X\) such that \(| {f(x) }| < \epsilon\) for \(x \in X - C\) and \(f \in \mathcal{F}\). If \(\mathcal{F}\) consists of a single function \(f\), we say simply that \(f\) \textbf{\textsl{vanishes at infinity}}. Let \(\mathcal{C}_{0}(\mkern0.65muX,\mathbb{R})\) denote the set of continuous functions \(f : X \rightarrow \mathbb{R}\) that vanish at infinity. {\ThmHead Theorem.} {\ThmBody Let \(X\) be locally compact Hausdorff; give \(\mathcal{C}_{0}(\mkern0.65muX,\mathbb{R})\) the uniform topology. A subset \(\mathcal{F}\) of \(\mathcal{C}_{0}(\mkern0.65muX,\mathbb{R})\) has compact closure if and only if it is pointwise bounded, equicontinuous, and vanishes uniformly at infinity.} [\textit{Hint}: Let \(Y\) denote the one-point compactification of \(X\). Show that \(\mathcal{C}_{0}(\mkern0.65muX,\mathbb{R})\) is isometric with a closed subspace of \(\mathcal{C}(Y,\mathbb{R})\) if both are given the sup metric.]
 \item Show that our proof of Ascoli's theorem goes through if \(\mathbb{R}^{n}\) is replaced by any metric space in which all closed bounded subspaces are compact.
-\item[\textbf{*7.}] Let \((\mkern0.65muX, d)\) be a metric space. If \(A \subset X\) and \(\epsilon > 0\), let \(U\mkern1.95mu(\mkern1.05mu{A,\epsilon })\) be the \(\epsilon\) - neighborhood of \(A\). Let \(\mathcal{H}\) be the collection of all (nonempty) closed, bounded subsets of \(X\). If \(A,B \in \mathcal{H}\), define \[ D(\mkern1.05mu{A,B}) = \inf \{ \epsilon \mid A \subset U\mkern1.95mu(\mkern0.65mu{B,\epsilon }) \text{ and }B \subset U\mkern1.95mu(\mkern1.05mu{A,\epsilon }) \}. \]
+\item[\textbf{*7.}] Let \((\mkern0.65muX, d)\) be a metric space. If \(A \subset X\) and \(\epsilon > 0\), let \(U(\mkern1.05muA,\epsilon )\) be the \(\epsilon\) - neighborhood of \(A\). Let \(\mathcal{H}\) be the collection of all (nonempty) closed, bounded subsets of \(X\). If \(A,B \in \mathcal{H}\), define \[ D(\mkern1.05muA,B) = \inf \{ \epsilon \mid A \subset U(\mkern0.65muB,\epsilon ) \text{ and }B \subset U(\mkern1.05muA,\epsilon ) \}. \]
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item\index{Hausdorff metric} Show that \(D\) is a metric on \(\mathcal{H}\); it is called the \textbf{\textsl{Hausdorff metric}}.
- \item Show that if \((\mkern0.65muX, d)\) is complete, so is \((\mathcal{H}, D)\). [\textit{Hint}: Let \(A_{n}\) be a Cauchy sequence in \(\mathcal{H}\); by passing to a subsequence, assume \(D(\mkern1.05mu{A_{n},A_{n + 1}}) < 1/2^{n}\). Define \(A\) to be the set of all points \(x\) that are the limits of sequences \(x_{1},x_{2}\), ... such that \(x_{i} \in {A}_{i}\) for each \(i\) and \(d\mkern1.25mu({x_{i},x_{i + 1}}) < 1/2^{i}\). Show \(A_{n} \rightarrow \bar{A}\).]
- \item Show that if \((\mkern0.65muX, d)\) is totally bounded, so is \((\mathcal{H}, D)\). [\textit{Hint}: Given \(\epsilon\), choose \(\delta < \epsilon\) and let \(S\) be a finite subset of \(X\) such that the collection \(\{ B_{d}({x,\delta }) \mid x \in S\}\) covers \(X\). Let \(\mathcal{A}\) be the collection of all nonempty subsets of \(S\); show that \(\{ {B_{D}(\mkern1.05mu{A,\epsilon }) \mid A \in \mathcal{A}}\}\) covers \(\mathcal{H}\).]
+ \item Show that if \((\mkern0.65muX, d)\) is complete, so is \((\mathcal{H}, D)\). [\textit{Hint}: Let \(A_{n}\) be a Cauchy sequence in \(\mathcal{H}\); by passing to a subsequence, assume \(D(\mkern1.05muA_{n},A_{n + 1}) < 1/2^{n}\). Define \(A\) to be the set of all points \(x\) that are the limits of sequences \(x_{1},x_{2}\), ... such that \(x_{i} \in {A}_{i}\) for each \(i\) and \(d(x_{i},x_{i + 1}) < 1/2^{i}\). Show \(A_{n} \rightarrow \bar{A}\).]
+ \item Show that if \((\mkern0.65muX, d)\) is totally bounded, so is \((\mathcal{H}, D)\). [\textit{Hint}: Given \(\epsilon\), choose \(\delta < \epsilon\) and let \(S\) be a finite subset of \(X\) such that the collection \(\{ B_{d}(x,\delta ) \mid x \in S\}\) covers \(X\). Let \(\mathcal{A}\) be the collection of all nonempty subsets of \(S\); show that \(\{ B_{D}(\mkern1.05muA,\epsilon ) \mid A \in \mathcal{A}\}\) covers \(\mathcal{H}\).]
  \item {\ThmHead Theorem.} {\ThmBody If \(X\) is compact in the metric \(d\), then the space \(\mathcal{H}\) is compact in the Hausdorff metric \(D\).}
  \end{enumerate}
-\item[\textbf{*8.}] Let \((\mkern0.65mu{X,d_{X}})\) and \(({Y,d_{Y}})\) be metric spaces; give \(X \times Y\) the corresponding square metric; let \(\mathcal{H}\) denote the collection of all nonempty closed, bounded subsets of \(X \times Y\) in the resulting Hausdorff metric. Consider the space \(\mathcal{C}(\mkern0.65mu{X,Y})\) in the uniform metric; let \(\operatorname{gr} : \mathcal{C}(\mkern0.65mu{X,Y}) \rightarrow \mathcal{H}\) be the function that assigns, to each continuous function \(f : X \rightarrow Y\), its graph \[ G_{f} = \{ x \times f\mkern3.7mu(x) \mid x \in X\}. \]
+\item[\textbf{*8.}] Let \((\mkern0.65muX,d_{X})\) and \((Y,d_{Y})\) be metric spaces; give \(X \times Y\) the corresponding square metric; let \(\mathcal{H}\) denote the collection of all nonempty closed, bounded subsets of \(X \times Y\) in the resulting Hausdorff metric. Consider the space \(\mathcal{C}(\mkern0.65muX,Y)\) in the uniform metric; let \(\operatorname{gr} : \mathcal{C}(\mkern0.65muX,Y) \rightarrow \mathcal{H}\) be the function that assigns, to each continuous function \(f : X \rightarrow Y\), its graph \[ G_{f} = \{ x \times f(x) \mid x \in X\}. \]
   \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
   \item Show that the map gr is injective and uniformly continuous.
-  \item Let \(\mathcal{H}_{0}\) denote the image set of the map gr; let \(g : \mathcal{C}(\mkern0.65mu{X,Y}) \rightarrow {\mathcal{H}}_{0}\) be the surjective map obtained from gr. Show that if \(f : X \rightarrow Y\) is uniformly continuous, then the map \(g\mkern1.5mu^{-1}\) is continuous at the point \(G_{f}\).
-  \item Give an example where \(g\mkern1.5mu^{-1}\) is not continuous at the point \(G_{f}\).
-  \item Theorem. If \(X\) is compact, then \(\mathord{\mathit{gr}} : \mathcal{C}(\mkern0.65mu{X,Y}) \rightarrow \mathcal{H}\) is an imbedding.
+  \item Let \(\mathcal{H}_{0}\) denote the image set of the map gr; let \(g : \mathcal{C}(\mkern0.65muX,Y) \rightarrow {\mathcal{H}}_{0}\) be the surjective map obtained from gr. Show that if \(f : X \rightarrow Y\) is uniformly continuous, then the map \(g^{-1}\) is continuous at the point \(G_{f}\).
+  \item Give an example where \(g^{-1}\) is not continuous at the point \(G_{f}\).
+  \item Theorem. If \(X\) is compact, then \(\mathord{\mathit{gr}} : \mathcal{C}(\mkern0.65muX,Y) \rightarrow \mathcal{H}\) is an imbedding.
   \end{enumerate}
  \end{enumerate}
 \index{Pointwise convergence topology}\booksection{46}{Pointwise and Compact Convergence}
 
-There are other useful topologies on the spaces \(Y^{X}\) and \(\mathcal{C}(\mkern0.65mu{X,Y})\) in addition to the uniform topology. We shall consider three of them here; they are called the \textit{topology of pointwise convergence}, the \textit{topology of compact convergence}, and the \textsl{compact-open topology}.
+There are other useful topologies on the spaces \(Y^{X}\) and \(\mathcal{C}(\mkern0.65muX,Y)\) in addition to the uniform topology. We shall consider three of them here; they are called the \textit{topology of pointwise convergence}, the \textit{topology of compact convergence}, and the \textsl{compact-open topology}.
 
 \index{Compactness!hausdorffmetric@in Hausdorff metric}\begin{definition}
 Given a point \(x\) of the set \(X\) and an open set \(U\) of the space \(Y\), let
 
 \[
-S({x,U}) = \{ {f \mid f \in {Y}^{X}\text{ and }f\mkern3.7mu(x) \in U}\}.
+S(x,U) = \{ f \mid f \in Y^{X}\text{ and }f(x) \in U\}.
 \]
-\index{Point-open topology}The sets \(S({x,U})\) are a subbasis for topology on \(Y^{X}\), which is called the \textbf{\textsl{topology of pointwise convergence}} (or the \textbf{\textsl{point-open topology}}).
+\index{Point-open topology}The sets \(S(x,U)\) are a subbasis for topology on \(Y^{X}\), which is called the \textbf{\textsl{topology of pointwise convergence}} (or the \textbf{\textsl{point-open topology}}).
 \end{definition}
 
-The general basis element for this topology is a finite intersection of subbasis elements \(S({x,U})\). Thus a typical basis element about the function \(f\) consists of all functions \(g\) that are ``close'' to \(f\) at finitely many points. Such a neighborhood is illustrated in \hyperref[fig:46.1]{Figure 46.1}; it consists of all functions \(g\) whose graphs intersect the three vertical intervals pictured.
+The general basis element for this topology is a finite intersection of subbasis elements \(S(x,U)\). Thus a typical basis element about the function \(f\) consists of all functions \(g\) that are ``close'' to \(f\) at finitely many points. Such a neighborhood is illustrated in \hyperref[fig:46.1]{Figure 46.1}; it consists of all functions \(g\) whose graphs intersect the three vertical intervals pictured.
 
 \munkresfig[0.9]{46.1}[Figure 46.1]
-\index{Point-open topology!equalsproducttopology@equals product topology}The topology of pointwise convergence on \(Y^{X}\) is nothing new. It is just the product topology we have already studied. If we replace \(X\) by \(J\) and denote the general element of \(J\) by \(\alpha\) to make it look more familiar, then the set \(S({\alpha, U})\) of all functions \(\mathbf{x} : J \rightarrow Y\) such that \(\mathbf{x}( \alpha ) \in U\) is just the subset \({\pi }_{\alpha }^{-1}( U)\) of \(Y^{J}\), which is the standard subbasis element for the product topology.
+\index{Point-open topology!equalsproducttopology@equals product topology}The topology of pointwise convergence on \(Y^{X}\) is nothing new. It is just the product topology we have already studied. If we replace \(X\) by \(J\) and denote the general element of \(J\) by \(\alpha\) to make it look more familiar, then the set \(S(\alpha, U)\) of all functions \(\mathbf{x} : J \rightarrow Y\) such that \(\mathbf{x}( \alpha ) \in U\) is just the subset \({\pi }_{\alpha }^{-1}( U)\) of \(Y^{J}\), which is the standard subbasis element for the product topology.
 
 The reason for calling it the topology of pointwise convergence comes from the following theorem:
 
 \begin{theorem}
 \label{thm:\thetheorem}
-A sequence \(f_{n}\) of functions converges to the function \(f\) in the topology of pointwise convergence if and only if for each \(x\) in \(X\), the sequence \(f_{n}(x)\) of points of \(Y\) converges to the point \(f\mkern3.7mu(x)\).
+A sequence \(f_{n}\) of functions converges to the function \(f\) in the topology of pointwise convergence if and only if for each \(x\) in \(X\), the sequence \(f_{n}(x)\) of points of \(Y\) converges to the point \(f(x)\).
 \end{theorem}
 
 \begin{proof}
@@ -625,33 +625,33 @@ A sequence \(f_{n}\) of functions converges to the function \(f\) in the topolog
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-Consider the space \(\mathbb{R}^{I}\), where \(I = [ {0,1}]\). The sequence \((\mkern3.2muf_{n})\) of continuous functions given by \(f_{n}(x) = x^{n}\) converges in the topology of pointwise convergence to the function \(f\) defined by
+Consider the space \(\mathbb{R}^{I}\), where \(I = [ 0,1]\). The sequence \((\mkern3.2muf_{n})\) of continuous functions given by \(f_{n}(x) = x^{n}\) converges in the topology of pointwise convergence to the function \(f\) defined by
 
 \[
-f\mkern3.7mu(x) = \Bigg\{ \begin{array}{ll} 0 & \text{ for }0 \leq x < 1, \\ 1 & \text{ for }x = 1. \end{array}
+f(x) = \Bigg\{ \begin{array}{ll} 0 & \text{ for }0 \leq x < 1, \\ 1 & \text{ for }x = 1. \end{array}
 \]
 \end{example}
 \end{exampleblock}
 
-This example shows that the subspace \(\mathcal{C}(\mkern0.6mu{I,\mathbb{R}})\) of continuous functions is not closed in \(\mathbb{R}^{I}\) in the topology of pointwise convergence.
+This example shows that the subspace \(\mathcal{C}(\mkern0.6muI,\mathbb{R})\) of continuous functions is not closed in \(\mathbb{R}^{I}\) in the topology of pointwise convergence.
 
 \index{Local compactness!impliescompactlygenerated@implies compactly generated}\index{First-countability!impliescompactlygenerated@implies compactly generated}\index{Compact convergence topology!convergentsequencesin@convergent sequences in}\index{Compact convergence topology}\index{Convergent sequence!compactconvergencetopology@in compact convergence topology}We know that a sequence \((\mkern3.2muf_{n})\) of continuous functions that converges in the uniform topology has a continuous limit, and the preceding example shows that a sequence that converges only in the topology of pointwise convergence need not. One can ask whether there is a topology intermediate between these two that will suffice to ensure that the limit of a convergent sequence of continuous functions is continuous. The answer is ``yes'', assuming the (fairly mild) restriction that the space \(X\) be compactly generated, it will suffice if \(f_{n}\) converges to \(f\) in the topology of compact convergence, which we now define.
 
 \begin{definition}
-Let \((Y, d)\) be a metric space; let \(X\) be a topological space. Given an element \(f\) of \(Y^{X}\), a compact subspace \(C\) of \(X\), and a number \(\epsilon > 0\), let \(B_{C}(\mkern3.2mu{f,\epsilon })\) denote the set of all those elements \(g\) of \(Y^{X}\) for which
+Let \((Y, d)\) be a metric space; let \(X\) be a topological space. Given an element \(f\) of \(Y^{X}\), a compact subspace \(C\) of \(X\), and a number \(\epsilon > 0\), let \(B_{C}(\mkern3.2muf,\epsilon )\) denote the set of all those elements \(g\) of \(Y^{X}\) for which
 
 \[
-\sup \{ d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),g(x) }) \mid x \in C\} < \epsilon .
+\sup \{ d(\mkern3.2muf(x),g(x) ) \mid x \in C\} < \epsilon .
 \]
-\index{Uniform convergence!compactsets@on compact sets}The sets \(B_{C}(\mkern3.2mu{f,\epsilon })\) form a basis for a topology on \(Y^{X}\). It is called the \textbf{\textsl{topology of compact convergence}} (or sometimes the ``topology of uniform convergence on compact sets'').
+\index{Uniform convergence!compactsets@on compact sets}The sets \(B_{C}(\mkern3.2muf,\epsilon )\) form a basis for a topology on \(Y^{X}\). It is called the \textbf{\textsl{topology of compact convergence}} (or sometimes the ``topology of uniform convergence on compact sets'').
 \end{definition}
 
-It is easy to show that the sets \(B_{C}(\mkern3.2mu{f,\epsilon })\) satisfy the conditions for a basis. The crucial step is to note that if \(g \in {B}_{C}(\mkern3.2mu{f,\epsilon })\), then for
+It is easy to show that the sets \(B_{C}(\mkern3.2muf,\epsilon )\) satisfy the conditions for a basis. The crucial step is to note that if \(g \in {B}_{C}(\mkern3.2muf,\epsilon )\), then for
 
 \[
-\delta = \epsilon - \sup \{ d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),g(x) }) \mid x \in C\},
+\delta = \epsilon - \sup \{ d(\mkern3.2muf(x),g(x) ) \mid x \in C\},
 \]
-we have \(B_{C}({g,\delta }) \subset {B}_{C}(\mkern3.2mu{f,\epsilon })\).
+we have \(B_{C}(g,\delta ) \subset {B}_{C}(\mkern3.2muf,\epsilon )\).
 
 The topology of compact convergence differs from the topology of pointwise convergence in that the general basis element containing \(f\) consists of functions that are ``close'' to \(f\) not just at finitely many points, but at all points of some compact set.
 
@@ -679,7 +679,7 @@ Suppose that \(X\) is locally compact. Let \(A \cap C\) be open in \(C\) for eve
 Suppose that \(X\) satisfies the first countability axiom. If \(B \cap C\) is closed in \(C\) for each compact subspace \(C\) of \(X\), we show that \(B\) is closed in \(X\). Let \(x\) be a point of \(\bar{B}\); we show that \(x \in B\). Since \(X\) has a countable basis at \(x\), there is a sequence \((x_{n})\) of points of \(B\) converging to \(x\). The subspace
 
 \[
-C = \{ x\} \cup \{ {x_{n} \mid n \in {\mathbb{Z}}_{ + }}\}
+C = \{ x\} \cup \{ x_{n} \mid n \in {\mathbb{Z}}_{ + }\}
 \]
 is compact, so that \(B \cap C\) is by assumption closed in \(C\). Since \(B \cap C\) contains \(x_{n}\) for every \(n\), it contains \(x\) as well. Therefore, \(x \in B\), as desired.
 \end{proof}
@@ -692,19 +692,19 @@ If \(X\) is compactly generated, then a function \(f : X \rightarrow Y\) is cont
 \end{lemma}
 
 \begin{proof}
-Let \(V\) be an open subset of \(Y\); we show that \(f\mkern1.5mu^{-1}( V)\) is open in \(X\). Given any subspace \(C\) of \(X\),
+Let \(V\) be an open subset of \(Y\); we show that \(f^{-1}( V)\) is open in \(X\). Given any subspace \(C\) of \(X\),
 \[
-f\mkern1.5mu^{-1}( V) \cap C = {( f \mid C) }^{-1}( V).
+f^{-1}( V) \cap C = {( f \mid C) }^{-1}( V).
 \]
-If \(C\) is compact, this set is open in \(C\) because \(f \mid C\) is continuous. Since \(X\) is compactly generated, it follows that \(f\mkern1.5mu^{-1}( V)\) is open in \(X\).
+If \(C\) is compact, this set is open in \(C\) because \(f \mid C\) is continuous. Since \(X\) is compactly generated, it follows that \(f^{-1}( V)\) is open in \(X\).
 \end{proof}
 \index{Point-open topology!vscompactconvergencetopology@vs. compact convergence topology}\index{Point-open topology!vscompactopentopology@vs. compact-open topology}\begin{theorem}
 \label{thm:\thetheorem}
-Let \(X\) be a compactly generated space: let \((Y, d)\) be a metric space. Then \(\mathcal{C}(\mkern0.65mu{X,Y})\) is closed in \(Y^{X}\) in the topology of compact convergence.
+Let \(X\) be a compactly generated space: let \((Y, d)\) be a metric space. Then \(\mathcal{C}(\mkern0.65muX,Y)\) is closed in \(Y^{X}\) in the topology of compact convergence.
 \end{theorem}
 
 \begin{proof}
-Let \(f \in {Y}^{X}\) be a limit point of \(\mathcal{C}(\mkern0.65mu{X,Y})\); we wish to show \(f\) is continuous. It suffices to show that \(f \mid C\) is continuous for each compact subspace \(C\) of \(X\). For each \(n\), consider the neighborhood \(B_{C}(\mkern3.2mu{f,1/n})\) of \(f\); it intersects \(\mathcal{C}(\mkern0.65mu{X,Y})\), so we can choose a function \(f_{n} \in \mathcal{C}(\mkern0.65mu{X,Y})\) lying in this neighborhood. The sequence of functions \(f_{n} \mid C : C \rightarrow Y\) converges uniformly to the function \(f \mid C\), so that by the uniform limit theorem, \(f \mid C\) is continuous.
+Let \(f \in Y^{X}\) be a limit point of \(\mathcal{C}(\mkern0.65muX,Y)\); we wish to show \(f\) is continuous. It suffices to show that \(f \mid C\) is continuous for each compact subspace \(C\) of \(X\). For each \(n\), consider the neighborhood \(B_{C}(\mkern3.2muf,1/n)\) of \(f\); it intersects \(\mathcal{C}(\mkern0.65muX,Y)\), so we can choose a function \(f_{n} \in \mathcal{C}(\mkern0.65muX,Y)\) lying in this neighborhood. The sequence of functions \(f_{n} \mid C : C \rightarrow Y\) converges uniformly to the function \(f \mid C\), so that by the uniform limit theorem, \(f \mid C\) is continuous.
 \end{proof}
 \begin{corollary}
 \label{cor:\thetheorem}
@@ -723,59 +723,59 @@ Let \(X\) be a space; let \((Y, d)\) be a metric space. For the function space \
 \]
 {\ThmBody If \(X\) is compact, the first two coincide, and if \(X\) is discrete, the second two coincide.}
 
-\index{Compact-open topology!vscompactconvergencetopology@vs. compact convergence topology}\index{Compact convergence topology!vsuniformtopology@vs. uniform topology}\index{Compact convergence topology!vscompactopentopology@vs. compact-open topology}\index{Uniform topology!vscompactconvergencetopology@vs. compact convergence topology}\index{Compact-open topology}\index{Compact convergence topology!vspointwiseconvergencetopology@vs. pointwise convergence topology}Now the definitions of the uniform topology and the compact convergence topology made specific use of the metric \(d\) for the space \(Y\). But the topology of pointwise convergence did not; in fact, it is defined for any space \(Y\). It is natural to ask whether either of these other topologies can be extended to the case where \(Y\) is an arbitrary topological space. There is no satisfactory answer to this question for the space \(Y^{X}\) of \textit{all} functions mapping \(X\) into \(Y\). But for the subspace \(\mathcal{C}(\mkern0.65mu{X,Y})\) of continuous functions, one \textit{can} prove something. It turns out that there is in general a topology on \(\mathcal{C}(\mkern0.65mu{X,Y})\), called the \textit{compact-open topology}, that coincides with the compact convergence topology when \(Y\) is a metric space. This topology is important in its own right, as we shall see.
+\index{Compact-open topology!vscompactconvergencetopology@vs. compact convergence topology}\index{Compact convergence topology!vsuniformtopology@vs. uniform topology}\index{Compact convergence topology!vscompactopentopology@vs. compact-open topology}\index{Uniform topology!vscompactconvergencetopology@vs. compact convergence topology}\index{Compact-open topology}\index{Compact convergence topology!vspointwiseconvergencetopology@vs. pointwise convergence topology}Now the definitions of the uniform topology and the compact convergence topology made specific use of the metric \(d\) for the space \(Y\). But the topology of pointwise convergence did not; in fact, it is defined for any space \(Y\). It is natural to ask whether either of these other topologies can be extended to the case where \(Y\) is an arbitrary topological space. There is no satisfactory answer to this question for the space \(Y^{X}\) of \textit{all} functions mapping \(X\) into \(Y\). But for the subspace \(\mathcal{C}(\mkern0.65muX,Y)\) of continuous functions, one \textit{can} prove something. It turns out that there is in general a topology on \(\mathcal{C}(\mkern0.65muX,Y)\), called the \textit{compact-open topology}, that coincides with the compact convergence topology when \(Y\) is a metric space. This topology is important in its own right, as we shall see.
 
 \begin{definition}
 Let \(X\) and \(Y\) be topological spaces. If \(C\) is a compact subspace of \(X\) and \(U\) is an open subset of \(Y\), define
 
 \[
-S({C,U}) = \{ f \mid f \in \mathcal{C}(\mkern0.65mu{X,Y}) \text{ and }f\mkern3.7mu( C) \subset U\}.
+S(C,U) = \{ f \mid f \in \mathcal{C}(\mkern0.65muX,Y) \text{ and }f( C) \subset U\}.
 \]
-The sets \(S({C,U})\) form a subbasis for a topology on \(\mathcal{C}(\mkern0.65mu{X,Y})\) that is called the \textbf{\textsl{compact-open topology}}.
+The sets \(S(C,U)\) form a subbasis for a topology on \(\mathcal{C}(\mkern0.65muX,Y)\) that is called the \textbf{\textsl{compact-open topology}}.
 \end{definition}
 
-It is clear from the definition that the compact-open topology is finer than the pointwise convergence topology. The compact-open topology can in fact be defined on the entire function space \(Y^{X}\). It is, however, of interest only for the subspace \(\mathcal{C}(\mkern0.65mu{X,Y})\), so we shall consider it only for that space.
+It is clear from the definition that the compact-open topology is finer than the pointwise convergence topology. The compact-open topology can in fact be defined on the entire function space \(Y^{X}\). It is, however, of interest only for the subspace \(\mathcal{C}(\mkern0.65muX,Y)\), so we shall consider it only for that space.
 
 \begin{theorem}
 \label{thm:\thetheorem}
-Let \(X\) be a space and let \((Y, d)\) be a metric space. On the set \(\mathcal{C}(\mkern0.65mu{X,Y})\), the compact-open topology and the topology of compact convergence coincide.
+Let \(X\) be a space and let \((Y, d)\) be a metric space. On the set \(\mathcal{C}(\mkern0.65muX,Y)\), the compact-open topology and the topology of compact convergence coincide.
 \end{theorem}
 
 \begin{proof}
-If \(A\) is a subset of \(Y\) and \(\epsilon > 0\), let \(U\mkern1.95mu(\mkern1.05mu{A,\epsilon })\) be the \(\epsilon\)-neighborhood of \(A\). If \(A\) is compact and \(V\) is an open set containing \(A\), then there is an \(\epsilon > 0\) such that \(U\mkern1.95mu(\mkern1.05mu{A,\epsilon }) \subset V\). Indeed, the minimum value of the function \(d\mkern1.25mu({a,X - V})\) is the required \(\epsilon\).
-We first prove that the topology of compact convergence is finer than the compact-open topology. Let \(S({C,U})\) be a subbasis element for the compact-open topology, and let \(f\) be an element of \(S({C,U})\). Because \(f\) is continuous, \(f\mkern3.7mu( C)\) is a compact subset of the open set \(U\). Therefore, we can choose \(\epsilon\) so that \(\epsilon\)-neighborhood of \(f\mkern3.7mu( C)\) lies in \(U\). Then, as desired,
+If \(A\) is a subset of \(Y\) and \(\epsilon > 0\), let \(U(\mkern1.05muA,\epsilon )\) be the \(\epsilon\)-neighborhood of \(A\). If \(A\) is compact and \(V\) is an open set containing \(A\), then there is an \(\epsilon > 0\) such that \(U(\mkern1.05muA,\epsilon ) \subset V\). Indeed, the minimum value of the function \(d(a,X - V)\) is the required \(\epsilon\).
+We first prove that the topology of compact convergence is finer than the compact-open topology. Let \(S(C,U)\) be a subbasis element for the compact-open topology, and let \(f\) be an element of \(S(C,U)\). Because \(f\) is continuous, \(f( C)\) is a compact subset of the open set \(U\). Therefore, we can choose \(\epsilon\) so that \(\epsilon\)-neighborhood of \(f( C)\) lies in \(U\). Then, as desired,
 
 \[
-B_{C}(\mkern3.2mu{f,\epsilon }) \subset S({C,U}) \text{.}
+B_{C}(\mkern3.2muf,\epsilon ) \subset S(C,U) \text{.}
 \]
 
-Now we prove that the compact-open topology is finer than the topology of compact convergence. Let \(f \in \mathcal{C}(\mkern0.65mu{X,Y})\). Given an open set about \(f\) in the topology of compact convergence, it contains a basis element of the form \(B_{C}(\mkern3.2mu{f,\epsilon })\). We shall find a basis element for the compact-open topology that contains \(f\) and lies in \(B_{C}(\mkern3.2mu{f,\epsilon })\).
+Now we prove that the compact-open topology is finer than the topology of compact convergence. Let \(f \in \mathcal{C}(\mkern0.65muX,Y)\). Given an open set about \(f\) in the topology of compact convergence, it contains a basis element of the form \(B_{C}(\mkern3.2muf,\epsilon )\). We shall find a basis element for the compact-open topology that contains \(f\) and lies in \(B_{C}(\mkern3.2muf,\epsilon )\).
 
-Each point \(x\) of \(X\) has a neighborhood \(V_{x}\) such that \(f\mkern3.7mu(\bar{V}_{x})\) lies in an open set \(U_{x}\) of \(Y\) having diameter less than \(\epsilon\). [For example, choose \(V_{x}\) so that \(f\mkern3.7mu(V_{x})\) lies in the \(\epsilon /4\)-neighborhood of \(f\mkern3.7mu(x)\). Then \(f\mkern3.7mu(\bar{V}_{x})\) lies in the \(\epsilon /3\)-neighborhood of \(f\mkern3.7mu(x)\), which has diameter at most \({2\epsilon }/3\).] Cover \(C\) by finitely many such sets \(V_{x}\), say for \(x = x_{1},\ldots ,x_{n}\). Let \(C_{x} = \bar{V}_{x} \cap C\). Then \(C_{x}\) is compact, and the basis element
+Each point \(x\) of \(X\) has a neighborhood \(V_{x}\) such that \(f(\bar{V}_{x})\) lies in an open set \(U_{x}\) of \(Y\) having diameter less than \(\epsilon\). [For example, choose \(V_{x}\) so that \(f(V_{x})\) lies in the \(\epsilon /4\)-neighborhood of \(f(x)\). Then \(f(\bar{V}_{x})\) lies in the \(\epsilon /3\)-neighborhood of \(f(x)\), which has diameter at most \({2\epsilon }/3\).] Cover \(C\) by finitely many such sets \(V_{x}\), say for \(x = x_{1},\ldots ,x_{n}\). Let \(C_{x} = \bar{V}_{x} \cap C\). Then \(C_{x}\) is compact, and the basis element
 
 \[
-S({C_{x_{1}},U_{x_{1}}}) \cap \cdots \cap S({C_{x_{n}},U_{x_{n}}})
+S(C_{x_{1}},U_{x_{1}}) \cap \cdots \cap S(C_{x_{n}},U_{x_{n}})
 \]
-contains \(f\) and lies in \(B_{C}(\mkern3.2mu{f,\epsilon })\), as desired.
+contains \(f\) and lies in \(B_{C}(\mkern3.2muf,\epsilon )\), as desired.
 \end{proof}
 \begin{corollary}
 \label{cor:\thetheorem}
-\index{Compact convergence topology!independenceofmetric@independence of metric}Let \(Y\) be a metric space. The compact convergence topology on \(\mathcal{C}(\mkern0.65mu{X,Y})\) does not depend on the metric of \(Y\). Therefore if \(X\) is compact, the uniform topology on \(\mathcal{C}(\mkern0.65mu{X,Y})\) does not depend on the metric of \(Y\).
+\index{Compact convergence topology!independenceofmetric@independence of metric}Let \(Y\) be a metric space. The compact convergence topology on \(\mathcal{C}(\mkern0.65muX,Y)\) does not depend on the metric of \(Y\). Therefore if \(X\) is compact, the uniform topology on \(\mathcal{C}(\mkern0.65muX,Y)\) does not depend on the metric of \(Y\).
 \end{corollary}
 
-The fact that the definition of the compact-open topology does not involve a metric is just one of its useful features. Another is the fact that it satisfies the requirement of ``joint continuity.'' Roughly speaking, this means that the expression \(f\mkern3.7mu(x)\) is continuous not only in the single ``variable'' \(x\), but is continuous jointly in both the ``variables'' \(x\) and \(f\). More precisely, one has the following theorem.
+The fact that the definition of the compact-open topology does not involve a metric is just one of its useful features. Another is the fact that it satisfies the requirement of ``joint continuity.'' Roughly speaking, this means that the expression \(f(x)\) is continuous not only in the single ``variable'' \(x\), but is continuous jointly in both the ``variables'' \(x\) and \(f\). More precisely, one has the following theorem.
 
 \begin{theorem}
 \label{thm:\thetheorem}
-Let \(X\) be locally compact Hausdorff; let \(\mathcal{C}(\mkern0.65mu{X,Y})\) have the compact-open topology. Then the map
+Let \(X\) be locally compact Hausdorff; let \(\mathcal{C}(\mkern0.65muX,Y)\) have the compact-open topology. Then the map
 
 \[
-e : X \times \mathcal{C}(\mkern0.65mu{X,Y}) \rightarrow Y
+e : X \times \mathcal{C}(\mkern0.65muX,Y) \rightarrow Y
 \]
 defined by the equation
 
 \[
-e({x,f}) = f\mkern3.7mu(x)
+e(x,f) = f(x)
 \]
 is continuous.
 
@@ -784,38 +784,38 @@ is continuous.
 \index{Compact-open topology!continuityofevaluationmap@continuity of evaluation map}\index{Evaluation map}The map \(e\) is called the \textbf{\textsl{evaluation map}}.
 
 \begin{proof}
-Given a point \((x, f\mkern4.6mu)\) of \(X \times \mathcal{C}(\mkern0.65mu{X,Y})\) and an open set \(V\) in \(Y\) about the image point \(e({x,f}) = f\mkern3.7mu(x)\), we wish to find an open set about \((x, f\mkern4.6mu)\) that \(e\) maps into \(V\). First, using the continuity of \(f\) and the fact that \(X\) is locally compact Hausdorff, we can choose an open set \(U\) about \(x\) having compact closure \(\bar{U}\), such that \(f\) carries \(\bar{U}\) into \(V\). Then consider the open set \(U \times S({\bar{U},V})\) in \(X \times \mathcal{C}(\mkern0.65mu{X,Y})\). It is an open set containing \((x, f\mkern4.6mu)\). And if \(({x^{\prime },f^{\prime }})\) belongs to this set, then \(e({x^{\prime },f^{\prime }}) = f^{\prime }(x^{\prime })\) belongs to \(V\), as desired.\end{proof}
+Given a point \((x, f)\) of \(X \times \mathcal{C}(\mkern0.65muX,Y)\) and an open set \(V\) in \(Y\) about the image point \(e(x,f) = f(x)\), we wish to find an open set about \((x, f)\) that \(e\) maps into \(V\). First, using the continuity of \(f\) and the fact that \(X\) is locally compact Hausdorff, we can choose an open set \(U\) about \(x\) having compact closure \(\bar{U}\), such that \(f\) carries \(\bar{U}\) into \(V\). Then consider the open set \(U \times S(\bar{U},V)\) in \(X \times \mathcal{C}(\mkern0.65muX,Y)\). It is an open set containing \((x, f)\). And if \((x^{\prime },f^{\prime })\) belongs to this set, then \(e(x^{\prime },f^{\prime }) = f^{\prime }(x^{\prime })\) belongs to \(V\), as desired.\end{proof}
 A consequence of this theorem is the theorem that follows. It is useful in algebraic topology.
 
 \begin{definition}
-Given a function \(f : X \times Z \rightarrow Y\), there is a corresponding function \(F : Z \rightarrow \mathcal{C}(\mkern0.65mu{X,Y})\), defined by the equation
+Given a function \(f : X \times Z \rightarrow Y\), there is a corresponding function \(F : Z \rightarrow \mathcal{C}(\mkern0.65muX,Y)\), defined by the equation
 
 \[
-(\mkern0.55mu{F\mkern1.55mu( z) }) (x) = f\mkern3.7mu({x,z}).
+(\mkern0.55muF( z) ) (x) = f(x,z).
 \]
-Conversely, given \(F : Z \rightarrow \mathcal{C}(\mkern0.65mu{X,Y})\), this equation defines a corresponding function \(f : X \times Z \rightarrow Y\). We say that \(F\) is the map of \(Z\) into \(\mathcal{C}(\mkern0.65mu{X,Y})\) that is \textbf{\textsl{induced}} by \(f\).
+Conversely, given \(F : Z \rightarrow \mathcal{C}(\mkern0.65muX,Y)\), this equation defines a corresponding function \(f : X \times Z \rightarrow Y\). We say that \(F\) is the map of \(Z\) into \(\mathcal{C}(\mkern0.65muX,Y)\) that is \textbf{\textsl{induced}} by \(f\).
 \end{definition}
 
 \begin{theoremstar}
 \label{thm:\thetheorem}
-Let \(X\) and \(Y\) be spaces; give \(\mathcal{C}(\mkern0.65mu{X,Y})\) the compact-open topology. If \(f : X \times Z \rightarrow Y\) is continuous, then so is the induced function \(F : Z \rightarrow \mathcal{C}(\mkern0.65mu{X,Y})\). The converse holds if \(X\) is locally compact Hausdorff.
+Let \(X\) and \(Y\) be spaces; give \(\mathcal{C}(\mkern0.65muX,Y)\) the compact-open topology. If \(f : X \times Z \rightarrow Y\) is continuous, then so is the induced function \(F : Z \rightarrow \mathcal{C}(\mkern0.65muX,Y)\). The converse holds if \(X\) is locally compact Hausdorff.
 \end{theoremstar}
 
 \begin{proof}
 Suppose first that \(F\) is continuous and that \(X\) is locally compact Hausdorff. It follows that \(f\) is continuous, since \(f\) equals the composite
 \[
-X \times Z\xrightarrow{i_{X} \times F}X \times \mathcal{C}(\mkern0.65mu{X,Y}) \xrightarrow{e}Y,
+X \times Z\xrightarrow{i_{X} \times F}X \times \mathcal{C}(\mkern0.65muX,Y) \xrightarrow{e}Y,
 \]
 where \(i_{X}\) is the identity map of \(X\).
 
-Now suppose that \(f\) is continuous. To prove continuity of \(F\), we take a point \(z_{0}\) of \(Z\) and a subbasis element \(S({C,U})\) for \(\mathcal{C}(\mkern0.65mu{X,Y})\) containing \(F\mkern1.55mu(z_{0})\), and find a neighborhood \(W\) of \(z_{0}\) that is mapped by \(F\) into \(S({C,U})\). This will suffice.
+Now suppose that \(f\) is continuous. To prove continuity of \(F\), we take a point \(z_{0}\) of \(Z\) and a subbasis element \(S(C,U)\) for \(\mathcal{C}(\mkern0.65muX,Y)\) containing \(F(z_{0})\), and find a neighborhood \(W\) of \(z_{0}\) that is mapped by \(F\) into \(S(C,U)\). This will suffice.
 
-The statement that \(F\mkern1.55mu(z_{0})\) lies in \(S({C,U})\) means simply that \((\mkern0.55mu{F\mkern1.55mu(z_{0}) }) (x) = f\mkern3.7mu({x,z_{0}})\) is in \(U\) for all \(x \in C\). That is, \(f\mkern3.7mu({C \times {z}_{0}}) \subset U\). Continuity of \(f\) implies that \(f\mkern1.5mu^{-1}( U)\) is an open set in \(X \times Z\) containing \(C \times {z}_{0}\). Then
+The statement that \(F(z_{0})\) lies in \(S(C,U)\) means simply that \((\mkern0.55muF(z_{0}) ) (x) = f(x,z_{0})\) is in \(U\) for all \(x \in C\). That is, \(f(C \times {z}_{0}) \subset U\). Continuity of \(f\) implies that \(f^{-1}( U)\) is an open set in \(X \times Z\) containing \(C \times {z}_{0}\). Then
 
 \[
-f\mkern1.5mu^{-1}( U) \cap ({C \times Z})
+f^{-1}( U) \cap (C \times Z)
 \]
-is an open set in the subspace \(C \times Z\) containing the slice \(C \times {z}_{0}\). The tube lemma of \S26 implies that there is a neighborhood \(W\) of \(z_{0}\) in \(Z\) such that the entire tube \(C \times W\) lies in \(f\mkern1.5mu^{-1}( U)\). See \hyperref[fig:46.2]{Figure 46.2}. Then for \(z \in W\) and \(x \in C\), we have \(f\mkern3.7mu({x,z}) \in U\). Hence \(F\mkern1.55mu( W) \subset S({C,U})\), as desired.\end{proof}
+is an open set in the subspace \(C \times Z\) containing the slice \(C \times {z}_{0}\). The tube lemma of \S26 implies that there is a neighborhood \(W\) of \(z_{0}\) in \(Z\) such that the entire tube \(C \times W\) lies in \(f^{-1}( U)\). See \hyperref[fig:46.2]{Figure 46.2}. Then for \(z \in W\) and \(x \in C\), we have \(f(x,z) \in U\). Hence \(F( W) \subset S(C,U)\), as desired.\end{proof}
 
 \munkresfig[1.0]{46.2}[Figure 46.2]
 We discuss briefly the connections between the compact-open topology and the concept of \textit{homotopy}, which arises in algebraic topology.
@@ -823,37 +823,37 @@ We discuss briefly the connections between the compact-open topology and the con
 If \(f\) and \(g\) are continuous maps of \(X\) into \(Y\), we say that \(f\) and \(g\) are \textit{homotopic} if there is a continuous map
 
 \[
-h : X \times [ {0,1}] \munkreslongarrow Y
+h : X \times [ 0,1] \munkreslongarrow Y
 \]
-such that \(h({x,0}) = f\mkern3.7mu(x)\) and \(h({x,1}) = g(x)\) for each \(x \in X\). The map \(h\) is called a \textit{homotopy} between \(f\) and \(g\).
+such that \(h(x,0) = f(x)\) and \(h(x,1) = g(x)\) for each \(x \in X\). The map \(h\) is called a \textit{homotopy} between \(f\) and \(g\).
 
 Roughly speaking, a homotopy is a ``continuous one-parameter family'' of maps from \(X\) to \(Y\). More precisely, we note that a homotopy \(h\) gives rise to a map
 
 \[
-H : [ {0,1}] \munkreslongarrow \mathcal{C}(\mkern0.65mu{X,Y})
+H : [ 0,1] \munkreslongarrow \mathcal{C}(\mkern0.65muX,Y)
 \]
-that assigns, to each parameter value \(t\) in \([ {0,1}]\), the corresponding continuous map from \(X\) to \(Y\). Assuming that \(X\) is locally compact Hausdorff, we see that \(h\) is continuous if and only if \(H\) is continuous. This means that a homotopy \(h\) between \(f\) and \(g\) corresponds precisely to a \textit{path} in the function space \(\mathcal{C}(\mkern0.65mu{X,Y})\) from the point \(f\) of \(\mathcal{C}(\mkern0.65mu{X,Y})\) to the point \(g\).
+that assigns, to each parameter value \(t\) in \([ 0,1]\), the corresponding continuous map from \(X\) to \(Y\). Assuming that \(X\) is locally compact Hausdorff, we see that \(h\) is continuous if and only if \(H\) is continuous. This means that a homotopy \(h\) between \(f\) and \(g\) corresponds precisely to a \textit{path} in the function space \(\mathcal{C}(\mkern0.65muX,Y)\) from the point \(f\) of \(\mathcal{C}(\mkern0.65muX,Y)\) to the point \(g\).
 
 \index{Homotopy!pathinfunctionspace@as path in function space}We shall return to a more detailed study of homotopy in Part II of the book.
 
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
-\item Show that the sets \(B_{C}(\mkern3.2mu{f,\epsilon })\) form a basis for a topology on \(Y^{X}\).
+\item Show that the sets \(B_{C}(\mkern3.2muf,\epsilon )\) form a basis for a topology on \(Y^{X}\).
 \item Prove \hyperref[thm:46.7]{Theorem 46.7}.
-\item Show that the set \(\mathcal{B}({\mathbb{R},\mathbb{R}})\) of bounded functions \(f : \mathbb{R} \rightarrow \mathbb{R}\) is closed in \(\mathbb{R}^{\mathbb{R}}\) in the uniform topology, but not in the topology of compact convergence.
+\item Show that the set \(\mathcal{B}(\mathbb{R},\mathbb{R})\) of bounded functions \(f : \mathbb{R} \rightarrow \mathbb{R}\) is closed in \(\mathbb{R}^{\mathbb{R}}\) in the uniform topology, but not in the topology of compact convergence.
 \item Consider the sequence of continuous functions \(f_{n} : \mathbb{R} \rightarrow \mathbb{R}\) defined by \[ f_{n}(x) = x/n. \] In which of the three topologies of \hyperref[thm:46.7]{Theorem 46.7} does this sequence converge? Answer the same question for the sequence given in Exercise 9 of \S21.
-\item Consider the sequence of functions \(f_{n} : ({-1,1}) \rightarrow \mathbb{R}\), defined by \[ f_{n}(x) = \sum_{{k = 1}}^{n}kx^{k}. \]
+\item Consider the sequence of functions \(f_{n} : (-1,1) \rightarrow \mathbb{R}\), defined by \[ f_{n}(x) = \sum_{{k = 1}}^{n}kx^{k}. \]
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that \((\mkern3.2muf_{n})\) converges in the topology of compact convergence; conclude that the limit function is continuous. (This is a standard fact about power series.)
  \item Show that \((\mkern3.2muf_{n})\) does not converge in the uniform topology.
  \end{enumerate}
-\item Show that in the compact-open topology, \(\mathcal{C}(\mkern0.65mu{X,Y})\) is Hausdorff if \(Y\) is Hausdorff, and regular if \(Y\) is regular. [\textit{Hint}: If \(\bar{U} \subset V\), then \(\overline{S({C,U}) } \subset S({C,V})\).]\index{Completeness:!yxincompactopentopology@of $Y^{X}$ in compact-open topology}
-\item Show that if \(Y\) is locally compact Hausdorff, then composition of maps \[ \mathcal{C}(\mkern0.65mu{X,Y}) \times \mathcal{C}({Y,Z}) \munkreslongarrow \mathcal{C}(\mkern0.65mu{X,Z}) \] is continuous, provided the compact-open topology is used throughout. [\textit{Hint}: If \(g \circ f \in S({C,U})\), find \(V\) such that \(f\mkern3.7mu( C) \subset V\) and \(g( \bar{V}) \subset U\).]
-\item Let \(\mathcal{C}^{\prime }(\mkern0.65mu{X,Y})\) denote the set \(\mathcal{C}(\mkern0.65mu{X,Y})\) in some topology \(\mathcal{T}\). Show that if the evaluation map \[ e : X \times {\mathcal{C}}^{\prime }(\mkern0.65mu{X,Y}) \munkreslongarrow Y \] is continuous, then \(\mathcal{T}\) contains the compact-open topology. [\textit{Hint}: The induced map \(E : \mathcal{C}^{\prime }(\mkern0.65mu{X,Y}) \rightarrow \mathcal{C}(\mkern0.65mu{X,Y})\) is continuous. ]
+\item Show that in the compact-open topology, \(\mathcal{C}(\mkern0.65muX,Y)\) is Hausdorff if \(Y\) is Hausdorff, and regular if \(Y\) is regular. [\textit{Hint}: If \(\bar{U} \subset V\), then \(\overline{S(C,U) } \subset S(C,V)\).]\index{Completeness:!yxincompactopentopology@of $Y^{X}$ in compact-open topology}
+\item Show that if \(Y\) is locally compact Hausdorff, then composition of maps \[ \mathcal{C}(\mkern0.65muX,Y) \times \mathcal{C}(Y,Z) \munkreslongarrow \mathcal{C}(\mkern0.65muX,Z) \] is continuous, provided the compact-open topology is used throughout. [\textit{Hint}: If \(g \circ f \in S(C,U)\), find \(V\) such that \(f( C) \subset V\) and \(g( \bar{V}) \subset U\).]
+\item Let \(\mathcal{C}^{\prime }(\mkern0.65muX,Y)\) denote the set \(\mathcal{C}(\mkern0.65muX,Y)\) in some topology \(\mathcal{T}\). Show that if the evaluation map \[ e : X \times {\mathcal{C}}^{\prime }(\mkern0.65muX,Y) \munkreslongarrow Y \] is continuous, then \(\mathcal{T}\) contains the compact-open topology. [\textit{Hint}: The induced map \(E : \mathcal{C}^{\prime }(\mkern0.65muX,Y) \rightarrow \mathcal{C}(\mkern0.65muX,Y)\) is continuous. ]
 \item Here is an (unexpected) application of \hyperref[thm:46.11]{Theorem 46.11} to quotient maps. (Compare Exercise 11 of \S29.) {\ThmHead Theorem.} {\ThmBody If \(p : A \rightarrow B\) is a quotient map and \(X\) is locally compact Hausdorff, then \(i_{X} \times p : X \times A \rightarrow X \times B\) is a quotient map.} \textit{Proof.}\index{Product:!quotientmaps@of quotient maps}
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item\index{Quotient topology!vsproducttopology@vs. product topology}\index{Product topology!vsquotienttopology@vs. quotient topology}\index{Quotient map!products@products} Let \(Y\) be the quotient space induced by \(i_{X} \times p\); let \(q : X \times A \rightarrow Y\) be the quotient map. Show there is a bijective continuous map \(f : Y \rightarrow X \times B\) such that \(f \circ q = i_{X} \times p\).
- \item Let \(g = f\mkern1.5mu^{-1}\). Let \(G : B \rightarrow \mathcal{C}(\mkern0.65mu{X,Y})\) and \(Q : A \rightarrow \mathcal{C}(\mkern0.65mu{X,Y})\) be the maps induced by \(g\) and \(q\), respectively. Show that \(Q = G \circ p\).
+ \item Let \(g = f^{-1}\). Let \(G : B \rightarrow \mathcal{C}(\mkern0.65muX,Y)\) and \(Q : A \rightarrow \mathcal{C}(\mkern0.65muX,Y)\) be the maps induced by \(g\) and \(q\), respectively. Show that \(Q = G \circ p\).
  \item Show that \(Q\) is continuous; conclude that \(G\) is continuous, so that \(g\) is continuous.
  \end{enumerate}
 \item[\textbf{*10.}] A space is locally compact if it can be covered by open sets each of which is contained in a compact subspace of \(X\). It is said to be \index{sigma compact@$\sigma$-compact}\textbf{\textsl{\(\boldsymbol{\sigma}\)-compact}} if it can be covered by countably many such open sets.
@@ -862,40 +862,40 @@ that assigns, to each parameter value \(t\) in \([ {0,1}]\), the corresponding c
  \item Let \((Y, d)\) be a metric space. Show that if \(X\) is \(\sigma\)-compact, there is a metric for the topology of compact convergence on \(Y^{X}\) such that if \((Y, d)\) is complete, \(Y^{X}\) is complete in this metric. [\textit{Hint}: Let \(A_{1},A_{2},\ldots\) be a countable collection of compact subspaces of \(X\) whose interiors cover \(X\). Let \(Y_{i}\) denote the set of all functions from \(A_{i}\) to \(Y\), in the uniform topology. Define a homeomorphism of \(Y^{X}\) with a closed subspace of the product space \(Y_{1} \times {Y}_{2} \times \cdots\)]
  \end{enumerate}
 \addtocounter{enumi}{1}%  *10 显式标签不递增计数器, 补1使下一题=11
-\item Let \((Y, d)\) be a metric space; let \(X\) be a space. Define a topology on \(\mathcal{C}(\mkern0.65mu{X,Y})\) as follows: Given \(f \in \mathcal{C}(\mkern0.65mu{X,Y})\), and given a positive continuous function \(\delta : X \rightarrow\) \(\mathbb{R}_{ + }\) on \(X\), let \[ B(\mkern3.2mu{f,\delta }) = \{ g \mid d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),g(x) }) < \delta (x) \text{ for all }x \in X\}. \]
+\item Let \((Y, d)\) be a metric space; let \(X\) be a space. Define a topology on \(\mathcal{C}(\mkern0.65muX,Y)\) as follows: Given \(f \in \mathcal{C}(\mkern0.65muX,Y)\), and given a positive continuous function \(\delta : X \rightarrow\) \(\mathbb{R}_{ + }\) on \(X\), let \[ B(\mkern3.2muf,\delta ) = \{ g \mid d(\mkern3.2muf(x),g(x) ) < \delta (x) \text{ for all }x \in X\}. \]
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
- \item Show that the sets \(B(\mkern3.2mu{f,\delta })\) form a basis for a topology on \(\mathcal{C}(\mkern0.65mu{X,Y})\). We call it the \idx[fine topology]{Fine topology}.
+ \item Show that the sets \(B(\mkern3.2muf,\delta )\) form a basis for a topology on \(\mathcal{C}(\mkern0.65muX,Y)\). We call it the \idx[fine topology]{Fine topology}.
  \item Show that the fine topology contains the uniform topology.
  \item Show that if \(X\) is compact, the fine and uniform topologies agree.
- \item Show that if \(X\) is discrete, then \(\mathcal{C}(\mkern0.65mu{X,Y}) = Y^{X}\) and the fine and box topologies agree.
+ \item Show that if \(X\) is discrete, then \(\mathcal{C}(\mkern0.65muX,Y) = Y^{X}\) and the fine and box topologies agree.
  \end{enumerate}
 \end{enumerate}
 \index{Box topology!vsuniformtopology@vs. uniform topology}\booksection{47}{Ascoli's Theorem}
 
-\index{Ascoli's theorem}Now we prove a more general version of Ascoli's theorem. It characterizes the compact subspaces of \(\mathcal{C}(\mkern0.65mu{X,Y})\) in the topology of compact convergence. The proof, however, involves all three of our standard function space topologies: the topology of pointwise convergence, the topology of compact convergence, and the uniform topology.
+\index{Ascoli's theorem}Now we prove a more general version of Ascoli's theorem. It characterizes the compact subspaces of \(\mathcal{C}(\mkern0.65muX,Y)\) in the topology of compact convergence. The proof, however, involves all three of our standard function space topologies: the topology of pointwise convergence, the topology of compact convergence, and the uniform topology.
 
 \index{Box topology!vsfinetopology@vs. fine topology}\begin{theorem}[Ascoli's theorem]
 \label{thm:\thetheorem}
-Let \(X\) be a space and let \((Y, d)\) be a metric space. Give \(\mathcal{C}(\mkern0.65mu{X,Y})\) the topology of compact convergence; let \(\mathcal{F}\) be a subset of \(\mathcal{C}(\mkern0.65mu{X,Y})\).
+Let \(X\) be a space and let \((Y, d)\) be a metric space. Give \(\mathcal{C}(\mkern0.65muX,Y)\) the topology of compact convergence; let \(\mathcal{F}\) be a subset of \(\mathcal{C}(\mkern0.65muX,Y)\).
 
 (a) If \(\mathcal{F}\) is equicontinuous under \(d\) and the set
 
 \[
-\mathcal{F}_{a} = \{ f\mkern3.7mu( a) \mid f \in \mathcal{F}\}
+\mathcal{F}_{a} = \{ f( a) \mid f \in \mathcal{F}\}
 \]
-has compact closure for each \(a \in X\), then \(\mathcal{F}\) is contained in a compact subspace of \(\mathcal{C}(\mkern0.65mu{X,Y})\).
+has compact closure for each \(a \in X\), then \(\mathcal{F}\) is contained in a compact subspace of \(\mathcal{C}(\mkern0.65muX,Y)\).
 
 (b) The converse holds if \(X\) is locally compact \textbf{\textsl{Hausdorff}}.
 \end{theorem}
 
-\textit{Proof} of (a). Throughout, we give \(Y^{X}\) the product topology, which is the same as the topology of pointwise convergence. Then \(Y^{X}\) is a Hausdorff space. The space \(\mathcal{C}(\mkern0.65mu{X,Y})\), which has the topology of compact convergence, is \textit{not} a subspace of \(Y^{X}\). Let \(\mathcal{G}\) be the closure of \(\mathcal{F}\) in \(Y^{X}\).
+\textit{Proof} of (a). Throughout, we give \(Y^{X}\) the product topology, which is the same as the topology of pointwise convergence. Then \(Y^{X}\) is a Hausdorff space. The space \(\mathcal{C}(\mkern0.65muX,Y)\), which has the topology of compact convergence, is \textit{not} a subspace of \(Y^{X}\). Let \(\mathcal{G}\) be the closure of \(\mathcal{F}\) in \(Y^{X}\).
 
 \textit{Step 1.} We show that \(\mathcal{G}\) is a compact subspace of \(Y^{X}\). Given \(a \in X\), let \(C_{a}\) denote the closure of \(\mathcal{F}_{a}\) in \(Y\); by hypothesis, \(C_{a}\) is a compact subspace of \(Y\). The set \(\mathcal{F}\) is contained in the product space
 
 \[
 \prod_{{a \in X}}C_{a},
 \]
-since this product by definition consists of all functions \(f : X \rightarrow Y\) satisfying the condition \(f\mkern3.7mu( a) \in {C}_{a}\) for all \(a\). This product space is compact, by the Tychonoff theorem; it is a closed subspace of the product space \(Y^{X}\). Because \(\mathcal{G}\) equals the closure of \(\mathcal{F}\) in \(Y^{X},\mathcal{G}\) is contained in \(\prod {C}_{a}\), being closed, \(\mathcal{G}\) is therefore compact.
+since this product by definition consists of all functions \(f : X \rightarrow Y\) satisfying the condition \(f( a) \in {C}_{a}\) for all \(a\). This product space is compact, by the Tychonoff theorem; it is a closed subspace of the product space \(Y^{X}\). Because \(\mathcal{G}\) equals the closure of \(\mathcal{F}\) in \(Y^{X},\mathcal{G}\) is contained in \(\prod {C}_{a}\), being closed, \(\mathcal{G}\) is therefore compact.
 
 \textit{Step 2.} We show that each function belonging to \(\mathcal{G}\) is continuous, and indeed that \(\mathcal{G}\) itself is equicontinuous under \(d\).
 
@@ -903,86 +903,86 @@ Given \(x_{0} \in X\) and \(\epsilon > 0\), choose a neighborhood \(U\) of \(x_{
 
 (*)
 \[
-d\mkern1.25mu(\mkern3.2mu{f\mkern3.7mu(x),f\mkern3.7mu(x_{0}) }) < \epsilon /3\;\text{ for all }f \in \mathcal{F}\text{ and all }x \in U.
+d(\mkern3.2muf(x),f(x_{0}) ) < \epsilon /3\;\text{ for all }f \in \mathcal{F}\text{ and all }x \in U.
 \]
-We shall show that \(d\mkern1.25mu({g(x),g(x_{0}) }) < \epsilon\) for all \(g \in \mathcal{G}\) and all \(x \in U\); it follows that \(\mathcal{G}\) is equicontinuous.
+We shall show that \(d(g(x),g(x_{0}) ) < \epsilon\) for all \(g \in \mathcal{G}\) and all \(x \in U\); it follows that \(\mathcal{G}\) is equicontinuous.
 
 Let \(g \in \mathcal{G}\) and let \(x\) be a point of \(U\). Define \(V_{x}\) to be the subset of \(Y^{X}\), open in \(Y^{X}\), consisting of all elements \(h\) of \(Y^{X}\) such that
 
 \[
-({* * })
+(* * )
 \]
 
 \[
-d\mkern1.25mu({h(x),g(x) }) < \epsilon /3\;\text{ and }\;d\mkern1.25mu({h(x_{0}),g(x_{0}) }) < \epsilon /3.
+d(h(x),g(x) ) < \epsilon /3\;\text{ and }\;d(h(x_{0}),g(x_{0}) ) < \epsilon /3.
 \]
-Because \(g\) belongs to the closure of \(\mathcal{F}\), the neighborhood \(V_{x}\) of \(g\) must contain an element \(f\) of \(\mathcal{F}\). Applying the triangle inequality to \(( *)\) and \(({* * })\), it follows that \(d\mkern1.25mu({g(x),g(x_{0}) }) < \epsilon\), as desired.
+Because \(g\) belongs to the closure of \(\mathcal{F}\), the neighborhood \(V_{x}\) of \(g\) must contain an element \(f\) of \(\mathcal{F}\). Applying the triangle inequality to \(( *)\) and \((* * )\), it follows that \(d(g(x),g(x_{0}) ) < \epsilon\), as desired.
 
-\textit{Step 3.} We show that the product topology on \(Y^{X}\) and the compact convergence topology on \(\mathcal{C}(\mkern0.65mu{X,Y})\) coincide on the subset \(\mathcal{G}\).
+\textit{Step 3.} We show that the product topology on \(Y^{X}\) and the compact convergence topology on \(\mathcal{C}(\mkern0.65muX,Y)\) coincide on the subset \(\mathcal{G}\).
 
-\index{Compactness!cxy@in C(X, Y)}In general, the compact convergence topology is finer than the product topology. We prove that the reverse holds for the subset \(\mathcal{G}\). Let \(g\) be an element of \(\mathcal{G}\), and let \(B_{C}({g,\epsilon })\) be a basis element for the compact convergence topology on \(Y^{X}\) that contains \(g\). We find a basis element \(B\) for the pointwise convergence topology on \(Y^{X}\) that contains \(g\) such that
+\index{Compactness!cxy@in C(X, Y)}In general, the compact convergence topology is finer than the product topology. We prove that the reverse holds for the subset \(\mathcal{G}\). Let \(g\) be an element of \(\mathcal{G}\), and let \(B_{C}(g,\epsilon )\) be a basis element for the compact convergence topology on \(Y^{X}\) that contains \(g\). We find a basis element \(B\) for the pointwise convergence topology on \(Y^{X}\) that contains \(g\) such that
 
 \[
-[ {B \cap \mathcal{G}}] \subset [ {B_{C}({g,\epsilon }) \cap \mathcal{G}}] .
+[ B \cap \mathcal{G}] \subset [ B_{C}(g,\epsilon ) \cap \mathcal{G}] .
 \]
 
 \index{Compactness!cxy@in C(X, Y)}Using equicontinuity of \(\mathcal{G}\) and compactness of \(C\), we can cover \(C\) by finitely many open sets \(U_{1},\ldots ,U_{n}\) of \(X\), containing points \(x_{1},\ldots ,x_{n}\), respectively, such that for each \(i\), we have
 
 \[
-d\mkern1.25mu({g(x),g(x_{i}) }) < \epsilon /3
+d(g(x),g(x_{i}) ) < \epsilon /3
 \]
 for \(x \in {U}_{i}\) and \(g \in \mathcal{G}\). Then we define \(B\) to be the basis element for \(Y^{X}\) defined by the equation
 
 \[
-B = \{ {h \mid h \in {Y}^{X} \text{ and } d\mkern1.25mu({h(x_{i}),g(x_{i}) }) < \epsilon /3 \text{ for } i = 1,\ldots, n}\} \text{.}
+B = \{ h \mid h \in Y^{X} \text{ and } d(h(x_{i}),g(x_{i}) ) < \epsilon /3 \text{ for } i = 1,\ldots, n\} \text{.}
 \]
-We show that if \(h\) is an element of \(B \cap \mathcal{G}\), then \(h\) belongs to \(B_{C}({g,\epsilon })\). That is, we show that \(d\mkern1.25mu({h(x),g(x) }) < \epsilon\) for \(x \in C\). Given \(x \in C\), choose \(i\) so that \(x \in {U}_{i}\). Then
+We show that if \(h\) is an element of \(B \cap \mathcal{G}\), then \(h\) belongs to \(B_{C}(g,\epsilon )\). That is, we show that \(d(h(x),g(x) ) < \epsilon\) for \(x \in C\). Given \(x \in C\), choose \(i\) so that \(x \in {U}_{i}\). Then
 
 \[
-d\mkern1.25mu({h(x),h(x_{i}) }) < \epsilon /3\;\text{ and }
+d(h(x),h(x_{i}) ) < \epsilon /3\;\text{ and }
 \]
 
 \[
-d\mkern1.25mu({g(x),g(x_{i}) }) < \epsilon /3
+d(g(x),g(x_{i}) ) < \epsilon /3
 \]
 because \(x \in {U}_{i}\) and \(g,h \in \mathcal{G}\), while
 
 \[
-d\mkern1.25mu({h(x_{i}),g(x_{i}) }) < \epsilon /3
+d(h(x_{i}),g(x_{i}) ) < \epsilon /3
 \]
-because \(h \in B\). It follows from the triangle inequality that \(d\mkern1.25mu({h(x),g(x) }) < \epsilon\), as desired.
+because \(h \in B\). It follows from the triangle inequality that \(d(h(x),g(x) ) < \epsilon\), as desired.
 
-\textit{Step 4.} We complete the proof. The set \(\mathcal{G}\) contains \(\mathcal{F}\) and is contained in \(\mathcal{C}(\mkern0.65mu{X,Y})\). It is compact as a subspace of \(Y^{X}\) in the product topology. By the result just proved, it is also compact as a subspace of \(\mathcal{C}(\mkern0.65mu{X,Y})\) in the compact convergence topology.
+\textit{Step 4.} We complete the proof. The set \(\mathcal{G}\) contains \(\mathcal{F}\) and is contained in \(\mathcal{C}(\mkern0.65muX,Y)\). It is compact as a subspace of \(Y^{X}\) in the product topology. By the result just proved, it is also compact as a subspace of \(\mathcal{C}(\mkern0.65muX,Y)\) in the compact convergence topology.
 
-\begin{proof}[Proof of (b).] Let \(\mathcal{H}\) be a compact subspace of \(\mathcal{C}(\mkern0.65mu{X,Y})\) that contains \(\mathcal{F}\). We show that \(\mathcal{H}\) is equicontinuous and that \(\mathcal{H}_{a}\) is compact for each \(a \in X\). It follows that \(\mathcal{F}\) is equicontinuous (since \(\mathcal{F} \subset \mathcal{H}\) ), and that \(\mathcal{F}_{a}\) lies in the compact subspace \(\mathcal{H}_{a}\) of \(Y\), so that \({\bar{\mathcal{F}}}_{a}\) is compact.
+\begin{proof}[Proof of (b).] Let \(\mathcal{H}\) be a compact subspace of \(\mathcal{C}(\mkern0.65muX,Y)\) that contains \(\mathcal{F}\). We show that \(\mathcal{H}\) is equicontinuous and that \(\mathcal{H}_{a}\) is compact for each \(a \in X\). It follows that \(\mathcal{F}\) is equicontinuous (since \(\mathcal{F} \subset \mathcal{H}\) ), and that \(\mathcal{F}_{a}\) lies in the compact subspace \(\mathcal{H}_{a}\) of \(Y\), so that \({\bar{\mathcal{F}}}_{a}\) is compact.
 
 To show \(\mathcal{H}_{a}\) is compact, consider the composite of the map
 
 \[
-j : \mathcal{C}(\mkern0.65mu{X,Y}) \rightarrow X \times \mathcal{C}(\mkern0.65mu{X,Y})
+j : \mathcal{C}(\mkern0.65muX,Y) \rightarrow X \times \mathcal{C}(\mkern0.65muX,Y)
 \]
-defined by \(j( f\mkern4.6mu) = a \times f\), and the evaluation map
+defined by \(j( f) = a \times f\), and the evaluation map
 
 \[
-e : X \times \mathcal{C}(\mkern0.65mu{X,Y}) \rightarrow Y,
+e : X \times \mathcal{C}(\mkern0.65muX,Y) \rightarrow Y,
 \]
-given by the equation \(e({x \times f}) = f\mkern3.7mu(x)\). The map \(j\) is obviously continuous, and the map \(e\) is continuous by \hyperref[thm:46.8]{Theorems 46.8} and \hyperref[thm:46.10]{46.10}. The composite \(e \circ j\) maps \(\mathcal{H}\) to \(\mathcal{H}_{a}\); since \(\mathcal{H}\) is compact, so is \(\mathcal{H}_{a}\).
+given by the equation \(e(x \times f) = f(x)\). The map \(j\) is obviously continuous, and the map \(e\) is continuous by \hyperref[thm:46.8]{Theorems 46.8} and \hyperref[thm:46.10]{46.10}. The composite \(e \circ j\) maps \(\mathcal{H}\) to \(\mathcal{H}_{a}\); since \(\mathcal{H}\) is compact, so is \(\mathcal{H}_{a}\).
 
 Now we show that \(\mathcal{H}\) is equicontinuous at \(a\), relative to the metric \(d\). Let \(A\) be a compact subspace of \(X\) that contains a neighborhood of \(a\). It suffices to show that the subset
 
 \[
 \mathcal{R} = \{ f \mid A : f \in \mathcal{H}\}
 \]
-of \(\mathcal{C}(\mkern1.05mu{A,Y})\) is equicontinuous at \(a\).
+of \(\mathcal{C}(\mkern1.05muA,Y)\) is equicontinuous at \(a\).
 
-Give \(\mathcal{C}(\mkern1.05mu{A,Y})\) the compact convergence topology. We show that the restriction map
+Give \(\mathcal{C}(\mkern1.05muA,Y)\) the compact convergence topology. We show that the restriction map
 
 \[
-r : \mathcal{C}(\mkern0.65mu{X,Y}) \rightarrow \mathcal{C}(\mkern1.05mu{A,Y})
+r : \mathcal{C}(\mkern0.65muX,Y) \rightarrow \mathcal{C}(\mkern1.05muA,Y)
 \]
-is continuous. Let \(f\) be an element of \(\mathcal{C}(\mkern0.65mu{X,Y})\) and let \(B = B_{C}(\mkern3.2mu{f \mid A,\epsilon })\) be a basis element for \(\mathcal{C}(\mkern1.05mu{A,Y})\) containing \(f \mid A\), where \(C\) is a compact subspace of \(A\). Then \(C\) is a compact subspace of \(X\), and \(r\) maps the neighborhood \(B_{C}(\mkern3.2mu{f,\epsilon })\) of \(f\) in \(\mathcal{C}(\mkern0.65mu{X,Y})\) into \(B\).
+is continuous. Let \(f\) be an element of \(\mathcal{C}(\mkern0.65muX,Y)\) and let \(B = B_{C}(\mkern3.2muf \mid A,\epsilon )\) be a basis element for \(\mathcal{C}(\mkern1.05muA,Y)\) containing \(f \mid A\), where \(C\) is a compact subspace of \(A\). Then \(C\) is a compact subspace of \(X\), and \(r\) maps the neighborhood \(B_{C}(\mkern3.2muf,\epsilon )\) of \(f\) in \(\mathcal{C}(\mkern0.65muX,Y)\) into \(B\).
 
-The map \(r\) maps \(\mathcal{H}\) onto \(\mathcal{R}\); because \(\mathcal{H}\) is compact, so is \(\mathcal{R}\). Now \(\mathcal{R}\) is a subspace of \(\mathcal{C}(\mkern1.05mu{A,Y})\); because \(A\) is compact, the compact convergence and the uniform topologies on \(\mathcal{C}(\mkern1.05mu{A,Y})\) coincide. It follows from \hyperref[thm:45.1]{Theorem 45.1} that \(\mathcal{R}\) is totally bounded in the uniform metric on \(\mathcal{C}(\mkern1.05mu{A,Y})\); then \hyperref[lem:45.2]{Lemma 45.2} implies that \(\mathcal{R}\) is equicontinuous relative to \(d\).\end{proof}
+The map \(r\) maps \(\mathcal{H}\) onto \(\mathcal{R}\); because \(\mathcal{H}\) is compact, so is \(\mathcal{R}\). Now \(\mathcal{R}\) is a subspace of \(\mathcal{C}(\mkern1.05muA,Y)\); because \(A\) is compact, the compact convergence and the uniform topologies on \(\mathcal{C}(\mkern1.05muA,Y)\) coincide. It follows from \hyperref[thm:45.1]{Theorem 45.1} that \(\mathcal{R}\) is totally bounded in the uniform metric on \(\mathcal{C}(\mkern1.05muA,Y)\); then \hyperref[lem:45.2]{Lemma 45.2} implies that \(\mathcal{R}\) is equicontinuous relative to \(d\).\end{proof}
 
 An even more general version of Ascoli's theorem may be found in \cite{Kelley1991} or \cite{Willard1970}. There it is not assumed that \(Y\) is a metric space, but only that it has what is called a \idxit[uniform structure]{Uniform structure}, which is a generalization of the notion of metric.
 
@@ -990,16 +990,16 @@ Ascoli's theorem has many applications in analysis, but these lie outside the sc
 
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
-\item Which of the following subsets of \(\mathcal{C}({\mathbb{R},\mathbb{R}})\) are pointwise bounded? Which are equicontinuous?
+\item Which of the following subsets of \(\mathcal{C}(\mathbb{R},\mathbb{R})\) are pointwise bounded? Which are equicontinuous?
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item The collection \(\{ f_{n}\}\), where \(f_{n}(x) = x + \sin {nx}\).
  \item The collection \(\{ g_{n}\}\), where \(g_{n}(x) = n + \sin x\).
  \item The collection \(\{ h_{n}\}\), where \(h_{n}(x) = {| x| }^{1/n}\).
- \item The collection \(\{ k_{n}\}\), where \(k_{n}(x) = n\sin ({x/n})\).
+ \item The collection \(\{ k_{n}\}\), where \(k_{n}(x) = n\sin (x/n)\).
  \end{enumerate}
-\item\index{Compactness!cxy@in C(X, Y)} Prove the following {\ThmHead Theorem.} {\ThmBody If \(X\) is a locally compact Hausdorff space, then a subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{n}})\) in the topology of compact convergence has compact closure if and only if \(\mathcal{F}\) is pointwise bounded and equicontinuous under either of the standard metrics on \(\mathbb{R}^{n}\).} 
+\item\index{Compactness!cxy@in C(X, Y)} Prove the following {\ThmHead Theorem.} {\ThmBody If \(X\) is a locally compact Hausdorff space, then a subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) in the topology of compact convergence has compact closure if and only if \(\mathcal{F}\) is pointwise bounded and equicontinuous under either of the standard metrics on \(\mathbb{R}^{n}\).} 
 \item Show that the general version of Ascoli's theorem implies the classical version (\hyperref[thm:45.4]{Theorem 45.4}) when \(X\) is Hausdorff.
-\item\index{Arzela's theorem} Prove the following: {\ThmHead Theorem.} {\ThmBody (Arzela's theorem, general version).} {\ThmBody Let \(X\) be a Hausdorff space that is \(\sigma\)-compact; let \(f_{n}\) be a sequence of functions \(f_{n} : X \rightarrow {\mathbb{R}}^{k}\). If the collection \(\{ f_{n}\}\) is pointwise bounded and equicontinuous, then the sequence \(f_{n}\) has a subsequence that converges, in the topology of compact convergence, to a continuous function.} [\textit{Hint}: Show \(\mathcal{C}(\mkern0.65mu{X,\mathbb{R}^{k}})\) is first-countable.]
+\item\index{Arzela's theorem} Prove the following: {\ThmHead Theorem.} {\ThmBody (Arzela's theorem, general version).} {\ThmBody Let \(X\) be a Hausdorff space that is \(\sigma\)-compact; let \(f_{n}\) be a sequence of functions \(f_{n} : X \rightarrow {\mathbb{R}}^{k}\). If the collection \(\{ f_{n}\}\) is pointwise bounded and equicontinuous, then the sequence \(f_{n}\) has a subsequence that converges, in the topology of compact convergence, to a continuous function.} [\textit{Hint}: Show \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{k})\) is first-countable.]
 \item Let \((Y, d)\) be a metric space; let \(f_{n} : X \rightarrow Y\) be a sequence of continuous functions; let \(f : X \rightarrow Y\) be a function (not necessarily continuous). Suppose \(f_{n}\) converges to \(f\) in the topology of pointwise convergence. Show that if \(\{ f_{n}\}\) is equicontinuous, then \(f\) is continuous and \(f_{n}\) converges to \(f\) in the topology of compact convergence.
 \end{enumerate}
 

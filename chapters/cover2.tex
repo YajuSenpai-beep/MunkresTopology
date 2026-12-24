@@ -1,5 +1,9 @@
 % ═══════════════════════════════════════════════════════════
 %  封面 / 书脊 / 封底（合版单页）
+%  ISBN / 版本说明（Round30）：本封面按参考照片（Pearson Modern Classics，封面样式a.jpg）制作，
+%  ISBN 为 978-0-13-468951-7；内文正文以 2000 第 7 印次为参照，版权页底部 ISBN 同步为封面号，
+%  版权页 CIP 记录保留 2000 原始 ISBN 0-13-181629-2。照片上条码文字分组
+%  "978-0-1346-8951-7" 为实物印刷笔误，已在 images/isbn_barcode.{pdf,svg} 更正为标准分组。
 %  页面布局（左→右）：后封 21cm │ 书脊 3cm │ 前封 21cm
 %    后封 = 封底：标题块 + 介绍文 + 出版社信息 + ISBN 条码
 %    前封 = 封面：标题块 + 图案 + 作者
@@ -12,7 +16,7 @@
 
 % ── 尺寸参数 ──
 \newlength{\spinewidth}
-\setlength{\spinewidth}{2.937cm}             % 612 面 × 80 g/m²：0.0006×80×612 = 29.37 mm
+\setlength{\spinewidth}{3.019cm}             % 629 面 × 80 g/m²：0.0006×80×629 = 30.19 mm
 \newlength{\coverbleed}
 \setlength{\coverbleed}{3mm}                 % 印刷出血：四周各 3 mm
 \newlength{\patternwidth}
@@ -130,7 +134,8 @@
 \newdimen\savepageheight
 \savepagewidth=\pdfpagewidth
 \savepageheight=\pdfpageheight
-% 成品 45.173×29.7cm，四周各加 3mm 出血
+% 成品(trim) 45.019×29.7cm = 2×21 + 3.019，四周各加 3mm 出血
+% → MediaBox 45.619×30.3cm（含出血）
 \pdfpagewidth=\dimexpr 2\savepagewidth + \spinewidth + 2\coverbleed\relax
 \pdfpageheight=\dimexpr \savepageheight + 2\coverbleed\relax
 % 文本流整体内移 3mm，使成品区落在出血框内
@@ -156,7 +161,7 @@
     \kern0.60em E\kern0.06em D\kern0.06em I\kern0.06em T\kern0.06em I\kern0.06em O\kern0.06em N}
 
 \newlength{\spinecx}    % 书脊横向中线
-\newlength{\spiney}     % 当前元素垂直位置（距页底，逐次累加）
+\newlength{\spiney}     % 当前元素垂直位置（距 trim 底，逐次累加）
 \newlength{\spinetop}   % 内容顶端（距页底）—— 控制书脊顶部留白
 \newlength{\spinegap}   % 相邻元素间隔（沿脊方向）
 \setlength{\spinetop}{28.22cm}
@@ -166,21 +171,23 @@
 \newcommand{\spineplace}[1]{%
     \addtolength{\spiney}{-0.5\wd#1}%
     \node[rotate=-90, anchor=center, inner sep=0pt]
-        at ([xshift=\spinecx, yshift=\dimexpr\spiney+\coverbleed\relax]current page.south west) {\usebox{#1}};%
+        at ([xshift=\spinecx, yshift=\spiney]current page.south west) {\usebox{#1}};%
     \addtolength{\spiney}{-0.5\wd#1}%
     \addtolength{\spiney}{-\spinegap}%
 }
 
 % ── 书脊（TikZ overlay：分界线 + 内容）──
 \begin{tikzpicture}[remember picture,overlay]
+    % 几何约定：\hoffset/\voffset 已含 \coverbleed，TikZ 的 current page 即成品区(trim)，
+    % 故以下 xshift/yshift 均相对 trim 计（不得再 +\coverbleed，否则整体右/上偏 3mm）。
     \draw[linecolor,line width=0.8pt]     % 后封/脊（贯穿出血）
-        ([xshift=\dimexpr\savepagewidth+\coverbleed\relax]current page.north west) --
-        ([xshift=\dimexpr\savepagewidth+\coverbleed\relax]current page.south west);
+        ([xshift=\savepagewidth, yshift=\coverbleed]current page.north west) --
+        ([xshift=\savepagewidth, yshift=-\coverbleed]current page.south west);
     \draw[linecolor,line width=0.8pt]     % 脊/前封（贯穿出血）
-        ([xshift=\dimexpr\frontshift+\coverbleed\relax]current page.north west) --
-        ([xshift=\dimexpr\frontshift+\coverbleed\relax]current page.south west);
+        ([xshift=\frontshift, yshift=\coverbleed]current page.north west) --
+        ([xshift=\frontshift, yshift=-\coverbleed]current page.south west);
 
-    \setlength{\spinecx}{\dimexpr\savepagewidth+0.5\spinewidth+\coverbleed\relax}
+    \setlength{\spinecx}{\dimexpr\savepagewidth+0.5\spinewidth\relax}
     % 自顶向下依序放置（顺序 = 书脊上从上到下的顺序）
     \setlength{\spiney}{\spinetop}
     \spineplace{\spineMunkres}
@@ -191,10 +198,10 @@
     % 书脊底：PRENTICE / HALL（横排，不随书脊旋转）
     % 注意：须用 .south west（角点）；.south 是页面水平中点，xshift 会重复叠加
     \node[anchor=south, text=white, inner sep=0pt]
-        at ([xshift=\spinecx, yshift=\dimexpr 1.9cm+\coverbleed\relax]current page.south west)
+        at ([xshift=\spinecx, yshift=1.9cm]current page.south west)
         {\Trajan\fontsize{10}{12}\selectfont PRENTICE};
     \node[anchor=south, text=white, inner sep=0pt]
-        at ([xshift=\spinecx, yshift=\dimexpr 1.3cm+\coverbleed\relax]current page.south west)
+        at ([xshift=\spinecx, yshift=1.3cm]current page.south west)
         {\Trajan\fontsize{10}{12}\selectfont HALL};
 \end{tikzpicture}
 
@@ -222,7 +229,9 @@
         {\centering
         \Trajan
         \color{linecolor}\fontsize{38}{0}\selectfont
-        \makebox[\patternwidth][s]{JAMES\hspace{0.3em} R.\hspace{0.3em} MUNKRES}
+        % 作者行：Trajan 38pt 自然宽 413.476pt > \patternwidth 408.189pt（旧值 0.3em 时 overfull 5.287pt）。
+        % 0.3em→0.22em 留约 0.8pt 余量，由 [s] 拉伸两处词间空格铺满 14.4cm；字号与版面宽度不变。
+        \makebox[\patternwidth][s]{JAMES\hspace{0.22em} R.\hspace{0.22em} MUNKRES}
         \par}
         \vspace{0.1cm}
     \endgroup

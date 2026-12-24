@@ -85,6 +85,488 @@
 % V-MATHCAL-T: bold script T via cmbsy10 (\boldsymbol{\mathcal{T}}).
 \SetMathAlphabet{\mathcal}{bold}{OMS}{cmsy}{b}{n}\newcommand{\munkreslongarrow}{\mathrel{\mathord{-}\mkern-2mu\mathord{\rightarrow}}}
 
+
+
+% ==== Math IC hook (B6 S-ITALCORR; Round30 extended) (BEGIN) ====
+% Built on Round29 B6 (conditional per-letter IC before relations/binary ops).
+% Round30 adds (R29-SYM-01/02/04):
+%   * ^ and prime (') triggers: emit the letter's IC inside the group so the
+%     script attaches after the IC (default delta 0; prime +0.2720mu cancels
+%     the baseline -0.0151em prime-origin offset).
+%   * closing delimiters / punctuation: ) ] , ; . ! ? and opening ( [ ;
+%     '(' and '[' carry a negative delta cancelling the natural 0.05em/0.06em
+%     gap so the total equals the 2014 per-letter IC; B/t and comma letters use
+%     calibrated deltas measured against the 2014 vector PDF (math-font targets).
+%   * custom relations \iffarrows, \lrarrows, \notsubsetoreql, \rightleftarrows
+%     (delta 0; their own \mkern stays inside the macro definitions).
+%   * active math comma/semicolon add trailing glue (0.35mu / 3.20mu) so
+%     punctuation->letter spacing matches 2014 math medians (0.186/0.346em).
+\makeatletter
+\newif\ifmst@hit
+
+\def\mst@cond@letter{\futurelet\mst@nxt\mst@cond@scan}
+\def\mst@cond@scan{%
+  \ifx\mst@nxt\@sptoken
+    \expandafter\mst@cond@skipsp
+  \else
+    \expandafter\mst@cond@decide
+  \fi}
+\def\mst@cond@skipsp#1 {\mst@cond@letter}
+\def\mst@cond@decide{%
+  \mst@hitfalse\def\mst@cur@delta{0}\let\mst@cond@suffix\@empty
+  \let\mst@cond@next\mst@cond@finish
+  \if\noexpand\mst@nxt\string^%
+    \let\mst@cond@next\mst@cond@hat
+  \else\ifx\mst@nxt'%
+    \mst@hittrue\def\mst@cur@delta{0.2720}%
+  \else\ifcat\noexpand\mst@nxt\relax
+    \mst@cond@testcs
+  \else
+    \mst@cond@testchar
+  \fi\fi\fi
+  \mst@cond@next}
+% Round30: consume ^<arg> so a \prime superscript can get the same +0.2720mu
+% prime-origin correction as raw ' (primes sit 0.0151em left of the base width).
+\def\mst@cond@hat#1#2{%
+  \mst@hittrue
+  \mst@hat@check#2\mst@marker
+  \def\mst@cond@suffix{^{#2}}%
+  \mst@cond@finish}
+\def\mst@hat@check#1#2\mst@marker{%
+  \ifx#1\prime \def\mst@cur@delta{0.2720}\fi}
+\def\mst@cond@finish{%
+  \ifmst@hit
+    \def\mst@cond@kern{\mskip\mst@cur@ic mu\relax\mskip\mst@cur@delta mu\relax}%
+  \else
+    \let\mst@cond@kern\relax
+  \fi
+  {\csname mst@before@\mst@cur@ch\endcsname
+   \csname MTmathcharletter\mst@cur@ch\endcsname
+   \csname mst@after@\mst@cur@ch\endcsname
+   \mst@itcorr
+   \mst@cond@kern}%
+  \mst@cond@suffix}
+\def\mst@cond@testcs{%
+\@ifundefined{mst@t@neq}{}{\expandafter\ifx\csname mst@t@neq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.5580}\fi}
+\@ifundefined{mst@t@ne}{}{\expandafter\ifx\csname mst@t@ne\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.5580}\fi}
+\@ifundefined{mst@t@in}{}{\expandafter\ifx\csname mst@t@in\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.3600}\fi}
+\@ifundefined{mst@t@ni}{}{\expandafter\ifx\csname mst@t@ni\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@subset}{}{\expandafter\ifx\csname mst@t@subset\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
+\@ifundefined{mst@t@subseteq}{}{\expandafter\ifx\csname mst@t@subseteq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
+\@ifundefined{mst@t@supset}{}{\expandafter\ifx\csname mst@t@supset\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
+\@ifundefined{mst@t@supseteq}{}{\expandafter\ifx\csname mst@t@supseteq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
+\@ifundefined{mst@t@subsetneq}{}{\expandafter\ifx\csname mst@t@subsetneq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
+\@ifundefined{mst@t@supsetneq}{}{\expandafter\ifx\csname mst@t@supsetneq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
+\@ifundefined{mst@t@to}{}{\expandafter\ifx\csname mst@t@to\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@rightarrow}{}{\expandafter\ifx\csname mst@t@rightarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@leftarrow}{}{\expandafter\ifx\csname mst@t@leftarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@leftrightarrow}{}{\expandafter\ifx\csname mst@t@leftrightarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@longrightarrow}{}{\expandafter\ifx\csname mst@t@longrightarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@longleftarrow}{}{\expandafter\ifx\csname mst@t@longleftarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@longleftrightarrow}{}{\expandafter\ifx\csname mst@t@longleftrightarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@mapsto}{}{\expandafter\ifx\csname mst@t@mapsto\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@longmapsto}{}{\expandafter\ifx\csname mst@t@longmapsto\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@Rightarrow}{}{\expandafter\ifx\csname mst@t@Rightarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@Leftarrow}{}{\expandafter\ifx\csname mst@t@Leftarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@Leftrightarrow}{}{\expandafter\ifx\csname mst@t@Leftrightarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@implies}{}{\expandafter\ifx\csname mst@t@implies\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@iff}{}{\expandafter\ifx\csname mst@t@iff\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@leq}{}{\expandafter\ifx\csname mst@t@leq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@le}{}{\expandafter\ifx\csname mst@t@le\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@geq}{}{\expandafter\ifx\csname mst@t@geq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@ge}{}{\expandafter\ifx\csname mst@t@ge\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@ll}{}{\expandafter\ifx\csname mst@t@ll\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@gg}{}{\expandafter\ifx\csname mst@t@gg\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@sim}{}{\expandafter\ifx\csname mst@t@sim\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@simeq}{}{\expandafter\ifx\csname mst@t@simeq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@cong}{}{\expandafter\ifx\csname mst@t@cong\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@approx}{}{\expandafter\ifx\csname mst@t@approx\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@equiv}{}{\expandafter\ifx\csname mst@t@equiv\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@prec}{}{\expandafter\ifx\csname mst@t@prec\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@preccurlyeq}{}{\expandafter\ifx\csname mst@t@preccurlyeq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@preceq}{}{\expandafter\ifx\csname mst@t@preceq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@succ}{}{\expandafter\ifx\csname mst@t@succ\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@succeq}{}{\expandafter\ifx\csname mst@t@succeq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@mid}{}{\expandafter\ifx\csname mst@t@mid\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.7200}\fi}
+\@ifundefined{mst@t@parallel}{}{\expandafter\ifx\csname mst@t@parallel\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@perp}{}{\expandafter\ifx\csname mst@t@perp\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@models}{}{\expandafter\ifx\csname mst@t@models\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@vdash}{}{\expandafter\ifx\csname mst@t@vdash\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@asymp}{}{\expandafter\ifx\csname mst@t@asymp\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@propto}{}{\expandafter\ifx\csname mst@t@propto\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@lesssim}{}{\expandafter\ifx\csname mst@t@lesssim\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@gtrsim}{}{\expandafter\ifx\csname mst@t@gtrsim\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@munkreslongarrow}{}{\expandafter\ifx\csname mst@t@munkreslongarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@xrightarrow}{}{\expandafter\ifx\csname mst@t@xrightarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@xleftarrow}{}{\expandafter\ifx\csname mst@t@xleftarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@equ}{}{\expandafter\ifx\csname mst@t@equ\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@ma}{}{\expandafter\ifx\csname mst@t@ma\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@sseq}{}{\expandafter\ifx\csname mst@t@sseq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@colon}{}{\expandafter\ifx\csname mst@t@colon\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@not}{}{\expandafter\ifx\csname mst@t@not\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@rightleftharpoons}{}{\expandafter\ifx\csname mst@t@rightleftharpoons\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@pm}{}{\expandafter\ifx\csname mst@t@pm\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@mp}{}{\expandafter\ifx\csname mst@t@mp\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@times}{}{\expandafter\ifx\csname mst@t@times\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@div}{}{\expandafter\ifx\csname mst@t@div\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@cup}{}{\expandafter\ifx\csname mst@t@cup\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@cap}{}{\expandafter\ifx\csname mst@t@cap\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@setminus}{}{\expandafter\ifx\csname mst@t@setminus\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@circ}{}{\expandafter\ifx\csname mst@t@circ\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@cdot}{}{\expandafter\ifx\csname mst@t@cdot\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.9306}\fi}
+\@ifundefined{mst@t@ast}{}{\expandafter\ifx\csname mst@t@ast\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@star}{}{\expandafter\ifx\csname mst@t@star\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@oplus}{}{\expandafter\ifx\csname mst@t@oplus\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@otimes}{}{\expandafter\ifx\csname mst@t@otimes\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@ominus}{}{\expandafter\ifx\csname mst@t@ominus\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@oslash}{}{\expandafter\ifx\csname mst@t@oslash\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@vee}{}{\expandafter\ifx\csname mst@t@vee\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@wedge}{}{\expandafter\ifx\csname mst@t@wedge\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@bullet}{}{\expandafter\ifx\csname mst@t@bullet\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@diamond}{}{\expandafter\ifx\csname mst@t@diamond\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@triangleleft}{}{\expandafter\ifx\csname mst@t@triangleleft\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@triangleright}{}{\expandafter\ifx\csname mst@t@triangleright\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@wr}{}{\expandafter\ifx\csname mst@t@wr\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@amalg}{}{\expandafter\ifx\csname mst@t@amalg\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@uplus}{}{\expandafter\ifx\csname mst@t@uplus\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@sqcap}{}{\expandafter\ifx\csname mst@t@sqcap\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@sqcup}{}{\expandafter\ifx\csname mst@t@sqcup\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@bigtriangleup}{}{\expandafter\ifx\csname mst@t@bigtriangleup\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@iffarrows}{}{\expandafter\ifx\csname mst@t@iffarrows\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@lrarrows}{}{\expandafter\ifx\csname mst@t@lrarrows\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@notsubsetoreql}{}{\expandafter\ifx\csname mst@t@notsubsetoreql\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@rightleftarrows}{}{\expandafter\ifx\csname mst@t@rightleftarrows\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@rparenmath}{}{\expandafter\ifx\csname mst@t@rparenmath\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@rsqbmath}{}{\expandafter\ifx\csname mst@t@rsqbmath\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+}
+% ---- Round30 calibrated deltas (mu) ----
+% comma: target = 2014 math comma gap (RMTMI comma, per-letter median) minus IC.
+\def\mst@set@comma@delta{%
+  \def\mst@cur@delta{0.0000}%
+  \@ifundefined{mst@cd@\mst@cur@ch}{}{\edef\mst@cur@delta{\csname mst@cd@\mst@cur@ch\endcsname}}}
+\@namedef{mst@cd@A}{0.4734}
+\@namedef{mst@cd@B}{-0.2340}
+\@namedef{mst@cd@C}{-0.5000}
+\@namedef{mst@cd@F}{-0.9780}
+\@namedef{mst@cd@G}{-0.4140}
+\@namedef{mst@cd@I}{-0.9200}
+\@namedef{mst@cd@T}{-0.9680}
+\@namedef{mst@cd@U}{-0.9840}
+\@namedef{mst@cd@V}{-1.0080}
+\@namedef{mst@cd@X}{-0.6320}
+\@namedef{mst@cd@Y}{-1.9820}
+\@namedef{mst@cd@f}{-2.6930}
+\@namedef{mst@cd@i}{-0.9720}
+\@namedef{mst@cd@r}{-1.9930}
+\@namedef{mst@cd@s}{-0.3670}
+\@namedef{mst@cd@t}{-0.1820}
+% '(' : natural letter->( gap is 0.0502em (0.903mu); cancel it so total = IC.
+% B and t use the 2014 measured exceptions (B 0.0351, t 0.1179).
+\def\mst@set@paren@delta{%
+  \def\mst@cur@delta{-0.9030}%
+  \@ifundefined{mst@pd@\mst@cur@ch}{}{\edef\mst@cur@delta{\csname mst@pd@\mst@cur@ch\endcsname}}}
+\@namedef{mst@pd@B}{-1.4030}
+\@namedef{mst@pd@t}{-0.4030}
+% '[' : natural letter->[ gap is 0.0600em (1.080mu); cancel it so total = IC.
+\def\mst@set@bracket@delta{%
+  \def\mst@cur@delta{-1.0800}%
+  \@ifundefined{mst@bd@\mst@cur@ch}{}{\edef\mst@cur@delta{\csname mst@bd@\mst@cur@ch\endcsname}}}
+\def\mst@cond@testchar{%
+\if\noexpand\mst@nxt=\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\if\noexpand\mst@nxt<\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\if\noexpand\mst@nxt>\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\if\noexpand\mst@nxt:\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\if\noexpand\mst@nxt|\relax\mst@hittrue\def\mst@cur@delta{-0.7200}\fi
+\if\noexpand\mst@nxt+\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\if\noexpand\mst@nxt-\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\if\noexpand\mst@nxt*\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\if\noexpand\mst@nxt/\relax\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\ifx\mst@nxt)\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\ifx\mst@nxt]\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\ifx\mst@nxt;\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\ifx\mst@nxt.\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\ifx\mst@nxt!\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\ifx\mst@nxt?\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+\ifx\mst@nxt,\mst@hittrue\mst@set@comma@delta\fi
+\ifx\mst@nxt(\mst@hittrue\mst@set@paren@delta\fi
+\ifx\mst@nxt[\mst@hittrue\mst@set@bracket@delta\fi
+\ifx\mst@nxt$\mst@hittrue\def\mst@cur@delta{0.0000}\fi
+}
+\@ifundefined{neq}{}{\expandafter\let\csname mst@t@neq\endcsname\neq}
+\@ifundefined{ne}{}{\expandafter\let\csname mst@t@ne\endcsname\ne}
+\@ifundefined{in}{}{\expandafter\let\csname mst@t@in\endcsname\in}
+\@ifundefined{ni}{}{\expandafter\let\csname mst@t@ni\endcsname\ni}
+\@ifundefined{subset}{}{\expandafter\let\csname mst@t@subset\endcsname\subset}
+\@ifundefined{subseteq}{}{\expandafter\let\csname mst@t@subseteq\endcsname\subseteq}
+\@ifundefined{supset}{}{\expandafter\let\csname mst@t@supset\endcsname\supset}
+\@ifundefined{supseteq}{}{\expandafter\let\csname mst@t@supseteq\endcsname\supseteq}
+\@ifundefined{subsetneq}{}{\expandafter\let\csname mst@t@subsetneq\endcsname\subsetneq}
+\@ifundefined{supsetneq}{}{\expandafter\let\csname mst@t@supsetneq\endcsname\supsetneq}
+\@ifundefined{to}{}{\expandafter\let\csname mst@t@to\endcsname\to}
+\@ifundefined{rightarrow}{}{\expandafter\let\csname mst@t@rightarrow\endcsname\rightarrow}
+\@ifundefined{leftarrow}{}{\expandafter\let\csname mst@t@leftarrow\endcsname\leftarrow}
+\@ifundefined{leftrightarrow}{}{\expandafter\let\csname mst@t@leftrightarrow\endcsname\leftrightarrow}
+\@ifundefined{longrightarrow}{}{\expandafter\let\csname mst@t@longrightarrow\endcsname\longrightarrow}
+\@ifundefined{longleftarrow}{}{\expandafter\let\csname mst@t@longleftarrow\endcsname\longleftarrow}
+\@ifundefined{longleftrightarrow}{}{\expandafter\let\csname mst@t@longleftrightarrow\endcsname\longleftrightarrow}
+\@ifundefined{mapsto}{}{\expandafter\let\csname mst@t@mapsto\endcsname\mapsto}
+\@ifundefined{longmapsto}{}{\expandafter\let\csname mst@t@longmapsto\endcsname\longmapsto}
+\@ifundefined{Rightarrow}{}{\expandafter\let\csname mst@t@Rightarrow\endcsname\Rightarrow}
+\@ifundefined{Leftarrow}{}{\expandafter\let\csname mst@t@Leftarrow\endcsname\Leftarrow}
+\@ifundefined{Leftrightarrow}{}{\expandafter\let\csname mst@t@Leftrightarrow\endcsname\Leftrightarrow}
+\@ifundefined{implies}{}{\expandafter\let\csname mst@t@implies\endcsname\implies}
+\@ifundefined{iff}{}{\expandafter\let\csname mst@t@iff\endcsname\iff}
+\@ifundefined{leq}{}{\expandafter\let\csname mst@t@leq\endcsname\leq}
+\@ifundefined{le}{}{\expandafter\let\csname mst@t@le\endcsname\le}
+\@ifundefined{geq}{}{\expandafter\let\csname mst@t@geq\endcsname\geq}
+\@ifundefined{ge}{}{\expandafter\let\csname mst@t@ge\endcsname\ge}
+\@ifundefined{ll}{}{\expandafter\let\csname mst@t@ll\endcsname\ll}
+\@ifundefined{gg}{}{\expandafter\let\csname mst@t@gg\endcsname\gg}
+\@ifundefined{sim}{}{\expandafter\let\csname mst@t@sim\endcsname\sim}
+\@ifundefined{simeq}{}{\expandafter\let\csname mst@t@simeq\endcsname\simeq}
+\@ifundefined{cong}{}{\expandafter\let\csname mst@t@cong\endcsname\cong}
+\@ifundefined{approx}{}{\expandafter\let\csname mst@t@approx\endcsname\approx}
+\@ifundefined{equiv}{}{\expandafter\let\csname mst@t@equiv\endcsname\equiv}
+\@ifundefined{prec}{}{\expandafter\let\csname mst@t@prec\endcsname\prec}
+\@ifundefined{preccurlyeq}{}{\expandafter\let\csname mst@t@preccurlyeq\endcsname\preccurlyeq}
+\@ifundefined{preceq}{}{\expandafter\let\csname mst@t@preceq\endcsname\preceq}
+\@ifundefined{succ}{}{\expandafter\let\csname mst@t@succ\endcsname\succ}
+\@ifundefined{succeq}{}{\expandafter\let\csname mst@t@succeq\endcsname\succeq}
+\@ifundefined{mid}{}{\expandafter\let\csname mst@t@mid\endcsname\mid}
+\@ifundefined{parallel}{}{\expandafter\let\csname mst@t@parallel\endcsname\parallel}
+\@ifundefined{perp}{}{\expandafter\let\csname mst@t@perp\endcsname\perp}
+\@ifundefined{models}{}{\expandafter\let\csname mst@t@models\endcsname\models}
+\@ifundefined{vdash}{}{\expandafter\let\csname mst@t@vdash\endcsname\vdash}
+\@ifundefined{asymp}{}{\expandafter\let\csname mst@t@asymp\endcsname\asymp}
+\@ifundefined{propto}{}{\expandafter\let\csname mst@t@propto\endcsname\propto}
+\@ifundefined{lesssim}{}{\expandafter\let\csname mst@t@lesssim\endcsname\lesssim}
+\@ifundefined{gtrsim}{}{\expandafter\let\csname mst@t@gtrsim\endcsname\gtrsim}
+\@ifundefined{munkreslongarrow}{}{\expandafter\let\csname mst@t@munkreslongarrow\endcsname\munkreslongarrow}
+\@ifundefined{xrightarrow}{}{\expandafter\let\csname mst@t@xrightarrow\endcsname\xrightarrow}
+\@ifundefined{xleftarrow}{}{\expandafter\let\csname mst@t@xleftarrow\endcsname\xleftarrow}
+\@ifundefined{equ}{}{\expandafter\let\csname mst@t@equ\endcsname\equ}
+\@ifundefined{ma}{}{\expandafter\let\csname mst@t@ma\endcsname\ma}
+\@ifundefined{sseq}{}{\expandafter\let\csname mst@t@sseq\endcsname\sseq}
+\@ifundefined{colon}{}{\expandafter\let\csname mst@t@colon\endcsname\colon}
+\@ifundefined{not}{}{\expandafter\let\csname mst@t@not\endcsname\not}
+\@ifundefined{rightleftharpoons}{}{\expandafter\let\csname mst@t@rightleftharpoons\endcsname\rightleftharpoons}
+\@ifundefined{pm}{}{\expandafter\let\csname mst@t@pm\endcsname\pm}
+\@ifundefined{mp}{}{\expandafter\let\csname mst@t@mp\endcsname\mp}
+\@ifundefined{times}{}{\expandafter\let\csname mst@t@times\endcsname\times}
+\@ifundefined{div}{}{\expandafter\let\csname mst@t@div\endcsname\div}
+\@ifundefined{cup}{}{\expandafter\let\csname mst@t@cup\endcsname\cup}
+\@ifundefined{cap}{}{\expandafter\let\csname mst@t@cap\endcsname\cap}
+\@ifundefined{setminus}{}{\expandafter\let\csname mst@t@setminus\endcsname\setminus}
+\@ifundefined{circ}{}{\expandafter\let\csname mst@t@circ\endcsname\circ}
+\@ifundefined{cdot}{}{\expandafter\let\csname mst@t@cdot\endcsname\cdot}
+\@ifundefined{ast}{}{\expandafter\let\csname mst@t@ast\endcsname\ast}
+\@ifundefined{star}{}{\expandafter\let\csname mst@t@star\endcsname\star}
+\@ifundefined{oplus}{}{\expandafter\let\csname mst@t@oplus\endcsname\oplus}
+\@ifundefined{otimes}{}{\expandafter\let\csname mst@t@otimes\endcsname\otimes}
+\@ifundefined{ominus}{}{\expandafter\let\csname mst@t@ominus\endcsname\ominus}
+\@ifundefined{oslash}{}{\expandafter\let\csname mst@t@oslash\endcsname\oslash}
+\@ifundefined{vee}{}{\expandafter\let\csname mst@t@vee\endcsname\vee}
+\@ifundefined{wedge}{}{\expandafter\let\csname mst@t@wedge\endcsname\wedge}
+\@ifundefined{bullet}{}{\expandafter\let\csname mst@t@bullet\endcsname\bullet}
+\@ifundefined{diamond}{}{\expandafter\let\csname mst@t@diamond\endcsname\diamond}
+\@ifundefined{triangleleft}{}{\expandafter\let\csname mst@t@triangleleft\endcsname\triangleleft}
+\@ifundefined{triangleright}{}{\expandafter\let\csname mst@t@triangleright\endcsname\triangleright}
+\@ifundefined{wr}{}{\expandafter\let\csname mst@t@wr\endcsname\wr}
+\@ifundefined{amalg}{}{\expandafter\let\csname mst@t@amalg\endcsname\amalg}
+\@ifundefined{uplus}{}{\expandafter\let\csname mst@t@uplus\endcsname\uplus}
+\@ifundefined{sqcap}{}{\expandafter\let\csname mst@t@sqcap\endcsname\sqcap}
+\@ifundefined{sqcup}{}{\expandafter\let\csname mst@t@sqcup\endcsname\sqcup}
+\@ifundefined{bigtriangleup}{}{\expandafter\let\csname mst@t@bigtriangleup\endcsname\bigtriangleup}
+\@ifundefined{iffarrows}{}{\expandafter\let\csname mst@t@iffarrows\endcsname\iffarrows}
+\@ifundefined{lrarrows}{}{\expandafter\let\csname mst@t@lrarrows\endcsname\lrarrows}
+\@ifundefined{notsubsetoreql}{}{\expandafter\let\csname mst@t@notsubsetoreql\endcsname\notsubsetoreql}
+\@ifundefined{rightleftarrows}{}{\expandafter\let\csname mst@t@rightleftarrows\endcsname\rightleftarrows}
+\expandafter\let\csname mst@t@rparenmath\endcsname\)
+\expandafter\let\csname mst@t@rsqbmath\endcsname\]
+\def\mst@mkcond#1#2{%
+  \expandafter\def\csname mst@pc@#1\endcsname{\def\mst@cur@ch{#1}\def\mst@cur@ic{#2}\mst@cond@letter}%
+  \expandafter\def\csname MTcommandletter#1\endcsname{\csname mst@pc@#1\endcsname}%
+}
+\mst@mkcond{a}{0.85}
+\mst@mkcond{b}{0.36}
+\mst@mkcond{c}{0.36}
+\mst@mkcond{d}{1.35}
+\mst@mkcond{e}{0.36}
+\mst@mkcond{f}{3.76}
+\mst@mkcond{g}{0.68}
+\mst@mkcond{h}{0.94}
+\mst@mkcond{i}{1.73}
+\mst@mkcond{j}{1.76}
+\mst@mkcond{k}{1.06}
+\mst@mkcond{l}{0.54}
+\mst@mkcond{m}{1.04}
+\mst@mkcond{n}{0.81}
+\mst@mkcond{o}{0.00}
+\mst@mkcond{p}{0.56}
+\mst@mkcond{q}{1.35}
+\mst@mkcond{r}{1.82}
+\mst@mkcond{s}{1.08}
+\mst@mkcond{t}{1.62}
+\mst@mkcond{u}{0.95}
+\mst@mkcond{v}{0.72}
+\mst@mkcond{w}{0.54}
+\mst@mkcond{x}{1.60}
+\mst@mkcond{y}{0.94}
+\mst@mkcond{z}{0.86}
+\mst@mkcond{A}{0.36}
+\mst@mkcond{B}{1.13}
+\mst@mkcond{C}{1.58}
+\mst@mkcond{D}{0.76}
+\mst@mkcond{E}{1.62}
+\mst@mkcond{F}{1.64}
+\mst@mkcond{G}{1.17}
+\mst@mkcond{H}{1.96}
+\mst@mkcond{I}{2.36}
+\mst@mkcond{J}{2.16}
+\mst@mkcond{K}{2.47}
+\mst@mkcond{L}{1.40}
+\mst@mkcond{M}{1.55}
+\mst@mkcond{N}{2.09}
+\mst@mkcond{O}{0.00}
+\mst@mkcond{P}{1.48}
+\mst@mkcond{Q}{0.99}
+\mst@mkcond{R}{0.90}
+\mst@mkcond{S}{0.81}
+\mst@mkcond{T}{2.70}
+\mst@mkcond{U}{2.05}
+\mst@mkcond{V}{2.74}
+\mst@mkcond{W}{2.30}
+\mst@mkcond{X}{1.84}
+\mst@mkcond{Y}{2.52}
+\mst@mkcond{Z}{1.85}
+\makeatother
+% ==== Math IC hook (B6 S-ITALCORR; Round30 extended) (END) ====
+
+
+% ==== Accent post-IC wrapper (B6 S-ITALCORR; Round30 multi-token guard) (BEGIN) ====
+\makeatletter
+\newcount\mst@acc@cc
+\def\mst@zero{0}
+\def\mst@acc@post#1{%
+  \mst@hitfalse\def\mst@cur@delta{0}\def\mst@cur@ch{}\def\mst@accic{0}%
+  \ifcat\noexpand#1a
+    \def\mst@cur@ch{#1}%
+    \mst@acc@cc=`#1\relax
+    \@ifundefined{mst@icmap@\the\mst@acc@cc}{}{\edef\mst@accic{\csname mst@icmap@\the\mst@acc@cc\endcsname}}%
+  \fi
+  \futurelet\mst@nxt\mst@acc@scan}
+\def\mst@acc@scan{%
+  \ifx\mst@nxt\@sptoken
+    \expandafter\mst@acc@skipsp
+  \else
+    \expandafter\mst@acc@decide
+  \fi}
+\def\mst@acc@skipsp#1 {\futurelet\mst@nxt\mst@acc@scan}
+\def\mst@acc@decide{%
+  \ifcat\noexpand\mst@nxt\relax
+    \mst@cond@testcs
+  \else
+    \mst@cond@testchar
+  \fi
+  \ifmst@hit
+    \ifx\mst@accic\mst@zero\else
+      \mskip\mst@accic mu\relax\mskip\mst@cur@delta mu\relax
+    \fi
+  \fi}
+\@namedef{mst@icmap@97}{0.8460}
+\@namedef{mst@icmap@98}{0.3600}
+\@namedef{mst@icmap@99}{0.3600}
+\@namedef{mst@icmap@100}{1.3500}
+\@namedef{mst@icmap@101}{0.3600}
+\@namedef{mst@icmap@102}{3.7620}
+\@namedef{mst@icmap@103}{0.6840}
+\@namedef{mst@icmap@104}{0.9360}
+\@namedef{mst@icmap@105}{1.7280}
+\@namedef{mst@icmap@106}{1.7640}
+\@namedef{mst@icmap@107}{1.0620}
+\@namedef{mst@icmap@108}{0.5400}
+\@namedef{mst@icmap@109}{1.0440}
+\@namedef{mst@icmap@110}{0.8100}
+\@namedef{mst@icmap@111}{0.0000}
+\@namedef{mst@icmap@112}{0.5580}
+\@namedef{mst@icmap@113}{1.3500}
+\@namedef{mst@icmap@114}{1.8180}
+\@namedef{mst@icmap@115}{1.0800}
+\@namedef{mst@icmap@116}{1.6200}
+\@namedef{mst@icmap@117}{0.9540}
+\@namedef{mst@icmap@118}{0.7200}
+\@namedef{mst@icmap@119}{0.5400}
+\@namedef{mst@icmap@120}{1.6020}
+\@namedef{mst@icmap@121}{0.9360}
+\@namedef{mst@icmap@122}{0.8640}
+\@namedef{mst@icmap@65}{0.3600}
+\@namedef{mst@icmap@66}{1.1340}
+\@namedef{mst@icmap@67}{1.5840}
+\@namedef{mst@icmap@68}{0.7560}
+\@namedef{mst@icmap@69}{1.6200}
+\@namedef{mst@icmap@70}{1.6380}
+\@namedef{mst@icmap@71}{1.1700}
+\@namedef{mst@icmap@72}{1.9620}
+\@namedef{mst@icmap@73}{2.3580}
+\@namedef{mst@icmap@74}{2.1600}
+\@namedef{mst@icmap@75}{2.4660}
+\@namedef{mst@icmap@76}{1.4040}
+\@namedef{mst@icmap@77}{1.5480}
+\@namedef{mst@icmap@78}{2.0880}
+\@namedef{mst@icmap@79}{0.0000}
+\@namedef{mst@icmap@80}{1.4760}
+\@namedef{mst@icmap@81}{0.9900}
+\@namedef{mst@icmap@82}{0.9000}
+\@namedef{mst@icmap@83}{0.8100}
+\@namedef{mst@icmap@84}{2.7000}
+\@namedef{mst@icmap@85}{2.0520}
+\@namedef{mst@icmap@86}{2.7360}
+\@namedef{mst@icmap@87}{2.3040}
+\@namedef{mst@icmap@88}{1.8360}
+\@namedef{mst@icmap@89}{2.5200}
+\@namedef{mst@icmap@90}{1.8540}
+% Round30 R29-SYM-05 guard: only run acc-post when the accent argument is exactly
+% one token (single letter or single control sequence).  Multi-token arguments
+% (\bar{fg}, \hat{fg}, \bar{f_i}, \bar{AB}, ...) fall back to the original
+% accent macro with active math letters locally deactivated (so unbraced scripts
+% inside the accent argument, e.g. \bar{f_i}, cannot hit the active-letter hook).
+\def\mst@acc@fallback#1#2{\begingroup\MTmathstandardletters#1{#2}\endgroup}
+\ExplSyntaxOn
+\cs_set_protected:Npn \mst@acc@test #1#2
+  { \tl_if_single_token:nTF {#2}
+      { #1{#2}\mst@acc@post {#2} }
+      { \mst@acc@fallback {#1} {#2} } }
+\ExplSyntaxOff
+\makeatletter
+\let\mst@orig@bar\bar
+\renewcommand{\bar}[1]{\mst@acc@test{\mst@orig@bar}{#1}}
+\let\mst@orig@hat\hat
+\renewcommand{\hat}[1]{\mst@acc@test{\mst@orig@hat}{#1}}
+\@ifundefined{ptilde}{}{%
+  \let\mst@orig@ptilde\ptilde
+  \renewcommand{\ptilde}[1]{\mst@acc@test{\mst@orig@ptilde}{#1}}}
+\@ifundefined{ptildeii}{}{%
+  \let\mst@orig@ptildeii\ptildeii
+  \renewcommand{\ptildeii}[1]{\mst@acc@test{\mst@orig@ptildeii}{#1}}}
+% ---- Round30 R29-SYM-02: trailing glue after math comma / semicolon ----
+% Keeps the Punct atom (with its normal inter-atom spacing) and adds a
+% calibrated mu skip; targets 2014 math punctuation->letter medians:
+% comma 0.1861em (baseline 0.1667 -> +0.35mu), semicolon 0.3462em (+3.20mu).
+\newcount\mst@comma@mc
+\newcount\mst@semi@mc
+\AtBeginDocument{%
+  \mst@comma@mc=\mathcode`\,%
+  \mst@semi@mc=\mathcode`\;%
+  \begingroup \lccode`\~=`\,\relax
+  \lowercase{\endgroup\def~{\mathpunct{\mathchar\mst@comma@mc}\mskip0.35mu\relax}}%
+  \mathcode`\,="8000
+  \begingroup \lccode`\~=`\;\relax
+  \lowercase{\endgroup\def~{\mathpunct{\mathchar\mst@semi@mc}\mskip3.20mu\relax}}%
+  \mathcode`\;="8000
+}
+\makeatother
+% ==== Round30 math IC hook (END) ====
+
 \begin{document}
 \frontmatter
 % 封面（三栏跨页 45cm）已拆出为独立文件 Cover.tex → Cover.pdf

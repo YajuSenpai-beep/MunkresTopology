@@ -1,0 +1,40 @@
+% ═══════════════════════════════════════════════════════════
+%  封面变体封装：仅前封（chapters/cover_no_spine.tex）
+%  —— 仅用于单页 / 电子版查看；正式封面请编译仓库根目录 Cover.tex → Cover.pdf
+%
+%  preamble 与 Cover.tex 完全一致（book + fontspec/xcolor/tikz/graphicx +
+%  geometry 21×29.7cm + AdobeTimes）；实际版式内容由 chapters/cover_no_spine.tex 提供。
+%
+%  编译（必须在仓库根目录执行，字体路径 fonts/ 相对根目录）：
+%    xelatex -interaction=nonstopmode -halt-on-error -output-directory=covers covers/cover_no_spine.tex
+%    xelatex -interaction=nonstopmode -halt-on-error -output-directory=covers covers/cover_no_spine.tex
+%  两遍：TikZ remember picture/overlay 需要第二遍才能正确定位。
+% ═══════════════════════════════════════════════════════════
+\documentclass[12pt]{book}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+% geometry 须与 TopologyBook.sty / Cover.tex 一致
+\usepackage[paperwidth=21cm, paperheight=29.7cm, left=1cm, right=1cm,
+            top=1.2cm, bottom=1.5cm, includehead]{geometry}
+% 必须在仓库根目录编译（字体路径相对根目录）；否则尽早给出明确提示
+\IfFileExists{fonts/Times-Roman.otf}{}{%
+  \errmessage{Run from repo root: xelatex -output-directory=covers covers/cover_no_spine.tex}\stop}
+% 与正文一致：四个字形全部 Adobe Times 原版
+\setmainfont{AdobeTimes}[
+  Path=./fonts/,
+  Extension=.otf,
+  UprightFont    = Times-Roman,
+  ItalicFont     = Times-Italic,
+  BoldFont       = Times-Bold,
+  BoldItalicFont = Times-BoldItalic
+]
+% 允许 \input{../chapters/...}：在仓库根目录或 covers/ 目录下编译都能找到
+\makeatletter
+\def\input@path{{chapters/}{../chapters/}}
+\makeatother
+
+\begin{document}
+\input{../chapters/cover_no_spine.tex}
+\end{document}

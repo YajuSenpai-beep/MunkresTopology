@@ -6,20 +6,20 @@ One of the earliest successes of algebraic topology was its role in solving the 
 
 In this section, we show how to construct a number of compact connected surfaces, and we compute their fundamental groups. We shall construct each of these surfaces as the quotient space obtained from a polygonal region in the plane by ``pasting its edges together.''
 
-\index{Vertex:!polygonalregion@of a polygonal region}To treat this pasting process formally requires some care. First, let us define precisely what we shall mean by a ``polygonal region in the plane.'' Given a point \(c\) of \(\mathbb{R}^{2}\), and given \(a > 0\), consider the circle of radius \(a\) in \(\mathbb{R}^{2}\) with center at \(c\). Given a finite sequence \({\theta }_{0} < {\theta }_{1} < \cdots < {\theta }_{n}\) of real numbers, where \(n \geq 3\) and \({\theta }_{n} = {\theta }_{0} + {2\pi }\), consider the points \(p_{i} = c + a( {\cos {\theta }_{i},\sin {\theta }_{i}})\), which lie on this circle. They are numbered in counterclockwise order around the circle, and \(p_{n} = p_{0}\). The line through \(p_{i - 1}\) and \(p_{i}\) splits the plane into two closed half-planes; let \(H_{i}\) be the one that contains all the points \(p_{k}\). Then the space
+\index{Vertex:!polygonalregion@of a polygonal region}To treat this pasting process formally requires some care. First, let us define precisely what we shall mean by a ``polygonal region in the plane.'' Given a point \(c\) of \(\mathbb{R}^{2}\), and given \(a > 0\), consider the circle of radius \(a\) in \(\mathbb{R}^{2}\) with center at \(c\). Given a finite sequence \({\theta }_{0} < {\theta }_{1} < \cdots < {\theta }_{n}\) of real numbers, where \(n \geq 3\) and \({\theta }_{n} = {\theta }_{0} + {2\pi }\), consider the points \(p_{i} = c + a( \cos {\theta }_{i},\sin {\theta }_{i})\), which lie on this circle. They are numbered in counterclockwise order around the circle, and \(p_{n} = p_{0}\). The line through \(p_{i - 1}\) and \(p_{i}\) splits the plane into two closed half-planes; let \(H_{i}\) be the one that contains all the points \(p_{k}\). Then the space
 
 \[
 P = H_{1} \cap \cdots \cap {H}_{n}
 \]
 \index{Edge:!polygonalregion@of a polygonal region}\index{Polygonal region}is called the \textbf{\textsl{polygonal region}} determined by the points \(p_{i}\). The points \(p_{i}\) are called the \textbf{\textsl{vertices}} of \(P\); the line segment joining \(p_{i - 1}\) and \(p_{i}\) is called an \textbf{\textsl{edge}} of \(P\); the union of the edges of \(P\) is denoted Bd \(P\); and \(P -\) Bd \(P\) is denoted Int \(P\). It is not hard to show that if \(p\) is any point of Int \(P\), then \(P\) is the union of all line segments joining \(p\) and points of \(\operatorname{Bd}P\), and that two such line segments intersect only in the point \(p\).
 
-\index{Positive linear map:!orientedlinesegments@of oriented line segments}\index{Oriented line segment}\index{Initial point:!orientedlinesegment@of an oriented line segment}\index{Final point:!orientedlinesegment@of oriented line segment}Given a line segment \(L\) in \(\mathbb{R}^{2}\), an \textbf{\textsl{orientation}} of \(L\) is simply an ordering of its end points; the first, say \(a\), is called the \textbf{\textsl{initial point}}, and the second, say \(b\), is called the \textbf{\textsl{final point}}, of the oriented line segment. We often say that \(L\) is oriented \textbf{\textsl{from \(\boldsymbol{a}\) to \(\boldsymbol{b}\)}}; and we picture the orientation by drawing an arrow on \(L\) that points from a towards \(b\). If \(L^{\prime }\) is another line segment, oriented from \(c\) to \(d\), then the \textbf{\textsl{positive linear map}} of \(L\) onto \(L^{\prime }\) is the homeomorphism \(h\) that carries the point \(x = ( {1 - s}) a + {sb}\) of \(L\) to the point \(h(x) = ( {1 - s}) c + {sd}\) of \(L^{\prime }\).
+\index{Positive linear map:!orientedlinesegments@of oriented line segments}\index{Oriented line segment}\index{Initial point:!orientedlinesegment@of an oriented line segment}\index{Final point:!orientedlinesegment@of oriented line segment}Given a line segment \(L\) in \(\mathbb{R}^{2}\), an \textbf{\textsl{orientation}} of \(L\) is simply an ordering of its end points; the first, say \(a\), is called the \textbf{\textsl{initial point}}, and the second, say \(b\), is called the \textbf{\textsl{final point}}, of the oriented line segment. We often say that \(L\) is oriented \textbf{\textsl{from \(\boldsymbol{a}\) to \(\boldsymbol{b}\)}}; and we picture the orientation by drawing an arrow on \(L\) that points from a towards \(b\). If \(L^{\prime }\) is another line segment, oriented from \(c\) to \(d\), then the \textbf{\textsl{positive linear map}} of \(L\) onto \(L^{\prime }\) is the homeomorphism \(h\) that carries the point \(x = ( 1 - s) a + {sb}\) of \(L\) to the point \(h(x) = ( 1 - s) c + {sd}\) of \(L^{\prime }\).
 
 If two polygonal regions \(P\) and \(Q\) have the same number of vertices, \(p_{0},\ldots ,p_{n}\) and \(q_{0},\ldots ,q_{n}\), respectively, with \(p_{0} = p_{n}\) and \(q_{0} = q_{n}\), then there is an obvious homeomorphism \(h\) of \(\operatorname{Bd}P\) with \(\operatorname{Bd}Q\) that carries the line segment from \(p_{i - 1}\) to \(p_{i}\) by a positive linear map onto the line segment from \(q_{i - 1}\) to \(q_{i}\). If \(p\) and \(q\) are fixed points of Int \(P\) and Int \(Q\), respectively, then this homeomorphism may be extended to a homeomorphism of \(P\) with \(Q\) by letting it map the line segment from \(p\) to the point \(x\) of Bd \(P\) linearly onto the line segment from \(q\) to \(h(x)\). See \hyperref[fig:74.1]{Figure 74.1}.
 
 \munkresfig[0.9]{74.1}[Figure 74.1]
 \begin{definition}
-\index{Pasting edges together}\index{Labels}\index{Labelling}	Let \(P\) be a polygonal region in the plane. A \textbf{\textsl{labelling}} of the edges of \(P\) is a map from the set of edges of \(P\) to a set \(S\) called the set of \textbf{\textsl{labels}}. Given an orientation of each edge of \(P\), and given a labelling of the edges of \(P\), we define an equivalence relation on the points of \(P\) as follows: Each point of Int \(P\) is equivalent only to itself. Given any two edges of \(P\) that have the same label, let \(h\) be the positive linear map of one onto the other, and define each point \(x\) of the first edge to be equivalent to the point \(h(x)\) of the second edge. This relation generates an equivalence relation on \(P\). The quotient space \(X\) obtained from this equivalence relation is said to have been obtained by \textbf{\textsl{pasting the edges of \(\boldsymbol{P}\) together}} according to the given orientations and labelling.
+Let \(P\) be a polygonal region in the plane. A \textbf{\textsl{labelling}}\index{Labelling} of the edges of \(P\) is a map from the set of edges of \(P\) to a set \(S\) called the set of \textbf{\textsl{labels}}\index{Labels}. Given an orientation of each edge of \(P\), and given a labelling of the edges of \(P\), we define an equivalence relation on the points of \(P\) as follows: Each point of Int \(P\) is equivalent only to itself. Given any two edges of \(P\) that have the same label, let \(h\) be the positive linear map of one onto the other, and define each point \(x\) of the first edge to be equivalent to the point \(h(x)\) of the second edge. This relation generates an equivalence relation on \(P\). The quotient space \(X\) obtained from this equivalence relation is said to have been obtained by \textbf{\textsl{pasting the edges of \(\boldsymbol{P}\) together}}\index{Pasting edges together} according to the given orientations and labelling.
 \end{definition}
 
 \begin{exampleblock}
@@ -52,7 +52,7 @@ w = {( a_{i_{1}}) }^{{\epsilon }_{1}}{( a_{i_{2}}) }^{{\epsilon }_{2}}\cdots {( 
 \index{Scheme}\index{Labelling scheme}We call this symbol a \textbf{\textsl{labelling scheme of length \(\boldsymbol{n}\)}} for the edges of \(P\); it is simply a sequence of labels with exponents \(+ 1\) or -1.
 \end{definition}
 
-We normally omit the exponents that equal +1 when giving a labelling scheme. Then the orientations and labelling of \exref{1} can be specified by the labelling scheme \(a\mkern1.5mu^{-1}{ba}\), if we take \(p_{0}\) to be the top vertex of the triangle. If we take one of the other vertices to be \(p_{0}\), then we obtain one of the labelling schemes \({ba}a\mkern1.5mu^{-1}\) or \(aa^{-1}b\).
+We normally omit the exponents that equal +1 when giving a labelling scheme. Then the orientations and labelling of \exref{1} can be specified by the labelling scheme \(a^{-1}{ba}\), if we take \(p_{0}\) to be the top vertex of the triangle. If we take one of the other vertices to be \(p_{0}\), then we obtain one of the labelling schemes \({ba}a^{-1}\) or \(aa^{-1}b\).
 
 Similarly, the orientations and labelling indicated in \exref{2} can be specified (if we begin at the lower left corner of the square) by the symbol \(aa^{-1}bb^{-1}\).
 
@@ -61,16 +61,16 @@ It is clear that a cyclic permutation of the terms in a labelling scheme will ch
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-	We have already shown how the torus can be expressed as a quotient space of the unit square by means of the quotient map \(p \times p : I \times I \rightarrow {S}^{1} \times {S}^{1}\). This same quotient space can be specified by the orientations and labelling of the edges of the square indicated in \hyperref[fig:74.4]{Figure 74.4}. It can be specified also by the scheme \({ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}\).
+	We have already shown how the torus can be expressed as a quotient space of the unit square by means of the quotient map \(p \times p : I \times I \rightarrow S^{1} \times S^{1}\). This same quotient space can be specified by the orientations and labelling of the edges of the square indicated in \hyperref[fig:74.4]{Figure 74.4}. It can be specified also by the scheme \({ab}a^{-1}b^{-1}\).
 
 \munkresfig[1.0]{74.4}[Figure 74.4]
 \end{example}
 \end{exampleblock}
 
 \begin{exampleblock}
-\index{mobius band@M\"obius band}\begin{example}
+\begin{example}
 \label{ex:\thesection.\theexample}
-	The projective plane \(P^{2}\) is homeomorphic to the quotient space of the unit ball \(B^{2}\) obtained by identifying \(x\) with \(- x\) for each \(x \in {S}^{1}\). Because the unit square is homeomorphic to the unit ball, this space can also be specified by the orientations and labelling of the edges of the unit square indicated in \hyperref[fig:74.5]{Figure 74.5}. It can be specified by the scheme abab.
+	The projective plane \(P^{2}\) is homeomorphic to the quotient space of the unit ball \(B^{2}\) obtained by identifying \(x\) with \(- x\) for each \(x \in S^{1}\). Because the unit square is homeomorphic to the unit ball, this space can also be specified by the orientations and labelling of the edges of the unit square indicated in \hyperref[fig:74.5]{Figure 74.5}. It can be specified by the scheme abab.
 
 \munkresfig[0.9]{74.5}[Figure 74.5]
 \end{example}
@@ -81,7 +81,7 @@ Now there is no reason to restrict oneself to a single polygonal region when for
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-	\hyperref[fig:74.6]{Figure 74.6} indicates a labelling of the edges of two squares for which the resulting quotient space is connected; it is the space called the \textbf{\textsl{Möbius band}}. Of course, this space could also be obtained from a single square by using the labelling scheme abac, as you can check.
+	\hyperref[fig:74.6]{Figure 74.6} indicates a labelling of the edges of two squares for which the resulting quotient space is connected; it is the space called the \textbf{\textsl{Möbius band}}\index{mobius band@M\"obius band}. Of course, this space could also be obtained from a single square by using the labelling scheme abac, as you can check.
 
 \munkresfig[1.0]{74.6}[Figure 74.6]
 \end{example}
@@ -117,7 +117,7 @@ Now we note that if \(X\) is obtained by pasting the edges of a polygonal region
 \[
 w = {( a_{i_{1}}) }^{{\epsilon }_{1}}\cdots {( a_{i_{n}}) }^{{\epsilon }_{n}}
 \]
-be a labelling scheme for the edges of \(P\). Let \(X\) be the resulting quotient space; let \(\pi : P \rightarrow X\) be the quotient map. If \(\pi\) maps all the vertices of \(P\) to a single point \(x_{0}\) of \(X\), and if \(a_{1},\ldots ,a_{k}\) are the distinct labels that appear in the labelling scheme, then \({\pi }_{1}( {X,x_{0}})\) is isomorphic to the quotient of the free group on \(k\) generators \({\alpha }_{1},\ldots ,{\alpha }_{k}\) by the least normal subgroup containing the element
+be a labelling scheme for the edges of \(P\). Let \(X\) be the resulting quotient space; let \(\pi : P \rightarrow X\) be the quotient map. If \(\pi\) maps all the vertices of \(P\) to a single point \(x_{0}\) of \(X\), and if \(a_{1},\ldots ,a_{k}\) are the distinct labels that appear in the labelling scheme, then \({\pi }_{1}( X,x_{0})\) is isomorphic to the quotient of the free group on \(k\) generators \({\alpha }_{1},\ldots ,{\alpha }_{k}\) by the least normal subgroup containing the element
 
 \[
 {( {\alpha }_{i_{1}}) }^{{\epsilon }_{1}}\cdots {( {\alpha }_{i_{n}}) }^{{\epsilon }_{n}}\text{. }
@@ -125,7 +125,7 @@ be a labelling scheme for the edges of \(P\). Let \(X\) be the resulting quotien
 \end{theorem}
 
 \begin{proof}
-	The proof is similar to the proof we gave for the torus in \S73. Because \(\pi\) maps all vertices of \(P\) to a single point of \(X\), the space \(A = \pi ( {\operatorname{Bd}P})\) is a wedge of \(k\) circles. For each \(i\), choose an edge of \(P\) that is labelled \(a_{i}\); let \(f_{i}\) be the positive linear map of \(I\) onto this edge oriented counterclockwise; and let \(g_{i} = \pi \circ {f}_{i}\). Then the loops \(g_{1},\ldots ,g_{k}\) represent a set of free generators for \({\pi }_{1}( {A,x_{0}})\). The loop \(f\) running around \(\operatorname{Bd}P\) once in the counterclockwise direction generates the fundamental group of \(\operatorname{Bd}P\), and the loop \(\pi \circ f\) equals the loop
+	The proof is similar to the proof we gave for the torus in \S73. Because \(\pi\) maps all vertices of \(P\) to a single point of \(X\), the space \(A = \pi ( \operatorname{Bd}P)\) is a wedge of \(k\) circles. For each \(i\), choose an edge of \(P\) that is labelled \(a_{i}\); let \(f_{i}\) be the positive linear map of \(I\) onto this edge oriented counterclockwise; and let \(g_{i} = \pi \circ {f}_{i}\). Then the loops \(g_{1},\ldots ,g_{k}\) represent a set of free generators for \({\pi }_{1}( A,x_{0})\). The loop \(f\) running around \(\operatorname{Bd}P\) once in the counterclockwise direction generates the fundamental group of \(\operatorname{Bd}P\), and the loop \(\pi \circ f\) equals the loop
 \[
 {( g_{i_{1}}) }^{{\epsilon }_{1}} * \cdots * {( g_{i_{n}}) }^{{\epsilon }_{n}}
 \]
@@ -135,7 +135,7 @@ The theorem now follows from \hyperref[thm:72.1]{Theorem 72.1}.
 	Consider the space obtained from a \({4n}\)-sided polygonal region \(P\) by means of the labelling scheme
 
 \[
-( {a_{1}b_{1}a_1^{-1}b_1^{-1}}) ( {a_{2}b_{2}a_2^{-1}b_2^{-1}}) \cdots ( {a_{n}b_{n}a_n\mkern1.5mu^{-1}b_n\mkern1.5mu^{-1}}).
+( a_{1}b_{1}a_1^{-1}b_1^{-1}) ( a_{2}b_{2}a_2^{-1}b_2^{-1}) \cdots ( a_{n}b_{n}a_{n}^{-1}b_{n}^{-1}).
 \]
 \index{n-fold torus}\index{Connected sum:!tori@of tori}This space is called the \textbf{\textsl{\(\boldsymbol{n}\)-fold connected sum of tori}}, or simply the \textbf{\textsl{\(\boldsymbol{n}\)-fold torus}}, and denoted \(T\text{\#} \cdots \text{\#} T\).
 \end{definition}
@@ -149,12 +149,12 @@ A similar argument shows that the 3-fold torus \(T\text{\#} T\text{\#} T\) can b
 \munkresfig[1.0]{74.9}[Figure 74.9]
 \begin{theorem}
 \label{thm:\thetheorem}
-\index{Fundamental group!nfoldtorus@of n-fold torus}\index{Fundamental group!doubletorus@of double torus}\index{n-fold torus!fundamentalgroup@fundamental group}	Let \(X\) denote the \(n\)-fold torus. Then \({\pi }_{1}( {X,x_{0}})\) is isomorphic to the quotient of the free group on the \({2n}\) generators \({\alpha }_{1},{\beta }_{1},\ldots ,{\alpha }_{n},{\beta }_{n}\) by the least normal subgroup containing the element
+\index{Fundamental group!nfoldtorus@of n-fold torus}\index{Fundamental group!doubletorus@of double torus}\index{n-fold torus!fundamentalgroup@fundamental group}	Let \(X\) denote the \(n\)-fold torus. Then \({\pi }_{1}( X,x_{0})\) is isomorphic to the quotient of the free group on the \({2n}\) generators \({\alpha }_{1},{\beta }_{1},\ldots ,{\alpha }_{n},{\beta }_{n}\) by the least normal subgroup containing the element
 
 \[
-[ {{\alpha }_{1},{\beta }_{1}}] [ {{\alpha }_{2},{\beta }_{2}}] \cdots [ {{\alpha }_{n},{\beta }_{n}}],
+[ {\alpha }_{1},{\beta }_{1}] [ {\alpha }_{2},{\beta }_{2}] \cdots [ {\alpha }_{n},{\beta }_{n}],
 \]
-where \([ {\alpha ,\beta }] = {\alpha \beta }{\alpha }^{-1}{\beta }^{-1}\), as usual.
+where \([ \alpha ,\beta ] = {\alpha \beta }{\alpha }^{-1}{\beta }^{-1}\), as usual.
 \end{theorem}
 
 \begin{proof}
@@ -164,7 +164,7 @@ where \([ {\alpha ,\beta }] = {\alpha \beta }{\alpha }^{-1}{\beta }^{-1}\), as u
 	Let \(m > 1\). Consider the space obtained from a \({2m}\)-sided polygonal region \(P\) in the plane by means of the labelling scheme
 
 \[
-( {a_{1}a_{1}}) ( {a_{2}a_{2}}) \cdots ( {a_{m}a_{m}})
+( a_{1}a_{1}) ( a_{2}a_{2}) \cdots ( a_{m}a_{m})
 \]
 \index{m-fold projective plane}\index{Connected sum:!projectiveplanes@of projective planes}This space is called the \textbf{\textsl{m-fold connected sum of projective planes}}, or simply the \textbf{\textsl{m-fold projective plane}}, and denoted \(P^{2}\text{\#} \cdots \text{\#} P^{2}\).
 \end{definition}
@@ -174,7 +174,7 @@ The 2-fold projective plane \(P^{2}\text{\#} P^{2}\) is pictured in \hyperref[fi
 \munkresfig[1.0]{74.10}[Figure 74.10]
 \begin{theorem}
 \label{thm:\thetheorem}
-\index{m-fold projective plane!fundamentalgroup@fundamental group}	Let \(X\) denote the \(m\)-fold projective plane. Then \({\pi }_{1}( {X,x_{0}})\) is isomorphic to the quotient of the free group on \(m\) generators \({\alpha }_{1},\ldots ,{\alpha }_{m}\) by the least normal subgroup containing the element
+\index{m-fold projective plane!fundamentalgroup@fundamental group}	Let \(X\) denote the \(m\)-fold projective plane. Then \({\pi }_{1}( X,x_{0})\) is isomorphic to the quotient of the free group on \(m\) generators \({\alpha }_{1},\ldots ,{\alpha }_{m}\) by the least normal subgroup containing the element
 
 \[
 {( {\alpha }_{1}) }^{2}{( {\alpha }_{2}) }^{2}\cdots {( {\alpha }_{m}) }^{2}.
@@ -186,44 +186,44 @@ The 2-fold projective plane \(P^{2}\text{\#} P^{2}\) is pictured in \hyperref[fi
 	One needs only to check that under the labelling scheme for \(X\), all the vertices of the polygonal region belong to the same equivalence class. This we leave to you.
 \end{proof}
 
-There exist many other ways to form compact surfaces. One can for instance delete an open disc from each of the spaces \(P^{2}\) and \(T\), and paste the resulting spaces together along the boundaries of the deleted discs. You can check that this space can be obtained from a 6-sided polygonal region by means of the labelling scheme \({aabc}b\mkern1.5mu^{-1}c\mkern1.5mu^{-1}\). But we shall stop at this point. For it turns out that we have already obtained a complete list of the compact connected surfaces. This is the basic \textit{classification theorem for surfaces}, which we shall consider shortly.
+There exist many other ways to form compact surfaces. One can for instance delete an open disc from each of the spaces \(P^{2}\) and \(T\), and paste the resulting spaces together along the boundaries of the deleted discs. You can check that this space can be obtained from a 6-sided polygonal region by means of the labelling scheme \({aabc}b^{-1}c^{-1}\). But we shall stop at this point. For it turns out that we have already obtained a complete list of the compact connected surfaces. This is the basic \textit{classification theorem for surfaces}, which we shall consider shortly.
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item\index{Fundamental group!mfoldprojectiveplane@of m-fold projective plane} Find a presentation for the fundamental group of \(P^{2}\text{\#} T\).
 \item Consider the space \(X\) obtained from a seven-sided polygonal region by means of the labelling scheme abaaab\(^{-1}\)a\(^{-1}\). Show that the fundamental group of \(X\) is the free product of two cyclic groups. [\textit{Hint}: See \hyperref[thm:68.7]{Theorem 68.7}.]
-\item The \textbf{\textsl{Klein bottle}} \(K\) is the space obtained from a square by means of the labelling scheme \({ab}a\mkern1.5mu^{-1}b\). \hyperref[fig:74.11]{Figure 74.11} indicates how \(K\) can be pictured as an immersed surface in \(\mathbb{R}^{3}\).
+\item The \textbf{\textsl{Klein bottle}} \(K\) is the space obtained from a square by means of the labelling scheme \({ab}a^{-1}b\). \hyperref[fig:74.11]{Figure 74.11} indicates how \(K\) can be pictured as an immersed surface in \(\mathbb{R}^{3}\).
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Find a presentation for the fundamental group of \(K\).
  \item Find a double covering map \(p : T \rightarrow K\), where \(T\) is the torus. Describe the induced homomorphism of fundamental groups. \munkresfig[1.0]{74.11}[Figure 74.11]
  \end{enumerate}
 \item
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
- \item\index{Klein bottle} Show that the Klein bottle is homeomorphic to \(P^{2}\text{\#} P^{2}\). [\textit{Hint}: Split the square in Figure 74.11 along a diagonal, flip one of the resulting triangular pieces over, and paste the two pieces together along the edge labelled b.]
+ \item\index{Klein bottle} Show that the Klein bottle is homeomorphic to \(P^{2}\text{\#} P^{2}\). [\textit{Hint}: Split the square in \hyperref[fig:74.11]{Figure 74.11} along a diagonal, flip one of the resulting triangular pieces over, and paste the two pieces together along the edge labelled b.]
 
  \item Show how to picture the 4-fold projective plane as an immersed surface in \(\mathbb{R}^{3}\).
  \end{enumerate}
 \item The Möbius band \(M\) is not a surface, but what is called a ``surface with boundary''. Show that \(M\) is homeomorphic to the space obtained by deleting an open disc from \(P^{2}\).
-\item If \(n > 1\), show that the fundamental group of the \(n\)-fold torus is not abelian. [\textit{Hint}: Let \(G\) be the free group on the set \(\{ {{\alpha }_{1},{\beta }_{1},\ldots ,{\alpha }_{n},{\beta }_{n}}\}\); let \(F\) be the free group on the set \(\{ \gamma ,\delta \}\). Consider the homomorphism of \(G\) onto \(F\) that sends \({\alpha }_{1}\) and \({\beta }_{1}\) to \(\gamma\) and all other \({\alpha }_{i}\) and \({\beta }_{i}\) to \(\delta\).]
+\item If \(n > 1\), show that the fundamental group of the \(n\)-fold torus is not abelian. [\textit{Hint}: Let \(G\) be the free group on the set \(\{ {\alpha }_{1},{\beta }_{1},\ldots ,{\alpha }_{n},{\beta }_{n}\}\); let \(F\) be the free group on the set \(\{ \gamma ,\delta \}\). Consider the homomorphism of \(G\) onto \(F\) that sends \({\alpha }_{1}\) and \({\beta }_{1}\) to \(\gamma\) and all other \({\alpha }_{i}\) and \({\beta }_{i}\) to \(\delta\).]
 \item If \(m > 1\), show the fundamental group of the \(m\)-fold projective plane is not abelian. [\textit{Hint}: There is a homomorphism mapping this group onto the group \({\mathbb{Z}/2 * \mathbb{Z}/2}\).]
 \end{enumerate}
 \booksection{75}{Homology of Surfaces}
 
-Although we have succeeded in obtaining presentations for the fundamental groups of a number of surfaces, we now pause to ask ourselves what we have actually accomplished. Can we conclude from our computations, for instance, that the double torus and the triple torus are topologically distinct? Not immediately. For, as we know, we lack an effective procedure for determining from the presentations for two groups whether or not these groups are isomorphic. Matters are much more satisfactory if we pass to the abelian group \({\pi }_{1}/[ {{\pi }_{1},{\pi }_{1}}]\), where \({\pi }_{1} = {\pi }_{1}( {X,x_{0}})\). For then we have some known invariants to work with. We explore this situation in this section.
+Although we have succeeded in obtaining presentations for the fundamental groups of a number of surfaces, we now pause to ask ourselves what we have actually accomplished. Can we conclude from our computations, for instance, that the double torus and the triple torus are topologically distinct? Not immediately. For, as we know, we lack an effective procedure for determining from the presentations for two groups whether or not these groups are isomorphic. Matters are much more satisfactory if we pass to the abelian group \({\pi }_{1}/[ {\pi }_{1},{\pi }_{1}]\), where \({\pi }_{1} = {\pi }_{1}( X,x_{0})\). For then we have some known invariants to work with. We explore this situation in this section.
 
-We know that if \(X\) is a path-connected space, and if \(\alpha\) is a path in \(X\) from \(x_{0}\) to \(x_{1}\), then there is an isomorphism \(\hat{\alpha }\) of the fundamental group based at \(x_{0}\) with the fundamental group based at \(x_{1}\), but the isomorphism depends on the choice of the path \(\alpha\). A stronger result holds for the group \({\pi }_{1}/[ {{\pi }_{1},{\pi }_{1}}]\). In this case, the isomorphism of the ``abelianized fundamental group'' based at \(x_{0}\) with the one based at \(x_{1}\), induced by \(\alpha\), is in fact \textit{independent} of the choice of the path \(\alpha\).
+We know that if \(X\) is a path-connected space, and if \(\alpha\) is a path in \(X\) from \(x_{0}\) to \(x_{1}\), then there is an isomorphism \(\hat{\alpha }\) of the fundamental group based at \(x_{0}\) with the fundamental group based at \(x_{1}\), but the isomorphism depends on the choice of the path \(\alpha\). A stronger result holds for the group \({\pi }_{1}/[ {\pi }_{1},{\pi }_{1}]\). In this case, the isomorphism of the ``abelianized fundamental group'' based at \(x_{0}\) with the one based at \(x_{1}\), induced by \(\alpha\), is in fact \textit{independent} of the choice of the path \(\alpha\).
 
-To verify this fact, it suffices to show that if \(\alpha\) and \(\beta\) are two paths from \(x_{0}\) to \(x_{1}\), then the path \(g = \alpha * \bar{\beta }\) induces the identity isomorphism of \({\pi }_{1}/[ {{\pi }_{1},{\pi }_{1}}]\) with itself. And this is easy. If \([ f] \in {\pi }_{1}( {X,x_{0}})\), we have
+To verify this fact, it suffices to show that if \(\alpha\) and \(\beta\) are two paths from \(x_{0}\) to \(x_{1}\), then the path \(g = \alpha * \bar{\beta }\) induces the identity isomorphism of \({\pi }_{1}/[ {\pi }_{1},{\pi }_{1}]\) with itself. And this is easy. If \([ f] \in {\pi }_{1}( X,x_{0})\), we have
 
 \[
-\hat{g}[ f] = [ {\bar{g} * f * g}] = {[ g] }^{-1} * [ f] * [ g] .
+\hat{g}[ f] = [ \bar{g} * f * g] = {[ g] }^{-1} * [ f] * [ g] .
 \]
-When we pass to the cosets in the abelian group \({\pi }_{1}/[ {{\pi }_{1},{\pi }_{1}}]\), we see that \(\hat{g}\) induces the identity map.
+When we pass to the cosets in the abelian group \({\pi }_{1}/[ {\pi }_{1},{\pi }_{1}]\), we see that \(\hat{g}\) induces the identity map.
 
 \begin{definition}
 	If \(X\) is a path-connected space, let
 
 \[
-H_{1}( X) = {\pi }_{1}( {X,x_{0}}) /[ {{\pi }_{1}( {X,x_{0}}),{\pi }_{1}( {X,x_{0}}) }] .
+H_{1}( X) = {\pi }_{1}( X,x_{0}) /[ {\pi }_{1}( X,x_{0}),{\pi }_{1}( X,x_{0}) ] .
 \]
 \end{definition}
 
@@ -238,19 +238,19 @@ To compute \(H_{1}( X)\) for the surfaces considered earlier, we need the follow
 	Let \(F\) be a group; let \(N\) be a normal subgroup of \(F\); let \(q : F \rightarrow F/N\) be the projection. The projection homomorphism
 
 \[
-p : F \rightarrow F/[ {F,F}]
+p : F \rightarrow F/[ F,F]
 \]
 induces an isomorphism
 
 \[
-\phi : q( F) /[ {q( F),q( F) }] \rightarrow p( F) /p( N).
+\phi : q( F) /[ q( F),q( F) ] \rightarrow p( F) /p( N).
 \]
 
 \index{n-fold torus!firsthomologygroup@first homology group}\index{m-fold projective plane!firsthomologygroup@first homology group}This theorem states, roughly speaking, that if one divides \(F\) by \(N\) and then abelian-izes the quotient, one obtains the same result as if one first abelianizes \(F\) and then divides by the image of \(N\) in this abelianization.
 \end{theorem}
 
 \begin{proof}
-	One has projection homomorphisms \(p,q,r,s\), as in the following diagram, where \(q( F) = F/N\) and \(p( F) = F/[ {F,F}]\).
+	One has projection homomorphisms \(p,q,r,s\), as in the following diagram, where \(q( F) = F/N\) and \(p( F) = F/[ F,F]\).
 % 交换图 com_75_1：几何取自原书实测（坐标 = 墨迹宽/1000，原书 y 向下故取负）
 % 尺寸/字号推导见 TopologyBook.sty 的 \munkrescomm
 \par\nopagebreak
@@ -277,17 +277,17 @@ induces an isomorphism
 		\draw[->] (767, -232) -- node[inner sep=0pt,right=3pt] {$\psi$} (767, -68);   % 原书 ψ 朝上；x=767 实测（原写 908 偏右）
 		\draw[->] (pF) -- node[inner sep=0pt,below=3.5pt,pos=.5] {$r$} (pP);
 	}
-	\label{fig:com_75_1}
+	\figanchor{com_75_1}
 \end{center}
 \par\nopagebreak 
 
-Because \(r \circ p\) maps \(N\) to 1, it induces a homomorphism \(u : q( F) \rightarrow p( F) /p( N)\). Then because \(p( F) /p( N)\) is abelian, the homomorphism \(u\) induces a homomorphism \(\phi\) of \(q( F) /[ {q( F),q( F) }]\). On the other hand, because \(s \circ q\) maps \(F\) into an abelian group, it induces a homomorphism \(v : p( F) \rightarrow q( F) /[ {q( F),q( F) }]\). Because \(s \circ q\) carries \(N\) to 1, so does \(v \circ p\); hence \(v\) induces a homomorphism \(\psi\) of \(p( F) /p( N)\).
+Because \(r \circ p\) maps \(N\) to 1, it induces a homomorphism \(u : q( F) \rightarrow p( F) /p( N)\). Then because \(p( F) /p( N)\) is abelian, the homomorphism \(u\) induces a homomorphism \(\phi\) of \(q( F) /[ q( F),q( F) ]\). On the other hand, because \(s \circ q\) maps \(F\) into an abelian group, it induces a homomorphism \(v : p( F) \rightarrow q( F) /[ q( F),q( F) ]\). Because \(s \circ q\) carries \(N\) to 1, so does \(v \circ p\); hence \(v\) induces a homomorphism \(\psi\) of \(p( F) /p( N)\).
 
-The homomorphism \(\phi\) can be described as follows: Given an element \(y\) of the group \(q( F) /[ {q( F),q( F) }]\), choose an element \(x\) of \(F\) such that \(s( {q(x) }) = y\); then \(\phi ( y) = r( {p(x) })\). The homomorphism \(\psi\) can be described similarly. It follows that \(\phi\) and \(\psi\) are inverse to each other.
+The homomorphism \(\phi\) can be described as follows: Given an element \(y\) of the group \(q( F) /[ q( F),q( F) ]\), choose an element \(x\) of \(F\) such that \(s( q(x) ) = y\); then \(\phi ( y) = r( p(x) )\). The homomorphism \(\psi\) can be described similarly. It follows that \(\phi\) and \(\psi\) are inverse to each other.
 \end{proof}
 \begin{corollary}
 \label{cor:\thetheorem}
-	Let \(F\) be a free group with free generators \({\alpha }_{1},\ldots ,{\alpha }_{n}\); let \(N\) be the least normal subgroup of \(F\) containing the element \(x\) of \(F\); let \(G = F/N\). Let \(p : F \rightarrow F/[ {F,F}]\) be projection. Then \(G/[ {G,G}]\) is isomorphic to the quotient of \(F/[ {F,F}]\), which is free abelian with basis \(p( {\alpha }_{1}),\ldots, p( {\alpha }_{n})\), by the subgroup generated by \(p(x)\).
+	Let \(F\) be a free group with free generators \({\alpha }_{1},\ldots ,{\alpha }_{n}\); let \(N\) be the least normal subgroup of \(F\) containing the element \(x\) of \(F\); let \(G = F/N\). Let \(p : F \rightarrow F/[ F,F]\) be projection. Then \(G/[ G,G]\) is isomorphic to the quotient of \(F/[ F,F]\), which is free abelian with basis \(p( {\alpha }_{1}),\ldots, p( {\alpha }_{n})\), by the subgroup generated by \(p(x)\).
 \end{corollary}
 
 \begin{proof}
@@ -299,7 +299,7 @@ The homomorphism \(\phi\) can be described as follows: Given an element \(y\) of
 \end{theorem}
 
 \begin{proof}
-	In view of the preceding corollary, \hyperref[thm:74.3]{Theorem 74.3} implies that \(H_{1}( X)\) is isomorphic to the quotient of the free abelian group \(F^{\prime }\) on the set \({\alpha }_{1},{\beta }_{1},\ldots ,{\alpha }_{n},{\beta }_{n}\) by the subgroup generated by the element \([ {{\alpha }_{1},{\beta }_{1}}] \cdots [ {{\alpha }_{n},{\beta }_{n}}]\), where \([ {\alpha ,\beta }] = {\alpha \beta }{\alpha }^{-1}{\beta }^{-1}\) as usual. Because the group \(F^{\prime }\) is abelian, this element equals the identity element.
+	In view of the preceding corollary, \hyperref[thm:74.3]{Theorem 74.3} implies that \(H_{1}( X)\) is isomorphic to the quotient of the free abelian group \(F^{\prime }\) on the set \({\alpha }_{1},{\beta }_{1},\ldots ,{\alpha }_{n},{\beta }_{n}\) by the subgroup generated by the element \([ {\alpha }_{1},{\beta }_{1}] \cdots [ {\alpha }_{n},{\beta }_{n}]\), where \([ \alpha ,\beta ] = {\alpha \beta }{\alpha }^{-1}{\beta }^{-1}\) as usual. Because the group \(F^{\prime }\) is abelian, this element equals the identity element.
 \end{proof}
 \begin{theorem}
 \label{thm:\thetheorem}
@@ -307,7 +307,7 @@ The homomorphism \(\phi\) can be described as follows: Given an element \(y\) of
 \end{theorem}
 
 \begin{proof}
-	In view of the preceding corollary, \hyperref[thm:74.4]{Theorem 74.4} implies that \(H_{1}( X)\) is isomorphic to the quotient of the free abelian group \(F^{\prime }\) on the set \({\alpha }_{1},\ldots ,{\alpha }_{m}\) by the subgroup generated by \({( {\alpha }_{1}) }^{2}\cdots {( {\alpha }_{m}) }^{2}\). If we switch to additive notation (which is usual when dealing with abelian groups), this is the subgroup generated by the element \(2( {{\alpha }_{1} + \cdots + {\alpha }_{m}})\). Let us change bases in the group \(F^{\prime }\). If we let \(\beta = {\alpha }_{1} + \cdots + {\alpha }_{m}\), then the elements \({\alpha }_{1},\ldots ,{\alpha }_{m - 1},\beta\) form a basis for \(F^{\prime }\), any element of \(F^{\prime }\) can be written uniquely in terms of these elements. The group \(H_{1}( X)\) is isomorphic to the quotient of the free abelian group on \({\alpha }_{1},\ldots ,{\alpha }_{m - 1},\beta\) by the subgroup generated by \({2\beta }\). Said differently, \(H_{1}( X)\) is isomorphic to the quotient of the \(m\)-fold cartesian product \(\mathbb{Z} \times \cdots \times \mathbb{Z}\) by the subgroup \(0 \times \cdots \times 0 \times 2\mathbb{Z}\). The theorem follows.
+	In view of the preceding corollary, \hyperref[thm:74.4]{Theorem 74.4} implies that \(H_{1}( X)\) is isomorphic to the quotient of the free abelian group \(F^{\prime }\) on the set \({\alpha }_{1},\ldots ,{\alpha }_{m}\) by the subgroup generated by \({( {\alpha }_{1}) }^{2}\cdots {( {\alpha }_{m}) }^{2}\). If we switch to additive notation (which is usual when dealing with abelian groups), this is the subgroup generated by the element \(2( {\alpha }_{1} + \cdots + {\alpha }_{m})\). Let us change bases in the group \(F^{\prime }\). If we let \(\beta = {\alpha }_{1} + \cdots + {\alpha }_{m}\), then the elements \({\alpha }_{1},\ldots ,{\alpha }_{m - 1},\beta\) form a basis for \(F^{\prime }\), any element of \(F^{\prime }\) can be written uniquely in terms of these elements. The group \(H_{1}( X)\) is isomorphic to the quotient of the free abelian group on \({\alpha }_{1},\ldots ,{\alpha }_{m - 1},\beta\) by the subgroup generated by \({2\beta }\). Said differently, \(H_{1}( X)\) is isomorphic to the quotient of the \(m\)-fold cartesian product \(\mathbb{Z} \times \cdots \times \mathbb{Z}\) by the subgroup \(0 \times \cdots \times 0 \times 2\mathbb{Z}\). The theorem follows.
 \end{proof}
 \begin{theorem}
 \label{thm:\thetheorem}
@@ -316,7 +316,7 @@ The homomorphism \(\phi\) can be described as follows: Given an element \(y\) of
 
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
-\item Calculate \(H_{1}( {P^{2}\text{\#} T})\). Assuming that the list of compact surfaces given in \hyperref[thm:75.5]{Theorem 75.5} is a complete list, to which of these surfaces is \(P^{2}\text{\#} T\) homeomorphic?
+\item Calculate \(H_{1}( P^{2}\text{\#} T)\). Assuming that the list of compact surfaces given in \hyperref[thm:75.5]{Theorem 75.5} is a complete list, to which of these surfaces is \(P^{2}\text{\#} T\) homeomorphic?
 \item If \(K\) is the Klein bottle, calculate \(H_{1}( K)\) directly.
 \item Let \(X\) be the quotient space obtained from an 8-sided polygonal region \(P\) by pasting its edges together according to the labelling scheme \(acadbcb^{-1}d\).
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
@@ -324,17 +324,17 @@ The homomorphism \(\phi\) can be described as follows: Given an element \(y\) of
  \item Calculate \(H_{1}( X)\).
  \item Assuming \(X\) is homeomorphic to one of the surfaces given in \hyperref[thm:75.5]{Theorem 75.5} (which it is), which surface is it?
  \end{enumerate}
-\item[\textbf{*4.}] Let \(X\) be the quotient space obtained from an 8-sided polygonal region \(P\) by means of the labelling scheme \({abcda}d\mkern1.5mu^{-1}cb^{-1}\). Let \(\pi : P \rightarrow X\) be the quotient map.
+\item[\textbf{*4.}] Let \(X\) be the quotient space obtained from an 8-sided polygonal region \(P\) by means of the labelling scheme \({abcda}d^{-1}cb^{-1}\). Let \(\pi : P \rightarrow X\) be the quotient map.
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that \(\pi\) does not map all the vertices of \(P\) to the same point of \(X\).
- \item Determine the space \(A = \pi ( {\text{Bd }P})\) and calculate its fundamental group.
- \item Calculate \({\pi }_{1}( {X,x_{0}})\) and \(H_{1}( X)\).
+ \item Determine the space \(A = \pi ( \text{Bd }P)\) and calculate its fundamental group.
+ \item Calculate \({\pi }_{1}( X,x_{0})\) and \(H_{1}( X)\).
  \item Assuming \(X\) is homeomorphic to one of the surfaces given in \hyperref[thm:75.5]{Theorem 75.5}, which surface is it?
  \end{enumerate}
 \end{enumerate}
-\index{Pasting regions together}\booksection{76}{Cutting and Pasting}
+\booksection{76}{Cutting and Pasting}
 
-To prove the classification theorem, we need to use certain geometric arguments involving what are called ``cut-and-paste'' techniques. These techniques show how to take a space \(X\) that is obtained by pasting together the edges of one or more polygonal regions according to some labelling scheme and to represent \(X\) by a different collection of polygonal regions and a different labelling scheme.
+To prove the classification theorem, we need to use certain geometric arguments involving what are called ``cut-and-paste'' techniques. These techniques show how to take a space \(X\) that is obtained by pasting together\index{Pasting regions together} the edges of one or more polygonal regions according to some labelling scheme and to represent \(X\) by a different collection of polygonal regions and a different labelling scheme.
 
 First, let us consider what it means to ``cut apart'' a polygonal region. Let \(P\) be a polygonal region with successive vertices \(p_{0},\ldots ,p_{n} = p_{0}\), as usual. Given \(k\) with \(1 < k < n - 1\), let us consider the polygonal regions \(Q_{1}\), with successive vertices \(p_{0},p_{1},\ldots ,p_{k},p_{0}\), and \(Q_{2}\), with successive vertices \(p_{0},p_{k},\ldots ,p_{n} = p_{0}\). These regions have the edge \(p_{0}p_{k}\) in common, and the region \(P\) is their union.
 
@@ -348,7 +348,7 @@ This task is accomplished as follows: The points of \(Q_{2}\) lie on a circle an
 Now we ask the following question: If a polygonal region has a labelling scheme, what effect does cutting the region apart have on this labelling scheme? More precisely, suppose we have a collection of disjoint polygonal regions \(P_{1},\ldots ,P_{m}\) and a labelling scheme for these regions, say \(w_{1},\ldots ,w_{m}\), where \(w_{i}\) is a labelling scheme for the edges of \(P_{i}\). Suppose that \(X\) is the quotient space obtained from this labelling scheme. If we cut \(P_{1}\) apart along the line from \(p_{0}\) to \(p_{k}\), what happens? We obtain \(m + 1\) polygonal regions \(Q_1^{\prime },Q_{2},P_{2},\ldots ,P_{m}\); to obtain the space \(X\) from \textit{these} regions, we need one additional edge pasting. We indicate the additional pasting that is required by introducing a new label that is to be assigned to the edges \(q_{0}q_{k}\) and \(p_{0}p_{k}\) that we introduced. Because the orientation from \(p_{0}\) to \(p_{k}\) is counterclockwise for \(Q_{2}\), and the orientation from \(q_{0}\) to \(q_{k}\) is clockwise for \(Q_1^{\prime }\), this label will have exponent +1 when it appears in the scheme for \(Q_{2}\) and exponent -1 when it appears in the scheme for \(Q_1^{\prime }\).
 
 \munkresfig[1.0]{76.2}[Figure 76.2]
-Let us be more specific. We can write the labelling scheme \(w_{1}\) for \(P_{1}\) in the form \(w_{1} = y_{0}y_{1}\), where \(y_{0}\) consists of the first \(k\) terms of \(w_{1}\) and \(y_{1}\) consists of the remainder. Let \(c\) be a label that does not appear in any of the schemes \(w_{1},\ldots ,w_{m}\). Then give \(Q_1^{\prime }\) the labelling scheme \(y_{0}c\mkern1.5mu^{-1}\), give \(Q_{2}\) the labelling scheme \(cy_{1}\), and for \(i > 1\) give the region \(P_{i}\) its old scheme \(w_{i}\).
+Let us be more specific. We can write the labelling scheme \(w_{1}\) for \(P_{1}\) in the form \(w_{1} = y_{0}y_{1}\), where \(y_{0}\) consists of the first \(k\) terms of \(w_{1}\) and \(y_{1}\) consists of the remainder. Let \(c\) be a label that does not appear in any of the schemes \(w_{1},\ldots ,w_{m}\). Then give \(Q_1^{\prime }\) the labelling scheme \(y_{0}c^{-1}\), give \(Q_{2}\) the labelling scheme \(cy_{1}\), and for \(i > 1\) give the region \(P_{i}\) its old scheme \(w_{i}\).
 
 It is immediate that the space \(X\) can be obtained from the regions \(Q_1^{\prime },Q_{2},P_{2}\), \(\ldots ,P_{m}\) by means of this labelling scheme. For the composite of quotient maps is a quotient map, so it does not matter whether we paste all the edges together at once, or instead paste the edge \(p_{0}p_{k}\) to the edge \(q_{0}q_{k}\) before pasting the others!
 
@@ -368,19 +368,19 @@ Let \(c\) be a label not appearing in this scheme. If both \(y_{0}\) and \(y_{1}
 
 (**)
 \[
-y_{0}c\mkern1.5mu^{-1},cy_{1},w_{2},\ldots ,w_{m}.
+y_{0}c^{-1},cy_{1},w_{2},\ldots ,w_{m}.
 \]
 Conversely, if \(X\) is the space obtained from \(m + 1\) polygonal regions by means of the scheme (**), it can also be obtained from \(m\) polygonal regions by means of the scheme (*), providing that c does not appear in scheme (*).
 \end{theorem}
 
-\index{Elementary operations on schemes}\section*{Elementary operations on schemes}
+\index{Elementary operations on schemes}\runinhead{Elementary operations on schemes}
 
 We now list a number of elementary operations that can be performed on a labelling scheme \(w_{1},\ldots ,w_{m}\) without affecting the resulting quotient space \(X\). The first two arise from the theorem just stated.
 
 \begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\roman*)]
-\item \textit{Cut.} One can replace the scheme \(w_{1} = y_{0}y_{1}\) by the scheme \(y_{0}c\mkern1.5mu^{-1}\) and \(cy_{1}\), provided \(c\) does not appear elsewhere in the total scheme and \(y_{0}\) and \(y_{1}\) have length at least two.
+\item \textit{Cut.} One can replace the scheme \(w_{1} = y_{0}y_{1}\) by the scheme \(y_{0}c^{-1}\) and \(cy_{1}\), provided \(c\) does not appear elsewhere in the total scheme and \(y_{0}\) and \(y_{1}\) have length at least two.
 
-\item \textit{Paste.} One can replace the scheme \(y_{0}c\mkern1.5mu^{-1}\) and \(cy_{1}\) by the scheme \(y_{0}y_{1}\), provided \(c\) does not appear elsewhere in the total scheme.
+\item \textit{Paste.} One can replace the scheme \(y_{0}c^{-1}\) and \(cy_{1}\) by the scheme \(y_{0}y_{1}\), provided \(c\) does not appear elsewhere in the total scheme.
 
 \item \textit{Relabel.} One can replace all occurrences of any given label by some other label that does not appear elsewhere in the scheme. Similarly, one can change the sign of the exponent of all occurrences of a given label \(a\); this amounts to reversing the orientations of all the edges labelled ``a''. Neither of these alterations affects the pasting map.
 
@@ -394,13 +394,13 @@ w_{i} = {( a_{i_{1}}) }^{{\epsilon }_{1}}\cdots {( a_{i_{n}}) }^{{\epsilon }_{n}
 by its formal inverse
 
 \[
-w_i\mkern1.5mu^{-1} = {( a_{i_{n}}) }^{-{\epsilon }_{n}}\cdots {( a_{i_{1}}) }^{-{\epsilon }_{1}}.
+w_{i}^{-1} = {( a_{i_{n}}) }^{-{\epsilon }_{n}}\cdots {( a_{i_{1}}) }^{-{\epsilon }_{1}}.
 \]
 This amounts simply to ``flipping the polygonal region \(P_{i}\) over.''. The order of the vertices is reversed, and so is the orientation of each edge. The quotient space \(X\) is not affected.
 
 \item \textit{Cancel.} One can replace the scheme \(w_{i} = y_{0}aa^{-1}y_{1}\) by the scheme \(y_{0}y_{1}\), provided \(a\) does not appear elsewhere in the total scheme and both \(y_{0}\) and \(y_{1}\) have length at least two.
 
-This last result follows from the three-step argument indicated in \hyperref[fig:76.3]{Figure 76.3}, only one step of which is new. Letting \(b\) and \(c\) be labels that do not appear elsewhere in the total scheme, one first replaces \(y_{0}aa^{-1}y_{1}\) by the scheme \(y_{0}{ab}\) and \(b\mkern1.5mu^{-1}a\mkern1.5mu^{-1}y_{1}\), using the cutting operation (i). Then one combines the edges labelled \(a\) and \(b\) in each polygonal region into a single edge, with a new label. This is the step that is new. The result is the scheme \(y_{0}c\) and \(c\mkern1.5mu^{-1}y_{1}\), which one can replace by the single scheme \(y_{0}y_{1}\), using the pasting operation (ii).
+This last result follows from the three-step argument indicated in \hyperref[fig:76.3]{Figure 76.3}, only one step of which is new. Letting \(b\) and \(c\) be labels that do not appear elsewhere in the total scheme, one first replaces \(y_{0}aa^{-1}y_{1}\) by the scheme \(y_{0}{ab}\) and \(b^{-1}a^{-1}y_{1}\), using the cutting operation (i). Then one combines the edges labelled \(a\) and \(b\) in each polygonal region into a single edge, with a new label. This is the step that is new. The result is the scheme \(y_{0}c\) and \(c^{-1}y_{1}\), which one can replace by the single scheme \(y_{0}y_{1}\), using the pasting operation (ii).
 
 \munkresfig[1.0]{76.3}[Figure 76.3]
 \item \textit{Uncancel.} This is the reverse of operation (vi). It replaces the scheme \(y_{0}y_{1}\) by the scheme \(y_{0}aa^{-1}y_{1}\), where \(a\) is a label that does not appear elsewhere in the total scheme. We shall not actually have occasion to use this operation.
@@ -413,20 +413,20 @@ This last result follows from the three-step argument indicated in \hyperref[fig
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-	The Klein bottle \(K\) is the space obtained from the labelling scheme \({ab}a\mkern1.5mu^{-1}b\). In the exercises of \S74, you were asked to show that \(K\) is homeomorphic to the 2-fold projective plane \(P^{2}\text{\#} P^{2}\). The geometric argument suggested there in fact consists of the following elementary operations
+	The Klein bottle \(K\) is the space obtained from the labelling scheme \({ab}a^{-1}b\). In the exercises of \S74, you were asked to show that \(K\) is homeomorphic to the 2-fold projective plane \(P^{2}\text{\#} P^{2}\). The geometric argument suggested there in fact consists of the following elementary operations
 
 \[
-{ab}a\mkern1.5mu^{-1}b \munkreslongarrow {ab}c\mkern1.5mu^{-1}\text{ and }ca^{-1}b
+{ab}a^{-1}b \munkreslongarrow {ab}c^{-1}\text{ and }ca^{-1}b
 \]
 by cutting
 
 \[
-\munkreslongarrow {c}^{-1}{ab}\text{ and }b\mkern1.5mu^{-1}ac^{-1}
+\munkreslongarrow c^{-1}{ab}\text{ and }b^{-1}ac^{-1}
 \]
 by permuting the first and flipping the second
 
 \[
-\munkreslongarrow {c}^{-1}{aa}c\mkern1.5mu^{-1}
+\munkreslongarrow c^{-1}{aa}c^{-1}
 \]
 by pasting
 
@@ -439,13 +439,13 @@ by permuting and relabelling.
 
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
-\item Consider the quotient space \(X\) obtained from two polygonal regions by means of the labelling scheme \(w_{1} = {acb}c\mkern1.5mu^{-1}\) and \(w_{2} = {cdb}a\mkern1.5mu^{-1}d\).
+\item Consider the quotient space \(X\) obtained from two polygonal regions by means of the labelling scheme \(w_{1} = {acb}c^{-1}\) and \(w_{2} = {cdb}a^{-1}d\).
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item If one pastes these regions together along the edges labelled ``\(a\),'' one can represent \(X\) as the quotient space of a single 7-sided region \(P\). What is a labelling scheme for \(P\)? What sequence of elementary operations is involved in obtaining this scheme?
  \item Repeat (a), pasting along the edges labelled ``\(b\)''.
- \item Explain why one cannot paste along the edges labelled ``\(c\)'' to obtain the scheme \({acbdb}a\mkern1.5mu^{-1}d\) as a way of representing \(X\).
+ \item Explain why one cannot paste along the edges labelled ``\(c\)'' to obtain the scheme \({acbdb}a^{-1}d\) as a way of representing \(X\).
  \end{enumerate}
-\item Consider the space \(X\) obtained from two polygonal regions by means of the labelling scheme \(w_{1} = {abcc}\) and \(w_{2} = c\mkern1.5mu^{-1}c\mkern1.5mu^{-1}{ab}\). The following sequence of elementary operations: \[ {abcc}\text{ and }c\mkern1.5mu^{-1}c\mkern1.5mu^{-1}{ab} \munkreslongarrow {ccab}\text{ and }b\mkern1.5mu^{-1}a\mkern1.5mu^{-1}{cc}\text{ by permuting } \] and flipping \(\munkreslongarrow {cca}a\mkern1.5mu^{-1}{cc}\) by pasting \(\munkreslongarrow {cccc}\) by cancelling indicates that \(X\) is homeomorphic to the four-fold dunce cap. The sequence of operations \[ {abcc}\text{ and }c\mkern1.5mu^{-1}c\mkern1.5mu^{-1}{ab} \munkreslongarrow {abc}c\mkern1.5mu^{-1}{ab}\;\text{ by pasting } \] \(\munkreslongarrow {abab}\;\) by cancelling indicates that \(X\) is homeomorphic to \(P^{2}\). But these two spaces are \textit{not} homeomorphic. Which (if either) argument is correct?
+\item Consider the space \(X\) obtained from two polygonal regions by means of the labelling scheme \(w_{1} = {abcc}\) and \(w_{2} = c^{-1}c^{-1}{ab}\). The following sequence of elementary operations: \[ {abcc}\text{ and }c^{-1}c^{-1}{ab} \munkreslongarrow {ccab}\text{ and }b^{-1}a^{-1}{cc}\text{ by permuting } \] and flipping \(\munkreslongarrow {cca}a^{-1}{cc}\) by pasting \(\munkreslongarrow {cccc}\) by cancelling indicates that \(X\) is homeomorphic to the four-fold dunce cap. The sequence of operations \[ {abcc}\text{ and }c^{-1}c^{-1}{ab} \munkreslongarrow {abc}c^{-1}{ab}\;\text{ by pasting } \] \(\munkreslongarrow {abab}\;\) by cancelling indicates that \(X\) is homeomorphic to \(P^{2}\). But these two spaces are \textit{not} homeomorphic. Which (if either) argument is correct?
 \end{enumerate}
 \booksection{77}{The Classification Theorem}
 
@@ -462,7 +462,7 @@ Suppose \(w_{1},\ldots ,w_{k}\) is a labelling scheme for the polygonal regions 
 We begin by considering a scheme \(w\) of projective type. We will show that \(w\) is equivalent to a scheme (of the same length) in which all labels having the same exponent are paired and appear at the beginning of the scheme. That is, \(w\) is equivalent to a scheme of the form
 
 \[
-( {a_{1}a_{1}}) ( {a_{2}a_{2}}) \cdots ( {a_{k}a_{k}}) w_{1},
+( a_{1}a_{1}) ( a_{2}a_{2}) \cdots ( a_{k}a_{k}) w_{1},
 \]
 where \(w_{1}\) is of torus type or is empty.
 
@@ -488,7 +488,7 @@ w = [ y_{0}] a[ y_{1}] a[ y_{2}] ,
 where some of the \(y_{i}\) may be empty. Then one has the equivalence
 
 \[
-w \sim {aa}[ {y_{0}y_1^{-1}y_{2}}]
+w \sim {aa}[ y_{0}y_1^{-1}y_{2}]
 \]
 where \(y_1^{-1}\) denotes the formal inverse of \(y_{1}\).
 \end{lemma}
@@ -496,7 +496,7 @@ where \(y_1^{-1}\) denotes the formal inverse of \(y_{1}\).
 \begin{proof}
 	Step 1. We first consider the case where \(y_{0}\) is empty. We show that
 \[
-a[ y_{1}] a[ y_{2}] \sim {aa}[ {y_1^{-1}y_{2}}].
+a[ y_{1}] a[ y_{2}] \sim {aa}[ y_1^{-1}y_{2}].
 \]
 
 \munkresfig[1.0]{77.1}[Figure 77.1]
@@ -505,20 +505,20 @@ If \(y_{1}\) is empty, this result is immediate, while if \(y_{2}\) is empty, it
 \textit{Step 2.} Now we consider the general case. Let \(w = [ y_{0}] a[ y_{1}] a[ y_{2}]\), where \(y_{0}\) is not empty. If both \(y_{1}\) and \(y_{2}\) are empty, the lemma follows by permuting. Otherwise, we apply the cutting and pasting argument indicated in \hyperref[fig:77.2]{Figure 77.2} to show that
 
 \[
-w \sim b[ y_{2}] b[ {y_{1}y_0^{-1}}].
+w \sim b[ y_{2}] b[ y_{1}y_0^{-1}].
 \]
 It follows that
 
 \[
-w \sim {bb}[ {y_2^{-1}y_{1}y_0^{-1}}]
+w \sim {bb}[ y_2^{-1}y_{1}y_0^{-1}]
 \]
 
 \[
-\sim [ {y_{0}y_1^{-1}y_{2}}] b\mkern1.5mu^{-1}b\mkern1.5mu^{-1}
+\sim [ y_{0}y_1^{-1}y_{2}] b^{-1}b^{-1}
 \]
 
 \[
-\sim {aa}[ {y_{0}y_1^{-1}y_{2}}]
+\sim {aa}[ y_{0}y_1^{-1}y_{2}]
 \]
 by Step 1
 
@@ -533,7 +533,7 @@ by permuting and relabelling.\end{proof}
 	If \(w\) is a scheme of projective type, then \(w\) is equivalent to a scheme of the same length having the form
 
 \[
-( {a_{1}a_{1}}) ( {a_{2}a_{2}}) \cdots ( {a_{k}a_{k}}) w_{1},
+( a_{1}a_{1}) ( a_{2}a_{2}) \cdots ( a_{k}a_{k}) w_{1},
 \]
 where \(k \geq 1\) and \(w_{1}\) is either empty or of torus type.
 \end{corollary}
@@ -546,24 +546,24 @@ w = [ y_{0}] a[ y_{1}] a[ y_{2}] ;
 then the preceding lemma implies that \(w\) is equivalent to a scheme of the form \(w^{\prime } =\) \({aa}w_{1}\) that has the same length as \(w\). If \(w_{1}\) is of torus type, we are finished; otherwise, we can write \(w^{\prime }\) in the form
 
 \[
-w^{\prime } = {aa}[ z_{0}] b[ z_{1}] b[ z_{2}] = [ {{aa}z_{0}}] b[ z_{1}] b[ z_{2}] .
+w^{\prime } = {aa}[ z_{0}] b[ z_{1}] b[ z_{2}] = [ {aa}z_{0}] b[ z_{1}] b[ z_{2}] .
 \]
 Applying the preceding lemma again, we conclude that \(w^{\prime }\) is equivalent to a scheme \(w^{\prime \prime }\) of the form
 
 \[
-w^{\prime \prime } = {bb}[ {{aa}z_{0}z_1^{-1}z_{2}}] = {bbaa}w_{2},
+w^{\prime \prime } = {bb}[ {aa}z_{0}z_1^{-1}z_{2}] = {bbaa}w_{2},
 \]
 where \(w^{\prime \prime }\) has the same length as \(w\). If \(w_{2}\) is of torus type, we are finished; otherwise, we continue the argument similarly.
 \end{proof}
 
-It follows from the preceding corollary that if \(w\) is a proper labelling scheme for a polygonal region, then either (1) \(w\) is of torus type, or (2) \(w\) is equivalent to a scheme of the form \(( {a_{1}a_{1}}) \ldots ( {a_{k}a_{k}}) w_{1}\), where \(w_{1}\) is of torus type, or (3) \(w\) is equivalent to a scheme of the form \(( {a_{1}a_{1}}) \ldots ( {a_{k}a_{k}})\). In case (3), we are finished, for such a scheme represents a connected sum of projective planes. So let us consider cases (1) and (2).
+It follows from the preceding corollary that if \(w\) is a proper labelling scheme for a polygonal region, then either (1) \(w\) is of torus type, or (2) \(w\) is equivalent to a scheme of the form \(( a_{1}a_{1}) \ldots ( a_{k}a_{k}) w_{1}\), where \(w_{1}\) is of torus type, or (3) \(w\) is equivalent to a scheme of the form \(( a_{1}a_{1}) \ldots ( a_{k}a_{k})\). In case (3), we are finished, for such a scheme represents a connected sum of projective planes. So let us consider cases (1) and (2).
 
 At this point, we note that if \(w\) is a scheme of length greater than four of the form indicated in case (1) or case (2), and if \(w\) contains two adjacent terms having the same label but opposite exponents, then the cancelling operation may be applied to reduce \(w\) to a shorter scheme that is also of the form indicated in cases (1), (2), or (3). Therefore, we can reduce \(w\) either to a scheme of length four, or to a scheme that does not contain two such adjacent terms.
 
 Schemes of length four are easy to deal with, as we shall see later, so let us assume that \(w\) does not contain two adjacent terms having the same label but opposite exponents. In that case, we show that \(w\) is equivalent to a scheme \(w^{\prime }\), of the same length as \(w\), having the form
 
 \[
-\begin{aligned} & w^{\prime } = {ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}w^{\prime \prime }\;\text{ in case (1) or } \\ & w^{\prime } = ( {a_{1}a_{1}}) \cdots ( {a_{k}a_{k}}) {ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}w^{\prime \prime }\;\text{ in case (2), } \end{aligned}
+\begin{aligned} & w^{\prime } = {ab}a^{-1}b^{-1}w^{\prime \prime }\;\text{ in case (1) or } \\ & w^{\prime } = ( a_{1}a_{1}) \cdots ( a_{k}a_{k}) {ab}a^{-1}b^{-1}w^{\prime \prime }\;\text{ in case (2), } \end{aligned}
 \]
 where \(w^{\prime \prime }\) is of torus type or is empty. This is the substance of the following lemma:
 \begin{lemma}
@@ -571,7 +571,7 @@ where \(w^{\prime \prime }\) is of torus type or is empty. This is the substance
 	Let \(w\) be a proper scheme of the form \(w = w_{0}w_{1}\), where \(w_{1}\) is a scheme of torus type that does not contain two adjacent terms having the same label. Then \(w\) is equivalent to a scheme of the form \(w_{0}w_{2}\), where \(w_{2}\) has the same length as \(w_{1}\) and has the form
 
 \[
-w_{2} = {ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}w_{3},
+w_{2} = {ab}a^{-1}b^{-1}w_{3},
 \]
 where \(w_{3}\) is of torus type or is empty.
 \end{lemma}
@@ -580,32 +580,32 @@ where \(w_{3}\) is of torus type or is empty.
 	This is the most elaborate proof of this section; three cuttings and pastings are involved. We show first that, switching labels and exponents if necessary, \(w\) can be written in the form
 (*)
 \[
-w = w_{0}[ y_{1}] a[ y_{2}] b[ y_{3}] a\mkern1.5mu^{-1}[ y_{4}] b\mkern1.5mu^{-1}[ y_{5}] ,
+w = w_{0}[ y_{1}] a[ y_{2}] b[ y_{3}] a^{-1}[ y_{4}] b^{-1}[ y_{5}] ,
 \]
 where some of the \(y_{i}\) may be empty.
 
-Among the labels appearing in \(w_{1}\), let \(a\) be one whose two occurrences (with opposite exponents of course) are as close together as possible. These occurrences are nonadjacent, by hypothesis. Switching exponents if necessary, we can assume that the term \(a\) occurs first and the term \(a\mkern1.5mu^{-1}\) occurs second. Let \(b\) be any label appearing between \(a\) and \(a\mkern1.5mu^{-1}\); we can assume its exponent is +1. Now the term \(b\mkern1.5mu^{-1}\) appears in \(w_{1}\), but cannot occur between \(a\) and \(a\mkern1.5mu^{-1}\) because these two are as close together as possible. If \(b\mkern1.5mu^{-1}\) appears following \(a\mkern1.5mu^{-1}\), we are finished. If it appears preceding \(a\), then all we need to do is to switch exponents on the \(b\) terms, and then switch the labels \(a\) and \(b\), to obtain a scheme of the desired form.
+Among the labels appearing in \(w_{1}\), let \(a\) be one whose two occurrences (with opposite exponents of course) are as close together as possible. These occurrences are nonadjacent, by hypothesis. Switching exponents if necessary, we can assume that the term \(a\) occurs first and the term \(a^{-1}\) occurs second. Let \(b\) be any label appearing between \(a\) and \(a^{-1}\); we can assume its exponent is +1. Now the term \(b^{-1}\) appears in \(w_{1}\), but cannot occur between \(a\) and \(a^{-1}\) because these two are as close together as possible. If \(b^{-1}\) appears following \(a^{-1}\), we are finished. If it appears preceding \(a\), then all we need to do is to switch exponents on the \(b\) terms, and then switch the labels \(a\) and \(b\), to obtain a scheme of the desired form.
 
 So let us assume that \(w\) has the form \(( *)\).
 
 \textit{First cutting and pasting.} We show that \(w\) is equivalent to the scheme
 
 \[
-w^{\prime } = w_{0}a[ y_{2}] b[ y_{3}] a\mkern1.5mu^{-1}[ {y_{1}y_{4}}] b\mkern1.5mu^{-1}[ y_{5}] .
+w^{\prime } = w_{0}a[ y_{2}] b[ y_{3}] a^{-1}[ y_{1}y_{4}] b^{-1}[ y_{5}] .
 \]
 To prove this result, we rewrite \(w\) in the form
 
 \[
-w = w_{0}[ y_{1}] a[ {y_{2}by_{3}}] a\mkern1.5mu^{-1}[ {y_{4}b\mkern1.5mu^{-1}y_{5}}] .
+w = w_{0}[ y_{1}] a[ y_{2}by_{3}] a^{-1}[ y_{4}b^{-1}y_{5}] .
 \]
 We then apply the cutting and pasting argument indicated in \hyperref[fig:77.3]{Figure 77.3} to conclude that
 
 \[
-w \sim {w}_{0}c[ {y_{2}by_{3}}] c\mkern1.5mu^{-1}[ {y_{1}y_{4}b\mkern1.5mu^{-1}y_{5}}]
+w \sim {w}_{0}c[ y_{2}by_{3}] c^{-1}[ y_{1}y_{4}b^{-1}y_{5}]
 \]
 
 \[
-\sim {w}_{0}a[ y_{2}] b[ y_{3}] a\mkern1.5mu^{-1}[ {y_{1}y_{4}}] b\mkern1.5mu^{-1}[ y_{5}] ,
+\sim {w}_{0}a[ y_{2}] b[ y_{3}] a^{-1}[ y_{1}y_{4}] b^{-1}[ y_{5}] ,
 \]
 by relabelling. Note that the cut at \(c\) can be made because both the resulting polygons have at least three sides.
 
@@ -613,66 +613,66 @@ by relabelling. Note that the cut at \(c\) can be made because both the resultin
 \textit{Second cutting and pasting.} Given
 
 \[
-w^{\prime } = w_{0}a[ y_{2}] b[ y_{3}] a\mkern1.5mu^{-1}[ {y_{1}y_{4}}] b\mkern1.5mu^{-1}[ y_{5}] ,
+w^{\prime } = w_{0}a[ y_{2}] b[ y_{3}] a^{-1}[ y_{1}y_{4}] b^{-1}[ y_{5}] ,
 \]
 we show that \(w^{\prime }\) is equivalent to the scheme
 
 \[
-w^{\prime \prime } = w_{0}a[ {y_{1}y_{4}y_{3}}] ba^{-1}b\mkern1.5mu^{-1}[ {y_{2}y_{5}}] .
+w^{\prime \prime } = w_{0}a[ y_{1}y_{4}y_{3}] ba^{-1}b^{-1}[ y_{2}y_{5}] .
 \]
 
 If all the schemes \(y_{1},y_{4},y_{5}\), and \(w_{0}\) are empty, then the argument is easy, since in that case
 
 \[
-w^{\prime } = a[ y_{2}] b[ y_{3}] a\mkern1.5mu^{-1}b\mkern1.5mu^{-1},
+w^{\prime } = a[ y_{2}] b[ y_{3}] a^{-1}b^{-1},
 \]
 
 \[
-\sim b[ y_{3}] a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}a[ y_{2}] \;\text{ by permuting }
+\sim b[ y_{3}] a^{-1}b^{-1}a[ y_{2}] \;\text{ by permuting }
 \]
 
 \[
-\sim a[ y_{3}] ba^{-1}b\mkern1.5mu^{-1}[ y_{2}] \;\text{ by relabelling }
+\sim a[ y_{3}] ba^{-1}b^{-1}[ y_{2}] \;\text{ by relabelling }
 \]
 
 \[
 = w^{\prime \prime }\text{.}
 \]
 
-\munkresfig[1.0]{77.4}[Figure 77.4]
+\munkresfig[0.96]{77.4}[Figure 77.4]
 Otherwise, we apply the argument indicated in \hyperref[fig:77.4]{Figure 77.4} to conclude that
 
-\[\begin{gathered}w^{\prime } = w_{0}a[ y_{2}] b[ y_{3}] a\mkern1.5mu^{-1}[ {y_{1}y_{4}}] b\mkern1.5mu^{-1}[ y_{5}] \\ \sim {w}_{0}c[ {y_{1}y_{4}y_{3}}] a\mkern1.5mu^{-1}c\mkern1.5mu^{-1}a[ {y_{2}y_{5}}] \\ \sim {w}_{0}a[ {y_{1}y_{4}y_{3}}] ba^{-1}b\mkern1.5mu^{-1}[ {y_{2}y_{5}}] ,\end{gathered}\]
+\[\begin{gathered}w^{\prime } = w_{0}a[ y_{2}] b[ y_{3}] a^{-1}[ y_{1}y_{4}] b^{-1}[ y_{5}] \\ \sim {w}_{0}c[ y_{1}y_{4}y_{3}] a^{-1}c^{-1}a[ y_{2}y_{5}] \\ \sim {w}_{0}a[ y_{1}y_{4}y_{3}] ba^{-1}b^{-1}[ y_{2}y_{5}] ,\end{gathered}\]
 
 by relabelling.
 
 \textit{Third cutting and pasting.} We complete the proof. Given
 
 \[
-w^{\prime \prime } = w_{0}a[ {y_{1}y_{4}y_{3}}] ba^{-1}b\mkern1.5mu^{-1}[ {y_{2}y_{5}}] ,
+w^{\prime \prime } = w_{0}a[ y_{1}y_{4}y_{3}] ba^{-1}b^{-1}[ y_{2}y_{5}] ,
 \]
 we show that \(w^{\prime \prime }\) is equivalent to the scheme
 
 \[
-w^{\prime \prime \prime } = w_{0}{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}[ {y_{1}y_{4}y_{3}y_{2}y_{5}}] .
+w^{\prime \prime \prime } = w_{0}{ab}a^{-1}b^{-1}[ y_{1}y_{4}y_{3}y_{2}y_{5}] .
 \]
 
 If the schemes \(w_{0},y_{5}\), and \(y_{2}\) are empty, the argument is easy, since in that case
 
 \[
-w^{\prime \prime } = a[ {y_{1}y_{4}y_{3}}] ba^{-1}b\mkern1.5mu^{-1}
+w^{\prime \prime } = a[ y_{1}y_{4}y_{3}] ba^{-1}b^{-1}
 \]
 
 \[
-\sim ba^{-1}b\mkern1.5mu^{-1}a[ {y_{1}y_{4}y_{3}}] \;\text{ by permuting }
+\sim ba^{-1}b^{-1}a[ y_{1}y_{4}y_{3}] \;\text{ by permuting }
 \]
 
 \[
-\sim {ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}[ {y_{1}y_{4}y_{3}}] \text{ by relabelling }
+\sim {ab}a^{-1}b^{-1}[ y_{1}y_{4}y_{3}] \text{ by relabelling }
 \]
 Otherwise, we apply the argument indicated in \hyperref[fig:77.5]{Figure 77.5} to conclude that
 
-\[\begin{gathered}w^{\prime \prime } = w_{0}a[ {y_{1}y_{4}y_{3}}] ba^{-1}b\mkern1.5mu^{-1}[ {y_{2}y_{5}}] \\ \sim {w}_{0}ca^{-1}c\mkern1.5mu^{-1}a[ {y_{1}y_{4}y_{3}y_{2}y_{5}}] \\ \sim {w}_{0}{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}[ {y_{1}y_{4}y_{3}y_{2}y_{5}}] ,\end{gathered}\]
+\[\begin{gathered}w^{\prime \prime } = w_{0}a[ y_{1}y_{4}y_{3}] ba^{-1}b^{-1}[ y_{2}y_{5}] \\ \sim {w}_{0}ca^{-1}c^{-1}a[ y_{1}y_{4}y_{3}y_{2}y_{5}] \\ \sim {w}_{0}{ab}a^{-1}b^{-1}[ y_{1}y_{4}y_{3}y_{2}y_{5}] ,\end{gathered}\]
 
 by relabelling, as desired.
 \end{proof}
@@ -684,12 +684,12 @@ The final step of our classification procedure involves showing that a connected
 	Let \(w\) be a proper scheme of the form
 
 \[
-w = w_{0}( {cc}) ( {{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}}) w_{1}.
+w = w_{0}( cc) ( {ab}a^{-1}b^{-1}) w_{1}.
 \]
 Then \(w\) is equivalent to the scheme
 
 \[
-w^{\prime } = w_{0}( {aabbcc}) w_{1}.
+w^{\prime } = w_{0}( aabbcc) w_{1}.
 \]
 \end{lemma}
 
@@ -697,39 +697,39 @@ w^{\prime } = w_{0}( {aabbcc}) w_{1}.
 	Recall \hyperref[lem:77.1]{Lemma 77.1}, which states that for proper schemes we have
 (*)
 \[
-[ y_{0}] a[ y_{1}] a[ y_{2}] \sim {aa}[ {y_{0}y_1^{-1}y_{2}}] .
+[ y_{0}] a[ y_{1}] a[ y_{2}] \sim {aa}[ y_{0}y_1^{-1}y_{2}] .
 \]
 We proceed as follows:
 
 \[
-w \sim ( {cc}) ( {{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}}) w_{1}w_{0}
+w \sim ( cc) ( {ab}a^{-1}b^{-1}) w_{1}w_{0}
 \]
 by permuting
 
 \[
-= {cc}[ {ab}] {[ ba] }^{-1}[ {w_{1}w_{0}}]
+= {cc}[ ab] {[ ba] }^{-1}[ w_{1}w_{0}]
 \]
 
 \[
-\sim [ {ab}] c[ {ba}] c[ {w_{1}w_{0}}]
+\sim [ ab] c[ ba] c[ w_{1}w_{0}]
 \]
 by \(( *)\) read backwards
 
 \[
-= [ a] b[ c] b[ {{ac}w_{1}w_{0}}]
+= [ a] b[ c] b[ {ac}w_{1}w_{0}]
 \]
 
 \[
-\sim {bb}[ {ac^{-1}{ac}w_{1}w_{0}}]
+\sim {bb}[ ac^{-1}{ac}w_{1}w_{0}]
 \]
 by \((*)\)
 
 \[
-= [ {bb}] a{[ c] }^{-1}a[ {cw_{1}w_{0}}]
+= [ bb] a{[ c] }^{-1}a[ cw_{1}w_{0}]
 \]
 
 \[
-\sim {aa}[ {{bbcc}w_{1}w_{0}}]
+\sim {aa}[ {bbcc}w_{1}w_{0}]
 \]
 by \((*)\)
 
@@ -749,8 +749,8 @@ by permuting.
 	\begin{enumerate}[itemsep=0.25em, parsep=0pt, topsep=0pt, partopsep=0pt, label=(\arabic*)]
 	\item \(aa^{-1}bb^{-1}\),
 	\item abab,
-	\item \(( {a_{1}a_{1}}) ( {a_{2}a_{2}}) \cdots ( {a_{m}a_{m}}) \;\) with \(m \geq 2\),
-	\item \(( {a_{1}b_{1}a_1^{-1}b_1^{-1}}) ( {a_{2}b_{2}a_2^{-1}b_2^{-1}}) \cdots ( {a_{n}b_{n}a_n\mkern1.5mu^{-1}b_n\mkern1.5mu^{-1}}) \;\) with \(n \geq 1\).
+	\item \(( a_{1}a_{1}) ( a_{2}a_{2}) \cdots ( a_{m}a_{m}) \;\) with \(m \geq 2\),
+	\item \(( a_{1}b_{1}a_1^{-1}b_1^{-1}) ( a_{2}b_{2}a_2^{-1}b_2^{-1}) \cdots ( a_{n}b_{n}a_{n}^{-1}b_{n}^{-1}) \;\) with \(n \geq 1\).
 	\end{enumerate}
 
 The first scheme gives rise to the space \(S^{2}\), and the second, to the space \(P^{2}\), as we noted in Examples 2 and 4 of \S74. The third leads to the space \(P_{m}\) and the fourth to the space \(T_{n}\).
@@ -760,40 +760,40 @@ The first scheme gives rise to the space \(S^{2}\), and the second, to the space
 If \(w\) has length four, then it can be written in one of the forms
 
 \[
-aa^{-1}bb^{-1}\;\text{ or }\;{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}.
+aa^{-1}bb^{-1}\;\text{ or }\;{ab}a^{-1}b^{-1}.
 \]
 The first is of type (1) and the second of type (4).
 
 We proceed by induction on the length of \(w\). Assume \(w\) has length greater than four. If \(w\) is equivalent to a shorter scheme of torus type, then the induction hypothesis applies. Otherwise, we know that \(w\) contains no pair of adjacent terms having the same label. We apply \hyperref[lem:77.3]{Lemma 77.3} (with \(w_{0}\) empty) to conclude that \(w\) is equivalent to a scheme having the same length as \(w\), of the form
 
 \[
-{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}w_{3},
+{ab}a^{-1}b^{-1}w_{3},
 \]
-where \(w_{3}\) is of torus type. Note that \(w_{3}\) is not empty because \(w\) has length greater than four. Again, \(w_{3}\) cannot contain two adjacent terms having the same label, since \(w\) is not equivalent to a shorter scheme of torus type. Applying the lemma again, with \(w_{0} = {ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}\), we conclude that \(w\) is equivalent to a scheme of the form
+where \(w_{3}\) is of torus type. Note that \(w_{3}\) is not empty because \(w\) has length greater than four. Again, \(w_{3}\) cannot contain two adjacent terms having the same label, since \(w\) is not equivalent to a shorter scheme of torus type. Applying the lemma again, with \(w_{0} = {ab}a^{-1}b^{-1}\), we conclude that \(w\) is equivalent to a scheme of the form
 
 \[
-( {{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}}) ( {{cd}c\mkern1.5mu^{-1}d\mkern1.5mu^{-1}}) w_{4},
+( {ab}a^{-1}b^{-1}) ( {cd}c^{-1}d^{-1}) w_{4},
 \]
 where \(w_{4}\) is empty or of torus type. If \(w_{4}\) is empty, we are finished; otherwise we apply the lemma again. Continue similarly.
 
 Step 2. Now let \(w\) be a proper scheme of projective type. We show that \(w\) is equivalent either to scheme (2) or to a scheme of type (3).
 
-If \(w\) has length four, \hyperref[cor:77.2]{Corollary 77.2} implies that \(w\) is equivalent to one of the schemes \({aabb}\) or \({aa}b\mkern1.5mu^{-1}b\). The first is of type (3). The second can be written in the form \({aa}y_1^{-1}y_{2}\), with \(y_{1} = y_{2} = b\); then \hyperref[lem:77.1]{Lemma 77.1} implies that it is equivalent to the scheme \(ay_{1}ay_{2} = {abab}\), which is of type (2).
+If \(w\) has length four, \hyperref[cor:77.2]{Corollary 77.2} implies that \(w\) is equivalent to one of the schemes \({aabb}\) or \({aa}b^{-1}b\). The first is of type (3). The second can be written in the form \({aa}y_1^{-1}y_{2}\), with \(y_{1} = y_{2} = b\); then \hyperref[lem:77.1]{Lemma 77.1} implies that it is equivalent to the scheme \(ay_{1}ay_{2} = {abab}\), which is of type (2).
 
 We proceed by induction on the length of \(w\). Assume \(w\) has length greater than four. \hyperref[cor:77.2]{Corollary 77.2} tells us that \(w\) is equivalent to a scheme of the form
 
 \[
-w^{\prime } = ( {a_{1}a_{1}}) \cdots ( {a_{k}a_{k}}) w_{1},
+w^{\prime } = ( a_{1}a_{1}) \cdots ( a_{k}a_{k}) w_{1},
 \]
 where \(k \geq 1\) and \(w_{1}\) is of torus type or empty. If \(w_{1}\) is empty, we are finished. If \(w_{1}\) has two adjacent terms having the same label, then \(w^{\prime }\) is equivalent to a shorter scheme of projective type and the induction hypothesis applies. Otherwise, \hyperref[lem:77.3]{Lemma 77.3} tells us that \(w^{\prime }\) is equivalent to a scheme of the form
 
 \[
-w^{\prime \prime } = ( {a_{1}a_{1}}) \cdots ( {a_{k}a_{k}}) {ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}w_{2},
+w^{\prime \prime } = ( a_{1}a_{1}) \cdots ( a_{k}a_{k}) {ab}a^{-1}b^{-1}w_{2},
 \]
 where \(w_{2}\) is either empty or of torus type. Then we apply \hyperref[lem:77.4]{Lemma 77.4} to conclude that \(w^{\prime \prime }\) is equivalent to the scheme
 
 \[
-( {a_{1}a_{1}}) \cdots ( {a_{k}a_{k}}) {aabb}w_{2}.
+( a_{1}a_{1}) \cdots ( a_{k}a_{k}) {aabb}w_{2}.
 \]
 We continue similarly. Eventually we reach a scheme of type (3).
 \end{proof}
@@ -811,14 +811,14 @@ We continue similarly. Eventually we reach a scheme of type (3).
  \item Write down the sequence of elementary operations required to carry out the arguments indicated in Figures 77.3, 77.4, and 77.5.
  \end{enumerate}
 \item The proof of the classification theorem provides an algorithm for taking a proper labelling scheme for a polygonal region and reducing it to one of the four standard forms indicated in the theorem. The appropriate equivalences are the following:
- \([ y_{0}] a[ y_{1}] a[ y_{2}] \sim {aa}[ {y_{0}y_1^{-1}y_{2}}]\). (ii) \([ y_{0}] aa^{-1}[ y_{1}] \sim [ {y_{0}y_{1}}]\) if \(y_{0}y_{1}\) has length at least 4. (iii) \(w_{0}[ y_{1}] a[ y_{2}] b[ y_{3}] a\mkern1.5mu^{-1}[ y_{4}] b\mkern1.5mu^{-1}[ y_{5}] \sim {w}_{0}{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}[ {y_{1}y_{4}y_{3}y_{2}y_{5}}]\). (iv) \(w_{0}( {cc}) ( {{ab}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}}) w_{1} \sim {w}_{0}{aabbcc}w_{1}\). Using this algorithm, reduce each of the following schemes to one of the standard forms.
+ \([ y_{0}] a[ y_{1}] a[ y_{2}] \sim {aa}[ y_{0}y_1^{-1}y_{2}]\). (ii) \([ y_{0}] aa^{-1}[ y_{1}] \sim [ y_{0}y_{1}]\) if \(y_{0}y_{1}\) has length at least 4. (iii) \(w_{0}[ y_{1}] a[ y_{2}] b[ y_{3}] a^{-1}[ y_{4}] b^{-1}[ y_{5}] \sim {w}_{0}{ab}a^{-1}b^{-1}[ y_{1}y_{4}y_{3}y_{2}y_{5}]\). (iv) \(w_{0}( cc) ( {ab}a^{-1}b^{-1}) w_{1} \sim {w}_{0}{aabbcc}w_{1}\). Using this algorithm, reduce each of the following schemes to one of the standard forms.
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
- \item \({abac}b\mkern1.5mu^{-1}c\mkern1.5mu^{-1}\).
- \item \({abc}a\mkern1.5mu^{-1}{cb}\).
- \item \({abbc}a\mkern1.5mu^{-1}{dd}c\mkern1.5mu^{-1}\).
- \item \({abcd}a\mkern1.5mu^{-1}b\mkern1.5mu^{-1}c\mkern1.5mu^{-1}d\mkern1.5mu^{-1}\).
- \item \({abcd}a\mkern1.5mu^{-1}c\mkern1.5mu^{-1}b\mkern1.5mu^{-1}d\mkern1.5mu^{-1}\).
- \item \({aabcd}c\mkern1.5mu^{-1}b\mkern1.5mu^{-1}d\mkern1.5mu^{-1}\).
+ \item \({abac}b^{-1}c^{-1}\).
+ \item \({abc}a^{-1}{cb}\).
+ \item \({abbc}a^{-1}{dd}c^{-1}\).
+ \item \({abcd}a^{-1}b^{-1}c^{-1}d^{-1}\).
+ \item \({abcd}a^{-1}c^{-1}b^{-1}d^{-1}\).
+ \item \({aabcd}c^{-1}b^{-1}d^{-1}\).
  \item \({abcdabdc}\).
  \item \({abcdabcd}\).
  \end{enumerate}
@@ -829,7 +829,7 @@ We continue similarly. Eventually we reach a scheme of type (3).
 \index{Triangulation}To complete our classification of the compact surfaces, we must show that every compact connected surface can be obtained by pasting together in pairs the edges of a polygonal region. We shall actually prove something slightly weaker than this, for we shall assume that the surface in question has what is called a \textit{triangulation}. We define this notion as follows:
 
 \begin{definition}
-\index{Vertex:!curvedtriangle@of a curved triangle}\index{Edge:!curvedtriangle@of curved triangle}\index{Curved triangle}	Let \(X\) be a compact Hausdorff space. A \textbf{\textsl{curved triangle}} in \(X\) is a subspace \(A\) of \(X\) and a homeomorphism \(h : T \rightarrow A\), where \(T\) is a closed triangular region in the plane. If \(e\) is an edge of \(T\), then \(h( e)\) is said to be an \textbf{\textsl{edge}} of \(A\); if \(v\) is a vertex of \(T\), then \(h( v)\) is said to be a \textbf{\textsl{vertex}} of \(A\). A \textbf{\textsl{triangulation}} of \(X\) is a collection of curved triangles \(A_{1},\ldots ,A_{n}\) in \(X\) whose union is \(X\) such that for \(i \neq j\), the intersection \(A_{i} \cap {A}_{j}\) is either empty, or a vertex of both \(A_{i}\) and \(A_{j}\), or an edge of both. Furthermore, if \(h_{i} : T_{i} \rightarrow {A}_{i}\) is the homeomorphism associated with \(A_{i}\), we require that when \(A_{i} \cap {A}_{j}\) is an edge \(e\) of both, then the map \(h_j\mkern1.5mu^{-1}h_{i}\) defines a linear homeomorphism of the edge \(h_i\mkern1.5mu^{-1}( e)\) of \(T_{i}\) with the edge \(h_j\mkern1.5mu^{-1}( e)\) of \(T_{j}\). If \(X\) has a triangulation, it is said to be \textbf{\textsl{triangulable}}.
+\index{Vertex:!curvedtriangle@of a curved triangle}\index{Edge:!curvedtriangle@of curved triangle}\index{Curved triangle}	Let \(X\) be a compact Hausdorff space. A \textbf{\textsl{curved triangle}} in \(X\) is a subspace \(A\) of \(X\) and a homeomorphism \(h : T \rightarrow A\), where \(T\) is a closed triangular region in the plane. If \(e\) is an edge of \(T\), then \(h( e)\) is said to be an \textbf{\textsl{edge}} of \(A\); if \(v\) is a vertex of \(T\), then \(h( v)\) is said to be a \textbf{\textsl{vertex}} of \(A\). A \textbf{\textsl{triangulation}} of \(X\) is a collection of curved triangles \(A_{1},\ldots ,A_{n}\) in \(X\) whose union is \(X\) such that for \(i \neq j\), the intersection \(A_{i} \cap {A}_{j}\) is either empty, or a vertex of both \(A_{i}\) and \(A_{j}\), or an edge of both. Furthermore, if \(h_{i} : T_{i} \rightarrow {A}_{i}\) is the homeomorphism associated with \(A_{i}\), we require that when \(A_{i} \cap {A}_{j}\) is an edge \(e\) of both, then the map \(h_{j}^{-1}h_{i}\) defines a linear homeomorphism of the edge \(h_{i}^{-1}( e)\) of \(T_{i}\) with the edge \(h_{j}^{-1}( e)\) of \(T_{j}\). If \(X\) has a triangulation, it is said to be \textbf{\textsl{triangulable}}.
 \end{definition}
 
 It is a basic theorem that every compact surface is triangulable. The proof is long but not exceedingly difficult. (See 		\cite{AhlforsSario1960} or 		\cite{DoyleMoran1968}.)
@@ -840,7 +840,7 @@ It is a basic theorem that every compact surface is triangulable. The proof is l
 \end{theorem}
 
 \begin{proof}
-	Let \(A_{1},\ldots ,A_{n}\) be a triangulation of \(X\), with corresponding homeomorphisms \(h_{i} : T_{i} \rightarrow {A}_{i}\). We assume the triangles \(T_{i}\) are disjoint; then the maps \(h_{i}\) combine to define a map \(h : E = T_{1} \cup \cdots \cup {T}_{n} \rightarrow X\) that is automatically a quotient map. (\(E\) is compact and \(X\) is Hausdorff.) Furthermore, because the map \(h_j\mkern1.5mu^{-1} \circ {h}_{i}\) is linear whenever \(A_{i}\) and \(A_{j}\) intersect in an edge, \(h\) pastes the edges of \(T_{i}\) and \(T_{j}\) together by a linear homeomorphism.
+	Let \(A_{1},\ldots ,A_{n}\) be a triangulation of \(X\), with corresponding homeomorphisms \(h_{i} : T_{i} \rightarrow {A}_{i}\). We assume the triangles \(T_{i}\) are disjoint; then the maps \(h_{i}\) combine to define a map \(h : E = T_{1} \cup \cdots \cup {T}_{n} \rightarrow X\) that is automatically a quotient map. (\(E\) is compact and \(X\) is Hausdorff.) Furthermore, because the map \(h_{j}^{-1} \circ {h}_{i}\) is linear whenever \(A_{i}\) and \(A_{j}\) intersect in an edge, \(h\) pastes the edges of \(T_{i}\) and \(T_{j}\) together by a linear homeomorphism.
 We have two things to prove. First, we must show that for each edge \(e\) of a triangle \(A_{i}\), there is exactly one other triangle \(A_{j}\) such that \(A_{i} \cap {A}_{j} = e\). This will show that the quotient map \(h\) pastes the edges of the triangles \(T_{i}\) together \textit{in pairs}.
 
 The second is a bit less obvious. We must show that if the intersection \(A_{i} \cap {A}_{j}\) equals a vertex \(v\) of each, then there is a sequence of triangles having \(v\) as a vertex, beginning with \(A_{i}\) and ending with \(A_{j}\), such that the intersection of each triangle of the sequence with its successor equals an edge of each. See \hyperref[fig:78.1]{Figure 78.1}.
@@ -881,7 +881,7 @@ Indeed, let \(B\) be the open unit ball in \(\mathbb{R}^{2}\) centered at the or
 		\draw[->] (Be) -- node[inner sep=0pt,below left=3pt,pos=.5] {$j$} (V);
 		\draw[->] (V)  -- node[inner sep=0pt,below right=3pt,pos=.5] {$k$} (B);   % k 放箭头下方（V->B 是上行右斜线，下方即右下侧）
 	}
-	\label{fig:com_78_35}
+	\figanchor{com_78_35}
 \end{center}
 \par\nopagebreak 
 
@@ -898,7 +898,7 @@ To begin, we show that if \(A\) is the union of all the edges of the triangles o
 
 It follows that the fundamental group of \(X - x\) is not abelian, for it is easy to see that \(A\) is a deformation retract of \(X - x\). See \hyperref[fig:78.5]{Figure 78.5}.
 
-Now we prove our result. For convenience, assume \(x\) is the origin in \(\mathbb{R}^{3}\). If \(W\) is an arbitrary neighborhood of \(\mathbf{0}\), we can find a ``shrinking map'' \(f\mkern3.7mu(x) = {\epsilon x}\) that carries \(X\) into \(W\). The space \(X_{\epsilon } = f\mkern3.7mu( X)\) is a copy of \(X\) lying inside \(W\). Consider the inclusions
+Now we prove our result. For convenience, assume \(x\) is the origin in \(\mathbb{R}^{3}\). If \(W\) is an arbitrary neighborhood of \(\mathbf{0}\), we can find a ``shrinking map'' \(f(x) = {\epsilon x}\) that carries \(X\) into \(W\). The space \(X_{\epsilon } = f( X)\) is a copy of \(X\) lying inside \(W\). Consider the inclusions
 
 \munkresfig[0.5]{78.5}[Figure 78.5]
 % 交换图 com_78_55：几何取自原书实测（坐标 = 墨迹宽/1000，原书 y 向下故取负）
@@ -913,7 +913,7 @@ Now we prove our result. For convenience, assume \(x\) is the origin in \(\mathb
 		\draw[->] (Xe) -- node[inner sep=0pt,below left=3pt,pos=.5] {$j$} (W);
 		\draw[->] (W)  -- node[inner sep=0pt,below right=3pt,pos=.5] {$k$} (X);   % k 放箭头下方
 	}
-	\label{fig:com_78_55}
+	\figanchor{com_78_55}
 \end{center}
 \par\nopagebreak 
 
@@ -936,11 +936,11 @@ Eventually one reaches the situation where either one has a single polygonal reg
 \item What space is indicated by each of the following labelling schemes for a collection of four triangular regions?
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item \({abc},{dae},{bef},{cdf}\).
- \item \({abc},{cba},{def},{df}e\mkern1.5mu^{-1}\).
+ \item \({abc},{cba},{def},{df}e^{-1}\).
  \end{enumerate}
-\item\index{Surface with boundary} Let \(H^{2}\) be the subspace of \(\mathbb{R}^{2}\) consisting of all points \(( {x_{1},x_{2}})\) with \(x_{2} \geq 0\). A \textit{2-manifold with boundary (or surface with boundary)} is a Hausdorff space \(X\) with a countable basis such that each point \(x\) of \(X\) has a neighborhood homeomorphic with an open set of \(\mathbb{R}^{2}\) or \(H^{2}\). The \textbf{\textsl{boundary}} of \(X\) (denoted \(\partial X\) ) consists of those points \(x\) such that \(x\) has no neighborhood homeomorphic with an open set of \(\mathbb{R}^{2}\).
+\item\index{Surface with boundary} Let \(H^{2}\) be the subspace of \(\mathbb{R}^{2}\) consisting of all points \(( x_{1},x_{2})\) with \(x_{2} \geq 0\). A \textit{2-manifold with boundary (or surface with boundary)} is a Hausdorff space \(X\) with a countable basis such that each point \(x\) of \(X\) has a neighborhood homeomorphic with an open set of \(\mathbb{R}^{2}\) or \(H^{2}\). The \textbf{\textsl{boundary}} of \(X\) (denoted \(\partial X\) ) consists of those points \(x\) such that \(x\) has no neighborhood homeomorphic with an open set of \(\mathbb{R}^{2}\).
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
- \item Show that no point of \(H^{2}\) of the form \(( {x_{1},0})\) has a neighborhood (in \(H^{2}\) ) that is homeomorphic to an open set of \(\mathbb{R}^{2}\).
+ \item Show that no point of \(H^{2}\) of the form \(( x_{1},0)\) has a neighborhood (in \(H^{2}\) ) that is homeomorphic to an open set of \(\mathbb{R}^{2}\).
  \item Show that \(x \in \partial X\) if and only if there is a homeomorphism \(h\) mapping a neighborhood of \(x\) onto an open set of \(H^{2}\) such that \(h(x) \in \mathbb{R} \times 0\).
  \item Show that \(\partial X\) is a 1-manifold.
  \end{enumerate}

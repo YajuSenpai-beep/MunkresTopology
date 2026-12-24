@@ -1,0 +1,43 @@
+% ═══════════════════════════════════════════════════════════
+%  封面变体封装：正式印刷封面（chapters/cover2.tex）
+%  —— 与仓库根目录 Cover.tex 完全同源；本封装用于 covers/ 目录内完整对照。
+%  正式交印请使用根目录 Cover.pdf；本目录 cover2.pdf 与其版式一致（仅编译时间戳不同）。
+%
+%  preamble 与 Cover.tex 完全一致（book + fontspec/xcolor/tikz/graphicx +
+%  geometry 21×29.7cm + AdobeTimes）；实际版式内容由 chapters/cover2.tex 提供。
+%
+%  编译（必须在仓库根目录执行，字体路径 fonts/ 相对根目录）：
+%    xelatex -interaction=nonstopmode -halt-on-error -output-directory=covers covers/cover2.tex
+%    xelatex -interaction=nonstopmode -halt-on-error -output-directory=covers covers/cover2.tex
+%    python tools/cover/postprocess_cover.py covers/cover2.pdf
+%  两遍：TikZ remember picture/overlay 需要第二遍才能正确定位书脊；
+%  后处理写入 TrimBox/BleedBox/metadata/Lang（与 Cover.pdf 相同）。
+% ═══════════════════════════════════════════════════════════
+\documentclass[12pt]{book}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+% geometry 须与 TopologyBook.sty / Cover.tex 一致
+\usepackage[paperwidth=21cm, paperheight=29.7cm, left=1cm, right=1cm,
+            top=1.2cm, bottom=1.5cm, includehead]{geometry}
+% 必须在仓库根目录编译（字体路径相对根目录）；否则尽早给出明确提示
+\IfFileExists{fonts/Times-Roman.otf}{}{%
+  \errmessage{Run from repo root: xelatex -output-directory=covers covers/cover2.tex}\stop}
+% 与正文一致：四个字形全部 Adobe Times 原版
+\setmainfont{AdobeTimes}[
+  Path=./fonts/,
+  Extension=.otf,
+  UprightFont    = Times-Roman,
+  ItalicFont     = Times-Italic,
+  BoldFont       = Times-Bold,
+  BoldItalicFont = Times-BoldItalic
+]
+% 允许 \input{../chapters/...}
+\makeatletter
+\def\input@path{{chapters/}{../chapters/}}
+\makeatother
+
+\begin{document}
+\input{../chapters/cover2.tex}
+\end{document}

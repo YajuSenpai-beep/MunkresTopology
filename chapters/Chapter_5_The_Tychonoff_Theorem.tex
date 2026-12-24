@@ -15,11 +15,11 @@ It is quite tricky to make this approach work for an arbitrary product of compac
 To see how this idea might work, let us consider first the simplest possible case: the product of two compact spaces \(X_{1} \times {X}_{2}\). Suppose that \(\mathcal{A}\) is a collection of closed subsets of \(X_{1} \times {X}_{2}\) that has the finite intersection property. Consider the projection map \({\pi }_{1} : X_{1} \times {X}_{2} \rightarrow {X}_{1}\). The collection
 
 \[
-\{ {{\pi }_{1}(\mkern1.05muA) \mid A \in \mathcal{A}}\}
+\{ {\pi }_{1}(\mkern1.05muA) \mid A \in \mathcal{A}\}
 \]
 of subsets of \(X_{1}\) also has the finite intersection property, and so does the collection of their closures \(\overline{{\pi }_{1}(\mkern1.05muA) }\). Compactness of \(X_{1}\) guarantees that the intersection of all the sets \(\overline{{\pi }_{1}(\mkern1.05muA) }\) is nonempty. Let us choose a point \(x_{1}\) belonging to this intersection. Similarly, let us choose a point \(x_{2}\) belonging to all the sets \(\overline{{\pi }_{2}(\mkern1.05muA) }\). The obvious conclusion we would like to draw is that the point \(x_{1} \times {x}_{2}\) lies in \(\bigcap_{{A \in \mathcal{A}}}A\), for then our theorem would be proved.
 
-But that is unfortunately not true. Consider the following example, in which \(X_{1} =\) \(X_{2} = [ {0,1}]\) and the collection \(\mathcal{A}\) consists of all closed elliptical regions bounded by ellipses that have the points \(p = ( {\frac{1}{3},\frac{1}{3}})\) and \(q = ( {\frac{1}{2},\frac{2}{3}})\) as their foci. See \hyperref[fig:37.1]{Figure 37.1}. Certainly \(\mathcal{A}\) has the finite intersection property. Now let us pick a point \(x_{1}\) in the intersection of the sets \(\{ {\overline{{\pi }_{1}(\mkern1.05muA) } \mid A \in \mathcal{A}}\}\) Any point of the interval \([ {\frac{1}{3},\frac{1}{2}}]\) will do; suppose we choose \(x_{1} = \frac{1}{2}\). Similarly, choose a point \(x_{2}\) in the intersection of the sets \(\{ {\overline{{\pi }_{2}(\mkern1.05muA) } \mid A \in \mathcal{A}}\}\). Any point of the interval \([ {\frac{1}{3},\frac{2}{3}}]\) will do; suppose we pick \(x_{2} = \frac{1}{2}\). This proves to be an unfortunate choice, for the point
+But that is unfortunately not true. Consider the following example, in which \(X_{1} =\) \(X_{2} = [ 0,1]\) and the collection \(\mathcal{A}\) consists of all closed elliptical regions bounded by ellipses that have the points \(p = ( \frac{1}{3},\frac{1}{3})\) and \(q = ( \frac{1}{2},\frac{2}{3})\) as their foci. See \hyperref[fig:37.1]{Figure 37.1}. Certainly \(\mathcal{A}\) has the finite intersection property. Now let us pick a point \(x_{1}\) in the intersection of the sets \(\{ \overline{{\pi }_{1}(\mkern1.05muA) } \mid A \in \mathcal{A}\}\) Any point of the interval \([ \frac{1}{3},\frac{1}{2}]\) will do; suppose we choose \(x_{1} = \frac{1}{2}\). Similarly, choose a point \(x_{2}\) in the intersection of the sets \(\{ \overline{{\pi }_{2}(\mkern1.05muA) } \mid A \in \mathcal{A}\}\). Any point of the interval \([ \frac{1}{3},\frac{2}{3}]\) will do; suppose we pick \(x_{2} = \frac{1}{2}\). This proves to be an unfortunate choice, for the point
 
 \[
 x_{1} \times {x}_{2} = \frac{1}{2} \times \frac{1}{2}
@@ -31,7 +31,7 @@ does not lie in the intersection of the sets \(A\).
 
 How can we alter the proof so as to avoid this difficulty?
 
-This question leads to the second idea of the proof: Perhaps if we \textit{expand} the collection \(\mathcal{A}\) (retaining the finite intersection property, of course), that expansion will restrict the choices of \(x_{1}\) and \(x_{2}\) sufficiently that we will be forced to make the ``right'' choice. To illustrate, suppose that in the previous example we expand the collection \(\mathcal{A}\) to the collection \(\mathcal{D}\) consisting of all closed elliptical regions bounded by ellipses that have \(p = ( {\frac{1}{3},\frac{1}{3}})\) as one focus and any point of the line segment \({pq}\) as the other focus. This collection is illustrated in \hyperref[fig:37.2]{Figure 37.2}. The new collection \(\mathcal{D}\) still has the finite intersection property. But if you try to choose a point \(x_{1}\) in
+This question leads to the second idea of the proof: Perhaps if we \textit{expand} the collection \(\mathcal{A}\) (retaining the finite intersection property, of course), that expansion will restrict the choices of \(x_{1}\) and \(x_{2}\) sufficiently that we will be forced to make the ``right'' choice. To illustrate, suppose that in the previous example we expand the collection \(\mathcal{A}\) to the collection \(\mathcal{D}\) consisting of all closed elliptical regions bounded by ellipses that have \(p = ( \frac{1}{3},\frac{1}{3})\) as one focus and any point of the line segment \({pq}\) as the other focus. This collection is illustrated in \hyperref[fig:37.2]{Figure 37.2}. The new collection \(\mathcal{D}\) still has the finite intersection property. But if you try to choose a point \(x_{1}\) in
 
 \[
 \bigcap_{{D \in \mathcal{D}}}\overline{{\pi }_{1}(D) },
@@ -72,7 +72,7 @@ In order to apply Zorn's lemma, we must show that if \(\mathbb{B}\) is a ``subsu
 \]
 which is the union of the collections belonging to \(\mathbb{B}\), is an element of \(\mathbb{A}\), then it is the required upper bound on \(\mathbb{B}\).
 
-To show that \(\mathcal{C}\) is an element of \(\mathbb{A}\), we must show that \(\mathcal{C} \supset \mathcal{A}\) and that \(\mathcal{C}\) has the finite intersection property. Certainly \(\mathcal{C}\) contains \(\mathcal{A}\), since each element of \(\mathbb{B}\) contains \(\mathcal{A}\). To show that \(\mathcal{C}\) has the finite intersection property, let \(C_{1},\ldots ,C_{n}\) be elements of \(\mathcal{C}\). Because \(\mathcal{C}\) is the union of the elements of \(\mathbb{B}\), there is, for each \(i\), an element \(\mathcal{B}_{i}\) of \(\mathbb{B}\) such that \(C_{i} \in {\mathcal{B}}_{i}\). The superset \(\{ {\mathcal{B}_{1},\ldots ,\mathcal{B}_{n}}\}\) is contained in \(\mathbb{B}\), so it is simply ordered by the relation of proper inclusion. Being finite, it has a largest element; that is, there is an index \(k\) such that \(\mathcal{B}_{i} \subset {\mathcal{B}}_{k}\) for \(i = 1,\ldots, n\). Then all the sets \(C_{1},\ldots ,C_{n}\) are elements of \(\mathcal{B}_{k}\). Since \(\mathcal{B}_{k}\) has the finite intersection property, the intersection of the sets \(C_{1},\ldots ,C_{n}\) is nonempty, as desired.
+To show that \(\mathcal{C}\) is an element of \(\mathbb{A}\), we must show that \(\mathcal{C} \supset \mathcal{A}\) and that \(\mathcal{C}\) has the finite intersection property. Certainly \(\mathcal{C}\) contains \(\mathcal{A}\), since each element of \(\mathbb{B}\) contains \(\mathcal{A}\). To show that \(\mathcal{C}\) has the finite intersection property, let \(C_{1},\ldots ,C_{n}\) be elements of \(\mathcal{C}\). Because \(\mathcal{C}\) is the union of the elements of \(\mathbb{B}\), there is, for each \(i\), an element \(\mathcal{B}_{i}\) of \(\mathbb{B}\) such that \(C_{i} \in {\mathcal{B}}_{i}\). The superset \(\{ \mathcal{B}_{1},\ldots ,\mathcal{B}_{n}\}\) is contained in \(\mathbb{B}\), so it is simply ordered by the relation of proper inclusion. Being finite, it has a largest element; that is, there is an index \(k\) such that \(\mathcal{B}_{i} \subset {\mathcal{B}}_{k}\) for \(i = 1,\ldots, n\). Then all the sets \(C_{1},\ldots ,C_{n}\) are elements of \(\mathcal{B}_{k}\). Since \(\mathcal{B}_{k}\) has the finite intersection property, the intersection of the sets \(C_{1},\ldots ,C_{n}\) is nonempty, as desired.
 \end{proof}
 \begin{lemma}
 \label{lem:\thetheorem}
@@ -122,7 +122,7 @@ Applying \hyperref[lem:37.1]{Lemma 37.1}, choose a collection \(\mathcal{D}\) of
 Given \(\alpha \in J\), let \({\pi }_{\alpha } : X \rightarrow {X}_{\alpha }\) be the projection map, as usual. Consider the collection
 
 \[
-\{ {{\pi }_{\alpha }(D) \mid D \in \mathcal{D}}\}
+\{ {\pi }_{\alpha }(D) \mid D \in \mathcal{D}\}
 \]
 of subsets of \(X_{\alpha }\). This collection has the finite intersection property because \(\mathcal{D}\) does. By compactness of \(X_{\alpha }\), we can for each \(\alpha\) choose a point \(x_{\alpha }\) of \(X_{\alpha }\) such that
 
@@ -191,7 +191,7 @@ Let \({\pi }_{\alpha } : X \rightarrow {X}_{\alpha }\) be the projection map. We
 (a) Let \(\beta \in J\). Suppose points \(p_{i} \in {X}_{i}\) are given, for all \(i < \beta\). For any \(\alpha < \beta\), let \(Y_{\alpha }\) denote the subspace of \(X\) defined by the equation
 
 \[
-Y_{\alpha } = \{ {\mathbf{x} \mid {\pi }_{i}( \mathbf{x}) = p_{i}\text{ for }i \leq \alpha }\}.
+Y_{\alpha } = \{ \mathbf{x} \mid {\pi }_{i}( \mathbf{x}) = p_{i}\text{ for }i \leq \alpha \}.
 \]
 
 Note that if \(\alpha < {\alpha }^{\prime }\), then \(Y_{\alpha } \supset {Y}_{{\alpha }^{\prime }}\). Show that if \(\mathcal{A}\) is a finite collection of
@@ -199,7 +199,7 @@ Note that if \(\alpha < {\alpha }^{\prime }\), then \(Y_{\alpha } \supset {Y}_{{
 basis elements for \(X\) that covers the space
 
 \[
-Z_{\beta } = \bigcap_{{\alpha < \beta }}Y_{\alpha } = \{ {\mathbf{x} \mid {\pi }_{i}( \mathbf{x}) = p_{i}\text{ for }i < \beta }\},
+Z_{\beta } = \bigcap_{{\alpha < \beta }}Y_{\alpha } = \{ \mathbf{x} \mid {\pi }_{i}( \mathbf{x}) = p_{i}\text{ for }i < \beta \},
 \]
 then \(\mathcal{A}\) actually covers \(Y_{\alpha }\) for some \(\alpha < \beta\). [\textit{Hint}. If \(\beta\) has an immediate predecessor in \(J\), let \(\alpha\) be that immediate predecessor. Otherwise, for each \(A \in \mathcal{A}\), let \(J_{A}\) denote the set of those indices \(i < \beta\) for which \({\pi }_{i}(\mkern1.05muA) \neq {X}_{i}\); the union of the sets \(J_{A}\), for \(A \in \mathcal{A}\), is finite; let \(\alpha\) be the largest element of this union.]
 
@@ -227,7 +227,7 @@ We call \(Y\) the compactification \textbf{\textsl{induced}} by the imbedding \(
 \begin{proof}
  Given \(h\), let \(X_{0}\) denote the subspace \(h(\mkern0.65muX)\) of \(Z\), and let \(Y_{0}\) denote its closure in \(Z\). Then \(Y_{0}\) is a compact Hausdorff space and \(\bar{X}_{0} = Y_{0}\); therefore, \(Y_{0}\) is a compactification of \(X_{0}\).
 
-We now construct a space \(Y\) containing \(X\) such that the pair (X, Y) is homeomorphic to the pair \(( {X_{0},Y_{0}})\). Let us choose a set \(A\) disjoint from \(X\) that is in bijective correspondence with the set \(Y_{0} - X_{0}\) under some map \(k : A \rightarrow {Y}_{0} - X_{0}\). Define \(Y = X \cup A\), and define a bijective correspondence \(H : Y \rightarrow {Y}_{0}\) by the rule
+We now construct a space \(Y\) containing \(X\) such that the pair (X, Y) is homeomorphic to the pair \(( X_{0},Y_{0})\). Let us choose a set \(A\) disjoint from \(X\) that is in bijective correspondence with the set \(Y_{0} - X_{0}\) under some map \(k : A \rightarrow {Y}_{0} - X_{0}\). Define \(Y = X \cup A\), and define a bijective correspondence \(H : Y \rightarrow {Y}_{0}\) by the rule
 
 \[
 H(x) = h(x) \;\text{ for }x \in X,
@@ -241,15 +241,15 @@ Then topologize \(Y\) by declaring \(U\) to be open in \(Y\) if and only if \(H(
 Now suppose \(Y_{i}\) is a compactification of \(X\) and that \(H_{i} : Y_{i} \rightarrow Z\) is an imbedding that is an extension of \(h\), for \(i = 1,2\). Now \(H_{i}\) maps \(X\) onto \(h(\mkern0.65muX) = X_{0}\). Because \(H_{i}\) is continuous, it must map \(Y_{i}\) into \(\bar{X}_{0}\); because \(H_{i}( Y_{i})\) contains \(X_{0}\) and is closed (being compact), it contains \(\bar{X}_{0}\). Hence \(H_{i}( Y_{i}) = \bar{X}_{0}\), and \(H_2^{-1} \circ {H}_{1}\) defines a homeomorphism of \(Y_{1}\) with \(Y_{2}\) that equals the identity on \(X\).
 \end{proof}
 
-In general, there are many different ways of compactifying a given space \(X\). Consider for instance the following compactifications of the open interval \(X = ( {0,1})\):
+In general, there are many different ways of compactifying a given space \(X\). Consider for instance the following compactifications of the open interval \(X = ( 0,1)\):
 
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Take the unit circle \(S^{1}\) in \(\mathbb{R}^{2}\) and let \(h : ( {0,1}) \rightarrow {S}^{1}\) be the map
+ Take the unit circle \(S^{1}\) in \(\mathbb{R}^{2}\) and let \(h : ( 0,1) \rightarrow S^{1}\) be the map
 
 \[
-h(t) = ( {\cos {2\pi t}}) \times ( {\sin {2\pi t}}).
+h(t) = ( \cos {2\pi t}) \times ( \sin {2\pi t}).
 \]
 The compactification induced by the imbedding \(h\) is equivalent to the one-point compactification of \(X\).
 \end{example}
@@ -258,17 +258,17 @@ The compactification induced by the imbedding \(h\) is equivalent to the one-poi
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
-\index{Compactification!zz0zz1@of (0, 1)}\index{Compactification!inducedbyanimbedding@induced by an imbedding} Let \(Y\) be the space \([ {0,1}]\). Then \(Y\) is a compactification of \(X\); it is obtained by ``adding one point at each end of (0,1)''.
+\index{Compactification!zz0zz1@of (0, 1)}\index{Compactification!inducedbyanimbedding@induced by an imbedding} Let \(Y\) be the space \([ 0,1]\). Then \(Y\) is a compactification of \(X\); it is obtained by ``adding one point at each end of (0,1)''.
 \end{example}
 \end{exampleblock}
 
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Consider the square \({[ -1,1] }^{2}\) in \(\mathbb{R}^{2}\) and let \(h : ( {0,1}) \rightarrow {[ -1,1] }^{2}\) be the map
+ Consider the square \({[ -1,1] }^{2}\) in \(\mathbb{R}^{2}\) and let \(h : ( 0,1) \rightarrow {[ -1,1] }^{2}\) be the map
 
 \[
-h(x) = x \times \sin ( {1/x}).
+h(x) = x \times \sin ( 1/x).
 \]
 The space \(Y_{0} = \overline{h(\mkern0.65muX) }\) is the topologist's sine curve (see \exrefs{24}{7}). The imbedding \(h\) gives rise to a compactification of (0,1) quite different from the other two. It is obtained by adding one point at the right-hand end of (0,1), and an entire line segment of points at the left-hand end!\({}^{1}\)
 \end{example}
@@ -281,10 +281,10 @@ A basic problem that occurs in studying compactifications is the following:
 \begin{exampleblock}
 \begin{example}
 \label{ex:\thesection.\theexample}
- Let \(X = ( {0,1})\). Consider the one-point compactification of \(X\) given in \exref{1}. A bounded continuous function \(f : ( {0,1}) \rightarrow \mathbb{R}\) is extendable to this compactification if and only if the limits
+ Let \(X = ( 0,1)\). Consider the one-point compactification of \(X\) given in \exref{1}. A bounded continuous function \(f : ( 0,1) \rightarrow \mathbb{R}\) is extendable to this compactification if and only if the limits
 
 \[
-\lim_{{x \rightarrow 0 + }}f\mkern3.7mu(x) \;\text{ and }\;\lim_{{x \rightarrow 1 - }}f\mkern3.7mu(x)
+\lim_{{x \rightarrow 0 + }}f(x) \;\text{ and }\;\lim_{{x \rightarrow 1 - }}f(x)
 \]
 exist and are equal.
 \end{example}
@@ -292,19 +292,19 @@ exist and are equal.
 
 For the ``the two-point compactification'' of \(X\) considered in \exref{2}, the function \(f\) is extendable if and only if both these limits simply exist.
 
-For the compactification of \exref{3}, extensions exist for a still broader class of functions. It is easy to see that \(f\) is extendable if both the above limits exist. But the function \(f\mkern3.7mu(x) = \sin ( {1/x})\) is also extendable to this compactification: Let \(H\) be the imbedding of \(Y\) in \(\mathbb{R}^{2}\) that equals \(h\) on the subspace \(X\). Then the composite map
+For the compactification of \exref{3}, extensions exist for a still broader class of functions. It is easy to see that \(f\) is extendable if both the above limits exist. But the function \(f(x) = \sin ( 1/x)\) is also extendable to this compactification: Let \(H\) be the imbedding of \(Y\) in \(\mathbb{R}^{2}\) that equals \(h\) on the subspace \(X\). Then the composite map
 
 \[
 Y\xrightarrow{H}\mathbb{R} \times \mathbb{R}\xrightarrow{{\pi }_{2}}\mathbb{R}
 \]
-is the desired extension of \(f\). For if \(x \in X\), then \(H(x) = h(x) = x \times \sin ( {1/x})\), so that \({\pi }_{2}( {H(x) }) = \sin ( {1/x})\), as desired.
+is the desired extension of \(f\). For if \(x \in X\), then \(H(x) = h(x) = x \times \sin ( 1/x)\), so that \({\pi }_{2}( H(x) ) = \sin ( 1/x)\), as desired.
 
 There is something especially interesting about this last compactification. We constructed it by choosing an imbedding
 
 \[
-h : ( {0,1}) \munkreslongarrow {\mathbb{R}}^{2}
+h : ( 0,1) \munkreslongarrow {\mathbb{R}}^{2}
 \]
-whose component functions were the functions \(x\) and \(\sin ( {1/x})\). Then we found that both the functions \(x\) and \(\sin ( {1/x})\) could be extended to the compactification. This suggests that if we have a whole \textit{collection} of bounded continuous functions defined on (0,1), we might use them as component functions of an imbedding of (0,1) into \(\mathbb{R}^{J}\) for some \(J\), and thereby obtain a compactification for which every function in the collection is extendable.
+whose component functions were the functions \(x\) and \(\sin ( 1/x)\). Then we found that both the functions \(x\) and \(\sin ( 1/x)\) could be extended to the compactification. This suggests that if we have a whole \textit{collection} of bounded continuous functions defined on (0,1), we might use them as component functions of an imbedding of (0,1) into \(\mathbb{R}^{J}\) for some \(J\), and thereby obtain a compactification for which every function in the collection is extendable.
 
 \index{stone cech compactification@Stone-Čech compactification!existence@existence}This idea is the basic idea behind the Stone-Čech compactification. It is defined as follows:
 
@@ -316,7 +316,7 @@ whose component functions were the functions \(x\) and \(\sin ( {1/x})\). Then w
 \begin{proof}
  Let \({\{ f_{\alpha }\} }_{\alpha \in J}\) be the collection of \textit{all} bounded continuous real-valued functions on \(X\), indexed by some index set \(J\). For each \(\alpha \in J\), choose a closed interval \(I_{\alpha }\) in \(\mathbb{R}\) containing \(f_{\alpha }(\mkern0.65muX)\). To be definite, choose
 \[
-I_{\alpha } = \{ {\inf {f}_{\alpha }(\mkern0.65muX),\sup {f}_{\alpha }(\mkern0.65muX) }\}.
+I_{\alpha } = \{ \inf {f}_{\alpha }(\mkern0.65muX),\sup {f}_{\alpha }(\mkern0.65muX) \}.
 \]
 Then define \(h : X \rightarrow \prod_{{\alpha \in J}}I_{\alpha }\) by the rule
 
@@ -328,7 +328,7 @@ By the Tychonoff theorem, \(\prod {I}_{\alpha }\) is compact. Because \(X\) is c
 Let \(Y\) be the compactification of \(X\) induced by the imbedding \(h\). Then there is an imbedding \(H : Y \rightarrow \prod {I}_{\alpha }\) that equals \(h\) when restricted to the subspace \(X\) of \(Y\). \index{stone cech compactification@Stone-Čech compactification!extensioncondition@extension condition}Given a bounded continuous real-valued function \(f\) on \(X\), we show it extends to \(Y\). The function \(f\) belongs to the collection \({\{ f_{\alpha }\} }_{\alpha \in J}\), so it equals \(f_{\beta }\) for some index \(\beta\). Let \({\pi }_{\beta } : \prod {I}_{\alpha } \rightarrow {I}_{\beta }\) be the projection mapping. Then the continuous map \({\pi }_{\beta } \circ H\) : \(Y \rightarrow {I}_{\beta }\) is the desired extension of \(f\). For if \(x \in X\), we have
 
 \[
-{\pi }_{\beta }( {H(x) }) = {\pi }_{\beta }( {h(x) }) = {\pi }_{\beta }( {( f_{\alpha }(x) ) }_{\alpha \in J}) = f_{\beta }(x).
+{\pi }_{\beta }( H(x) ) = {\pi }_{\beta }( h(x) ) = {\pi }_{\beta }( {( f_{\alpha }(x) ) }_{\alpha \in J}) = f_{\beta }(x).
 \]
 
 \index{stone cech compactification@Stone-Čech compactification!uniqueness@uniqueness}Uniqueness of the extension is a consequence of the following lemma.
@@ -339,7 +339,7 @@ Let \(Y\) be the compactification of \(X\) induced by the imbedding \(h\). Then 
 \end{lemma}
 
 \begin{proof}
- This lemma was given as an exercise in \S18; we give a proof here. Suppose that \(g,g^{\prime } : \bar{A} \rightarrow Z\) are two different extensions of \(f\); choose \(x\) so that \(g(x) \neq {g}^{\prime }(x)\). Let \(U\) and \(U^{\prime }\) be disjoint neighborhoods of \(g(x)\) and \(g^{\prime }(x)\), respectively. Choose a neighborhood \(V\) of \(x\) so that \(g( V) \subset U\) and \(g^{\prime }( V) \subset {U}^{\prime }\). Now \(V\) intersects \(A\) in some point \(y\); then \(g(\mkern0.45muy) \in U\) and \(g^{\prime }(\mkern0.45muy) \in {U}^{\prime }\). But since \(y \in A\), we have \(g(\mkern0.45muy) = f\mkern3.7mu(\mkern0.45muy)\) and \(g^{\prime }(\mkern0.45muy) = f\mkern3.7mu(\mkern0.45muy)\). This contradicts the fact that \(U\) and \(U^{\prime }\) are disjoint.
+ This lemma was given as an exercise in \S18; we give a proof here. Suppose that \(g,g^{\prime } : \bar{A} \rightarrow Z\) are two different extensions of \(f\); choose \(x\) so that \(g(x) \neq g^{\prime }(x)\). Let \(U\) and \(U^{\prime }\) be disjoint neighborhoods of \(g(x)\) and \(g^{\prime }(x)\), respectively. Choose a neighborhood \(V\) of \(x\) so that \(g( V) \subset U\) and \(g^{\prime }( V) \subset U^{\prime }\). Now \(V\) intersects \(A\) in some point \(y\); then \(g(\mkern0.45muy) \in U\) and \(g^{\prime }(\mkern0.45muy) \in U^{\prime }\). But since \(y \in A\), we have \(g(\mkern0.45muy) = f(\mkern0.45muy)\) and \(g^{\prime }(\mkern0.45muy) = f(\mkern0.45muy)\). This contradicts the fact that \(U\) and \(U^{\prime }\) are disjoint.
 \end{proof}
 \begin{theorem}
 \label{thm:\thetheorem}
@@ -349,7 +349,7 @@ Let \(Y\) be the compactification of \(X\) induced by the imbedding \(h\). Then 
 \begin{proof}
  Note that \(C\) is completely regular, so that it can be imbedded in \({[ 0,1] }^{J}\) for some \(J\). So we may as well assume that \(C \subset {[ 0,1] }^{J}\). Then each component function \(f_{\alpha }\) of the map \(f\) is a bounded continuous real-valued function on \(X\), by hypothesis, \(f_{\alpha }\) can be extended to a continuous map \(g_{\alpha }\) of \(Y\) into \(\mathbb{R}\). Define \(g : Y \rightarrow {\mathbb{R}}^{J}\) by setting \(g(\mkern0.45muy) = {( g_{\alpha }(\mkern0.45muy) ) }_{\alpha \in J}\); then \(g\) is continuous because \(\mathbb{R}^{J}\) has the product topology. Now in fact \(g\) maps \(Y\) into the subspace \(C\) of \(\mathbb{R}^{J}\). For continuity of \(g\) implies that
 \[
-g(Y) = g( \bar{X}) \subset \overline{g(\mkern0.65muX) } = \overline{f\mkern3.7mu(\mkern0.65muX) } \subset \bar{C} = C.
+g(Y) = g( \bar{X}) \subset \overline{g(\mkern0.65muX) } = \overline{f(\mkern0.65muX) } \subset \bar{C} = C.
 \]
 Thus \(g\) is the desired extension of \(f\).
 \end{proof}
@@ -385,11 +385,11 @@ Thus \(g\) is the desired extension of \(f\).
 		\draw[->] (X2) -- node[inner sep=0pt,left=3pt] {$j_1$} (Y1b);
 		\draw[->] (Y2b) -- node[inner sep=0pt,right=4pt,pos=.5] {$f_1$} (Y1b);   % 同 f₂：与 j₁ 的 left 偏移对称，3pt→4pt 把垂直间距提到 3.16pt
 	}
-	\label{fig:com_37_3}
+	\figanchor{com_37_3}
 \end{center}
 \par\nopagebreak
 
-The composite \(f_{1} \circ {f}_{2} : Y_{1} \rightarrow {Y}_{1}\) has the property that for every \(x \in X\), one has \(f_{1}( {f_{2}(x) }) = x\). Therefore, \(f_{1} \circ {f}_{2}\) is a continuous extension of the identity map \(i_{X} : X \rightarrow X\). But the identity map of \(Y_{1}\) is also a continuous extension of \(i_{X}\). By uniqueness of extensions (\hyperref[lem:38.3]{Lemma 38.3}), \(f_{1} \circ {f}_{2}\) must equal the identity map of \(Y_{1}\). Similarly, \(f_{2} \circ {f}_{1}\) must equal the identity map of \(Y_{2}\). Thus \(f_{1}\) and \(f_{2}\) are homeomorphisms.
+The composite \(f_{1} \circ {f}_{2} : Y_{1} \rightarrow {Y}_{1}\) has the property that for every \(x \in X\), one has \(f_{1}( f_{2}(x) ) = x\). Therefore, \(f_{1} \circ {f}_{2}\) is a continuous extension of the identity map \(i_{X} : X \rightarrow X\). But the identity map of \(Y_{1}\) is also a continuous extension of \(i_{X}\). By uniqueness of extensions (\hyperref[lem:38.3]{Lemma 38.3}), \(f_{1} \circ {f}_{2}\) must equal the identity map of \(Y_{1}\). Similarly, \(f_{2} \circ {f}_{1}\) must equal the identity map of \(Y_{2}\). Thus \(f_{1}\) and \(f_{2}\) are homeomorphisms.
 \end{proof}
 \begin{definition}
  For each completely regular space \(X\), let us choose, once and for all, a compactification of \(X\) satisfying the extension condition of \hyperref[thm:38.2]{Theorem 38.2}. We will denote this compactification of \(X\) by \(\beta (\mkern0.65muX)\) and call it the \index{stone cech compactification@Stone-Čech compactification}\textbf{\textit{Stone-Čech compactification}} of \(X\). It is characterized by the fact that any continuous map \(f : X \rightarrow C\) of \(X\) into a compact Hausdorff space \(C\) extends uniquely to a continuous map \(g : \beta (\mkern0.65muX) \rightarrow C\).
@@ -398,32 +398,32 @@ The composite \(f_{1} \circ {f}_{2} : Y_{1} \rightarrow {Y}_{1}\) has the proper
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
 \item Verify the statements made in \exref{4}.
-\item Show that the bounded continuous function \(g : ( {0,1}) \rightarrow \mathbb{R}\) defined by \(g(x) = \cos ( {1/x})\) cannot be extended to the compactification of \exref{3}. Define an imbedding \(h : ( {0,1}) \rightarrow {[ 0,1] }^{3}\) such that the functions \(x,\sin ( {1/x})\), and \(\cos ( {1/x})\) are all extendable to the compactification induced by \(h\).
+\item Show that the bounded continuous function \(g : ( 0,1) \rightarrow \mathbb{R}\) defined by \(g(x) = \cos ( 1/x)\) cannot be extended to the compactification of \exref{3}. Define an imbedding \(h : ( 0,1) \rightarrow {[ 0,1] }^{3}\) such that the functions \(x,\sin ( 1/x)\), and \(\cos ( 1/x)\) are all extendable to the compactification induced by \(h\).
 \item Under what conditions does a metrizable space have a metrizable compactification?
 \item Let \(Y\) be an arbitrary compactification of \(X\); let \(\beta (\mkern0.65muX)\) be the Stone-Čech compactification. Show there is a continuous surjective closed map \(g : \beta (\mkern0.65muX) \rightarrow Y\) that equals the identity on \(X\). [This exercise makes precise what we mean by saying that \(\beta (\mkern0.65muX)\) is the ``maximal'' compactification of \(X\). It shows that every compactification of \(X\) is equivalent to a quotient space of \(\beta (\mkern0.65muX)\).]
 \item
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
- \item\index{somega@$S_{\Omega}$!compactification@compactification} Show that every continuous real-valued function defined on \(S_{\Omega }\) is ``eventually constant.'' [\textit{Hint}: First prove that for each \(\epsilon\), there is an element \(\alpha\) of \(S_{\Omega }\) such that \(| {f\mkern3.7mu( \beta ) - f\mkern3.7mu( \alpha ) }| < \epsilon\) for all \(\beta > \alpha\). Then let \(\epsilon = 1/n\) for \(n \in {\mathbb{Z}}_{ + }\) and consider the corresponding points \({\alpha }_{n}\).]
+ \item\index{somega@$S_{\Omega}$!compactification@compactification} Show that every continuous real-valued function defined on \(S_{\Omega }\) is ``eventually constant.'' [\textit{Hint}: First prove that for each \(\epsilon\), there is an element \(\alpha\) of \(S_{\Omega }\) such that \(| {f( \beta ) - f( \alpha ) }| < \epsilon\) for all \(\beta > \alpha\). Then let \(\epsilon = 1/n\) for \(n \in {\mathbb{Z}}_{ + }\) and consider the corresponding points \({\alpha }_{n}\).]
 
  \item\index{stone cech compactification@Stone-Čech compactification!metrizability@metrizability} Show that the one-point compactification of \(S_{\Omega }\) and the Stone-Čech compactification are equivalent.
  \item Conclude that every compactification of \(S_{\Omega }\) is equivalent to the one-point compactification.
  \end{enumerate}
-\item\index{stone cech compactification@Stone-Čech compactification!zplus@of $Z_{+}$}\index{stone cech compactification@Stone-Čech compactification!somega@of $S_{\Omega}$}\index{Metrizability:!stonecechcompactification@of Stone-Čech compactification} Let \(X\) be completely regular. Show that \(X\) is connected if and only if \(\beta (\mkern0.65muX)\) is connected. [\textit{Hint}: If \(X = A \cup B\) is a separation of \(X\), let \(f\mkern3.7mu(x) = 0\) for \(x \in A\) and \(f\mkern3.7mu(x) = 1\) for \(x \in B\).]
+\item\index{stone cech compactification@Stone-Čech compactification!zplus@of $Z_{+}$}\index{stone cech compactification@Stone-Čech compactification!somega@of $S_{\Omega}$}\index{Metrizability:!stonecechcompactification@of Stone-Čech compactification} Let \(X\) be completely regular. Show that \(X\) is connected if and only if \(\beta (\mkern0.65muX)\) is connected. [\textit{Hint}: If \(X = A \cup B\) is a separation of \(X\), let \(f(x) = 0\) for \(x \in A\) and \(f(x) = 1\) for \(x \in B\).]
 \item Let \(X\) be a discrete space; consider the space \(\beta (\mkern0.65muX)\).
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Show that if \(A \subset X\), then \(\bar{A}\) and \(\overline{X - A}\) are disjoint, where the closures are taken in \(\beta (\mkern0.65muX)\).
  \item Show that if \(U\) is open in \(\beta (\mkern0.65muX)\), then \(\bar{U}\) is open in \(\beta (\mkern0.65muX)\).
  \item Show that \(\beta (\mkern0.65muX)\) is totally disconnected.
  \end{enumerate}
-\item Show that \(\beta ( \mathbb{Z}_{ + })\) has cardinality at least as great as \(I^{I}\), where \(I = [ {0,1}]\). [\textit{Hint}: The space \(I^{I}\) has a countable dense subset.]
+\item Show that \(\beta ( \mathbb{Z}_{ + })\) has cardinality at least as great as \(I^{I}\), where \(I = [ 0,1]\). [\textit{Hint}: The space \(I^{I}\) has a countable dense subset.]
 \item
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item If \(X\) is normal and \(y\) is a point of \(\beta (\mkern0.65muX) - X\), show that \(y\) is not the limit of a sequence of points of \(X\).
 
  \item Show that if \(X\) is completely regular and noncompact, then \(\beta (\mkern0.65muX)\) is not metrizable.
  \end{enumerate}
-\item We have constructed a correspondence \(X \rightarrow \beta (\mkern0.65muX)\) that assigns, to each completely regular space, its Stone-Čech compactification. Now let us assign, to each continuous map \(f : X \rightarrow Y\) of completely regular spaces, the unique continuous map \(\beta ( f\mkern4.6mu) : \beta (\mkern0.65muX) \rightarrow \beta (Y)\) that extends the map \(i \circ f\), where \(i : Y \rightarrow \beta (Y)\) is the inclusion map. Verify the following:
+\item We have constructed a correspondence \(X \rightarrow \beta (\mkern0.65muX)\) that assigns, to each completely regular space, its Stone-Čech compactification. Now let us assign, to each continuous map \(f : X \rightarrow Y\) of completely regular spaces, the unique continuous map \(\beta ( f) : \beta (\mkern0.65muX) \rightarrow \beta (Y)\) that extends the map \(i \circ f\), where \(i : Y \rightarrow \beta (Y)\) is the inclusion map. Verify the following:
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
- \item (i) If \(1_{X} : X \rightarrow X\) is the identity map of \(X\), then \(\beta ( 1_{X})\) is the identity map of \(\beta (\mkern0.65muX)\). (ii) If \(f : X \rightarrow Y\) and \(g : Y \rightarrow Z\), then \(\beta ( {g \circ f}) = \beta ( g) \circ \beta ( f\mkern4.6mu)\). These properties tell us that the correspondence we have constructed is what is called a \idx[functor]{Functor}; it is a functor from the ``category'' of completely regular spaces and continuous maps of such spaces, to the ``category'' of compact Hausdorff spaces and continuous maps of such spaces. You will see these properties again in Part II of the book; they are fundamental in algebra and in algebraic topology.
+ \item (i) If \(1_{X} : X \rightarrow X\) is the identity map of \(X\), then \(\beta ( 1_{X})\) is the identity map of \(\beta (\mkern0.65muX)\). (ii) If \(f : X \rightarrow Y\) and \(g : Y \rightarrow Z\), then \(\beta ( g \circ f) = \beta ( g) \circ \beta ( f)\). These properties tell us that the correspondence we have constructed is what is called a \idx[functor]{Functor}; it is a functor from the ``category'' of completely regular spaces and continuous maps of such spaces, to the ``category'' of compact Hausdorff spaces and continuous maps of such spaces. You will see these properties again in Part II of the book; they are fundamental in algebra and in algebraic topology.
  \end{enumerate}
 \end{enumerate}
