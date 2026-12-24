@@ -30,22 +30,36 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def parse_toc() -> tuple[dict[int, dict], int | None]:
+def parse_toc() -> tuple[dict[int, dict], list[int], int | None]:
     chapters: dict[int, dict] = {}
     pattern = re.compile(
         r"\\contentsline \{chapter\}\{\\numberline \{(\d+)\}(.*?)\}\{(\d+)\}\{chapter\.(\d+)\}"
     )
+    part_pattern = re.compile(r"\\contentsline \{part\}\{.*?\}\{(\d+)\}\{")
+    part_pages: list[int] = []
     for line in read(TOC).splitlines():
         m = pattern.search(line)
-        if not m:
+        if m:
+            number = int(m.group(1))
+            chapters[number] = {
+                "title": m.group(2).strip(),
+                "page": int(m.group(3)),
+            }
             continue
-        number = int(m.group(1))
-        chapters[number] = {
-            "title": m.group(2).strip(),
-            "page": int(m.group(3)),
-        }
+        pm = part_pattern.search(line)
+        if pm:
+            part_pages.append(int(pm.group(1)))
     bib = re.search(r"\\contentsline \{chapter\}\{Bibliography\}\{(\d+)\}", read(TOC))
-    return chapters, int(bib.group(1)) if bib else None
+    return chapters, part_pages, int(bib.group(1)) if bib else None
+
+
+def main_preamble() -> str:
+    """Return everything before \\begin{document} in the main book source."""
+    src = read(MAIN)
+    head, sep, _ = src.partition("\\begin{document}")
+    if not sep:
+        raise SystemExit("Topology_by_Munkres.tex has no \\begin{document}")
+    return head.rstrip() + "\n"
 
 
 def parse_chapter_files() -> list[Path]:
@@ -68,12 +82,12 @@ def main() -> None:
             "Topology_by_Munkres.toc is missing (it is gitignored). "
             "Run xelatex once, or use preview/ci.sh in CI."
         )
-    toc, bibliography_page = parse_toc()
+    toc, part_pages, bibliography_page = parse_toc()
     files = parse_chapter_files()
     if len(files) != 14:
         raise SystemExit(f"expected 14 chapter inputs, found {len(files)}")
 
-    context = read(CONTEXT)
+    context = main_preamble() + "\n% ==== preview-specific suffix (preview/preview-context.tex) ====\n" + read(CONTEXT)
     OUT.mkdir(parents=True, exist_ok=True)
 
     rows = []
@@ -81,7 +95,13 @@ def main() -> None:
         if i not in toc:
             raise SystemExit(f"chapter {i} missing from TOC")
         page = toc[i]["page"]
-        next_page = toc[i + 1]["page"] if i + 1 in toc else bibliography_page
+        # Chapter previews start at the chapter head and omit \part divider pages.
+        # The next boundary is the earliest following chapter, \part, or bibliography.
+        boundaries = [toc[i + 1]["page"]] if i + 1 in toc else []
+        if bibliography_page is not None:
+            boundaries.append(bibliography_page)
+        boundaries.extend(p for p in part_pages if p > page)
+        next_page = min(boundaries) if boundaries else None
         expected = next_page - page if next_page else None
         section = first_section(chapter_file)
         title = clean_title(toc[i]["title"])

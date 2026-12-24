@@ -69,6 +69,8 @@ preview/
 
 CI 用**同一容器生成的 TOC**做相对页数校验（Linux 字体与 Windows 基线不同，不能直接套 `baseline.json`）；`--diff9` 的文本比对留本地跑。它不替代原来的 `Book` workflow；两边都绿才算通过。
 
+> 2026-12-24：修复 Preview 长期红。根因是 `preview-context.tex` 手抄导言区与主文件宏漂移（缺 `\munkreslongarrow`/`\ptilde` 等），以及 TOC 区间把章间 `\part` 分隔页计入。现由 `generate_previews.py` 自动内联主文件导言区并扣除 part 页；本地 `verify --all --no-baseline` 14/14 OK。
+
 ## 用法
 
 ```bash
@@ -169,30 +171,33 @@ python preview.py watch 9
 
 ## 预览用的代码
 
-生成的 `preview-chNN.tex` 是一个完整文档。以第 9 章为例，结构如下（导言区完整版见 `preview-context.tex`）：
+生成的 `preview-chNN.tex` 是一个完整文档。共享导言区由生成器**自动取自主文件
+`Topology_by_Munkres.tex` 的 `\begin{document}` 之前全部内容**（含 Round25–30 宏），
+再追加 `preview-context.tex` 中的预览专用后缀（`xr-hyper`、`\graphicspath`），因此不会再与主文件宏漂移。
+以第 9 章为例，结构如下：
 
 ```latex
+% ==== 主文件 preamble（自动内联，含 TopologyBook / 字体 / 数学 / Round25-30 宏） ====
 \documentclass[12pt,openany]{book}
 \usepackage{TopologyBook}
-\IfFontExistsTF{Times New Roman}
-  {\setmainfont{Times New Roman}}
-  {\setmainfont{TeX Gyre Termes}}
-\usepackage{newtxmath}
+...（与 Topology_by_Munkres.tex 完全相同）...
+% ==== preview/preview-context.tex 后缀 ====
 \graphicspath{{images/}}
 
 \begin{document}
 \mainmatter
 \setcounter{chapter}{8}      % 第 9 章
 \setcounter{section}{50}     % 首节 §51
-\setcounter{page}{352}       % 书内起始页
-\large                       % 教材版面 14.4pt
+\setcounter{page}{365}       % 书内起始页
+\large
 \setlength{\parskip}{0.3\baselineskip}
-\setlength{\parindent}{2em}
+\setlength{\parindent}{1.62em}
 \input{chapters/Chapter_9_The_Fundamental_Group.tex}
 \end{document}
 ```
 
 不要手改 `preview/generated/` 里的文件；改 `preview-context.tex` 或生成器后重新运行 `generate`。
+TOC 区间页数计算会扣除章间的 `\part` 分隔页（例如 ch8 的实际章内容页数 = 29，不含 Part II 的 2 页分隔页）。
 
 ## 常见警告（正常）
 
@@ -232,7 +237,7 @@ python preview/usage.py --days 7
 | `l2/` | 实时预览测试脚本、结果与 UI 验收步骤（只读） |
 | `tools/` | `health.py`、`check_refs.py`、`check_log.py`、`figure_catalog.py` |
 | `figure_catalog.json` | 图号 → 章/源/PDF/状态（供 `figure` 回退） |
-| `preview-context.tex` | 共享导言区模板，生成时内联 |
+| `preview-context.tex` | 预览专用导言区后缀（`xr-hyper`/`\graphicspath`）；主导言区由生成器自动取自主文件 |
 | `generated/` | 生成物：`preview-chNN.tex` / `-refs.tex` / `-full.tex`（gitignored） |
 | `out/` | 编译产物（gitignored） |
 | `usage.jsonl` | 本地使用日志（gitignored；CI 不写） |
@@ -244,17 +249,17 @@ python preview/usage.py --days 7
 ```latex
 \large
 \setlength{\parskip}{0.3\baselineskip}
-\setlength{\parindent}{2em}
+\setlength{\parindent}{1.62em}
 ```
 
 `verify_previews.py` 的页数检查会兜底：如果正文版面发生变化，预览页数会对不上。
 
 ## 已验证
 
-- 14/14 章页数与 TOC 区间一致（第 8 章差 1 页是 Part II 分隔页）
-- 第 9 章 64/64 页相似度 ≥ 0.95（min 1.000，mean 1.000）
+- 14/14 章页数与 TOC 区间一致（2026-12-24；ch8 的 TOC 区间已扣除 Part II 2 页分隔页，章内容 29 页）
+- 第 9 章当前 65 页；`--diff9` 旧验证 64/64 页相似度 ≥ 0.95（min 1.000，mean 1.000；2026-12-02 基线）
 - 14/14 章 `--refs` 页数与 fast 一致；第 13 章链接数 26 → 35
-- 单章 4–11 秒
+- 单章约 15–26 秒（本机 2026-12-24 实测）
 
 ## 页数基线
 

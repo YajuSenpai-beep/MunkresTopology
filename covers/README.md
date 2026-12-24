@@ -48,20 +48,24 @@ EAN-13 均解码为 `9780134689517`（新版仅在文字区增加一块白色遮
 
 ## 变体与历史预览的关系
 
-- `chapters/cover1.tex`、`chapters/cover_no_spine.tex` 是**历史 snippet 文件**（无 `documentclass`），
-  本次未修改，保持与 git HEAD 一致。
+- `chapters/cover1.tex`、`chapters/cover_no_spine.tex` 是历史 snippet 文件（无 `documentclass`）。
+  2026-12-24 为消除各 1 条 `Overfull \hbox (5.28731pt too wide)`，把作者行
+  `\hspace{0.3em}` 改为与正式 `cover2.tex` 相同的 `\hspace{0.22em}` 并重编 PDF：
+  `cover1.pdf` sha256 `a32046a22892f19d05ecfc96f5a8da5f62a32a506f5e4c8104d8d8ce7fab3e2d`，
+  `cover_no_spine.pdf` sha256 `2afea17df889585428b75f1b69b6bccb2f105da764e59de10bb71dfc24bbf9e4`。
+  150 dpi 对比旧版仅作者行区域变化（cover1 14,880 px / cover_no_spine 14,730 px），其余像素不变；
+  三个变体日志均 0 overfull / 0 Missing character。
 - 2026-12-07 的旧封装位于
   `论文素材/11_准备工作 (2025.1.28-2026.5)/Munkres_cover_preview_2026-12-07/`
   （`cover1_preview.tex`、`cover_no_spine_preview.tex`、`对比说明.md`），
   其 preamble 与本目录封装相同，但 `\input` 使用绝对路径 `C:/Users/.../chapters/...`，不可移植。
 - 本目录封装改为仓库内相对 `\input{../chapters/...}`（配合 `\input@path`），
-  在仓库根目录编译；输出 `cover1.pdf` / `cover_no_spine.pdf` 与旧预览
-  `cover1_preview.pdf` / `cover_no_spine_preview.pdf` 在 150 dpi 下**逐像素一致**（0 差异像素，文字层相同）。
+  在仓库根目录编译；输出 `cover1.pdf` / `cover_no_spine.pdf` 在 2026-12-24 作者行修复前与旧预览
+  `cover1_preview.pdf` / `cover_no_spine_preview.pdf` 在 150 dpi 下逐像素一致；修复后仅作者行区域变化，其余不变。
 - 旧 `对比说明.md` 中的 `cover2_current.pdf` 是出血前的旧版（45.0 × 29.7 cm 级，无 3 mm 出血、旧书脊宽度），
   仅作历史参考；当前正式版以 `../Cover.pdf` 为准（45.619 × 30.300 cm，含出血）。
-- 已知历史差异：`cover1.tex` / `cover_no_spine.tex` 的作者行仍是旧 `\hspace{0.3em}`，
-  编译日志各有 1 条 `Overfull \hbox (5.28731pt too wide)`；为保留历史版本渲染（与旧预览像素一致）未改。
-  正式版 `chapters/cover2.tex` 已修复，`Cover.log` 为 0 overfull。
+- 已消除历史 overfull：`cover1.tex` / `cover_no_spine.tex` 作者行 0.3em→0.22em（同 `cover2.tex`）；
+  `cover1.log` / `cover_no_spine.log` 均为 0 overfull，正式版 `Cover.log` 也为 0 overfull。
 
 ## 如何重新编译
 

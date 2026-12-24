@@ -1,83 +1,8 @@
-% Shared preamble for chapter previews.
-% NOT a standalone document: there is no \begin{document} or body here.
-% Preview preview/generated/preview-chNN.tex instead.
-%
-% The generated preview-chNN.tex files inline this content, so each one is a
-% complete document for both XeLaTeX and Realtime TeX.
-%
-% Compile from the repository root:
-%   xelatex -interaction=nonstopmode -shell-escape \
-%     -output-directory=preview/out/chNN preview/generated/preview-chNN.tex
-\documentclass[12pt,openany]{book}
-\usepackage{TopologyBook}
-
-% 与正文一致：Adobe Times 四字形（Type1 1995 版转 OTF）
-\setmainfont{AdobeTimes}[
-  Path=./fonts/,
-  Extension=.otf,
-  UprightFont    = Times-Roman,
-  ItalicFont     = Times-Italic,
-  BoldFont       = Times-Bold,
-  BoldItalicFont = Times-BoldItalic
-]
-% Adobe Core 无 Č / U+030C；用空格 caron 叠在 C 上（与正文一致）
-\usepackage{newunicodechar}
-\newcommand{\Cec}{\rlap{\raisebox{0.19em}{\kern0.164em ˇ}}C}
-\newunicodechar{Č}{\Cec}
-\newunicodechar{̌}{\llap{\raisebox{0.19em}{ˇ}\kern0.164em}}
-\usepackage{newtxmath}
-% 数学字母用 Adobe Times-Italic（与正文一致）
-% 测试 noparenthesis：括号使用数学字体，而不是正文 Times-Roman
-% \DeclareMathSizes{14.3462}{14.3462}{10}{8}
-\usepackage[italic,noequal,noplusnominus,nolessnomore,nospecials,noparenthesis]{mathastext}
-% 与主文件一致：括号用数学字体；上标间距由源文件 \mkern 处理
-% \MTicinmath
-\DeclareMathSizes{14.3462}{14.3462}{10.9}{8.2}
-
-% ==== 与主文件 Topology_by_Munkres.tex 同步的宏（Round25–30） ====
-% 预览只内联本文件，不会加载主文件 preamble；缺这些定义会导致章预览编译报
-% Undefined control sequence。修改主文件对应宏时需同步这里。
-% Round27 cdot recalibration
-\makeatletter
-\let\munkres@origcdot\cdot
-\renewcommand{\cdot}{\mathbin{\mskip0.75mu\munkres@origcdot\mskip0.25mu}}
-\makeatother
-% SF-044 calibrated \ptilde / \ptildeii
-\makeatletter
-\@namedef{ptilde@sk@f}{6.48}%
-\@namedef{ptilde@sk@F}{2.70}%
-\@namedef{ptilde@sk@G}{2.09}%
-\@namedef{ptilde@sk@h}{2.05}%
-\@namedef{ptilde@sk@I}{3.78}%
-\@namedef{ptilde@sk@k}{2.34}%
-\@namedef{ptilde@sk@X}{1.98}%
-\@namedef{ptilde@sk@e}{2.09}%
-\@namedef{ptilde@sk@g}{2.16}%
-\@namedef{ptilde@sk@m}{2.45}%
-\expandafter\def\csname ptilde@sk@\string\alpha\endcsname{0.86}%
-\newcommand{\ptilde}[1]{%
-  \expandafter\ifx\csname ptilde@sk@\string#1\endcsname\relax
-    \tilde{#1}%
-  \else
-    \expandafter\ptilde@\csname ptilde@sk@\string#1\endcsname{#1}%
-  \fi}
-\def\ptilde@#1#2{\tilde{#2\mskip#1mu\relax}\mskip-#1mu\relax}
-\newcommand{\ptildeii}[1]{%
-  \expandafter\ifx\csname ptilde@sk@\string#1\endcsname\relax
-    \tilde{\tilde{#1}}%
-  \else
-    \expandafter\ptildeii@\csname ptilde@sk@\string#1\endcsname{#1}%
-  \fi}
-\def\ptildeii@#1#2{\tilde{\tilde{#2\mskip#1mu\relax}}\mskip-#1mu\relax}
-\makeatother
-% Round25 composed arrows / proper inclusion glyph / munkreslongarrow
-\newcommand{\iffarrows}{\mathrel{\mathord{\Leftarrow}\mkern-2.55mu\mathord{\Rightarrow}}}
-\newcommand{\lrarrows}{\mathrel{\mathord{\leftarrow}\mkern-1.6mu\mathord{\rightarrow}}}
-\DeclareSymbolFont{NotSubsetOreqLFont}{U}{msb}{m}{n}
-\DeclareMathSymbol{\notsubsetoreql}{\mathrel}{NotSubsetOreqLFont}{"20}
-\SetMathAlphabet{\mathcal}{bold}{OMS}{cmsy}{b}{n}%
-\newcommand{\munkreslongarrow}{\mathrel{\mathord{-}\mkern-2mu\mathord{\rightarrow}}}
-% ==== 同步宏结束 ====
+% Preview-specific suffix for chapter previews.
+% The shared main preamble (packages + all Round25-30 macros) is taken
+% automatically from Topology_by_Munkres.tex (everything before \begin{document})
+% by preview/generate_previews.py, so it can never drift out of sync.
+% This file is appended after that preamble; do NOT add \documentclass here.
 
 \newif\ifpreviewxref
 \ifdefined\PREVIEWFULL \previewxreftrue\fi

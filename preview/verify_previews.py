@@ -167,8 +167,6 @@ def main() -> int:
         elif base_expected is not None and pages != base_expected:
             result = "MISMATCH (baseline)"
             failed = True
-        elif base_expected is None and ch == 8 and pages == 28 and toc_expected == 29:
-            result = "OK (Part II divider)"
         elif base_expected is None and toc_expected is not None and pages != toc_expected:
             result = "MISMATCH (toc)"
             failed = True
