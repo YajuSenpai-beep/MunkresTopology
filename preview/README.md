@@ -69,7 +69,7 @@ preview/
 
 CI 用**同一容器生成的 TOC**做相对页数校验（Linux 字体与 Windows 基线不同，不能直接套 `baseline.json`）；`--diff9` 的文本比对留本地跑。它不替代原来的 `Book` workflow；两边都绿才算通过。
 
-> 2026-12-24：修复 Preview 长期红。根因是 `preview-context.tex` 手抄导言区与主文件宏漂移（缺 `\munkreslongarrow`/`\ptilde` 等），以及 TOC 区间把章间 `\part` 分隔页计入。现由 `generate_previews.py` 自动内联主文件导言区并扣除 part 页；本地 `verify --all --no-baseline` 14/14 OK。
+> 2026-12-24：修复 Preview 长期红。根因是 `preview-context.tex` 手抄导言区与主文件宏漂移（缺 `\munkreslongarrow`/`\ptilde` 等），以及 TOC 区间把章间 `\part` 分隔页计入。现由 `generate_previews.py` 自动内联主文件导言区并扣除 part 页；本地 `verify --all --no-baseline` 14/14 OK；2026-12-25 CI `Preview #38` 已 success（首次转绿）。
 
 ## 用法
 
