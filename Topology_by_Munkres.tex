@@ -131,6 +131,7 @@
 \def\mst@cond@skipsp#1 {\mst@cond@letter}
 \def\mst@cond@decide{%
   \mst@hitfalse\def\mst@cur@delta{0}\let\mst@cond@suffix\@empty
+  \def\mst@script@isprime{0}%
   \let\mst@cond@next\mst@cond@finish
   \if\noexpand\mst@nxt\string^%
     \let\mst@cond@next\mst@cond@hat
@@ -153,13 +154,14 @@
 \def\mst@after@script@peek{\futurelet\mst@nxt\mst@after@script@decide}
 \def\mst@after@script@decide{%
   \ifx\mst@nxt\mst@lparenchar
-    \mskip-0.9030mu\relax
+    \ifnum\mst@script@isprime=1 \mskip-0.2550mu\relax\else\mskip-0.9030mu\relax\fi
   \else\ifx\mst@nxt\mst@lsqbchar
-    \mskip-1.0800mu\relax
+    \ifnum\mst@script@isprime=1 \mskip-0.3050mu\relax\else\mskip-1.0800mu\relax\fi
   \fi\fi}
 \def\mst@cond@sub_#1{%
   \def\mst@sub@arg{#1}%
   \def\mst@sub@delta{0}%
+  \def\mst@script@isprime{0}%
   \futurelet\mst@nxt\mst@cond@sub@decide}
 \def\mst@cond@sub@decide{%
   \ifx\mst@nxt\mst@hatchar
@@ -178,7 +180,7 @@
    \mst@itcorr}%
   _{\mst@sub@arg}\mst@after@script@peek}
 \def\mst@sub@hatcheck#1#2\mst@marker{%
-  \ifx#1\prime\def\mst@sub@delta{0.2720}\fi}
+  \ifx#1\prime\def\mst@sub@delta{0.2720}\def\mst@script@isprime{1}\fi}
 \def\mst@cond@sub@hat^#1{%
   \mst@sub@hatcheck#1\mst@marker
   \def\mst@sub@suf{^{#1}}%
@@ -200,7 +202,7 @@
   _{\mathchoice{\mst@neg@S}{\mst@neg@S}{\mst@neg@S}{\mst@neg@SS}\mst@sub@arg}%
   \mst@sub@suf\mst@after@script@peek}
 \def\mst@hat@check#1#2\mst@marker{%
-  \ifx#1\prime \def\mst@cur@delta{0.2720}\fi}
+  \ifx#1\prime \def\mst@cur@delta{0.2720}\def\mst@script@isprime{1}\fi}
 \def\mst@cond@finish{%
   \ifmst@hit
     \def\mst@cond@kern{\mskip\mst@cur@ic mu\relax\mskip\mst@cur@delta mu\relax}%
@@ -492,13 +494,7 @@
   \ifx\mst@nxt\mst@rbrace
     \aftergroup\mst@eg@scan
   \else
-    \mst@allowedfalse
-    \ifx\mst@nxt)\mst@allowedtrue\fi
-    \ifx\mst@nxt,\mst@allowedtrue\fi
-    \ifx\mst@nxt.\mst@allowedtrue\fi
-    \ifx\mst@nxt;\mst@allowedtrue\fi
-    \ifx\mst@nxt]\mst@allowedtrue\fi
-    \ifmst@allowed
+    \iftrue
       \edef\mst@cur@ch{\mst@eg@ch}%
       \mst@hitfalse\def\mst@cur@delta{0}%
       \ifcat\noexpand\mst@nxt\relax
