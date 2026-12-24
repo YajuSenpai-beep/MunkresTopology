@@ -87,6 +87,21 @@
 
 
 
+% ==== Round31 candidate additions (BEGIN) ====
+\providecommand{\munkresrestriction}{\mathord{\vert\mskip1.06mu\relax}}
+\makeatletter
+\let\mst@rbrace}
+\let\mst@underscore_
+\let\mst@hatchar^
+\let\mst@primechar'
+\let\mst@Xchar X
+\let\mst@Jchar J
+\let\mst@Ichar I
+\def\mst@zero@delta{0}
+\newif\ifmst@inacc
+\makeatother
+% ==== Round31 candidate additions (END) ====
+
 % ==== Math IC hook (B6 S-ITALCORR; Round30 extended) (BEGIN) ====
 % Built on Round29 B6 (conditional per-letter IC before relations/binary ops).
 % Round30 adds (R29-SYM-01/02/04):
@@ -155,7 +170,7 @@
 \@ifundefined{mst@t@subseteq}{}{\expandafter\ifx\csname mst@t@subseteq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
 \@ifundefined{mst@t@supset}{}{\expandafter\ifx\csname mst@t@supset\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
 \@ifundefined{mst@t@supseteq}{}{\expandafter\ifx\csname mst@t@supseteq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
-\@ifundefined{mst@t@subsetneq}{}{\expandafter\ifx\csname mst@t@subsetneq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
+\@ifundefined{mst@t@subsetneq}{}{\expandafter\ifx\csname mst@t@subsetneq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
 \@ifundefined{mst@t@supsetneq}{}{\expandafter\ifx\csname mst@t@supsetneq\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.5400}\fi}
 \@ifundefined{mst@t@to}{}{\expandafter\ifx\csname mst@t@to\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
 \@ifundefined{mst@t@rightarrow}{}{\expandafter\ifx\csname mst@t@rightarrow\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
@@ -238,6 +253,14 @@
 \@ifundefined{mst@t@rightleftarrows}{}{\expandafter\ifx\csname mst@t@rightleftarrows\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
 \@ifundefined{mst@t@rparenmath}{}{\expandafter\ifx\csname mst@t@rparenmath\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
 \@ifundefined{mst@t@rsqbmath}{}{\expandafter\ifx\csname mst@t@rsqbmath\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@rbracecs}{}{\expandafter\ifx\csname mst@t@rbracecs\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.4500}\fi}
+\@ifundefined{mst@t@Vert}{}{\expandafter\ifx\csname mst@t@Vert\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.9000}\fi}
+\@ifundefined{mst@t@vertbar}{}{\expandafter\ifx\csname mst@t@vertbar\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.9000}\fi}
+\@ifundefined{mst@t@rbrack}{}{\expandafter\ifx\csname mst@t@rbrack\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@lbrack}{}{\expandafter\ifx\csname mst@t@lbrack\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{0.0000}\fi}
+\@ifundefined{mst@t@munkresrestriction}{}{\expandafter\ifx\csname mst@t@munkresrestriction\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.7200}\fi}
+\@ifundefined{mst@t@vert}{}{\expandafter\ifx\csname mst@t@vert\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.7200}\fi}
+\@ifundefined{mst@t@Big}{}{\expandafter\ifx\csname mst@t@Big\endcsname\mst@nxt\mst@hittrue\def\mst@cur@delta{-0.3600}\fi}
 }
 % ---- Round30 calibrated deltas (mu) ----
 % comma: target = 2014 math comma gap (RMTMI comma, per-letter median) minus IC.
@@ -383,6 +406,25 @@
 \@ifundefined{rightleftarrows}{}{\expandafter\let\csname mst@t@rightleftarrows\endcsname\rightleftarrows}
 \expandafter\let\csname mst@t@rparenmath\endcsname\)
 \expandafter\let\csname mst@t@rsqbmath\endcsname\]
+\expandafter\let\csname mst@t@rbracecs\endcsname\}
+\@ifundefined{Vert}{}{\expandafter\let\csname mst@t@Vert\endcsname\Vert}
+\@ifundefined{|}{}{\expandafter\let\csname mst@t@vertbar\endcsname\|}
+\@ifundefined{rbrack}{}{\expandafter\let\csname mst@t@rbrack\endcsname\rbrack}
+\@ifundefined{lbrack}{}{\expandafter\let\csname mst@t@lbrack\endcsname\lbrack}
+\@ifundefined{munkresrestriction}{}{\expandafter\let\csname mst@t@munkresrestriction\endcsname\munkresrestriction}
+\@ifundefined{vert}{}{\expandafter\let\csname mst@t@vert\endcsname\vert}
+\@ifundefined{Big}{}{\expandafter\let\csname mst@t@Big\endcsname\Big}
+% ---- Round31 optional: Y^{X}/Y^{J} superscript calibration (2014 metric anomaly) ----
+\def\mst@ysup@check#1#2\mst@marker{%
+  \ifx#1\mst@Xchar \def\mst@cur@delta{1.0530}\else
+  \ifx#1\mst@Jchar \def\mst@cur@delta{1.2870}\else
+  \ifx#1\mst@Ichar \def\mst@cur@delta{0.9720}\fi\fi\fi}
+\def\mst@cond@hat#1#2{%
+  \mst@hittrue
+  \mst@hat@check#2\mst@marker
+  \mst@ysup@check#2\mst@marker
+  \def\mst@cond@suffix{^{#2}}%
+  \mst@cond@finish}
 \def\mst@mkcond#1#2{%
   \expandafter\def\csname mst@pc@#1\endcsname{\def\mst@cur@ch{#1}\def\mst@cur@ic{#2}\mst@cond@letter}%
   \expandafter\def\csname MTcommandletter#1\endcsname{\csname mst@pc@#1\endcsname}%
@@ -558,14 +600,15 @@
   \mst@comma@mc=\mathcode`\,%
   \mst@semi@mc=\mathcode`\;%
   \begingroup \lccode`\~=`\,\relax
-  \lowercase{\endgroup\def~{\mathpunct{\mathchar\mst@comma@mc}\mskip0.35mu\relax}}%
+  \lowercase{\endgroup\def~{\mathpunct{\mathchar\mst@comma@mc}\mathchoice{\mskip0.35mu\relax}{\mskip0.35mu\relax}{}{}}}%
   \mathcode`\,="8000
   \begingroup \lccode`\~=`\;\relax
-  \lowercase{\endgroup\def~{\mathpunct{\mathchar\mst@semi@mc}\mskip3.20mu\relax}}%
+  \lowercase{\endgroup\def~{\mathpunct{\mathchar\mst@semi@mc}\mathchoice{\mskip3.20mu\relax}{\mskip3.20mu\relax}{}{}}}%
   \mathcode`\;="8000
 }
 \makeatother
 % ==== Round30 math IC hook (END) ====
+
 
 \begin{document}
 \frontmatter

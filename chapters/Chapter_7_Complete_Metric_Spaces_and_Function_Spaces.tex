@@ -659,7 +659,7 @@ The justification for the choice of terminology comes from the following theorem
 
 \begin{theorem}
 \label{thm:\thetheorem}
-A sequence \(f_{n} : X \rightarrow Y\) of functions converges to the function \(f\) in the topology of compact convergence if and only if for each compact subspace \(C\) of \(X\), the sequence \(f_{n} \mid C\) converges uniformly to \(f \mid C\).
+A sequence \(f_{n} : X \rightarrow Y\) of functions converges to the function \(f\) in the topology of compact convergence if and only if for each compact subspace \(C\) of \(X\), the sequence \(f_{n} \munkresrestriction C\) converges uniformly to \(f \munkresrestriction C\).
 \end{theorem}
 
 \begin{definition}
@@ -688,15 +688,15 @@ is compact, so that \(B \cap C\) is by assumption closed in \(C\). Since \(B \ca
 
 \begin{lemma}
 \label{lem:\thetheorem}
-If \(X\) is compactly generated, then a function \(f : X \rightarrow Y\) is continuous if for each compact subspace \(C\) of \(X\), the restricted function \(f \mid C\) is continuous.
+If \(X\) is compactly generated, then a function \(f : X \rightarrow Y\) is continuous if for each compact subspace \(C\) of \(X\), the restricted function \(f \munkresrestriction C\) is continuous.
 \end{lemma}
 
 \begin{proof}
 Let \(V\) be an open subset of \(Y\); we show that \(f^{-1}( V)\) is open in \(X\). Given any subspace \(C\) of \(X\),
 \[
-f^{-1}( V) \cap C = {( f \mid C) }^{-1}( V).
+f^{-1}( V) \cap C = {( f \munkresrestriction C) }^{-1}( V).
 \]
-If \(C\) is compact, this set is open in \(C\) because \(f \mid C\) is continuous. Since \(X\) is compactly generated, it follows that \(f^{-1}( V)\) is open in \(X\).
+If \(C\) is compact, this set is open in \(C\) because \(f \munkresrestriction C\) is continuous. Since \(X\) is compactly generated, it follows that \(f^{-1}( V)\) is open in \(X\).
 \end{proof}
 \index{Point-open topology!vscompactconvergencetopology@vs. compact convergence topology}\index{Point-open topology!vscompactopentopology@vs. compact-open topology}\begin{theorem}
 \label{thm:\thetheorem}
@@ -704,7 +704,7 @@ Let \(X\) be a compactly generated space: let \((Y, d)\) be a metric space. Then
 \end{theorem}
 
 \begin{proof}
-Let \(f \in Y^{X}\) be a limit point of \(\mathcal{C}(\mkern0.65muX,Y)\); we wish to show \(f\) is continuous. It suffices to show that \(f \mid C\) is continuous for each compact subspace \(C\) of \(X\). For each \(n\), consider the neighborhood \(B_{C}(\mkern3.2muf,1/n)\) of \(f\); it intersects \(\mathcal{C}(\mkern0.65muX,Y)\), so we can choose a function \(f_{n} \in \mathcal{C}(\mkern0.65muX,Y)\) lying in this neighborhood. The sequence of functions \(f_{n} \mid C : C \rightarrow Y\) converges uniformly to the function \(f \mid C\), so that by the uniform limit theorem, \(f \mid C\) is continuous.
+Let \(f \in Y^{X}\) be a limit point of \(\mathcal{C}(\mkern0.65muX,Y)\); we wish to show \(f\) is continuous. It suffices to show that \(f \munkresrestriction C\) is continuous for each compact subspace \(C\) of \(X\). For each \(n\), consider the neighborhood \(B_{C}(\mkern3.2muf,1/n)\) of \(f\); it intersects \(\mathcal{C}(\mkern0.65muX,Y)\), so we can choose a function \(f_{n} \in \mathcal{C}(\mkern0.65muX,Y)\) lying in this neighborhood. The sequence of functions \(f_{n} \munkresrestriction C : C \rightarrow Y\) converges uniformly to the function \(f \munkresrestriction C\), so that by the uniform limit theorem, \(f \munkresrestriction C\) is continuous.
 \end{proof}
 \begin{corollary}
 \label{cor:\thetheorem}
@@ -980,7 +980,7 @@ Give \(\mathcal{C}(\mkern1.05muA,Y)\) the compact convergence topology. We show 
 \[
 r : \mathcal{C}(\mkern0.65muX,Y) \rightarrow \mathcal{C}(\mkern1.05muA,Y)
 \]
-is continuous. Let \(f\) be an element of \(\mathcal{C}(\mkern0.65muX,Y)\) and let \(B = B_{C}(\mkern3.2muf \mid A,\epsilon )\) be a basis element for \(\mathcal{C}(\mkern1.05muA,Y)\) containing \(f \mid A\), where \(C\) is a compact subspace of \(A\). Then \(C\) is a compact subspace of \(X\), and \(r\) maps the neighborhood \(B_{C}(\mkern3.2muf,\epsilon )\) of \(f\) in \(\mathcal{C}(\mkern0.65muX,Y)\) into \(B\).
+is continuous. Let \(f\) be an element of \(\mathcal{C}(\mkern0.65muX,Y)\) and let \(B = B_{C}(\mkern3.2muf \munkresrestriction A,\epsilon )\) be a basis element for \(\mathcal{C}(\mkern1.05muA,Y)\) containing \(f \munkresrestriction A\), where \(C\) is a compact subspace of \(A\). Then \(C\) is a compact subspace of \(X\), and \(r\) maps the neighborhood \(B_{C}(\mkern3.2muf,\epsilon )\) of \(f\) in \(\mathcal{C}(\mkern0.65muX,Y)\) into \(B\).
 
 The map \(r\) maps \(\mathcal{H}\) onto \(\mathcal{R}\); because \(\mathcal{H}\) is compact, so is \(\mathcal{R}\). Now \(\mathcal{R}\) is a subspace of \(\mathcal{C}(\mkern1.05muA,Y)\); because \(A\) is compact, the compact convergence and the uniform topologies on \(\mathcal{C}(\mkern1.05muA,Y)\) coincide. It follows from \hyperref[thm:45.1]{Theorem 45.1} that \(\mathcal{R}\) is totally bounded in the uniform metric on \(\mathcal{C}(\mkern1.05muA,Y)\); then \hyperref[lem:45.2]{Lemma 45.2} implies that \(\mathcal{R}\) is equicontinuous relative to \(d\).\end{proof}
 

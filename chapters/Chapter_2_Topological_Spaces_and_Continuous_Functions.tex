@@ -1221,11 +1221,11 @@ How does one go about constructing continuous functions from one topological spa
 
  \item\index{Composite:!continuousfunctions@of continuous functions} (Composites) If \(f : X \rightarrow Y\) and \(g : Y \rightarrow Z\) are continuous, then the map \(g \circ f : X \rightarrow Z\) is continuous.
 
- \item (Restricting the domain) If \(f : X \rightarrow Y\) is continuous, and if \(A\) is a subspace of \(X\), then the restricted function \(f \mid A : A \rightarrow Y\) is continuous.
+ \item (Restricting the domain) If \(f : X \rightarrow Y\) is continuous, and if \(A\) is a subspace of \(X\), then the restricted function \(f \munkresrestriction A : A \rightarrow Y\) is continuous.
 
  \item (Restricting or expanding the range) Let \(f : X \rightarrow Y\) be continuous. If \(Z\) is a subspace of \(Y\) containing the image set \(f( X)\), then the function \(g : X \rightarrow Z\) obtained by restricting the range of \(f\) is continuous. If \(Z\) is a space having \(Y\) as a subspace, then the function \(h : X \rightarrow Z\) obtained by expanding the range of \(f\) is continuous.
 
- \item\index{Continuity:!restriction@of restriction}\index{Continuity:!localformulation@local formulation}\index{Continuity:!inclusion@of inclusion}\index{Continuity:!constantfunction@of constant function}\index{Continuity:!composites@of composites}\index{Continuity:!changeofrange@and change of range} (Local formulation of continuity) The map \(f : X \rightarrow Y\) is continuous if \(X\) can be written as the union of open sets \(U_{\alpha }\) such that \(f \mid {U}_{\alpha }\) is continuous for each \(\alpha\).
+ \item\index{Continuity:!restriction@of restriction}\index{Continuity:!localformulation@local formulation}\index{Continuity:!inclusion@of inclusion}\index{Continuity:!constantfunction@of constant function}\index{Continuity:!composites@of composites}\index{Continuity:!changeofrange@and change of range} (Local formulation of continuity) The map \(f : X \rightarrow Y\) is continuous if \(X\) can be written as the union of open sets \(U_{\alpha }\) such that \(f \munkresrestriction {U}_{\alpha }\) is continuous for each \(\alpha\).
  \end{enumerate}
 \end{theorem}
 
@@ -1242,7 +1242,7 @@ How does one go about constructing continuous functions from one topological spa
  \]
  by elementary set theory.
 
- \item The function \(f \mid A\) equals the composite of the inclusion map \(j : A \rightarrow X\) and the map \(f : X \rightarrow Y\), both of which are continuous.
+ \item The function \(f \munkresrestriction A\) equals the composite of the inclusion map \(j : A \rightarrow X\) and the map \(f : X \rightarrow Y\), both of which are continuous.
 
  \item Let \(f : X \rightarrow Y\) be continuous. If \(f( X) \subset Z \subset Y\), we show that the function \(g : X \rightarrow Z\) obtained from \(f\) is continuous. Let \(B\) be open in \(Z\). Then \(B = Z \cap U\) for some open set \(U\) of \(Y\). Because \(Z\) contains the entire image set \(f( X)\),
 
@@ -1253,12 +1253,12 @@ How does one go about constructing continuous functions from one topological spa
 
  To show \(h : X \rightarrow Z\) is continuous if \(Z\) has \(Y\) as a subspace, note that \(h\) is the composite of the map \(f : X \rightarrow Y\) and the inclusion map \(j : Y \rightarrow Z\).
 
- \item By hypothesis, we can write \(X\) as a union of open sets \(U_{\alpha }\), such that \(f \mid {U}_{\alpha }\) is continuous for each \(\alpha\). Let \(V\) be an open set in \(Y\). Then
+ \item By hypothesis, we can write \(X\) as a union of open sets \(U_{\alpha }\), such that \(f \munkresrestriction {U}_{\alpha }\) is continuous for each \(\alpha\). Let \(V\) be an open set in \(Y\). Then
 
  \[
- f^{-1}( V) \cap {U}_{\alpha } = {( f \mid {U}_{\alpha }) }^{-1}( V),
+ f^{-1}( V) \cap {U}_{\alpha } = {( f \munkresrestriction {U}_{\alpha }) }^{-1}( V),
  \]
- because both expressions represent the set of those points \(x\) lying in \(U_{\alpha }\) for which \(f(x) \in V\). Since \(f \mid {U}_{\alpha }\) is continuous, this set is open in \(U_{\alpha }\), and hence open in \(X\). But
+ because both expressions represent the set of those points \(x\) lying in \(U_{\alpha }\) for which \(f(x) \in V\). Since \(f \munkresrestriction {U}_{\alpha }\) is continuous, this set is open in \(U_{\alpha }\), and hence open in \(X\). But
 
  \[
  f^{-1}( V) = \bigcup_{\alpha }( f^{-1}( V) \cap {U}_{\alpha }),
@@ -1383,7 +1383,7 @@ Yet another method for constructing continuous functions that is familiar from a
   \item Show that the set \(\{ x \mid f(x) \leq g(x) \}\) is closed in \(X\)
   \item\index{Continuity:!minfg@of $\min\{f,g\}$} Let \(h : X \rightarrow Y\) be the function \[ h(x) = \min \{ f(x),g(x) \}. \] Show that \(h\) is continuous. [\textit{Hint}: Use the pasting lemma.]
   \end{enumerate}
-\item Let \(\{ A_{\alpha }\}\) be a collection of subsets of \(X\); let \(X = \bigcup_{\alpha }A_{\alpha }\). Let \(f : X \rightarrow Y\); suppose that \(f \mid {A}_{\alpha }\), is continuous for each \(\alpha\).
+\item Let \(\{ A_{\alpha }\}\) be a collection of subsets of \(X\); let \(X = \bigcup_{\alpha }A_{\alpha }\). Let \(f : X \rightarrow Y\); suppose that \(f \munkresrestriction {A}_{\alpha }\), is continuous for each \(\alpha\).
   \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
   \item Show that if the collection \(\{ A_{\alpha }\}\) is finite and each set \(A_{\alpha }\) is closed, then \(f\) is continuous.
   \item Find an example where the collection \(\{ A_{\alpha }\}\) is countable and each \(A_{\alpha }\) is closed, but \(f\) is not continuous.
@@ -2257,7 +2257,7 @@ Every coordinate \(x_{in}\) is positive, so we can construct a basis element \(B
 
 \section*{Exercises}
 \begin{enumerate}[itemsep=0.4em, parsep=0pt, topsep=0pt, partopsep=0pt, label=\textbf{\arabic*.}, ref=\arabic*]
-\item Let \(A \subset X\). If \(d\) is a metric for the topology of \(X\), show that \(d \mid A \times A\) is a metric for the subspace topology on \(A\).
+\item Let \(A \subset X\). If \(d\) is a metric for the topology of \(X\), show that \(d \munkresrestriction A \times A\) is a metric for the subspace topology on \(A\).
 \item\index{Isometric imbedding}\index{Imbedding!isometric@isometric} Let \(X\) and \(Y\) be metric spaces with metrics \(d_{X}\) and \(d_{Y}\), respectively. Let \(f\) : \(X \rightarrow Y\) have the property that for every pair of points \(x_{1},x_{2}\) of \(X\), \[ d_{Y}( f( x_{1}),f( x_{2}) ) = d_{X}( x_{1},x_{2}). \] Show that \(f\) is an imbedding. It is called an \textbf{\textsl{isometric imbedding}} of \(X\) in \(Y\).
 \item Let \(X_{n}\) be a metric space with metric \(d_{n}\), for \(n \in {\mathbb{Z}}_{ + }\).
   \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
