@@ -33,7 +33,7 @@ make index-legacy  # 旧版纯 makeindex 索引重建（仅调试；不是发布
   python -I tools/index/build_index.py --repo . --rebuild-pdf
   ```
 - 发布构建（含 Cover）：先 `make Topology_by_Munkres.pdf`（或 `make`），再 `make cover`。
-  从干净源码（无 `.aux/.idx/.ind/.pdf`）构建的结果：**629 页**，`.idx` sha256 `5fb7ad7a…f42526`，`.ind` sha256 `28a3facc…7048d0`，20 页索引文本与发布 PDF 逐页一致（仅 PDF 创建时间不同）。
+  从干净源码（无 `.aux/.idx/.ind/.pdf`）构建的结果：**629 页**，`.idx` sha256 `9519ad54…4d58`，`.ind` sha256 `af63d0d6…d5c9`，20 页索引文本与发布 PDF 逐页一致（仅 PDF 创建时间不同）。
 
 ## 索引管线（可复现）
 

@@ -99,6 +99,11 @@
 \let\mst@Ichar I
 \let\mst@lparenchar(
 \let\mst@lsqbchar[
+\let\mst@rparenchar)
+\let\mst@commachar,
+\let\mst@periodchar.
+\let\mst@semicolonchar;
+\let\mst@rsqbchar]
 \def\mst@zero@delta{0}
 \newif\ifmst@inacc
 \makeatother
@@ -120,6 +125,72 @@
 %     punctuation->letter spacing matches 2014 math medians (0.186/0.346em).
 \makeatletter
 \newif\ifmst@hit
+\def\mst@last@ic{0}
+\def\mst@scan@last#1{%
+  \ifx#1\mst@marker
+    \let\mst@scan@next\relax
+  \else
+    \edef\mst@last@str{\detokenize{#1}}%
+    \let\mst@scan@next\mst@scan@last
+  \fi
+  \mst@scan@next}
+\def\mst@set@last@ic{%
+  \edef\mst@last@ic{0}%
+  \ifcsname mst@ics@\mst@last@str\endcsname
+    \edef\mst@last@ic{\csname mst@ics@\mst@last@str\endcsname}%
+  \fi}
+\@namedef{mst@ics@a}{0.8500}
+\@namedef{mst@ics@b}{0.3600}
+\@namedef{mst@ics@c}{0.3600}
+\@namedef{mst@ics@d}{1.3500}
+\@namedef{mst@ics@e}{0.3600}
+\@namedef{mst@ics@f}{3.7600}
+\@namedef{mst@ics@g}{0.6800}
+\@namedef{mst@ics@h}{0.9400}
+\@namedef{mst@ics@i}{1.7300}
+\@namedef{mst@ics@j}{1.7600}
+\@namedef{mst@ics@k}{1.0600}
+\@namedef{mst@ics@l}{0.5400}
+\@namedef{mst@ics@m}{1.0400}
+\@namedef{mst@ics@n}{0.8100}
+\@namedef{mst@ics@o}{0.0000}
+\@namedef{mst@ics@p}{0.5600}
+\@namedef{mst@ics@q}{1.3500}
+\@namedef{mst@ics@r}{1.8200}
+\@namedef{mst@ics@s}{1.0800}
+\@namedef{mst@ics@t}{1.6200}
+\@namedef{mst@ics@u}{0.9500}
+\@namedef{mst@ics@v}{0.7200}
+\@namedef{mst@ics@w}{0.5400}
+\@namedef{mst@ics@x}{1.6000}
+\@namedef{mst@ics@y}{0.9400}
+\@namedef{mst@ics@z}{0.8600}
+\@namedef{mst@ics@A}{0.3600}
+\@namedef{mst@ics@B}{1.1300}
+\@namedef{mst@ics@C}{1.5800}
+\@namedef{mst@ics@D}{0.7600}
+\@namedef{mst@ics@E}{1.6200}
+\@namedef{mst@ics@F}{1.6400}
+\@namedef{mst@ics@G}{1.1700}
+\@namedef{mst@ics@H}{1.9600}
+\@namedef{mst@ics@I}{2.3600}
+\@namedef{mst@ics@J}{2.1600}
+\@namedef{mst@ics@K}{2.4700}
+\@namedef{mst@ics@L}{1.4000}
+\@namedef{mst@ics@M}{1.5500}
+\@namedef{mst@ics@N}{2.0900}
+\@namedef{mst@ics@O}{0.0000}
+\@namedef{mst@ics@P}{1.4800}
+\@namedef{mst@ics@Q}{0.9900}
+\@namedef{mst@ics@R}{0.9000}
+\@namedef{mst@ics@S}{0.8100}
+\@namedef{mst@ics@T}{2.7000}
+\@namedef{mst@ics@U}{2.0500}
+\@namedef{mst@ics@V}{2.7400}
+\@namedef{mst@ics@W}{2.3000}
+\@namedef{mst@ics@X}{1.8400}
+\@namedef{mst@ics@Y}{2.5200}
+\@namedef{mst@ics@Z}{1.8500}
 
 \def\mst@cond@letter{\futurelet\mst@nxt\mst@cond@scan}
 \def\mst@cond@scan{%
@@ -146,6 +217,8 @@
 % Round30: consume ^<arg> so a \prime superscript can get the same +0.2720mu
 % prime-origin correction as raw ' (primes sit 0.0151em left of the base width).
 \def\mst@cond@hat#1#2{%
+  \mst@scan@last #2\mst@marker
+  \mst@set@last@ic
   \mst@hittrue
   \mst@hat@check#2\mst@marker
   \def\mst@cond@suffix{^{#2}\mst@after@script@peek}%
@@ -154,11 +227,20 @@
 \def\mst@after@script@peek{\futurelet\mst@nxt\mst@after@script@decide}
 \def\mst@after@script@decide{%
   \ifx\mst@nxt\mst@lparenchar
-    \ifnum\mst@script@isprime=1 \mskip-0.2550mu\relax\else\mskip-0.9030mu\relax\fi
+    \ifnum\mst@script@isprime=1 \mskip-0.2550mu\relax
+    \else\mskip\fpeval{-0.6710+0.7567*\mst@last@ic}mu\relax\fi
   \else\ifx\mst@nxt\mst@lsqbchar
-    \ifnum\mst@script@isprime=1 \mskip-0.3050mu\relax\else\mskip-1.0800mu\relax\fi
-  \fi\fi}
+    \ifnum\mst@script@isprime=1 \mskip-0.3050mu\relax
+    \else\mskip\fpeval{-0.8480+0.7567*\mst@last@ic}mu\relax\fi
+  \else\ifx\mst@nxt\mst@rparenchar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
+  \else\ifx\mst@nxt\mst@commachar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
+  \else\ifx\mst@nxt\mst@periodchar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
+  \else\ifx\mst@nxt\mst@semicolonchar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
+  \else\ifx\mst@nxt\mst@rsqbchar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
+  \fi\fi\fi\fi\fi\fi\fi}
 \def\mst@cond@sub_#1{%
+  \mst@scan@last #1\mst@marker
+  \mst@set@last@ic
   \def\mst@sub@arg{#1}%
   \def\mst@sub@delta{0}%
   \def\mst@script@isprime{0}%
@@ -182,6 +264,8 @@
 \def\mst@sub@hatcheck#1#2\mst@marker{%
   \ifx#1\prime\def\mst@sub@delta{0.2720}\def\mst@script@isprime{1}\fi}
 \def\mst@cond@sub@hat^#1{%
+  \mst@scan@last #1\mst@marker
+  \mst@set@last@ic
   \mst@sub@hatcheck#1\mst@marker
   \def\mst@sub@suf{^{#1}}%
   \mst@cond@sub@emit}
@@ -478,13 +562,14 @@
   \ifx#1\mst@Jchar \def\mst@cur@delta{1.2870}\else
   \ifx#1\mst@Ichar \def\mst@cur@delta{0.9720}\fi\fi\fi}
 \def\mst@cond@hat#1#2{%
+  \mst@scan@last #2\mst@marker
+  \mst@set@last@ic
   \mst@hittrue
   \mst@hat@check#2\mst@marker
   \mst@ysup@check#2\mst@marker
   \def\mst@cond@suffix{^{#2}\mst@after@script@peek}%
   \mst@cond@finish}
-% ---- group-end IC restricted to ),.;] ----
-\newif\ifmst@allowed
+% ---- full group-end IC ----
 \def\mst@cond@schedule@eg{%
   \xdef\mst@eg@ch{\mst@cur@ch}%
   \xdef\mst@eg@ic{\mst@cur@ic}%
@@ -494,7 +579,6 @@
   \ifx\mst@nxt\mst@rbrace
     \aftergroup\mst@eg@scan
   \else
-    \iftrue
       \edef\mst@cur@ch{\mst@eg@ch}%
       \mst@hitfalse\def\mst@cur@delta{0}%
       \ifcat\noexpand\mst@nxt\relax
@@ -509,7 +593,6 @@
           \mskip\mst@cur@delta mu\relax
         \fi
       \fi
-    \fi
   \fi}
 \def\mst@mkcond#1#2{%
   \expandafter\def\csname mst@pc@#1\endcsname{\def\mst@cur@ch{#1}\def\mst@cur@ic{#2}\mst@cond@letter}%
@@ -582,6 +665,7 @@
     \mst@acc@cc=`#1\relax
     \@ifundefined{mst@icmap@\the\mst@acc@cc}{}{\edef\mst@accic{\csname mst@icmap@\the\mst@acc@cc\endcsname}}%
   \fi
+  \edef\mst@cur@ic{\mst@accic}%
   \futurelet\mst@nxt\mst@acc@scan}
 \def\mst@acc@scan{%
   \ifx\mst@nxt\@sptoken

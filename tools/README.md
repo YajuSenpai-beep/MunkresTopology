@@ -105,8 +105,8 @@ python3 tools/cover/postprocess_cover.py Cover.pdf
 根 README 记录的干净源码构建（无 `.aux/.idx/.ind/.pdf`）结果：
 
 - 内文 **629 页**（xvi 前言 + 书印 613 面），索引 20 页（labels 594–613）；
-- `.idx` sha256 `5fb7ad7ab291572db4e7dd52ccb112eb059616ca92bae121854ec7cd2cf42526`；
-- `.ind` sha256 `28a3facced5b799c1a5362253caae98d5132b93ba5ee86427a1efdf7d57048d0`；
+- `.idx` sha256 `9519ad54df35a38112fa781168541191d1b83200d60ae507d0f437b8ba254d58`；
+- `.ind` sha256 `af63d0d66c3150a4899fce70e2ead419fc08f8ca7bf769ac1fa60f7fec0d55c9`；
 - 20 页索引文本与发布 PDF 逐页一致（仅 PDF 创建时间不同）；
 - FB-07 求解 `converged=true`、12 个页首续行表头；`idx_stable_after_pdf=true`。
   完整指标见 `.index_build/index_pipeline_report.json`（构建后生成）。
