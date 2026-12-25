@@ -1,6 +1,6 @@
 # Munkres Topology 复刻项目
 
-> 状态数字见工作区 `工程化/PROJECT_STATE.md`（不在本 repo）；本文件数字按 **Round30 正式产物（629 页）**填写。
+> 状态数字见工作区 `工程化/PROJECT_STATE.md`（不在本 repo）；本文件数字按 **fix5.68 正式产物（629 页）**填写。
 
 James R. Munkres *Topology* (2nd Edition) 的 LaTeX 复刻。产出两个 PDF：
 

@@ -126,12 +126,14 @@
 \makeatletter
 \newif\ifmst@hit
 \def\mst@last@ic{0}
-\def\mst@scan@last#1{%
+\def\mst@last@str{}
+\def\mst@scan@last{\def\mst@last@str{}\mst@scan@last@a}
+\def\mst@scan@last@a#1{%
   \ifx#1\mst@marker
     \let\mst@scan@next\relax
   \else
     \edef\mst@last@str{\detokenize{#1}}%
-    \let\mst@scan@next\mst@scan@last
+    \let\mst@scan@next\mst@scan@last@a
   \fi
   \mst@scan@next}
 \def\mst@set@last@ic{%
@@ -216,13 +218,6 @@
   \mst@cond@next}
 % Round30: consume ^<arg> so a \prime superscript can get the same +0.2720mu
 % prime-origin correction as raw ' (primes sit 0.0151em left of the base width).
-\def\mst@cond@hat#1#2{%
-  \mst@scan@last #2\mst@marker
-  \mst@set@last@ic
-  \mst@hittrue
-  \mst@hat@check#2\mst@marker
-  \def\mst@cond@suffix{^{#2}\mst@after@script@peek}%
-  \mst@cond@finish}
 % ---- Round32 combined: stacked scripts + after-script (/[ peek ----
 \def\mst@after@script@peek{\futurelet\mst@nxt\mst@after@script@decide}
 \def\mst@after@script@decide{%
@@ -232,11 +227,11 @@
   \else\ifx\mst@nxt\mst@lsqbchar
     \ifnum\mst@script@isprime=1 \mskip-0.3050mu\relax
     \else\mskip\fpeval{-0.8480+0.7567*\mst@last@ic}mu\relax\fi
-  \else\ifx\mst@nxt\mst@rparenchar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
-  \else\ifx\mst@nxt\mst@commachar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
-  \else\ifx\mst@nxt\mst@periodchar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
-  \else\ifx\mst@nxt\mst@semicolonchar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
-  \else\ifx\mst@nxt\mst@rsqbchar\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax
+  \else\ifx\mst@nxt\mst@rparenchar\ifnum\mst@script@isprime=1 \mskip\fpeval{0.6460+0.7567*\mst@last@ic}mu\relax\else\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax\fi
+  \else\ifx\mst@nxt\mst@commachar\ifnum\mst@script@isprime=1 \mskip\fpeval{0.6460+0.7567*\mst@last@ic}mu\relax\else\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax\fi
+  \else\ifx\mst@nxt\mst@periodchar\ifnum\mst@script@isprime=1 \mskip\fpeval{0.6460+0.7567*\mst@last@ic}mu\relax\else\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax\fi
+  \else\ifx\mst@nxt\mst@semicolonchar\ifnum\mst@script@isprime=1 \mskip\fpeval{0.6460+0.7567*\mst@last@ic}mu\relax\else\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax\fi
+  \else\ifx\mst@nxt\mst@rsqbchar\ifnum\mst@script@isprime=1 \mskip\fpeval{0.6460+0.7567*\mst@last@ic}mu\relax\else\mskip\fpeval{0.2300+0.7567*\mst@last@ic}mu\relax\fi
   \fi\fi\fi\fi\fi\fi\fi}
 \def\mst@cond@sub_#1{%
   \mst@scan@last #1\mst@marker

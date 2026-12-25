@@ -4,7 +4,7 @@ The concept of completeness for a metric space is one you may have seen already.
 
 The most familiar example of a complete metric space is euclidean space in either of its usual metrics. Another example, just as important, is the set \(\mathcal{C}(\mkern0.65muX,Y)\) of all continuous functions mapping a space \(X\) into a metric space \(Y\). This set has a metric called the \textit{uniform metric}, analogous to the uniform metric defined for \(\mathbb{R}^{J}\) in \S20. If \(Y\) is a complete metric space, then \(\mathcal{C}(\mkern0.65muX,Y)\) is complete in the uniform metric. This we demonstrate in \S43. As an application, we construct in \S44 the well-known \textit{Peano space-filling curve}.
 
-One theorem of topological character concerning complete metric spaces is a theorem relating compactness of a space to completeness. We prove it in \S45. An immediate corollary is a theorem concerning compact subspaces of the function space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\); it is the classical version of a famous theorem called \textit{Ascoli's theorem}.
+One theorem of topological character concerning complete metric spaces is a theorem relating compactness of a space to completeness. We prove it in \S45. An immediate corollary is a theorem concerning compact subspaces of the function space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\); it is the classical version of a famous theorem called \textit{Ascoli's theorem}.
 
 There are other useful topologies on the function space \(\mathcal{C}(\mkern0.65muX,Y)\) besides the one derived from the uniform metric. We study some of them in \S46, leading to a proof of a general version of \textit{Ascoli's theorem} in \S47.
 
@@ -65,7 +65,7 @@ d(x_{n},x) \leq d(x_{n},x_{n_{i}}) + d(x_{n_{i}},x) < \epsilon \mskip-0.635mu\re
 \end{theorem}
 
 \begin{proof}
- To show the metric space \((\mathbb{R}^{k},\rho \mskip0.429mu\relax)\) is complete, let \((x_{n})\) be a Cauchy sequence in \((\mathbb{R}^{k},\rho \mskip0.429mu\relax)\). Then the set \(\{ x_{n}\}\) is a bounded subset of \((\mathbb{R}^{k},\rho \mskip0.429mu\relax)\). For if we choose \(N\) so that
+ To show the metric space \((\mathbb{R}^{k}\mskip1.0321mu\relax,\rho \mskip0.429mu\relax)\) is complete, let \((x_{n})\) be a Cauchy sequence in \((\mathbb{R}^{k}\mskip1.0321mu\relax,\rho \mskip0.429mu\relax)\). Then the set \(\{ x_{n}\}\) is a bounded subset of \((\mathbb{R}^{k}\mskip1.0321mu\relax,\rho \mskip0.429mu\relax)\). For if we choose \(N\) so that
 \[
 \rho (x_{n},x_{m}) \leq 1
 \]
@@ -74,19 +74,19 @@ for all \(n,m \geq N\), then the number
 \[
 M = \max \{ \rho (x_{1},\mathbf{0}),\ldots ,\rho (x_{N - 1},\mathbf{0}),\rho (x_{N},\mathbf{0}) + 1\}
 \]
-\index{Product topology!convergentsequences@convergent sequences}is an upper bound for \(\rho (x_{n},\mathbf{0})\). Thus the points of the sequence \((x_{n})\) all lie in the cube \({[ -M,M] }^{k}\). Since this cube is compact, the sequence \((x_{n})\) has a convergent subsequence, by \hyperref[thm:28.2]{Theorem 28.2}. Then \((\mathbb{R}^{k},\rho \mskip0.429mu\relax)\) is complete.
+\index{Product topology!convergentsequences@convergent sequences}is an upper bound for \(\rho (x_{n},\mathbf{0})\). Thus the points of the sequence \((x_{n})\) all lie in the cube \({[ -M,M] }^{k}\). Since this cube is compact, the sequence \((x_{n})\) has a convergent subsequence, by \hyperref[thm:28.2]{Theorem 28.2}. Then \((\mathbb{R}^{k}\mskip1.0321mu\relax,\rho \mskip0.429mu\relax)\) is complete.
 
-To show that \((\mathbb{R}^{k},d)\) is complete, note that a sequence is a Cauchy sequence relative to \(d\) if and only if it is a Cauchy sequence relative to \(\rho\mskip0.429mu\relax\), and a sequence converges relative to \(d\) if and only if it converges relative to \(\rho\mskip0.429mu\relax\).\end{proof}
+To show that \((\mathbb{R}^{k}\mskip1.0321mu\relax,d)\) is complete, note that a sequence is a Cauchy sequence relative to \(d\) if and only if it is a Cauchy sequence relative to \(\rho\mskip0.429mu\relax\), and a sequence converges relative to \(d\) if and only if it converges relative to \(\rho\mskip0.429mu\relax\).\end{proof}
 
 Now we deal with the product space \(\mathbb{R}^{\omega }\). We need a lemma about sequences in a product space.
 
 \begin{lemma}
 \label{lem:\thetheorem}
- Let \(X\) be the product space \(X = \prod {X}_{\alpha }\mskip0.386mu\relax\); let \(\mathbf{x}_{n}\) be a sequence of points of \(X\). Then \(\mathbf{x}_{n} \rightarrow \mathbf{x}\) if and only if \({\pi }_{\alpha }\mskip-0.6710mu\relax(\mathbf{x}_{n}) \rightarrow {\pi }_{\alpha }\mskip-0.6710mu\relax( \mathbf{x})\) for each \(\alpha\mskip0.386mu\relax\).
+ Let \(X\) be the product space \(X = \prod {X}_{\alpha }\mskip0.386mu\relax\); let \(\mathbf{x}_{n}\) be a sequence of points of \(X\). Then \(\mathbf{x}_{n} \rightarrow \mathbf{x}\) if and only if \({\pi }_{\alpha }\mskip-0.6710mu\relax(\mathbf{x}_{n}\mskip0.8429mu\relax) \rightarrow {\pi }_{\alpha }\mskip-0.6710mu\relax( \mathbf{x})\) for each \(\alpha\mskip0.386mu\relax\).
 \end{lemma}
 
 \begin{proof}
-\index{Convergent sequence!productspace@in a product space} This result was given as an exercise in \S19; we give a proof here. Because the projection mapping \({\pi }_{\alpha } : X \rightarrow {X}_{\alpha }\) is continuous, it preserves convergent sequences; the ``only if'' part of the lemma follows. To prove the converse, suppose \({\pi }_{\alpha }\mskip-0.6710mu\relax(\mathbf{x}_{n}) \rightarrow\) \({\pi }_{\alpha }\mskip-0.6710mu\relax( \mathbf{x})\) for each \(\alpha \in J\). Let \(U = \prod {U}_{\alpha }\) be a basis element for \(X\) that contains \(\mathbf{x}\). For each \(\alpha\) for which \(U_{\alpha }\) does not equal the entire space \(X_{\alpha }\mskip0.386mu\relax\), choose \(N_{\alpha }\) so that \({\pi }_{\alpha }\mskip-0.6710mu\relax(\mathbf{x}_{n}) \in\) \(U_{\alpha }\) for \(n \geq {N}_{\alpha }\mskip0.386mu\relax\). Let \(N\) be the largest of the numbers \(N_{\alpha }\mskip0.386mu\relax\), then for all \(n \geq N\), we have \(\mathbf{x}_{n} \in U\).
+\index{Convergent sequence!productspace@in a product space} This result was given as an exercise in \S19; we give a proof here. Because the projection mapping \({\pi }_{\alpha } : X \rightarrow {X}_{\alpha }\) is continuous, it preserves convergent sequences; the ``only if'' part of the lemma follows. To prove the converse, suppose \({\pi }_{\alpha }\mskip-0.6710mu\relax(\mathbf{x}_{n}\mskip0.8429mu\relax) \rightarrow\) \({\pi }_{\alpha }\mskip-0.6710mu\relax( \mathbf{x})\) for each \(\alpha \in J\). Let \(U = \prod {U}_{\alpha }\) be a basis element for \(X\) that contains \(\mathbf{x}\). For each \(\alpha\) for which \(U_{\alpha }\) does not equal the entire space \(X_{\alpha }\mskip0.386mu\relax\), choose \(N_{\alpha }\) so that \({\pi }_{\alpha }\mskip-0.6710mu\relax(\mathbf{x}_{n}\mskip0.8429mu\relax) \in\) \(U_{\alpha }\) for \(n \geq {N}_{\alpha }\mskip0.386mu\relax\). Let \(N\) be the largest of the numbers \(N_{\alpha }\mskip0.386mu\relax\), then for all \(n \geq N\), we have \(\mathbf{x}_{n} \in U\).
 \end{proof}
 \begin{theorem}
 \label{thm:\thetheorem}
@@ -99,12 +99,12 @@ Let \(\bar{d}(a,b) = \min \{ | {a - b}|, 1\}\) be the standard bounded metric on
 D(\mathbf{x},\mathbf{y}) = \sup \{ \bar{d}(x_{i},y_{i}) /i\}.
 \]
 
-Then \(D\) induces the product topology on \(\mathbb{R}^{\omega }\); we verify that \(\mathbb{R}^{\omega }\) is complete under \(D\). Let \(\mathbf{x}_{n}\) be a Cauchy sequence in \((\mathbb{R}^{\omega },D)\). Because
+Then \(D\) induces the product topology on \(\mathbb{R}^{\omega }\); we verify that \(\mathbb{R}^{\omega }\) is complete under \(D\). Let \(\mathbf{x}_{n}\) be a Cauchy sequence in \((\mathbb{R}^{\omega }\mskip0.2300mu\relax,D)\). Because
 % round12: rhobar index moved to uniform metric definition (line 144, p295)
 \[
 \bar{d}({\pi }_{i}\mskip0.6381mu\relax( \mathbf{x}),{\pi }_{i}\mskip0.6381mu\relax( \mathbf{y}) ) \leq {iD}(\mathbf{x},\mathbf{y}),
 \]
-we see that for fixed \(i\) the sequence \({\pi }_{i}\mskip0.6381mu\relax(\mathbf{x}_{n})\) is a Cauchy sequence in \(\mathbb{R}\), so it converges, say to \(a_{i}\). Then the sequence \(\mathbf{x}_{n}\) converges to the point \(\mathbf{a} = (a_{1},a_{2},\ldots )\) of \(\mathbb{R}^{\omega }\).
+we see that for fixed \(i\) the sequence \({\pi }_{i}\mskip0.6381mu\relax(\mathbf{x}_{n}\mskip0.8429mu\relax)\) is a Cauchy sequence in \(\mathbb{R}\), so it converges, say to \(a_{i}\). Then the sequence \(\mathbf{x}_{n}\) converges to the point \(\mathbf{a} = (a_{1},a_{2},\ldots )\) of \(\mathbb{R}^{\omega }\).
 \end{proof}
 
 \begin{exampleblock}
@@ -253,18 +253,18 @@ Setting \(b = x_{0}\), we conclude that \(| {{\phi }_{a}\mskip-0.0278mu\relax(x)
 Define \(\Phi : X \rightarrow \mathcal{B}(\mkern0.65muX,\mathbb{R})\) by setting
 
 \[
-\Phi ( a) = {\phi }_{a}.
+\Phi ( a) = {\phi }_{a}\mskip0.8732mu\relax.
 \]
 We show that \(\Phi\) is an isometric imbedding of \((\mkern0.65muX, d)\) into the complete metric space \((\mathcal{B}(\mkern0.65muX,\mathbb{R}),\rho \mskip0.429mu\relax)\). That is, we show that for every pair of points \(a,b \in X\),
 
 \[
-\rho ({\phi }_{a},{\phi }_{b}) = d(a,b).
+\rho ({\phi }_{a}\mskip0.8732mu\relax,{\phi }_{b}\mskip0.5024mu\relax) = d(a,b).
 \]
 
 By definition,
 
 \[
-\rho ({\phi }_{a},{\phi }_{b}) = \sup \{ | {{\phi }_{a}\mskip-0.0278mu\relax(x) - {\phi }_{b}\mskip-0.3986mu\relax(x) }| ;x \in X\}
+\rho ({\phi }_{a}\mskip0.8732mu\relax,{\phi }_{b}\mskip0.5024mu\relax) = \sup \{ | {{\phi }_{a}\mskip-0.0278mu\relax(x) - {\phi }_{b}\mskip-0.3986mu\relax(x) }| ;x \in X\}
 \]
 
 \[
@@ -273,7 +273,7 @@ By definition,
 We conclude that
 
 \[
-\rho ({\phi }_{a},{\phi }_{b}) \leq d(a,b).
+\rho ({\phi }_{a}\mskip0.8732mu\relax,{\phi }_{b}\mskip0.5024mu\relax) \leq d(a,b).
 \]
 On the other hand, this inequality cannot be strict, for when \(x = a\),
 
@@ -405,7 +405,7 @@ It follows that \(\mathbf{x}\) belongs to the closure of \(f(\mkern0.6muI)\). Bu
 \end{enumerate}
 \booksection{45}{Compactness in Metric Spaces}
 
-We have already shown that compactness, limit point compactness, and sequential compactness are equivalent for metric spaces. There is still another formulation of compactness for metric spaces, one that involves the notion of completeness. We study it in this section. As an application, we shall prove a theorem characterizing those subspaces of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) that are compact in the uniform topology.
+We have already shown that compactness, limit point compactness, and sequential compactness are equivalent for metric spaces. There is still another formulation of compactness for metric spaces, one that involves the notion of completeness. We study it in this section. As an application, we shall prove a theorem characterizing those subspaces of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\) that are compact in the uniform topology.
 
 \index{Compactness!vscompleteness@vs. completeness}How is compactness of a metric space \(X\) related to completeness of \(X\)? It follows from \hyperref[lem:43.1]{Lemma 43.1} that every compact metric space is complete. The converse does not hold---a complete metric space need not be compact. It is reasonable to ask what extra condition one needs to impose on a complete space to be assured of its compactness. Such a condition is the one called \textit{total boundedness}.
 
@@ -443,7 +443,7 @@ Next, cover \(X\) by finitely many balls of radius \(1/2\). Because \(J_{1}\) is
 
 Choose \(n_{1} \in {J}_{1}\). Given \(n_{k}\), choose \(n_{k + 1} \in {J}_{k + 1}\) such that \(n_{k + 1} > n_{k}\); this we can do because \(J_{k + 1}\) is an infinite set. Now for \(i,j \geq k\), the indices \(n_{i}\) and \(n_{j}\) both belong to \(J_{k}\) (because \(J_{1} \supset {J}_{2} \supset \cdots\) is a nested sequence of sets). Therefore, for all \(i,j \geq k\), the points \(x_{n_{i}}\) and \(x_{n_{j}}\) are contained in a ball \(B_{k}\) of radius \(1/k\). It follows that the sequence \((x_{n_{i}})\) is a Cauchy sequence, as desired.\end{proof}
 
-\index{Equicontinuity}We now apply this result to find the compact subspaces of the space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\), in the uniform topology. We know that a subspace of \(\mathbb{R}^{n}\) is compact if and only if it is closed and bounded. One might hope that an analogous result holds for \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\). But it does not, even if \(X\) is compact. One needs to assume that the subspace of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) satisfies an additional condition, called \textit{equicontinuity}. We consider that notion now.
+\index{Equicontinuity}We now apply this result to find the compact subspaces of the space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\), in the uniform topology. We know that a subspace of \(\mathbb{R}^{n}\) is compact if and only if it is closed and bounded. One might hope that an analogous result holds for \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\). But it does not, even if \(X\) is compact. One needs to assume that the subspace of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\) satisfies an additional condition, called \textit{equicontinuity}. We consider that notion now.
 
 \begin{definition}
 Let \((Y, d)\) be a metric space. Let \(\mathcal{F}\) be a subset of the function space \(\mathcal{C}(\mkern0.65muX,Y)\). If \(x_{0} \in X\), the set \(\mathcal{F}\) of functions is said to be \textbf{\textsl{equicontinuous at \(\boldsymbol{x}_{\mathbf{0}}\)}} if given \(\epsilon > 0\), there is a neighborhood \(U\) of \(x_{0}\) such that for all \(x \in U\) and all \(f \in \mathcal{F}\),
@@ -492,7 +492,7 @@ d(\mkern3.2muf_{i}(x),f_{i}(x_{0}) ) < \delta \mskip0.211mu\relax,
 \]
 The first and third inequalities hold because \(\bar{\rho }(\mkern3.2muf,f_{i}) < \delta\mskip0.211mu\relax\), and the second holds because \(x \in U\). Since \(\delta < 1\), the first and third also hold if \(\bar{d}\) is replaced by \(d\); then the triangle inequality implies that for all \(x \in U\), we have \(d(\mkern3.2muf(x),f(x_{0}) ) < \epsilon\mskip-0.635mu\relax\), as desired.\end{proof}
 
-\index{Ascoli's theorem}Now we prove the classical version of Ascoli's theorem, which concerns compact subspaces of the function space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\). A more general version, whose proof does not depend on this one, is given in \S47. The general version, however, relies on the Tychonoff theorem, whereas this one does not.
+\index{Ascoli's theorem}Now we prove the classical version of Ascoli's theorem, which concerns compact subspaces of the function space \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\). A more general version, whose proof does not depend on this one, is given in \S47. The general version, however, relies on the Tychonoff theorem, whereas this one does not.
 
 We begin by proving a partial converse to the preceding lemma, which holds when \(X\) and \(Y\) are compact.
 
@@ -533,10 +533,10 @@ Thus \(f\) belongs to \(B_{\rho }(\mkern3.2muf_{\alpha }\mskip0.386mu\relax,\eps
 \index{Compactness!cxrn@in $C(X,R^{n})$}\index{Pointwise bounded}If \((Y, d)\) is a metric space, a subset \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,Y)\) is said to be \textbf{\textsl{pointwise bounded}} under \(d\) if for each \(a \in X\), the subset \(\mathcal{F}_{a} = \{ f( a) \mid f \in \mathcal{F}\}\) of \(Y\) is bounded under \(d\).
 \end{definition}
 
-\phantomsection\label{thm:45.4}\textbf{*Theorem 45.4 (Ascoli's theorem, classical version).} {\ThmBody Let \(X\) be a compact space; let \((\mathbb{R}^{n},d)\) denote euclidean space in either the square metric or the euclidean metric; give \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) the corresponding uniform topology. A subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) has compact closure if and only if \(\mathcal{F}\) is equicontinuous and pointwise bounded under \(d\).}
+\phantomsection\label{thm:45.4}\textbf{*Theorem 45.4 (Ascoli's theorem, classical version).} {\ThmBody Let \(X\) be a compact space; let \((\mathbb{R}^{n}\mskip0.8429mu\relax,d)\) denote euclidean space in either the square metric or the euclidean metric; give \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\) the corresponding uniform topology. A subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\) has compact closure if and only if \(\mathcal{F}\) is equicontinuous and pointwise bounded under \(d\).}
 
 \begin{proof}
-Since \(X\) is compact, the sup metric \(\rho\) is defined on \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) and gives the uniform topology on \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\). Throughout, let \(\mathcal{G}\) denote the closure of \(\mathcal{F}\) in \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\).
+Since \(X\) is compact, the sup metric \(\rho\) is defined on \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\) and gives the uniform topology on \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\). Throughout, let \(\mathcal{G}\) denote the closure of \(\mathcal{F}\) in \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\).
 \textit{Step 1.} We show that if \(\mathcal{G}\) is compact, then \(\mathcal{G}\) is equicontinuous and pointwise bounded under \(d\). Since \(\mathcal{F} \subset \mathcal{G}\), it follows that \(\mathcal{F}\) is also equicontinuous and pointwise bounded under \(d\). This proves the ``only if'' part of the theorem.
 
 Compactness of \(\mathcal{G}\) implies that \(\mathcal{G}\) is totally bounded under \(\rho\) and \(\bar{\rho }\) by \hyperref[thm:45.1]{Theorem 45.1}; this in turn implies that \(\mathcal{G}\) is equicontinuous under \(d\), by \hyperref[lem:45.2]{Lemma 45.2}. Compactness of \(\mathcal{G}\) also implies that \(\mathcal{G}\) is bounded under \(\rho\mskip0.429mu\relax\); this in turn implies that \(\mathcal{G}\) is pointwise bounded under \(d\). For if \(\rho (\mkern3.2muf,g) \leq M\) for all \(f,g \in \mathcal{G}\), then in particular \(d(\mkern3.2muf( a),g( a) ) \leq M\) for \(f,g \in \mathcal{G}\), so that \(\mathcal{G}_{a}\) has diameter at most \(M\).
@@ -553,12 +553,12 @@ Choose, for each \(a \in X\), a neighborhood \(U_{a}\) of \(a\) such that \(d(g(
 
 \textit{Step 4.} We prove the ``if'' part of the theorem. Assume that \(\mathcal{F}\) is equicontinuous and pointwise bounded under \(d\). We show that \(\mathcal{G}\) is complete and totally bounded under \(\rho\mskip0.429mu\relax\); then \hyperref[thm:45.1]{Theorem 45.1} implies that \(\mathcal{G}\) is compact.
 
-Completeness is easy, for \(\mathcal{G}\) is a closed subspace of the complete metric space \((\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}),\rho \mskip0.429mu\relax)\).
+Completeness is easy, for \(\mathcal{G}\) is a closed subspace of the complete metric space \((\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax),\rho \mskip0.429mu\relax)\).
 
 We verify total boundedness. First, Step 2 implies that \(\mathcal{G}\) is equicontinuous and pointwise bounded under \(d\); then Step 3 tells us that there is a compact subspace \(Y\) of \(\mathbb{R}^{n}\) such that \(\mathcal{G} \subset \mathcal{C}(\mkern0.65muX,Y)\). Equicontinuity of \(\mathcal{G}\) now implies, by \hyperref[lem:45.3]{Lemma 45.3}, that \(\mathcal{G}\) is totally bounded under \(\rho\mskip0.429mu\relax\), as desired.
 \end{proof}
 
-\textbf{*Corollary 45.5.} {\ThmBody Let \(X\) be compact; let \(d\) denote either the square metric or the euclidean metric on \(\mathbb{R}^{n}\); give \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) the corresponding uniform topology. A subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) is compact if and only if it is closed, bounded under the sup metric \(\rho\mskip0.429mu\relax\), and equicontinuous under \(d\).}
+\textbf{*Corollary 45.5.} {\ThmBody Let \(X\) be compact; let \(d\) denote either the square metric or the euclidean metric on \(\mathbb{R}^{n}\); give \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\) the corresponding uniform topology. A subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\) is compact if and only if it is closed, bounded under the sup metric \(\rho\mskip0.429mu\relax\), and equicontinuous under \(d\).}
 
 \begin{proof} If \(\mathcal{F}\) is compact, it must be closed and bounded; the preceding theorem implies that it is also equicontinuous. Conversely, if \(\mathcal{F}\) is closed, it equals its closure \(\mathcal{G}\); if it is bounded under \(\rho\mskip0.429mu\relax\), it is pointwise bounded under \(d\); and if it is also equicontinuous, the preceding theorem implies that it is compact.\end{proof}
 
@@ -571,7 +571,7 @@ We verify total boundedness. First, Step 2 implies that \(\mathcal{G}\) is equic
  \item Show that if \(f_{n}\) is a sequence of elements of \(\mathcal{C}(\mkern0.65muX,Y)\) that converges uniformly, then the collection \(\{ f_{n}\}\) is equicontinuous.
  \item Suppose that \(\mathcal{F}\) is a collection of differentiable functions \(f : \mathbb{R} \rightarrow \mathbb{R}\) such that each \(x \in \mathbb{R}\) lies in a neighborhood \(U\) on which the derivatives of the functions in \(\mathcal{F}\) are uniformly bounded. [This means that there is an \(M\) such that \(| {f^{\prime }(x) }| \leq M\) for all \(f\) in \(\mathcal{F}\) and all \(x \in U\).] Show that \(\mathcal{F}\) is equicontinuous.
  \end{enumerate}
-\item\index{Arzela's theorem} Prove the following: {\ThmHead Theorem (Arzela's theorem).} {\ThmBody Let \(X\) be compact; let \(f_{n} \in \mathcal{C}(\mkern0.65muX,\mathbb{R}^{k})\). If the collection \(\{ f_{n}\}\) is pointwise bounded and equicontinuous, then the sequence \(f_{n}\) has a uniformly convergent subsequence.}
+\item\index{Arzela's theorem} Prove the following: {\ThmHead Theorem (Arzela's theorem).} {\ThmBody Let \(X\) be compact; let \(f_{n} \in \mathcal{C}(\mkern0.65muX,\mathbb{R}^{k}\mskip1.0321mu\relax)\). If the collection \(\{ f_{n}\}\) is pointwise bounded and equicontinuous, then the sequence \(f_{n}\) has a uniformly convergent subsequence.}
 \item
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item Let \(f_{n} : I \rightarrow \mathbb{R}\) be the function \(f_{n}(x) = x^{n}\). The collection \(\mathcal{F} = \{ f_{n}\}\) is pointwise bounded but the sequence \((\mkern3.2muf_{n})\) has no uniformly convergent subsequence; at what point or points does \(\mathcal{F}\) fail to be equicontinuous?
@@ -751,7 +751,7 @@ B_{C}(\mkern3.2muf,\epsilon \mskip-0.635mu\relax) \subset S(C,U) \text{.}
 
 Now we prove that the compact-open topology is finer than the topology of compact convergence. Let \(f \in \mathcal{C}(\mkern0.65muX,Y)\). Given an open set about \(f\) in the topology of compact convergence, it contains a basis element of the form \(B_{C}(\mkern3.2muf,\epsilon \mskip-0.635mu\relax)\). We shall find a basis element for the compact-open topology that contains \(f\) and lies in \(B_{C}(\mkern3.2muf,\epsilon \mskip-0.635mu\relax)\).
 
-Each point \(x\) of \(X\) has a neighborhood \(V_{x}\) such that \(f(\bar{V}_{x})\) lies in an open set \(U_{x}\) of \(Y\) having diameter less than \(\epsilon\mskip-0.635mu\relax\). [For example, choose \(V_{x}\) so that \(f(V_{x})\) lies in the \(\epsilon /4\)-neighborhood of \(f(x)\). Then \(f(\bar{V}_{x})\) lies in the \(\epsilon /3\)-neighborhood of \(f(x)\), which has diameter at most \({2\epsilon }/3\).] Cover \(C\) by finitely many such sets \(V_{x}\), say for \(x = x_{1},\ldots ,x_{n}\). Let \(C_{x} = \bar{V}_{x} \cap C\). Then \(C_{x}\) is compact, and the basis element
+Each point \(x\) of \(X\) has a neighborhood \(V_{x}\) such that \(f(\bar{V}_{x}\mskip1.4407mu\relax)\) lies in an open set \(U_{x}\) of \(Y\) having diameter less than \(\epsilon\mskip-0.635mu\relax\). [For example, choose \(V_{x}\) so that \(f(V_{x})\) lies in the \(\epsilon /4\)-neighborhood of \(f(x)\). Then \(f(\bar{V}_{x}\mskip1.4407mu\relax)\) lies in the \(\epsilon /3\)-neighborhood of \(f(x)\), which has diameter at most \({2\epsilon }/3\).] Cover \(C\) by finitely many such sets \(V_{x}\), say for \(x = x_{1},\ldots ,x_{n}\). Let \(C_{x} = \bar{V}_{x} \cap C\). Then \(C_{x}\) is compact, and the basis element
 
 \[
 S(C_{x_{1}},U_{x_{1}}) \cap \cdots \cap S(C_{x_{n}},U_{x_{n}})
@@ -810,7 +810,7 @@ where \(i_{X}\) is the identity map of \(X\).
 
 Now suppose that \(f\) is continuous. To prove continuity of \(F\), we take a point \(z_{0}\) of \(Z\) and a subbasis element \(S(C,U)\) for \(\mathcal{C}(\mkern0.65muX,Y)\) containing \(F(z_{0})\), and find a neighborhood \(W\) of \(z_{0}\) that is mapped by \(F\) into \(S(C,U)\). This will suffice.
 
-The statement that \(F(z_{0})\) lies in \(S(C,U)\) means simply that \((\mkern0.55muF(z_{0}) ) (x) = f(x,z_{0})\) is in \(U\) for all \(x \in C\). That is, \(f(C \times {z}_{0}) \subset U\). Continuity of \(f\) implies that \(f^{-1}( U)\) is an open set in \(X \times Z\) containing \(C \times {z}_{0}\). Then
+The statement that \(F(z_{0})\) lies in \(S(C,U)\) means simply that \((\mkern0.55muF(z_{0}) ) (x) = f(x,z_{0})\) is in \(U\) for all \(x \in C\). That is, \(f(C \times {z}_{0}\mskip0.2300mu\relax) \subset U\). Continuity of \(f\) implies that \(f^{-1}( U)\) is an open set in \(X \times Z\) containing \(C \times {z}_{0}\). Then
 
 \[
 f^{-1}( U) \cap (C \times Z)
@@ -997,9 +997,9 @@ Ascoli's theorem has many applications in analysis, but these lie outside the sc
  \item The collection \(\{ h_{n}\}\), where \(h_{n}(x) = {| x| }^{1/n}\).
  \item The collection \(\{ k_{n}\}\), where \(k_{n}(x) = n\sin (x/n)\).
  \end{enumerate}
-\item\index{Compactness!cxy@in C(X, Y)} Prove the following {\ThmHead Theorem.} {\ThmBody If \(X\) is a locally compact Hausdorff space, then a subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n})\) in the topology of compact convergence has compact closure if and only if \(\mathcal{F}\) is pointwise bounded and equicontinuous under either of the standard metrics on \(\mathbb{R}^{n}\).} 
+\item\index{Compactness!cxy@in C(X, Y)} Prove the following {\ThmHead Theorem.} {\ThmBody If \(X\) is a locally compact Hausdorff space, then a subspace \(\mathcal{F}\) of \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{n}\mskip0.8429mu\relax)\) in the topology of compact convergence has compact closure if and only if \(\mathcal{F}\) is pointwise bounded and equicontinuous under either of the standard metrics on \(\mathbb{R}^{n}\).} 
 \item Show that the general version of Ascoli's theorem implies the classical version (\hyperref[thm:45.4]{Theorem 45.4}) when \(X\) is Hausdorff.
-\item\index{Arzela's theorem} Prove the following: {\ThmHead Theorem.} {\ThmBody (Arzela's theorem, general version).} {\ThmBody Let \(X\) be a Hausdorff space that is \(\sigma\)-compact; let \(f_{n}\) be a sequence of functions \(f_{n} : X \rightarrow {\mathbb{R}}^{k}\). If the collection \(\{ f_{n}\}\) is pointwise bounded and equicontinuous, then the sequence \(f_{n}\) has a subsequence that converges, in the topology of compact convergence, to a continuous function.} [\textit{Hint}: Show \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{k})\) is first-countable.]
+\item\index{Arzela's theorem} Prove the following: {\ThmHead Theorem.} {\ThmBody (Arzela's theorem, general version).} {\ThmBody Let \(X\) be a Hausdorff space that is \(\sigma\)-compact; let \(f_{n}\) be a sequence of functions \(f_{n} : X \rightarrow {\mathbb{R}}^{k}\). If the collection \(\{ f_{n}\}\) is pointwise bounded and equicontinuous, then the sequence \(f_{n}\) has a subsequence that converges, in the topology of compact convergence, to a continuous function.} [\textit{Hint}: Show \(\mathcal{C}(\mkern0.65muX,\mathbb{R}^{k}\mskip1.0321mu\relax)\) is first-countable.]
 \item Let \((Y, d)\) be a metric space; let \(f_{n} : X \rightarrow Y\) be a sequence of continuous functions; let \(f : X \rightarrow Y\) be a function (not necessarily continuous). Suppose \(f_{n}\) converges to \(f\) in the topology of pointwise convergence. Show that if \(\{ f_{n}\}\) is equicontinuous, then \(f\) is continuous and \(f_{n}\) converges to \(f\) in the topology of compact convergence.
 \end{enumerate}
 

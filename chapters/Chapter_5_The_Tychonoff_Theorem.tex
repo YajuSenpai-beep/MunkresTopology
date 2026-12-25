@@ -72,7 +72,7 @@ In order to apply Zorn's lemma, we must show that if \(\mathbb{B}\) is a ``subsu
 \]
 which is the union of the collections belonging to \(\mathbb{B}\), is an element of \(\mathbb{A}\), then it is the required upper bound on \(\mathbb{B}\).
 
-To show that \(\mathcal{C}\) is an element of \(\mathbb{A}\), we must show that \(\mathcal{C} \supset \mathcal{A}\) and that \(\mathcal{C}\) has the finite intersection property. Certainly \(\mathcal{C}\) contains \(\mathcal{A}\), since each element of \(\mathbb{B}\) contains \(\mathcal{A}\). To show that \(\mathcal{C}\) has the finite intersection property, let \(C_{1},\ldots ,C_{n}\) be elements of \(\mathcal{C}\). Because \(\mathcal{C}\) is the union of the elements of \(\mathbb{B}\), there is, for each \(i\), an element \(\mathcal{B}_{i}\) of \(\mathbb{B}\) such that \(C_{i} \in {\mathcal{B}}_{i}\). The superset \(\{ \mathcal{B}_{1},\ldots ,\mathcal{B}_{n}\}\) is contained in \(\mathbb{B}\), so it is simply ordered by the relation of proper inclusion. Being finite, it has a largest element; that is, there is an index \(k\) such that \(\mathcal{B}_{i} \subset {\mathcal{B}}_{k}\) for \(i = 1,\ldots, n\). Then all the sets \(C_{1},\ldots ,C_{n}\) are elements of \(\mathcal{B}_{k}\). Since \(\mathcal{B}_{k}\) has the finite intersection property, the intersection of the sets \(C_{1},\ldots ,C_{n}\) is nonempty, as desired.
+To show that \(\mathcal{C}\) is an element of \(\mathbb{A}\), we must show that \(\mathcal{C} \supset \mathcal{A}\) and that \(\mathcal{C}\) has the finite intersection property. Certainly \(\mathcal{C}\) contains \(\mathcal{A}\), since each element of \(\mathbb{B}\) contains \(\mathcal{A}\). To show that \(\mathcal{C}\) has the finite intersection property, let \(C_{1},\ldots ,C_{n}\) be elements of \(\mathcal{C}\). Because \(\mathcal{C}\) is the union of the elements of \(\mathbb{B}\), there is, for each \(i\), an element \(\mathcal{B}_{i}\) of \(\mathbb{B}\) such that \(C_{i} \in {\mathcal{B}}_{i}\). The superset \(\{ \mathcal{B}_{1}\mskip0.2300mu\relax,\ldots ,\mathcal{B}_{n}\}\) is contained in \(\mathbb{B}\), so it is simply ordered by the relation of proper inclusion. Being finite, it has a largest element; that is, there is an index \(k\) such that \(\mathcal{B}_{i} \subset {\mathcal{B}}_{k}\) for \(i = 1,\ldots, n\). Then all the sets \(C_{1},\ldots ,C_{n}\) are elements of \(\mathcal{B}_{k}\). Since \(\mathcal{B}_{k}\) has the finite intersection property, the intersection of the sets \(C_{1},\ldots ,C_{n}\) is nonempty, as desired.
 \end{proof}
 \begin{lemma}
 \label{lem:\thetheorem}
@@ -321,14 +321,14 @@ I_{\alpha } = \{ \inf {f}_{\alpha }\mskip-0.6710mu\relax(\mkern0.65muX),\sup {f}
 Then define \(h : X \rightarrow \prod_{{\alpha \in J}}I_{\alpha }\) by the rule
 
 \[
-h(x) = {( f_{\alpha }(x) ) }_{\alpha \in J}.
+h(x) = {( f_{\alpha }(x) ) }_{\alpha \in J}\mskip1.8645mu\relax.
 \]
 By the Tychonoff theorem, \(\prod {I}_{\alpha }\) is compact. Because \(X\) is completely regular, the collection \(\{ f_{\alpha }\}\) separates points from closed sets in \(X\). Therefore, by \hyperref[thm:34.2]{Theorem 34.2}, the map \(h\) is an imbedding.
 
 Let \(Y\) be the compactification of \(X\) induced by the imbedding \(h\). Then there is an imbedding \(H : Y \rightarrow \prod {I}_{\alpha }\) that equals \(h\) when restricted to the subspace \(X\) of \(Y\). \index{stone cech compactification@Stone-Čech compactification!extensioncondition@extension condition}Given a bounded continuous real-valued function \(f\) on \(X\), we show it extends to \(Y\). The function \(f\) belongs to the collection \({\{ f_{\alpha }\} }_{\alpha \in J}\), so it equals \(f_{\beta }\) for some index \(\beta\mskip0.886mu\relax\). Let \({\pi }_{\beta } : \prod {I}_{\alpha } \rightarrow {I}_{\beta }\) be the projection mapping. Then the continuous map \({\pi }_{\beta } \circ H\) : \(Y \rightarrow {I}_{\beta }\) is the desired extension of \(f\). For if \(x \in X\), we have
 
 \[
-{\pi }_{\beta }\mskip-0.6710mu\relax( H(x) ) = {\pi }_{\beta }\mskip-0.6710mu\relax( h(x) ) = {\pi }_{\beta }\mskip-0.6710mu\relax( {( f_{\alpha }(x) ) }_{\alpha \in J}) = f_{\beta }(x).
+{\pi }_{\beta }\mskip-0.6710mu\relax( H(x) ) = {\pi }_{\beta }\mskip-0.6710mu\relax( h(x) ) = {\pi }_{\beta }\mskip-0.6710mu\relax( {( f_{\alpha }(x) ) }_{\alpha \in J}\mskip1.8645mu\relax) = f_{\beta }(x).
 \]
 
 \index{stone cech compactification@Stone-Čech compactification!uniqueness@uniqueness}Uniqueness of the extension is a consequence of the following lemma.
@@ -415,7 +415,7 @@ The composite \(f_{1} \circ {f}_{2} : Y_{1} \rightarrow {Y}_{1}\) has the proper
  \item Show that if \(U\) is open in \(\beta (\mkern0.65muX)\), then \(\bar{U}\) is open in \(\beta (\mkern0.65muX)\).
  \item Show that \(\beta (\mkern0.65muX)\) is totally disconnected.
  \end{enumerate}
-\item Show that \(\beta ( \mathbb{Z}_{ + })\) has cardinality at least as great as \(I^{I}\), where \(I = [ 0,1]\). [\textit{Hint}: The space \(I^{I}\) has a countable dense subset.]
+\item Show that \(\beta ( \mathbb{Z}_{ + }\mskip0.2300mu\relax)\) has cardinality at least as great as \(I^{I}\), where \(I = [ 0,1]\). [\textit{Hint}: The space \(I^{I}\) has a countable dense subset.]
 \item
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
  \item If \(X\) is normal and \(y\) is a point of \(\beta (\mkern0.65muX) - X\), show that \(y\) is not the limit of a sequence of points of \(X\).
@@ -424,6 +424,6 @@ The composite \(f_{1} \circ {f}_{2} : Y_{1} \rightarrow {Y}_{1}\) has the proper
  \end{enumerate}
 \item We have constructed a correspondence \(X \rightarrow \beta (\mkern0.65muX)\) that assigns, to each completely regular space, its Stone-Čech compactification. Now let us assign, to each continuous map \(f : X \rightarrow Y\) of completely regular spaces, the unique continuous map \(\beta ( f) : \beta (\mkern0.65muX) \rightarrow \beta (Y)\) that extends the map \(i \circ f\), where \(i : Y \rightarrow \beta (Y)\) is the inclusion map. Verify the following:
  \begin{enumerate}[parsep=0pt, topsep=0pt, partopsep=0pt, label=(\alph*)]
- \item (i) If \(1_{X} : X \rightarrow X\) is the identity map of \(X\), then \(\beta ( 1_{X})\) is the identity map of \(\beta (\mkern0.65muX)\). (ii) If \(f : X \rightarrow Y\) and \(g : Y \rightarrow Z\), then \(\beta ( g \circ f) = \beta ( g) \circ \beta ( f)\). These properties tell us that the correspondence we have constructed is what is called a \idx[functor]{Functor}; it is a functor from the ``category'' of completely regular spaces and continuous maps of such spaces, to the ``category'' of compact Hausdorff spaces and continuous maps of such spaces. You will see these properties again in Part II of the book; they are fundamental in algebra and in algebraic topology.
+ \item (i) If \(1_{X} : X \rightarrow X\) is the identity map of \(X\), then \(\beta ( 1_{X}\mskip1.6223mu\relax)\) is the identity map of \(\beta (\mkern0.65muX)\). (ii) If \(f : X \rightarrow Y\) and \(g : Y \rightarrow Z\), then \(\beta ( g \circ f) = \beta ( g) \circ \beta ( f)\). These properties tell us that the correspondence we have constructed is what is called a \idx[functor]{Functor}; it is a functor from the ``category'' of completely regular spaces and continuous maps of such spaces, to the ``category'' of compact Hausdorff spaces and continuous maps of such spaces. You will see these properties again in Part II of the book; they are fundamental in algebra and in algebraic topology.
  \end{enumerate}
 \end{enumerate}
