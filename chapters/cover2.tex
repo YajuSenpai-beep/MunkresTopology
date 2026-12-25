@@ -4,7 +4,7 @@
 %  ISBN 为 978-0-13-468951-7；内文正文以 2000 第 7 印次为参照，版权页底部 ISBN 同步为封面号，
 %  版权页 CIP 记录保留 2000 原始 ISBN 0-13-181629-2。照片上条码文字分组
 %  "978-0-1346-8951-7" 为实物印刷笔误，已在 images/isbn_barcode.{pdf,svg} 更正为标准分组。
-%  页面布局（左→右）：后封 21cm │ 书脊 3cm │ 前封 21cm
+%  页面布局（左→右）：后封 21cm │ 书脊 2.95cm │ 前封 21cm
 %    后封 = 封底：标题块 + 介绍文 + 出版社信息 + ISBN 条码
 %    前封 = 封面：标题块 + 图案 + 作者
 %  标题块由 \coverTitleBlock 统一提供（前后封共用，改一处即两处同步）
@@ -16,7 +16,7 @@
 
 % ── 尺寸参数 ──
 \newlength{\spinewidth}
-\setlength{\spinewidth}{3.019cm}             % 629 面 × 80 g/m²：0.0006×80×629 = 30.19 mm
+\setlength{\spinewidth}{2.95cm}              % 2026-12-25：印厂 629 页道林纸口径 29 mm + 0.5 mm 余量 = 29.5 mm（原 3.019cm/30.19mm）
 \newlength{\coverbleed}
 \setlength{\coverbleed}{3mm}                 % 印刷出血：四周各 3 mm
 \newlength{\patternwidth}
@@ -134,8 +134,8 @@
 \newdimen\savepageheight
 \savepagewidth=\pdfpagewidth
 \savepageheight=\pdfpageheight
-% 成品(trim) 45.019×29.7cm = 2×21 + 3.019，四周各加 3mm 出血
-% → MediaBox 45.619×30.3cm（含出血）
+% 成品(trim) 44.95×29.7cm = 2×21 + 2.95，四周各加 3mm 出血
+% → MediaBox 45.55×30.3cm（含出血）
 \pdfpagewidth=\dimexpr 2\savepagewidth + \spinewidth + 2\coverbleed\relax
 \pdfpageheight=\dimexpr \savepageheight + 2\coverbleed\relax
 % 文本流整体内移 3mm，使成品区落在出血框内

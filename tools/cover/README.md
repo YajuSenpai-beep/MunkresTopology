@@ -13,12 +13,12 @@ $(COVER).pdf: $(COVER).tex $(SRC_DIR)/cover2.tex tools/cover/postprocess_cover.p
 ## 作用
 
 `xdvipdfmx` 只写 MediaBox（TrimBox = BleedBox = MediaBox）。封面成品为
-45.019 × 29.7 cm（21 + 书脊 3.019 + 21 cm），四周各 3 mm 出血，页面 45.619 × 30.30 cm。
+44.95 × 29.7 cm（21 + 书脊 2.95 + 21 cm），四周各 3 mm 出血，页面 45.55 × 30.30 cm（2026-12-25 书脊调整）。
 脚本将该单页 PDF 设为：
 
-- `/TrimBox` = `/ArtBox` = MediaBox 四边内缩 3 mm（= 成品 45.019 × 29.7 cm）；
-- `/BleedBox` = MediaBox（含出血 45.619 × 30.30 cm）；
-- `/CropBox` 保持 MediaBox 不变（`page.rect` 仍为 45.62 × 30.30 cm，印刷审计可见含出血尺寸）；
+- `/TrimBox` = `/ArtBox` = MediaBox 四边内缩 3 mm（= 成品 44.95 × 29.7 cm）；
+- `/BleedBox` = MediaBox（含出血 45.55 × 30.30 cm）；
+- `/CropBox` 保持 MediaBox 不变（`page.rect` 仍为 45.55 × 30.30 cm，印刷审计可见含出血尺寸）；
 - 文档元数据：Title `Topology (Second Edition)`、Author `James R. Munkres`、Subject `Topology`、
   Keywords 与内文 PDF 一致；
 - 目录 `/Lang` = `en-US`。

@@ -5,7 +5,7 @@
 James R. Munkres *Topology* (2nd Edition) 的 LaTeX 复刻。产出两个 PDF：
 
 - **`Topology_by_Munkres.pdf`** —— 内文，**629 个 PDF 页 = 前言 xvi 页 + 书印 613 面**（labels `i–xvi`、`1–613`；含 14 章正文、前言、版权页、参考文献 2 页、索引 20 页；统一 21×29.7 cm A4）。图源 **193** 个（`figures_src/fig_*.tex`）、`images/` 内图 PDF **193** 个 + ISBN 条码 PDF 1 个（共 194 PDF）、历史图 PNG 193 个、条码 SVG 1 个。
-- **`Cover.pdf`** —— 封面，**单页 456.19 × 303.00 mm = 45.619 × 30.30 cm（含四周 3 mm 出血；成品 450.19 × 297 mm = 45.019 × 29.7 cm）**：封底 21 cm │ **书脊 3.019 cm（30.19 mm，629 面 × 80 g/m²）** │ 封面 21 cm，外加两侧各 3 mm 出血。
+- **`Cover.pdf`** —— 封面，**单页 455.50 × 303.00 mm = 45.550 × 30.30 cm（含四周 3 mm 出血；成品 449.50 × 297 mm = 44.95 × 29.7 cm）**：封底 21 cm │ **书脊 2.95 cm（29.5 mm = 印厂 629 页道林纸口径 29 mm + 0.5 mm 余量；2026-12-25 调整，原 30.19 mm）** │ 封面 21 cm，外加两侧各 3 mm 出血。
 
 > 封面与内文**分开编译**：合成一个 PDF 时阅读器会按最宽页（45.6 cm）缩放，导致 21 cm 的正文页看起来偏左；且印刷时封面本就单独出片。
 > 修改书脊（`chapters/cover2.tex` 的 `\spinewidth`）后必须**重新编译 Cover.pdf**，并同步 `print_edition/PRINT_SPECS.md` / `PAPER_AND_SPINE.md`。
@@ -70,7 +70,7 @@ python preview/preview.py verify --all
 
 - 预览输出只在 `preview/out/`（gitignored）
 - `Topology_by_Munkres.pdf` / `Cover.pdf` 只在**最终收工/发布**时用 `make` 重建
-- 重建后核对页数（629）、目录/索引/PageLabels（末页 label 613）、`Cover.pdf` 尺寸（45.619×30.30 cm）与书脊（3.019 cm），再由你提交 PDF
+- 重建后核对页数（629）、目录/索引/PageLabels（末页 label 613）、`Cover.pdf` 尺寸（45.55×30.30 cm）与书脊（2.95 cm），再由你提交 PDF
 
 ## 文件结构
 
@@ -103,7 +103,7 @@ python preview/preview.py verify --all
 ## 现状（Round30 正式）
 
 - 主 PDF：**629 页**（xvi 前言 + 书印 **613 面**，末页 label 613），A4；印刷版 `print_edition/Topology_print.pdf` 同样 629 页（95% 缩放、镜像边距）。
-- 封面：`Cover.pdf` **456.19 × 303.00 mm**（45.619×30.30 cm，含 3 mm 出血；成品 45.019×29.7 cm）；书脊 **3.019 cm**（629 面 × 80 g/m²）。
+- 封面：`Cover.pdf` **455.50 × 303.00 mm**（45.55×30.30 cm，含 3 mm 出血；成品 44.95×29.7 cm）；书脊 **2.95 cm**（29.5 mm = 29 mm + 0.5 mm 余量，2026-12-25）。
 - 图源 **193** 个（`figures_src/fig_*.tex`）、`images/` 中图 PDF **193** 个（另 1 个 ISBN 条码 PDF）、历史 PNG 193 个、条码 SVG 1 个。
 - 目录 TOC 已与原书对齐；outline **111** 条（L1 6 / L2 14 / L3 91）；PDF 内部链接 **2289** 条（图引用 199 个编号/215 个链接矩形、索引 1663、TOC 111、其他 316）；`/PageLabels` 经 latexmk 收敛，阅读器页码与书印一致（`i–xvi`、`1–613`）。
 - 索引已进书：**20 页**（labels 594–613）。源中 1768 条索引命令（`\index` 1650 + `\idx` 88 + `\idxit` 12 + `\idxrm` 18）→ makeindex 1768 条 accepted → `.ind` 1463 条目（682 顶层 `\item` + 781 `\subitem`，另 13 个 `\fbcont`（1 定义 + 12 页首续行表头）、56 个 see/seealso、76 个 `\textit{vs.}`）。

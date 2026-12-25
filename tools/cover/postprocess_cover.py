@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """Round30 cover prepress post-process: TrimBox / BleedBox / ArtBox, metadata, Lang.
 
-Cover.tex builds a single spread 45.619 x 30.3 cm = finished 45.019 x 29.7 cm
-(21 + 3.019 + 21 cm) + 3 mm bleed on every side.  xdvipdfmx writes MediaBox only
+Cover.tex builds a single spread 45.55 x 30.3 cm = finished 44.95 x 29.7 cm
+(21 + 2.95 + 21 cm, 2026-12-25 spine = 29.5 mm) + 3 mm bleed on every side.  xdvipdfmx writes MediaBox only
 (TrimBox = BleedBox = MediaBox), so this script sets:
-  * /TrimBox = /ArtBox = MediaBox inset by --bleed-mm on all sides  (= 45.019 x 29.7 cm)
+  * /TrimBox = /ArtBox = MediaBox inset by --bleed-mm on all sides  (= 44.95 x 29.7 cm)
   * /BleedBox = MediaBox
-  * /CropBox left at MediaBox (page.rect unchanged: print audit still sees 45.62 x 30.30 cm)
+  * /CropBox left at MediaBox (page.rect unchanged: print audit still sees 45.55 x 30.30 cm)
   * DocInfo title/author/subject/keywords (matching the interior PDF) + catalog /Lang en-US
 
 Usage:

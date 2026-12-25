@@ -7,25 +7,25 @@
 
 | 文件 | 源文件 | 尺寸（MediaBox） | 版面 | 用途 |
 |---|---|---|---|---|
-| `../Cover.pdf`（正式） | `Cover.tex` → `chapters/cover2.tex` | 45.619 × 30.300 cm（含四周 3 mm 出血） | 封底 21 cm │ 书脊 3.019 cm │ 前封 21 cm；成品 45.019 × 29.7 cm | 印刷 / 交印厂 |
-| `cover2.pdf`（本目录镜像） | `covers/cover2.tex` → `chapters/cover2.tex` | 45.619 × 30.300 cm（含四周 3 mm 出血） | 与 `../Cover.pdf` 同源同版式（封底介绍文/出版社/ISBN、书脊、前封） | 完整对照；交印仍以 `../Cover.pdf` 为准 |
+| `../Cover.pdf`（正式） | `Cover.tex` → `chapters/cover2.tex` | 45.550 × 30.300 cm（含四周 3 mm 出血） | 封底 21 cm │ 书脊 2.95 cm │ 前封 21 cm；成品 44.95 × 29.7 cm | 印刷 / 交印厂 |
+| `cover2.pdf`（本目录镜像） | `covers/cover2.tex` → `chapters/cover2.tex` | 45.550 × 30.300 cm（含四周 3 mm 出血） | 与 `../Cover.pdf` 同源同版式（封底介绍文/出版社/ISBN、书脊、前封） | 完整对照；交印仍以 `../Cover.pdf` 为准 |
 | `cover1.pdf` | `covers/cover1.tex` → `chapters/cover1.tex` | 45.0 × 29.7 cm（无出血） | 早期三栏：封底 21 cm（**空白底色**）│ 书脊 3 cm │ 前封 21 cm；书脊文字 `ZY6412 / Topology / 2nd` | 历史版本对照，非印刷件 |
 | `cover_no_spine.pdf` | `covers/cover_no_spine.tex` → `chapters/cover_no_spine.tex` | 21.0 × 29.7 cm | 仅前封（无封底、无书脊） | 单页 / 电子版预览，非印刷件 |
 
-### 正式封面 `../Cover.pdf`（当前基线，2026-12-24）
+### 正式封面 `../Cover.pdf`（当前基线，2026-12-25 书脊调整）
 
-- 1 页；MediaBox = BleedBox = CropBox = 45.619 × 30.300 cm；
-  TrimBox = ArtBox = 45.019 × 29.700 cm（= 21 + 3.019 + 21 cm）。
+- 1 页；MediaBox = BleedBox = CropBox = 45.550 × 30.300 cm；
+  TrimBox = ArtBox = 44.950 × 29.700 cm（= 21 + 2.95 + 21 cm）。
 - 元数据：Title `Topology (Second Edition)`，Author `James R. Munkres`，Subject `Topology`，
   Keywords `Topology; general topology; algebraic topology; Second Edition`；`/Lang en-US`。
-- 书脊 3.019 cm（629 面 × 80 g/m² 估算）；封底含介绍文、出版社信息与 ISBN 条码。
-- 当前 sha256（2026-12-24 重编，作者名 overfull 修复后）：
-  `dff8949ffb93860815df0942d95ab1bfe4c75a3f193e7d4dfd5d8cc9f0250b9a`（70,915 bytes）。
-  修复前为 `2f4ae3eea2f11c2ab022673a25f286f3e237ccd7bcababdc6db57b24f7ae3d1a`。
+- 书脊 2.95 cm = 29.5 mm（2026-12-25：印厂 629 页道林纸口径 29 mm + 0.5 mm 余量；原 3.019 cm/30.19 mm 为 2026-12-24 按 80 g/m² 公式制作，历史轮次保留）；封底含介绍文、出版社信息与 ISBN 条码。
+- 当前 sha256（2026-12-25 重编）：
+  `30bcb68d863f914696e092f422b2bc80107260e15ff25db6617c7beb8a2f4d23`（70,910 bytes）。
+  上一版（30.19 mm 书脊）为 `dff8949ffb93860815df0942d95ab1bfe4c75a3f193e7d4dfd5d8cc9f0250b9a`。
   注意：xelatex 会写入时间戳，重编后文件 sha256 会变化；版式/尺寸/元数据应保持一致。
-- 本目录 `cover2.pdf` 为同一源文件封装编译 + postprocess 的镜像：1 页，Media 456.191×303.001 mm，
-  Trim/Art 450.191×297.001 mm，ISBN `ISBN 978-0-13-468951-7`，sha256
-  `9c1cd3bb5f3ec10ea1cb8ecc67d258257ce32fbf91cf51a716826869bcf0eecc`（仅时间戳与 `../Cover.pdf` 不同）。
+- 本目录 `cover2.pdf` 为同一源文件封装编译 + postprocess 的镜像：1 页，Media 455.500×303.000 mm，
+  Trim/Art 449.500×297.000 mm，ISBN `ISBN 978-0-13-468951-7`，sha256
+  `98cb4728a5d59202dc1bf6817b7efc1196e8c4273f58775c556dc89e30336b73`（仅时间戳与 `../Cover.pdf` 不同）。
 
 ### ISBN 说明（与实体照片的差异）
 
@@ -63,7 +63,7 @@ EAN-13 均解码为 `9780134689517`（新版仅在文字区增加一块白色遮
   在仓库根目录编译；输出 `cover1.pdf` / `cover_no_spine.pdf` 在 2026-12-24 作者行修复前与旧预览
   `cover1_preview.pdf` / `cover_no_spine_preview.pdf` 在 150 dpi 下逐像素一致；修复后仅作者行区域变化，其余不变。
 - 旧 `对比说明.md` 中的 `cover2_current.pdf` 是出血前的旧版（45.0 × 29.7 cm 级，无 3 mm 出血、旧书脊宽度），
-  仅作历史参考；当前正式版以 `../Cover.pdf` 为准（45.619 × 30.300 cm，含出血）。
+  仅作历史参考；当前正式版以 `../Cover.pdf` 为准（45.550 × 30.300 cm，含出血；书脊 2.95 cm）。
 - 已消除历史 overfull：`cover1.tex` / `cover_no_spine.tex` 作者行 0.3em→0.22em（同 `cover2.tex`）；
   `cover1.log` / `cover_no_spine.log` 均为 0 overfull，正式版 `Cover.log` 也为 0 overfull。
 
